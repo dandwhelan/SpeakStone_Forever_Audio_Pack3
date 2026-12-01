@@ -2,7 +2,11 @@
 -- sentence 2, 3, ... in 1/10 seconds (sentence 1 starts at 0). Parsed on demand by Subtitles.lua.
 local addonName = ...
 local T = {
+["1447_progress"]="64",
 ["1487_progress"]="49,101,178",
+["1654_completion"]="14,32,70,103,133,186",
+["1654_progress"]="87",
+["1806_completion"]="62,106,125,143,175",
 ["1838_completion"]="20",
 ["1860_completion"]="30,39,77,94,109",
 ["1882_completion"]="21,75,138",
@@ -19,6 +23,7 @@ local T = {
 ["1955_completion"]="24,56,120,144,200",
 ["2741_progress"]="40,67",
 ["2747_progress"]="58",
+["294_progress"]="74",
 ["3505_progress"]="34,78,112",
 ["3785_completion"]="78,138",
 ["3785_progress"]="78",
@@ -312,6 +317,7 @@ local T = {
 ["7541_completion"]="47,94",
 ["7652_completion"]="39,112,146",
 ["7658_progress"]="44,74",
+["7803_progress"]="52,133,201",
 ["7814_progress"]="166",
 ["7818_progress"]="54,127,195,239",
 ["7824_progress"]="49,111,193,241",
