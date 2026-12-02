@@ -2283,6 +2283,7 @@ local T = {
 ["item_neekas_report_page2"]="80,106,123,141,210",
 ["item_neekas_report_page3"]="22,59,127,182,220",
 ["item_neekas_report_page4"]="52,81,101",
+["item_note_from_the_master_of_vessels_page1"]="107,154,178,229,282,321,361",
 ["item_old_hatreds_the_colonization_of_kalimdor_page1"]="48,118,156",
 ["item_old_hatreds_the_colonization_of_kalimdor_page2"]="65",
 ["item_old_hatreds_the_colonization_of_kalimdor_page3"]="101",
