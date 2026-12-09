@@ -4,6 +4,7 @@ local addonName = ...
 local T = {
 ["1135_completion"]="104",
 ["1135_progress"]="41",
+["1185_completion"]="22,61,77,101,146,214,261,320",
 ["1193_progress"]="42,114,236,306,367",
 ["1290_description"]="13",
 ["1447_progress"]="66",
@@ -3172,6 +3173,10 @@ local T = {
 ["npc8587_gossip2"]="34,58,130,210",
 ["npc9118_gossip2"]="42,62",
 ["npc9620_gossip1"]="9",
+["translated_tale_of_ilalai_in_the_following_pages_you_can_page1"]="66,102,135,150,160,175,218,307,356,385,425",
+["translated_tale_of_ilalai_in_the_following_pages_you_can_page2"]="16,50,106,164,203,242,285,352,367,403,453,471,509,518,554,589",
+["translated_tale_of_ilalai_in_the_following_pages_you_can_page3"]="47,128,161,192,215,236,266,309,394",
+["translated_tale_of_ilalai_in_the_following_pages_you_can_page4"]="44,135,170,273,302",
 }
 if SpeakStone_RegisterSentenceTimings then
     SpeakStone_RegisterSentenceTimings(addonName, T, 10)
