@@ -63,6 +63,7 @@ SpeakStoneSoundLengths_Pack_SpeakStone_Forever_Audio_Pack3 = {
     ["2860_completion.ogg"] = 26.74,
     ["2860_progress.ogg"] = 10.29,
     ["2881_progress.ogg"] = 20.99,
+    ["2936_progress.ogg"] = 1.76,
     ["294_progress.ogg"] = 9.36,
     ["2954_progress.ogg"] = 4.28,
     ["2985_completion.ogg"] = 19.45,
