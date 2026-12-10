@@ -4800,7 +4800,6 @@ SpeakStoneSoundLengths_Pack_SpeakStone_Forever_Audio_Pack3 = {
     ["item_petrified_bark_page3.ogg"] = 11.42,
     ["item_petrified_bark_page4.ogg"] = 7.01,
     ["item_petrified_bark_page5.ogg"] = 8.74,
-    ["item_plain_letter_page1.ogg"] = 1.36,
     ["item_podrigs_order_page1.ogg"] = 23.12,
     ["item_prismatic_punch_card_page1.ogg"] = 6.16,
     ["item_proof_of_deed_page1.ogg"] = 16.24,
