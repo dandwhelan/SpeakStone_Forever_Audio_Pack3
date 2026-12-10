@@ -979,6 +979,7 @@ local T = {
 ["86798_completion"]="45",
 ["86927_completion"]="12",
 ["87295_completion"]="19,57",
+["8743_progress"]="26,91,130",
 ["87451_completion"]="47,147,191,221,265,298",
 ["878_progress"]="85",
 ["8792_completion"]="18,104,185",
