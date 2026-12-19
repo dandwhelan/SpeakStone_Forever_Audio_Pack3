@@ -3782,6 +3782,7 @@ local T = {
 ["item_report_on_the_defias_brotherhood_page2"]="69,145,221,260",
 ["item_report_on_the_defias_brotherhood_page3"]="29,89,135,206,254",
 ["item_report_on_the_defias_brotherhood_page4"]="119,192",
+["item_research_from_the_master_of_vessels_page1"]="32,92,164,249",
 ["item_ripped_note_page1"]="47,92,136,171",
 ["item_rise_of_the_blood_elves_page1"]="71,112",
 ["item_rise_of_the_blood_elves_page2"]="49,124",
