@@ -3583,6 +3583,7 @@ local T = {
 ["item_kelthuzad_and_the_forming_of_the_scourge_page7"]="36,94",
 ["item_kelthuzad_and_the_forming_of_the_scourge_page8"]="59,187",
 ["item_kelthuzad_and_the_forming_of_the_scourge_page9"]="108",
+["item_ketharas_note_page1"]="72,119,143,249,303,328",
 ["item_khazgorms_journal_page1"]="82,130,199,238",
 ["item_khazgorms_journal_page2"]="25,151,223",
 ["item_khazgorms_journal_page3"]="68,214,235,264",

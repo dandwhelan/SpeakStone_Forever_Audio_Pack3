@@ -4825,6 +4825,7 @@ SpeakStoneSoundLengths_Pack_SpeakStone_Forever_Audio_Pack3 = {
     ["item_kelthuzad_and_the_forming_of_the_scourge_page7.ogg"] = 19.84,
     ["item_kelthuzad_and_the_forming_of_the_scourge_page8.ogg"] = 26.40,
     ["item_kelthuzad_and_the_forming_of_the_scourge_page9.ogg"] = 20.56,
+    ["item_ketharas_note_page1.ogg"] = 34.39,
     ["item_khazgorms_journal_page1.ogg"] = 28.76,
     ["item_khazgorms_journal_page2.ogg"] = 27.99,
     ["item_khazgorms_journal_page3.ogg"] = 29.57,
