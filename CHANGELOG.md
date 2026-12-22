@@ -1,3 +1,15 @@
+## 6.5.0 (December 2026)
+
+- About 1,500 WoW Forever lines re-recorded across the voice packs, clearer and better acted, and around 130 new lines.
+- Characters keep one voice on all their lines.
+- Lines read by the wrong character are now spoken by the right one, among them Arathandris Silversky, Varimathras, Nathanos, Lord Arkkoroc and Jediga.
+- Characters who called every player by one class or race now say "traveler" or "hero".
+- Clips that only read out a heading, such as "Completion", are gone.
+
+Please update SpeakStone Forever and all its voice packs together.
+
+Unofficial; not affiliated with Blizzard Entertainment. The voices are similar to the in-game characters.
+
 ## 6.0.0 (November 2026)
 
 **6.0.0 is a big one: the voices have been overhauled, and characters now speak with emotion.**
