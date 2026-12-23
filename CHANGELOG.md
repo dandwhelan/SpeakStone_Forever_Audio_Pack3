@@ -1,3 +1,11 @@
+## 6.5.1 (December 2026)
+
+- 47 new quest lines and book pages.
+
+Please update SpeakStone Forever and all its voice packs together.
+
+Unofficial; not affiliated with Blizzard Entertainment. The voices are similar to the in-game characters.
+
 ## 6.5.0 (December 2026)
 
 - About 1,500 WoW Forever lines re-recorded across the voice packs, clearer and better acted, and around 130 new lines.
