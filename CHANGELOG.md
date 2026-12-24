@@ -1,3 +1,13 @@
+## 6.5.2 (December 2026)
+
+- 3 new quest lines.
+- Kum'isha the Collector has a new voice (4 lines).
+- Four more lines moved to a voice that fits who is speaking.
+
+Please update SpeakStone Forever and all its voice packs together.
+
+Unofficial; not affiliated with Blizzard Entertainment. The voices are similar to the in-game characters.
+
 ## 6.5.1 (December 2026)
 
 - 47 new quest lines and book pages.
