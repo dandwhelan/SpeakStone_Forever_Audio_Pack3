@@ -1,3 +1,13 @@
+## 6.5.3 (December 2026)
+
+- 46 quest lines now have a second recording for female characters, where the words on screen change ("sister" instead of "brother", for example).
+- 2 new quest lines.
+- 16 lines re-recorded so each character keeps the same voice everywhere, including Thra.
+
+Please update SpeakStone Forever and all its voice packs together.
+
+Unofficial; not affiliated with Blizzard Entertainment. The voices are similar to the in-game characters.
+
 ## 6.5.2 (December 2026)
 
 - 3 new quest lines.
