@@ -3153,6 +3153,7 @@ local T = {
 ["99143_progress"]="20",
 ["99144_completion"]="26,90,121,200",
 ["99144_description"]="n31,105,169,212,238,286",
+["99145_completion"]="34",
 ["99152_completion"]="16",
 ["99152_description"]="98,138,181,234",
 ["99153_completion"]="17",
