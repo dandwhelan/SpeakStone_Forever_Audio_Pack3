@@ -1701,7 +1701,6 @@ local T = {
 ["95026_completion"]="16",
 ["95027_completion"]="10",
 ["95041_completion"]="34",
-["95057_description"]="47,148,230,274,298",
 ["95063_completion"]="31,56,85",
 ["95064_completion"]="30",
 ["95066_completion"]="66",
