@@ -5190,6 +5190,7 @@ SpeakStoneSoundLengths_Pack_SpeakStone_Forever_Audio_Pack3 = {
     ["item_sargeras_and_the_betrayal_page8.ogg"] = 17.80,
     ["item_sargeras_and_the_betrayal_page9.ogg"] = 15.14,
     ["item_saurial_egg_page1.ogg"] = 15.28,
+    ["item_scarlet_crusade_attack_plans_page1.ogg"] = 30.58,
     ["item_scarlet_crusade_documents_page1.ogg"] = 24.47,
     ["item_scarlet_crusade_documents_page2.ogg"] = 24.04,
     ["item_scribbled_note_page1.ogg"] = 23.02,
