@@ -1,6 +1,6 @@
 ## 7.0.0 (December 2026)
 
-- 169 new lines.
+- 170 new lines.
 - 18 lines re-recorded.
 - The words light up in time with the voice: this pack now says when each word is spoken. Needs SpeakStone Forever 7.0.0 or newer.
 
