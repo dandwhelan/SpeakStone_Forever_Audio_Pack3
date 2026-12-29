@@ -1,4545 +1,5680 @@
--- Sentence start times for the subtitles (tools/build_sentence_timings.py). T[clip] = comma list of the start of
--- sentence 2, 3, ... in 1/10 seconds (sentence 1 starts at 0). Parsed on demand by Subtitles.lua.
+-- When each sentence and word of a clip is spoken (tools/build_sentence_timings.py, tools/word_timings.py). A line is
+-- clip:marks words -- marks: the start of sentence 2, 3, ... in 1/10 s, with an n before them when the stage
+-- directions are read aloud; words: one character a word, unpacked by the base add-on's Subtitles.lua.
 local addonName = ...
-local T = {
-["100246_description"]="97,160",
-["100282_completion"]="26,90,136,156",
-["100360_completion"]="14,37,61,130",
-["100360_description"]="73,148,192",
-["100361_completion"]="17,39,63,126",
-["100361_description"]="67,139,180",
-["100362_completion"]="29,70,113,149,214",
-["100362_description"]="50,159,192,235",
-["100363_completion"]="29,69,109,142,202",
-["100363_description"]="51,154,188,232",
-["1036_description_pf"]="38,88,198",
-["1043_progress"]="28",
-["1048_progress"]="81,116,146,174,224",
-["1053_progress"]="56,147,192,244",
-["1057_progress"]="58,91",
-["1103_description_pf"]="18,64,148,154,161,202,259",
-["111_progress"]="29",
-["1125_progress"]="81",
-["1135_completion"]="95",
-["1135_progress"]="28",
-["1147_progress"]="122",
-["1168_progress"]="44,88,109",
-["1173_progress"]="51",
-["1185_completion"]="19,52,66,88,126,182,221,269",
-["1193_progress"]="28,69,157,208,249",
-["1222_progress"]="24",
-["1249_progress"]="18",
-["1271_completion"]="81,112",
-["1290_description"]="19",
-["1367_progress"]="12,36,49,86",
-["1368_progress"]="26,44,70,87",
-["1382_progress"]="10,30,42",
-["1385_progress"]="39",
-["1386_progress"]="26,48,71",
-["1426_progress"]="16,51,96,160",
-["1434_progress"]="51,111,137,195,250",
-["1447_progress"]="66",
-["1448_progress"]="71,111,135,293",
-["1450_description_pf"]="51,72,112,143,152,203,259",
-["1477_completion"]="23,38",
-["1479_completion"]="52,84,111,144",
-["1487_progress"]="49,101,178",
-["1488_progress"]="47,86,159",
-["1507_completion"]="9,22,74",
-["1508_completion"]="32",
-["1509_completion"]="14,39,98,119",
-["1510_completion"]="18,49,59,82",
-["1511_completion"]="24,61",
-["1512_completion"]="72",
-["1512_progress"]="23",
-["1515_completion"]="23,80,134",
-["1529_completion"]="105,158",
-["1532_description_pf"]="70,115,211,266,309",
-["1558_completion"]="26,69,100,128,146,171,190",
-["155_progress"]="31",
-["1599_completion"]="23,84,145",
-["1599_progress"]="53,80",
-["1638_completion"]="11,89",
-["1646_completion"]="50,82,166",
-["1647_completion"]="59,78,90,125",
-["1648_completion"]="41,69,101,150,173,180,225",
-["1648_progress"]="86,149",
-["1650_completion"]="137,167,186,208,250",
-["1651_completion"]="18,36,61,103",
-["1652_completion"]="43,105,114,187",
-["1653_completion"]="44,56,78,98,128,159,182,247,276,309",
-["1654_completion"]="14,32,70,103,133,186",
-["1654_progress"]="87",
-["1655_description_pf"]="26,52,64,95,134,178,216,276,321",
-["1657_completion"]="16,87,143,196",
-["1658_progress"]="36",
-["1661_description_pf"]="21,78,117,202",
-["1678_completion"]="27,44,90",
-["1678_progress"]="44",
-["1679_completion"]="69",
-["1680_completion"]="26,82,92",
-["1682_completion"]="58",
-["1683_completion"]="100",
-["1683_progress"]="26",
-["1684_completion"]="59",
-["1686_progress"]="39",
-["1687_completion"]="29,80,113,144,226",
-["1690_progress"]="18",
-["1691_progress"]="44,95",
-["1692_completion"]="18,68,95",
-["1698_completion"]="8,37,59",
-["1699_completion"]="16,29",
-["1699_progress"]="25",
-["1700_completion"]="15,30,60,91,106",
-["1700_progress"]="22",
-["1701_completion"]="21,34,71",
-["1701_progress"]="36",
-["1702_completion"]="25,38,60,90",
-["1702_progress"]="14",
-["1703_completion"]="37,80",
-["1704_completion"]="10,29,85,102,120",
-["1704_progress"]="34,60",
-["1705_completion"]="14",
-["1705_progress"]="40",
-["1708_completion"]="13,24,89,107",
-["1708_progress"]="20,44",
-["1710_completion"]="15,37",
-["1710_progress"]="25",
-["1715_completion"]="27,70,118",
-["1718_completion"]="38",
-["1719_completion"]="36",
-["1740_completion"]="12,59,104,153",
-["1758_completion"]="19,42,118,132,148",
-["1778_completion"]="30,70,96,163,203,254",
-["1779_completion"]="78,114,142,151",
-["1780_description_pf"]="28,46,139",
-["1783_completion"]="27,91,232",
-["1783_completion_pf"]="31,107,276",
-["1784_completion"]="7,17,57,104",
-["1784_progress"]="11",
-["1785_completion"]="104,221,261",
-["1791_completion"]="49,80,102",
-["1795_completion"]="71",
-["1795_progress"]="41",
-["1796_completion"]="64,110,147",
-["1796_progress"]="25,43,90,118",
-["1798_completion"]="9,24,43,78",
-["1799_completion"]="25,37,68,116,132",
-["1799_progress"]="44,120,158",
-["1800_completion"]="33,78,116,181",
-["1801_completion"]="18,60,88,130,163",
-["1802_completion"]="16,66,102,129,172",
-["1804_completion"]="12,66,80",
-["1804_progress"]="28",
-["1805_completion"]="13,68,82",
-["1805_progress"]="18",
-["1806_completion"]="62,106,125,143,175",
-["1818_completion"]="20,27",
-["1822_completion"]="88,184",
-["1824_completion"]="24",
-["1824_progress"]="20",
-["1825_completion"]="20",
-["1838_completion"]="20",
-["1839_completion"]="86",
-["1841_completion"]="26,39,104,123,140,156,221",
-["1842_completion"]="15",
-["1842_progress"]="26",
-["1844_completion"]="59",
-["1844_progress"]="16",
-["1846_completion"]="13,34,60,108,123,142,160",
-["1858_completion"]="31,84,118",
-["1859_completion"]="43",
-["1860_completion"]="30,39,77,94,109",
-["1879_completion"]="30,122,146",
-["1880_completion"]="24,76,106,122,191",
-["1880_progress"]="25",
-["1882_completion"]="21,75,138",
-["1882_progress"]="22",
-["1883_completion"]="50",
-["1884_completion"]="88",
-["1885_completion"]="11,71,82",
-["1886_completion"]="58",
-["1898_completion"]="30,96,158",
-["1898_progress"]="15",
-["1899_completion"]="62",
-["1919_completion"]="56",
-["1921_completion"]="30,54",
-["1921_progress"]="25",
-["1940_completion"]="20",
-["1940_progress"]="13,46",
-["1941_completion"]="16,38",
-["1943_completion"]="20,71",
-["1945_completion"]="108",
-["1945_progress"]="61",
-["1947_completion"]="12,49",
-["1948_completion"]="5,32,43,72,121",
-["1949_completion"]="8,18,60,110",
-["1950_completion"]="22,54",
-["1951_completion"]="13,57",
-["1952_completion"]="19",
-["1953_completion"]="16,45,56,80,126,137,157",
-["1954_completion"]="23,63,105,117,131,149",
-["1955_completion"]="24,56,120,144,200",
-["1956_completion"]="14,28,124,189,222,260,314",
-["1956_progress"]="27",
-["1957_completion"]="13,30,80",
-["1959_completion"]="14,54,96,119",
-["1960_completion"]="96,164",
-["1960_progress"]="31",
-["1961_progress"]="56",
-["1963_completion"]="66,92",
-["1978_completion"]="30,81,131",
-["1999_completion"]="17,85,124",
-["2078_progress"]="28",
-["2118_progress"]="24,78",
-["2139_progress"]="70",
-["2203_completion"]="34,72",
-["2203_progress"]="54,123",
-["2205_completion"]="93",
-["2205_description_pf"]="12,58,139,196,257",
-["2360_completion"]="39",
-["2378_completion"]="41",
-["2379_completion"]="31",
-["2380_completion"]="82",
-["2382_completion"]="24,70",
-["2458_completion"]="75",
-["245_progress"]="151",
-["2479_completion"]="67",
-["2607_completion"]="20,53",
-["2609_completion"]="16,40,68,96,116,128",
-["263_progress"]="18,95",
-["2741_progress"]="52,79",
-["2746_description_pf"]="32,70,142,149,201,247,277",
-["2747_progress"]="58",
-["2749_progress"]="38",
-["2759_progress"]="36",
-["2767_progress"]="56",
-["2773_completion"]="73",
-["2847_completion"]="30,108",
-["2847_progress"]="44,127,163,207",
-["2848_completion"]="91",
-["2848_progress"]="45,165",
-["2849_completion"]="85,118",
-["2849_progress"]="44,66,136,222,260",
-["2850_completion"]="76,98",
-["2850_progress"]="89,163",
-["2851_completion"]="42",
-["2851_progress"]="65,168",
-["2852_completion"]="27,66,95",
-["2852_progress"]="38,61,109,166",
-["2853_completion"]="26,66,104,159,195,224",
-["2853_progress"]="58",
-["2855_completion"]="88",
-["2855_progress"]="52,225",
-["2856_completion"]="94,134",
-["2856_progress"]="38,66,147,235",
-["2857_completion"]="94,130",
-["2857_progress"]="90,149",
-["2858_completion"]="51",
-["2858_progress"]="91,196",
-["2859_completion"]="35,77,114",
-["2859_progress"]="36,65,131,191",
-["2860_completion"]="22,69,106,160,197,226",
-["2860_progress"]="59",
-["2863_progress"]="31",
-["2877_progress"]="39",
-["2878_progress"]="47,80",
-["2881_progress"]="74,166",
-["2904_progress"]="8",
-["2929_progress"]="20,41",
-["294_progress"]="74",
-["2969_progress"]="51",
-["2970_progress"]="54,120,162",
-["2981_description_pf"]="52,124,166,236",
-["2985_completion"]="120,181",
-["2988_progress"]="35",
-["2989_progress"]="8",
-["2995_progress"]="44",
-["2996_completion"]="25,55,96,121",
-["3001_completion"]="24,54,92,118",
-["3112_completion"]="139,203,252",
-["3112_progress"]="66,104,145",
-["323_progress"]="21",
-["3362_progress"]="42",
-["3363_progress"]="44,75",
-["3381_completion"]="29,48,59,84",
-["3381_progress"]="26,80,140,169,193,214",
-["3385_completion"]="32,71,105",
-["3505_progress"]="34,78,112",
-["3625_progress"]="56",
-["3634_completion"]="61,91",
-["3634_progress"]="38",
-["3636_progress"]="27",
-["3721_completion"]="32,106,168,237,300",
-["3785_completion"]="78,138",
-["3785_progress"]="78",
-["3792_progress"]="18,81,141",
-["3803_progress"]="82,156",
-["3825_progress"]="11",
-["3841_description_pf"]="24,46,70,125,156,200,233,273,287,361",
-["3901_progress"]="84",
-["3981_completion"]="22",
-["3982_completion"]="21",
-["4001_completion"]="63",
-["4004_completion"]="37,123,195,219",
-["4041_progress"]="49,84,167",
-["4081_progress"]="29",
-["4082_progress"]="17",
-["4103_progress"]="82,138,187",
-["4104_progress"]="91,168,223",
-["4106_progress"]="75,154,203",
-["4111_progress"]="69,140,185",
-["4113_progress"]="47,82",
-["4115_progress"]="52,93",
-["4116_progress"]="49,88",
-["4118_progress"]="48,81",
-["4119_progress"]="53,93",
-["4120_progress"]="45",
-["4144_progress"]="98,127,148,173,242",
-["4148_progress"]="47,87,130,179",
-["4183_progress"]="32",
-["4186_completion"]="44",
-["4221_progress"]="46,80",
-["4241_completion"]="12",
-["4242_completion"]="27,120,152",
-["4245_progress"]="18,55",
-["4281_completion"]="52,118,142,207,247,269",
-["4295_progress"]="12,34,53",
-["4322_completion"]="30,74,120,167",
-["4343_progress"]="48,84",
-["434_progress"]="9,37,93,162,226,272",
-["4381_progress"]="52",
-["4382_progress"]="56",
-["4385_progress"]="50",
-["4386_progress"]="58",
-["4403_progress"]="56,94",
-["4443_progress"]="50,114",
-["4446_progress"]="55,116",
-["4447_progress"]="55,94",
-["4448_progress"]="46,82",
-["4461_progress"]="46,107",
-["4464_progress"]="48,82",
-["4465_progress"]="48,78",
-["4466_progress"]="48,87",
-["4467_progress"]="49,86",
-["4485_completion"]="37,88,110",
-["4486_completion"]="37,85,109",
-["4486_description_pf"]="48,75,126,172,198,288,302",
-["4487_completion"]="32,46,70,88",
-["4487_description_pf"]="19,73,83,139,162,228,268",
-["4488_completion"]="34,46,73,92",
-["4489_completion"]="40,57,83,105",
-["4501_progress"]="53,98,125",
-["455_progress"]="28",
-["4561_progress"]="67,106",
-["463_description_pf"]="23,43,92,178,209,223",
-["4641_progress"]="69",
-["4661_progress"]="58,99",
-["4736_completion"]="18,26,58,73,124,205",
-["4737_completion"]="22,30,64,80,131,217",
-["4738_completion"]="21,30,64,79,131,213",
-["4739_completion"]="19,29,65,75,122,213",
-["4740_progress"]="44",
-["4741_progress"]="34",
-["4767_completion"]="11,62",
-["4767_progress"]="46",
-["4770_completion"]="14,90,141,194,222",
-["4781_completion"]="44,68,88,115,250",
-["4781_progress"]="28,70,118,143",
-["4782_completion"]="42,59,78,155,200",
-["4783_completion"]="37,83",
-["4783_progress"]="122,179",
-["4784_completion"]="19,49",
-["4784_progress"]="21",
-["4786_completion"]="32,46,78,132",
-["4801_progress"]="40,74,131",
-["4802_progress"]="55,98,156",
-["4805_progress"]="56,132,190",
-["4842_progress"]="46",
-["4961_completion"]="23,57,80,139",
-["4962_completion"]="27",
-["4962_progress"]="16,28,48,94,156",
-["4963_completion"]="22",
-["4963_progress"]="15,29,45,91,157",
-["4964_completion"]="118,147,181",
-["4965_completion"]="42,70,132",
-["4967_completion"]="33,62,124",
-["4968_completion"]="39,65,129",
-["4969_completion"]="36,62,126",
-["4975_completion"]="108,158",
-["4976_completion"]="31,87",
-["4976_progress"]="36,75",
-["4984_progress"]="87,100",
-["4985_progress"]="81",
-["5047_description_pf"]="40,92,165,245,292",
-["5059_progress"]="79,123,169",
-["5060_progress"]="59,91,163",
-["5092_progress"]="40,66,144",
-["5096_progress"]="79,110,164",
-["5122_progress"]="62,99,178,215",
-["5125_completion"]="52,98",
-["5141_completion"]="56,118",
-["5141_progress"]="76",
-["5143_completion"]="49,97",
-["5143_progress"]="57",
-["5144_completion"]="32,87",
-["5144_progress"]="45,95",
-["5145_completion"]="60,126",
-["5145_progress"]="88",
-["5146_completion"]="31,69",
-["5146_progress"]="51,101",
-["5148_completion"]="53,103",
-["5148_progress"]="66",
-["5150_progress"]="27,46,60,108",
-["5155_progress"]="24,177",
-["5156_progress"]="125",
-["5165_progress"]="69,119,143,205",
-["5166_completion"]="20,43,69,86,128,149",
-["5204_progress"]="85,210",
-["5218_progress"]="62,116",
-["5237_completion_pf"]="302",
-["5238_completion_pf"]="262",
-["526_completion"]="17",
-["5283_completion"]="56,101",
-["5283_progress"]="28",
-["5284_completion"]="16,38,63",
-["5284_description_pf"]="74,148,197,308",
-["5301_completion"]="104",
-["5302_completion"]="101",
-["536_progress"]="53,95",
-["539_progress"]="37",
-["5401_completion"]="37,77,148,169,224",
-["5402_progress"]="42,119,151",
-["5403_progress"]="46,91,146,191",
-["5404_progress"]="43,90,146,204",
-["5405_completion"]="50,106,202,238,308",
-["5406_progress"]="45,97,170,245",
-["5407_progress"]="48,102,176,237",
-["5408_progress"]="53,135,188",
-["541_progress"]="50,89,164",
-["549_progress"]="51",
-["5504_completion"]="97,191",
-["5504_progress"]="17,50",
-["5508_progress"]="44,98,160,221",
-["5509_progress"]="44,91,152,203",
-["5510_progress"]="42,122,162",
-["5517_completion"]="48,126",
-["5517_description_pf"]="74,192,248",
-["5517_progress"]="23,49",
-["5521_completion"]="60,144",
-["5521_progress"]="16,58",
-["5524_completion"]="51,124",
-["5524_description_pf"]="82,211,282",
-["5524_progress"]="29,60",
-["5525_progress"]="60,113,147,190",
-["5535_progress"]="34,117",
-["5536_progress"]="33,58,69",
-["558_completion"]="10,36,52,94,184",
-["5621_completion"]="34,54,83,120,186",
-["5621_progress"]="121,162,208",
-["5622_description_pf"]="67,103,209",
-["5623_description_pf"]="20,52,117,163",
-["5624_completion"]="58,99,149,169,207,234",
-["5624_description_pf"]="47,120,144,190,207,242",
-["5624_progress"]="125,165,250",
-["5625_completion"]="37,53,106,148,188,228",
-["5625_progress"]="30,84,168",
-["5626_completion"]="28,40,101",
-["5626_description_pf"]="8,18,29,95,188,204",
-["5628_completion"]="86,102,124",
-["5629_completion"]="89,106,129",
-["562_progress"]="40",
-["5630_completion"]="27,81,96,117",
-["5630_description_pf"]="15,50,101,121,211",
-["5631_completion"]="88,104,122",
-["5632_completion"]="29,86,102,125",
-["5633_completion"]="32,93,108,127",
-["5633_description_pf"]="19,48,77,134,178,218",
-["5639_completion"]="25,88,122",
-["5641_description"]="53,102,159,190,233",
-["5642_completion"]="25",
-["5643_completion"]="24",
-["5648_completion"]="53,144,184",
-["5648_progress"]="58,105,171,190",
-["5649_completion"]="33,47,97,114,158,235,271,284",
-["564_progress"]="82,116",
-["5650_progress"]="167,233",
-["5652_description"]="53,125,139,193",
-["5654_completion"]="39,79",
-["5655_completion"]="37,74",
-["5656_completion"]="49,90",
-["5657_completion"]="39,78",
-["5660_completion"]="29,71,110,135",
-["5661_completion"]="24,63,105,126",
-["5662_completion"]="32,74,112,138",
-["5663_completion"]="22,58,97,120",
-["5672_description"]="29,84,109,173",
-["5673_completion"]="31,88,119",
-["5674_completion"]="61,105",
-["5674_description_pf"]="28,81,105,168",
-["5675_completion"]="29,84,115",
-["5676_description"]="37,73,132,227,275",
-["5677_completion"]="33,77,162,172,191",
-["5678_completion"]="33,79,169,179,196",
-["5679_description"]="72,103,168",
-["5680_description"]="51,109,148,200",
-["5713_progress"]="32",
-["5721_progress"]="28",
-["5723_progress"]="34,54",
-["5727_progress"]="13,79,147",
-["5728_description_pf"]="52,112,124,192,233,282,321",
-["5728_progress"]="23,44,120,205",
-["578_progress"]="94",
-["5821_progress"]="41,69",
-["5842_progress"]="13,33,57",
-["5844_progress"]="15,37,62",
-["5863_progress"]="19",
-["5882_progress"]="92,156,203",
-["5883_progress"]="85,156,207",
-["5884_progress"]="90,188,247",
-["5885_progress"]="71,146,191",
-["5886_progress"]="50,121,202,266",
-["5889_progress"]="86,185,244",
-["5891_progress"]="51,121,200,265",
-["5929_progress"]="44",
-["5930_progress"]="41",
-["5942_description_pf"]="24,56,74,92,112,127,140,149",
-["5943_progress"]="45,81",
-["6002_progress"]="89",
-["6004_progress"]="25,48,63",
-["6023_progress"]="28,97,123",
-["6029_completion"]="27,110,203,248,295",
-["6029_description"]="55,111,219",
-["6029_progress"]="17,82",
-["6030_completion"]="47,143,154,188,264,292,350",
-["6030_description"]="120,168,205",
-["6030_progress"]="29",
-["6031_completion"]="26,53,73,94",
-["6031_description"]="36,64,110,190,295,323",
-["6031_progress"]="20",
-["6032_completion"]="22,58,74",
-["6032_description"]="67,92",
-["6041_completion"]="29,106,113,141",
-["6041_description"]="71,123,212,220",
-["6041_progress"]="46",
-["6042_description"]="65,145,218,238,246,259,278,341",
-["6042_progress"]="n20,54,80,86,92,102",
-["6061_description"]="78,160,232,275,332",
-["6062_description"]="44,120,199,271,306",
-["6063_completion"]="27",
-["6063_description"]="66,193,286,326,372",
-["6064_description"]="14,51,72,145,189,247",
-["6064_progress"]="23",
-["6065_description"]="18,70,101",
-["6066_description"]="22,81,115",
-["6067_description"]="18,79,115",
-["6068_description"]="15,64,87",
-["6069_description"]="14,64,85",
-["6070_description"]="16,66,90",
-["6071_description"]="14,57,78",
-["6072_description"]="17,67,95",
-["6073_description"]="19,75,102",
-["6074_description"]="20,78,107",
-["6075_description"]="21,71,94",
-["6076_description"]="20,85,111",
-["6081_description"]="58,79,127,162,193",
-["6082_description"]="70,142,251,304",
-["6083_description"]="51,119,154,234,310",
-["6084_description"]="50,78,127,210,255",
-["6085_completion"]="80",
-["6085_description"]="48,119,164,257",
-["6086_completion"]="19,49,88,168,219",
-["6086_description"]="62,92,137,180,221",
-["6087_completion"]="12",
-["6087_description"]="52,109,192,240,279,307",
-["6088_completion"]="78,167",
-["6088_description"]="64,147,299",
-["6089_completion"]="20,73,168,182,211",
-["6089_description"]="58,78,112,173,253,304",
-["608_progress"]="28",
-["60_description_pf"]="16,29,83,93,195",
-["6101_description"]="59,128,230,296,326",
-["6102_completion"]="87,134,188,272",
-["6102_description"]="75,130,172,308",
-["6103_completion"]="21,28,64,152,205,216",
-["6103_description"]="65,86,140,193,270,315",
-["6121_description"]="72,155,258",
-["6122_description"]="138,224,270",
-["6123_description"]="39,66,125,160,214",
-["6124_description"]="49,97,145,189",
-["6124_progress"]="49",
-["6125_description"]="54,130,172,250,269",
-["6125_description_pf"]="55,125,170,246,265",
-["6126_description"]="65,146,246",
-["6127_description"]="73,121,168,214,255",
-["6128_completion"]="92,180,265",
-["6128_description"]="56,93,165,224",
-["6128_progress"]="37",
-["6129_completion"]="99,206",
-["6129_description"]="45,109,181,236",
-["6129_progress"]="48",
-["6130_completion"]="97,192,224,280",
-["6130_description"]="55,128,178,256,275",
-["6130_description_pf"]="49,120,163,237,253",
-["6132_completion"]="29",
-["6132_description"]="16,50,87,106,139,171,187",
-["6132_progress"]="24",
-["6133_completion"]="26",
-["6133_description"]="92,146,188,254",
-["6134_completion"]="14,38,52,86",
-["6134_description"]="63,84,110,138,206,248,295",
-["6135_completion"]="24",
-["6135_description"]="66,106,111,158,215,241",
-["6136_description"]="80,110,130,166,222,263",
-["6141_completion"]="32,60,100",
-["6141_description"]="105,171,212,249",
-["6142_completion"]="58,86",
-["6142_description"]="34,67,130,160,191",
-["6143_completion"]="70,116,145",
-["6143_description"]="111,203,255,329",
-["6143_progress"]="66,128",
-["6144_completion"]="136",
-["6144_description"]="205,292",
-["6145_completion"]="17,34",
-["6145_description"]="74,145,194,253,306,336,375",
-["6146_completion"]="21",
-["6146_description"]="30,86,105,146,155,188,223,254,295",
-["6147_completion"]="12,36,55",
-["6147_description"]="41,89,152",
-["6148_description"]="39,88,144,254,287,316,352",
-["6161_description"]="65,117,156",
-["6162_completion"]="32,74,146",
-["6162_description"]="86,210,241,270",
-["6162_progress"]="33,56,100",
-["6163_completion"]="35",
-["6163_description"]="16,67,112,122,133,185,205,228,258,302,311,368",
-["6163_progress"]="53,80",
-["6164_description"]="21,34,42,77,109,133,170,185,202,226",
-["6164_progress"]="25",
-["6181_completion"]="26",
-["6181_description"]="66,84,126,179,198,247",
-["6181_progress"]="20",
-["6182_completion"]="78",
-["6182_description"]="51,111,168,258,322,343",
-["6183_description"]="45,100,161,200,257,312",
-["6184_completion"]="49,75",
-["6184_description"]="73,124,215,277",
-["6185_completion"]="n10,18,31,47,76,90",
-["6185_description"]="n43,66,120,160,246,268,294,334",
-["6185_progress"]="9",
-["6186_completion"]="62,111",
-["6186_description"]="12,37,63,76,123,171,200,207,284",
-["6187_completion"]="20,34,76,193",
-["6187_description"]="40,79,114,182,221,230,246,270,290,342,369",
-["618_completion"]="25,48,88,100",
-["619_progress"]="10,227,506,512,520,533,544,556",
-["6261_completion"]="24,43,67",
-["6261_description"]="46,62,112,157,204",
-["6261_progress"]="26,45",
-["6281_completion"]="34,60,108,130",
-["6281_description"]="66,93,142",
-["6281_progress"]="21",
-["6282_completion"]="25,74",
-["6282_description"]="32,90,204",
-["6282_progress"]="63,113",
-["6283_completion"]="28,50,116,184",
-["6283_description"]="44,102,137,174,227",
-["6283_progress"]="34,89",
-["6284_completion"]="22,50,67",
-["6284_description"]="47,114,172",
-["6284_progress"]="32,73,118,200",
-["6285_completion"]="24,55,74,107",
-["6285_description"]="32,74,174,240",
-["6285_progress"]="23",
-["6301_completion"]="6,31,72",
-["6301_description"]="44,111",
-["6301_progress"]="69,133",
-["6321_completion"]="33,72",
-["6321_description"]="47,243",
-["6322_completion"]="51",
-["6322_description"]="36,136",
-["6323_completion"]="23,39",
-["6323_description"]="48,148",
-["6323_progress"]="32",
-["6324_completion"]="19,62",
-["6324_description"]="50,334",
-["6341_description"]="77,192",
-["6341_progress"]="14",
-["6342_completion"]="22,42,96,142,188,227",
-["6342_description"]="58,168,228",
-["6342_progress"]="21",
-["6343_completion"]="22,109,202,243",
-["6343_description"]="25,89,194,256",
-["6343_progress"]="33",
-["6344_completion"]="52",
-["6344_description"]="61,194",
-["6361_description"]="60,184",
-["6361_progress"]="25",
-["6362_completion"]="26,51,64,86",
-["6362_description"]="46,73,117,168",
-["6362_progress"]="44",
-["6363_completion"]="32,50",
-["6363_description"]="47",
-["6363_progress"]="10",
-["6364_completion"]="24,37,90",
-["6364_description"]="80,222",
-["6364_progress"]="38",
-["6365_completion"]="31,53",
-["6365_description"]="42,80,143",
-["6365_progress"]="32",
-["6381_completion"]="23",
-["6381_description"]="56,82,132,232",
-["6381_progress"]="54,140",
-["6382_completion"]="28,105,176,223",
-["6382_description"]="28,104,199,257",
-["6383_description"]="84,120,260",
-["6384_completion"]="18,39,65,104,131,150",
-["6384_description"]="47,79",
-["6384_progress"]="25",
-["6385_completion"]="46",
-["6385_description"]="28,47",
-["6386_completion"]="9,34,81,98,121",
-["6386_description"]="120,210,260",
-["6386_progress"]="32",
-["6387_completion"]="32,98",
-["6387_description"]="49,153,189",
-["6387_progress"]="41",
-["6388_completion"]="33,50",
-["6388_description"]="33",
-["6388_progress"]="27",
-["6389_completion"]="8,27,39,73,86",
-["6389_description"]="46,79",
-["6389_progress"]="20,40,88,103",
-["6390_completion"]="11,29",
-["6390_description"]="44,82",
-["6390_progress"]="21,53",
-["6391_completion"]="40,74",
-["6391_description"]="56,98,127,197",
-["6392_completion"]="18,28,53",
-["6392_description"]="66,212",
-["6393_description"]="65,225,266",
-["6393_progress"]="29,74,132",
-["6394_completion"]="18,53",
-["6394_description"]="29,52,113,169,223,247",
-["6394_progress"]="34",
-["6395_completion"]="30,110",
-["6395_description"]="107,174,248,305",
-["6401_completion"]="36,54",
-["6401_description"]="53,69,106",
-["6402_completion"]="52",
-["6402_description"]="36,84,115,132,150",
-["6403_completion"]="32,65,164,206,268",
-["6403_description"]="29,57,83,170,211,252,272,294,336",
-["6403_progress"]="12,23",
-["6421_completion"]="n11,22,70,106,152,199,231,248",
-["6421_description"]="31,62,105,148,206,242",
-["6421_progress"]="39,70,94",
-["6441_completion"]="24,42",
-["6441_description"]="9,79,149,244,292",
-["6441_progress"]="45",
-["6442_completion"]="30",
-["6442_description"]="37,107,133,184,251,277",
-["6442_progress"]="31",
-["6461_completion"]="12,51,68",
-["6461_description"]="74,153,209",
-["6461_progress"]="32,93,131",
-["6462_completion"]="13,22,36,64,100",
-["6462_description"]="101,180,222,282",
-["6462_progress"]="28",
-["6481_completion"]="23,67,107,160",
-["6481_description"]="36,105,176,247,277",
-["6481_progress"]="69,110",
-["6482_completion"]="18,43,120,149,189",
-["6482_description"]="9,31,45,58,100,190",
-["6482_progress"]="27",
-["6501_completion"]="56",
-["6501_description"]="43,125,186,229,265,297,330,409",
-["6502_completion"]="33,66,114",
-["6502_description"]="57,100,125,194,207,263,286",
-["6502_progress"]="70",
-["6503_description"]="95,200",
-["6504_completion"]="50",
-["6504_description"]="96,184,226,302",
-["6504_progress"]="32",
-["6521_completion"]="10,88",
-["6521_description"]="34,207",
-["6521_progress"]="25,78,192",
-["6522_completion"]="87,141",
-["6522_description"]="42,94,121,184,207,264,298",
-["6522_progress"]="41",
-["6523_completion"]="14",
-["6523_description"]="20,52,76,94",
-["6544_progress"]="40",
-["65593_completion"]="18,48",
-["65593_progress"]="35",
-["65602_completion"]="38,104,143",
-["65602_progress"]="18",
-["6565_progress"]="29",
-["6567_completion"]="121,199",
-["6568_completion"]="17,34,68,97,143,200,242,257",
-["6568_progress"]="40",
-["6569_completion"]="50",
-["6570_completion"]="49",
-["6582_progress"]="n",
-["6585_completion"]="26,67",
-["6585_progress"]="13,35",
-["6601_completion"]="76",
-["6602_completion"]="48",
-["6602_progress"]="58",
-["6606_completion"]="23,44",
-["660_progress"]="20",
-["6622_progress"]="28",
-["6624_progress"]="21",
-["6626_progress"]="21",
-["66281_description"]="52",
-["66286_description"]="53",
-["66287_description"]="54",
-["66288_description"]="51",
-["66289_description"]="64",
-["6628_progress"]="88",
-["66290_description"]="64",
-["66291_description"]="51",
-["66292_description"]="60",
-["66293_description"]="59",
-["66295_description"]="62",
-["66317_description"]="59",
-["66318_description"]="63",
-["664_progress"]="44,73",
-["665_progress"]="20",
-["6741_completion"]="23",
-["6741_progress"]="35",
-["676_progress"]="77",
-["678_progress"]="14,23",
-["679_progress"]="27,85",
-["6801_completion"]="34,77",
-["6801_progress"]="32,93,123,172,229",
-["6804_completion"]="62",
-["681_progress"]="78",
-["6821_completion"]="27,90",
-["6821_progress"]="22",
-["6822_completion"]="39,76,116",
-["6823_completion"]="130",
-["6823_progress"]="31",
-["7002_progress"]="94,124,162,208,244,295",
-["7027_completion"]="38",
-["7027_progress"]="47",
-["7064_progress"]="157,180,199,276",
-["7065_progress"]="64,146,164,227",
-["7081_progress"]="40",
-["7101_progress"]="36",
-["7102_progress"]="37",
-["7122_progress"]="39",
-["7124_progress"]="33",
-["7141_progress"]="20",
-["7142_progress"]="33",
-["7163_progress"]="n23,43,118,130",
-["7164_progress"]="24,47,94,122,176",
-["7165_progress"]="16,33,40,51,70,98,137",
-["7166_progress"]="26,75,96,115",
-["7167_progress"]="18,46,96,118",
-["7168_progress"]="47,92,107",
-["7169_progress"]="48,97,139",
-["7170_progress"]="28,79,107,136,163",
-["7171_progress"]="43,68,106,137,176,233",
-["7172_progress"]="43,61,104",
-["7221_description_pf"]="33,94,133,208",
-["7341_progress"]="16,54,93,164,234,289,317,395",
-["7342_progress"]="21,64,120,175,199,268",
-["7361_completion"]="38",
-["7361_progress"]="20",
-["7362_completion"]="30",
-["7363_completion"]="59,87,102",
-["7363_progress"]="22,42,56",
-["7364_progress"]="30",
-["7365_completion"]="19",
-["7366_completion"]="20,73,97",
-["7366_progress"]="15,51",
-["736_description_pf"]="24,67,108,130,163,200,250,276",
-["7385_completion"]="35,75",
-["7385_progress"]="64",
-["739_progress"]="29",
-["7401_completion"]="78",
-["7402_completion"]="20",
-["7461_description_pf"]="15,40,69,108,162,199,254",
-["7461_progress"]="20",
-["7463_completion"]="13,30,45,69",
-["7463_progress"]="10",
-["7493_completion"]="30,56,70,97,156,186,235",
-["7497_completion"]="31,60,75,105,161,196,251",
-["7541_completion"]="47,94",
-["7562_completion"]="20,90,114,133,155,174,222",
-["7563_completion"]="19,71",
-["7563_progress"]="36",
-["7564_completion"]="19,45,83,123,160,176,219,234",
-["7564_progress"]="21,51,67,88",
-["7581_completion"]="30",
-["7583_completion"]="25",
-["7603_completion"]="17,46,64",
-["7604_description_pf"]="111,246,302",
-["7624_completion"]="23,65,120,177",
-["7624_progress"]="41",
-["7625_completion"]="15,37,89",
-["7625_progress"]="30",
-["7626_completion"]="15,42,80",
-["7626_progress"]="28",
-["7627_completion"]="15,92,131,204,226",
-["7627_progress"]="49",
-["7628_completion"]="19,48",
-["7628_progress"]="33",
-["7629_completion"]="11,28,41,54,67,84,121",
-["7629_progress"]="37",
-["7630_completion"]="13,26,47",
-["7630_progress"]="34",
-["7631_completion"]="29,82",
-["7635_completion"]="34,67",
-["7636_completion"]="36,88",
-["7637_completion"]="33,65,153",
-["7637_progress"]="24,84",
-["7638_description_pf"]="74,112,189,210",
-["7639_completion"]="16,80,152,193",
-["7640_completion"]="125",
-["7641_completion"]="71,160",
-["7642_completion"]="36,66",
-["7642_progress"]="57",
-["7643_completion"]="96",
-["7644_completion"]="21,58,105,146,163",
-["7644_progress"]="20,62",
-["7645_completion"]="40,138,147,203,231",
-["7645_progress"]="34,54",
-["7646_completion"]="47,74,138,159,204,258",
-["7646_progress"]="83",
-["7647_completion"]="70,143,192,253,278",
-["7647_progress"]="41",
-["7648_completion"]="21,70,128,186,240",
-["764_progress"]="84",
-["7652_completion"]="39,112,146",
-["7654_progress"]="44,58,71",
-["7655_progress"]="49,67",
-["7656_progress"]="48,71,115,130",
-["7658_progress"]="44,74",
-["7667_completion"]="49,182",
-["7667_progress"]="98",
-["7668_completion"]="28,88,152,182",
-["7670_completion"]="101,209,274,340",
-["7670_description_pf"]="85,125,205,229",
-["7724_progress"]="16",
-["7725_description_pf"]="100,204",
-["7727_progress"]="86,105,119,159",
-["7788_completion"]="43,82",
-["7789_completion"]="30,99",
-["7789_progress"]="36",
-["7790_completion"]="42,94,152",
-["7793_progress"]="110",
-["7795_description"]="42,121,188,229",
-["7795_progress"]="49,106,181,224",
-["7798_progress"]="66",
-["7800_description"]="43,117,179,222",
-["7800_progress"]="39,95,160,200",
-["7803_progress"]="52,133,201",
-["7804_progress"]="53,147,186",
-["7805_description"]="51,137,214,258",
-["7805_progress"]="55,124,202,245",
-["7808_progress"]="62,162,242",
-["7811_description"]="55,150,234,289",
-["7811_progress"]="53,121,210,262",
-["78124_completion_npc211022"]="18,49",
-["78127_completion_npc211022"]="22,53",
-["78142_completion_npc211022"]="15,43",
-["78143_completion_npc211022"]="16,47",
-["78145_completion_npc211022"]="16,46",
-["78146_completion_npc211022"]="16,46",
-["78147_completion_npc211022"]="19,50",
-["78148_completion_npc211022"]="19,51",
-["78149_completion_npc211022"]="18,48",
-["7814_progress"]="166",
-["78150_completion_npc211022"]="50",
-["7818_description"]="56,146,225,269",
-["7818_progress"]="54,127,195,239",
-["7822_progress"]="50,144,192",
-["7823_description"]="48,129,206,249",
-["7823_progress"]="44,112,181,225",
-["7824_description"]="48,117,187,229",
-["7824_progress"]="49,111,193,241",
-["7827_progress"]="45,119,175",
-["7831_progress"]="38,113,147",
-["7834_progress"]="64,168,245",
-["7835_progress"]="65,194,266",
-["7836_description"]="58,151,243,298",
-["7836_progress"]="62,137,228,280",
-["7837_progress"]="35,126,237",
-["7838_progress"]="16,87",
-["7841_progress"]="18",
-["7863_completion"]="41,77,141,221",
-["7864_completion"]="44,73,123,200",
-["7865_completion"]="40,68,113,195",
-["7866_completion"]="48,85,140,253",
-["7867_completion"]="46,81,152,229",
-["7868_completion"]="41,76,140,224",
-["7871_completion"]="38,77",
-["7872_completion"]="40,75",
-["7873_completion"]="38,74",
-["7874_completion"]="33,110",
-["7874_progress"]="31",
-["7875_completion"]="28,99",
-["7875_progress"]="42",
-["7876_completion"]="30,102",
-["7876_progress"]="34",
-["787_completion"]="29,104,117",
-["7882_progress"]="43,122,182",
-["7889_progress"]="34,84,113",
-["7894_progress"]="72,108,128,167",
-["7899_progress"]="42,52,81,110",
-["79091_completion_npc211022"]="18,50,70",
-["79092_completion_npc211022"]="18,49",
-["79093_completion_npc211022"]="19,50",
-["79094_completion_npc211033"]="13,38",
-["79095_completion_npc211022"]="19,51",
-["79096_completion_npc211033"]="17,46",
-["79097_completion_npc211022"]="19,51",
-["79535_completion_npc211033"]="17,48",
-["79536_completion_npc211022"]="48",
-["79947_completion_npc211033"]="17,47",
-["79948_completion_npc211022"]="20,51",
-["79949_completion_npc211022"]="20,50",
-["79950_completion_npc211033"]="17,47",
-["79951_completion_npc211022"]="17,44",
-["79952_completion_npc211033"]="17,47",
-["79953_completion_npc211022"]="17,50",
-["80001_progress"]="20",
-["8042_progress"]="73,140,178",
-["8043_progress"]="25,55,82,131",
-["8044_progress"]="90,126",
-["8046_progress"]="76",
-["8047_progress"]="84,99",
-["8048_progress"]="80,109",
-["8049_completion"]="104",
-["8052_progress"]="94,136",
-["8063_completion"]="87",
-["8063_progress"]="62,106",
-["8072_completion"]="60",
-["8072_progress"]="43,137",
-["8075_completion"]="204",
-["8075_progress"]="78",
-["8080_completion"]="18,32,90",
-["8080_progress"]="31",
-["8101_completion"]="73,146,214,250",
-["8102_progress"]="48,86,106,135",
-["8103_progress"]="69,92,113,139",
-["8105_progress"]="38",
-["8106_completion"]="88,133,169,246,340",
-["8107_progress"]="77",
-["8108_progress"]="52,94",
-["8109_progress"]="53,78,93,104,147",
-["8110_completion"]="20,37,98,126",
-["8111_progress"]="10,27,62,95",
-["8112_progress"]="20,73,101",
-["8113_progress"]="12,44,125,140,187",
-["8116_completion"]="30,41,81,119,164,212",
-["8117_progress"]="42,77,111",
-["8118_progress"]="9,28,91,108,135",
-["8119_progress"]="25,44,86",
-["8123_progress"]="19,38",
-["8141_completion"]="84,134,182,232,294",
-["8142_progress"]="69,110,138",
-["8143_progress"]="78,116",
-["8144_progress"]="57,108",
-["8145_completion"]="42,94,154,216,254",
-["8147_progress"]="43,92,118,165,199,219,250",
-["8148_progress"]="83,118",
-["8149_progress"]="52,185",
-["8151_completion"]="78,181",
-["8152_completion"]="24,56",
-["8152_completion_m"]="25,55",
-["8152_progress"]="16",
-["8153_completion"]="53",
-["8154_completion"]="19,30,83",
-["8154_progress"]="29",
-["8155_completion"]="19,34,88",
-["8155_progress"]="30",
-["8156_completion"]="17,30,85",
-["8156_progress"]="31",
-["8160_completion"]="60",
-["8160_progress"]="16,33",
-["8161_completion"]="68",
-["8161_progress"]="17,38",
-["8162_completion"]="63",
-["8162_progress"]="21,42",
-["81944_completion"]="63,166,224,249,311,336,364",
-["81947_completion_npc211022"]="19,53",
-["81949_completion_npc211033"]="18,48",
-["81952_completion_npc211033"]="19,50",
-["81953_completion_npc211022"]="17,47",
-["81954_completion_npc211022"]="20,53",
-["81955_completion_npc211022"]="17,47",
-["81956_completion_npc211022"]="19,48",
-["82062_completion"]="n",
-["82084_completion_npc211033"]="26",
-["82084_description_npc211033"]="41,78,156",
-["82208_completion_npc211022"]="46",
-["8231_completion"]="62",
-["8234_completion"]="30",
-["8235_completion"]="30",
-["8236_completion"]="11,36,148",
-["8240_progress"]="35",
-["8249_progress"]="107,176",
-["8254_completion"]="47",
-["8255_completion"]="104",
-["8255_progress"]="22",
-["8256_completion"]="73",
-["8256_progress"]="38",
-["8257_completion"]="41,72,137",
-["8258_completion"]="32,90,157,185",
-["8260_completion"]="45,77,140,217",
-["8261_completion"]="54,91,153,240",
-["8262_completion"]="41,75,131,205",
-["8263_completion"]="42,81,137,231",
-["8264_completion"]="45,80,141,217",
-["8265_completion"]="42,74,133,216",
-["82662_description_pf"]="79,164,197,331",
-["8266_completion"]="33,95",
-["8266_description"]="55,119,200",
-["8266_progress"]="50,105,179",
-["8268_completion"]="34,102",
-["8268_description"]="60,121,212",
-["8268_progress"]="57,111,213",
-["8272_completion"]="32,87,111",
-["8273_completion"]="32,156,189,263,320",
-["8291_completion"]="41,81",
-["8294_completion"]="33,110",
-["8294_progress"]="40",
-["8297_completion"]="20,33,94",
-["8297_progress"]="31",
-["8299_completion"]="69",
-["8299_progress"]="18,42",
-["8316_completion"]="54,116,167,200",
-["8320_progress"]="57",
-["8366_progress"]="16",
-["8367_completion"]="72,140",
-["8367_progress"]="77",
-["8369_completion"]="44",
-["8369_progress"]="40",
-["8370_completion"]="42",
-["8371_completion"]="34,73,138",
-["8372_completion"]="23",
-["8374_completion"]="20",
-["8375_completion"]="27",
-["8375_progress"]="24",
-["8376_completion"]="52,110,154,191",
-["8377_completion"]="44,97,147,175",
-["8378_completion"]="56,126,175,214",
-["8379_completion"]="42,97,149,180",
-["8380_completion"]="49,96,135,164",
-["8381_completion"]="55,116,165,199",
-["8382_completion"]="44,96,146,172",
-["8387_progress"]="30",
-["8391_progress"]="53,114",
-["8394_completion"]="19",
-["8395_completion"]="19",
-["8396_completion"]="19",
-["8399_completion"]="21",
-["8400_completion"]="21",
-["8402_completion"]="25",
-["8403_completion"]="25",
-["8404_progress"]="57,108",
-["8405_progress"]="56,103",
-["8409_completion"]="21,72,155,178",
-["8414_completion"]="74",
-["8415_completion"]="15",
-["8419_completion"]="24",
-["8420_completion"]="11,28,53",
-["8424_completion"]="35",
-["8424_progress"]="42",
-["8426_completion"]="12,56",
-["8426_progress"]="52,140,161",
-["8427_completion"]="14,54",
-["8428_completion"]="13,60",
-["8428_progress"]="52,135,161",
-["8429_completion"]="13,60",
-["8429_progress"]="49,122,147",
-["8430_completion"]="12,55",
-["84338_description_pf"]="104,233,282",
-["8436_completion"]="43",
-["8437_completion"]="45",
-["8438_completion"]="43",
-["84394_completion_npc7825"]="47",
-["84395_completion_npc5497"]="17,44",
-["84396_completion_npc7825"]="19,51",
-["84397_completion_npc7825"]="17,50",
-["84398_completion_npc7825"]="17,47",
-["84399_completion_npc7825"]="18,50",
-["8439_completion"]="42",
-["84400_completion_npc5497"]="15,42",
-["84401_completion_npc7825"]="21,51",
-["84402_completion_npc7825"]="22,63",
-["8461_progress"]="81",
-["8466_progress"]="98,147,249",
-["8467_progress"]="100,150,235",
-["8492_completion"]="15,71,112,128",
-["8494_completion"]="28,55,84,111",
-["8499_completion"]="39",
-["8499_progress"]="33,47",
-["8503_completion"]="10,27,40,74,103",
-["8503_progress"]="19,63,136",
-["8505_completion"]="132,179",
-["8509_completion"]="41,99",
-["8509_progress"]="23,45",
-["8511_completion"]="72",
-["8513_completion"]="8,36,53,74",
-["8513_progress"]="24",
-["8515_completion"]="34,62,78,110,151",
-["8515_progress"]="31,39,60",
-["8517_completion"]="92,182",
-["8520_completion"]="63,83",
-["8520_progress"]="14,32",
-["8522_completion"]="43",
-["8522_progress"]="36",
-["8524_completion"]="49,78,113,150,178",
-["8526_completion"]="20,75,100",
-["8528_completion"]="53,92",
-["8532_completion"]="39,105,161",
-["8542_completion"]="39",
-["8545_completion"]="93,132",
-["8545_progress"]="62,81",
-["8549_completion"]="120",
-["8555_completion"]="40,75,161,279,326,342",
-["8576_completion"]="20,49,91,112,139,211",
-["8579_progress"]="123,213,250,271",
-["8580_completion"]="93",
-["8580_progress"]="41",
-["8582_completion"]="7,70,115",
-["8588_completion"]="48,85,134,163,252",
-["8588_progress"]="96",
-["8590_completion"]="95,124",
-["8600_completion"]="99,159",
-["8600_progress"]="69,106",
-["8604_completion"]="46",
-["8607_completion"]="20,59,115,134",
-["8607_progress"]="29",
-["8611_completion"]="9,22,64,72,92,136",
-["8611_progress"]="13,34,50",
-["8613_completion"]="8,26,75,85,113,163",
-["8615_completion"]="17,36,84,94,121,182",
-["8615_progress"]="39,109,155",
-["8619_completion"]="64",
-["8635_completion"]="43,69,96",
-["8636_completion"]="76",
-["8642_completion"]="63",
-["8643_completion"]="57",
-["8644_completion"]="58",
-["8645_completion"]="56",
-["8646_completion"]="59",
-["8647_completion"]="57",
-["8648_completion"]="62",
-["8649_completion"]="62",
-["8650_completion"]="63",
-["8651_completion"]="57",
-["8652_completion"]="56",
-["8653_completion"]="60",
-["8654_completion"]="55",
-["86574_completion"]="22,59,97",
-["86577_completion"]="29,60,99,126,154",
-["86585_completion"]="22,41,85,133,172,190,230,248",
-["86670_description_pf"]="32,58",
-["8670_completion"]="36",
-["8671_completion"]="36",
-["8672_completion"]="26",
-["8673_completion"]="35",
-["86747_completion"]="44",
-["8674_completion"]="36",
-["86758_completion"]="7,17,65,127",
-["8675_completion"]="39",
-["8676_completion"]="38",
-["86777_completion"]="19,85",
-["8677_completion"]="37",
-["8678_completion"]="41",
-["86792_completion"]="63",
-["86798_completion"]="45",
-["8679_completion"]="29",
-["8680_completion"]="41",
-["8681_completion"]="37",
-["8682_completion"]="35",
-["8683_completion"]="46",
-["8684_completion"]="38",
-["8685_completion"]="38",
-["8686_completion"]="35",
-["8688_completion"]="62",
-["86927_completion"]="14",
-["8700_description_pf"]="48,127,177",
-["8713_completion"]="50",
-["8714_completion"]="61",
-["8715_completion"]="59",
-["8716_completion"]="60",
-["8717_completion"]="60",
-["8718_completion"]="59",
-["8719_completion"]="64",
-["8720_completion"]="53",
-["8721_completion"]="56",
-["8722_completion"]="60",
-["8723_completion"]="63",
-["8724_completion"]="59",
-["8725_completion"]="56",
-["8726_completion"]="66",
-["8727_completion"]="60",
-["87295_completion"]="19,57",
-["8742_description"]="63,99,130,161,186,239",
-["8742_progress"]="59,97,159,182,229",
-["8743_progress"]="26,91,130",
-["87451_completion"]="37,118,155,180,221,250",
-["8745_completion"]="25,95,176",
-["8748_progress"]="49",
-["8749_progress"]="30,59,108,136",
-["874_description_pf"]="28,49,78,111,138,150,164,195,221",
-["8750_progress"]="36,77,124",
-["8751_progress"]="32,71,107",
-["8753_progress"]="56",
-["8754_progress"]="33,63,108,135",
-["8755_progress"]="35,82,139",
-["8756_progress"]="29,71,106",
-["8758_progress"]="49",
-["8759_progress"]="30,59,106,136",
-["8760_progress"]="35,81,134",
-["8761_progress"]="31,69,102",
-["878_progress"]="95",
-["8792_completion"]="18,104,185",
-["8793_completion"]="20,113,197",
-["8794_completion"]="17,111,193",
-["8795_completion"]="26,142,228",
-["8796_completion"]="25,141,226",
-["8797_completion"]="24,148,242",
-["8798_completion"]="10,22,43,111,152,186,206",
-["8802_description_pf"]="37,66",
-["8857_completion"]="37",
-["8857_progress"]="11",
-["8858_completion"]="13,65",
-["8859_completion"]="15",
-["8862_progress"]="53,95",
-["8866_completion"]="59",
-["887_progress"]="56",
-["8893_progress"]="42,66",
-["8897_completion"]="20,55,78,90,113,137",
-["8897_progress"]="16",
-["8898_completion"]="10,37,68",
-["8898_progress"]="17",
-["8899_completion"]="33",
-["8899_progress"]="20",
-["8900_completion"]="35,86",
-["8901_completion"]="43,106,151,192",
-["8902_completion"]="47,82,127,168,192,236",
-["8903_completion"]="15,30,51,71",
-["8903_progress"]="15",
-["8904_completion"]="19,41,63,89",
-["8904_progress"]="20",
-["8905_completion"]="13,34,96",
-["8906_completion"]="11,29,91",
-["8908_completion"]="14,35,99",
-["8909_completion"]="12,27,96",
-["8910_completion"]="13,35,97",
-["8911_completion"]="11,31,86",
-["8912_completion"]="15,35,94",
-["8913_completion"]="18,42,74",
-["8914_completion"]="17,41,72",
-["8915_completion"]="16,37,67",
-["8916_completion"]="13,33,62",
-["8917_completion"]="18,40,69",
-["8919_completion"]="18,42,72",
-["8920_completion"]="17,41,73",
-["8926_completion"]="34",
-["8927_completion"]="29,69",
-["8929_completion"]="26",
-["8931_completion"]="34",
-["8932_completion"]="35",
-["8933_completion"]="34",
-["8934_completion"]="36",
-["8935_completion"]="35",
-["8936_completion"]="34",
-["8937_completion"]="36",
-["8939_completion"]="26,59",
-["8941_completion"]="23,59",
-["8942_completion"]="26,63",
-["8943_completion"]="27,63",
-["8944_completion"]="26,62",
-["89470_completion"]="71,87,114,162,215,272,295",
-["8951_completion"]="61,90",
-["8951_progress"]="44",
-["8952_completion"]="57,85",
-["8952_progress"]="47",
-["8953_completion"]="53,81",
-["8953_progress"]="47",
-["8954_completion"]="57,85",
-["8954_progress"]="46",
-["8955_completion"]="52,83",
-["8955_progress"]="43",
-["8956_completion"]="55,87",
-["8956_progress"]="49",
-["8957_completion"]="26,50,85",
-["8957_progress"]="47",
-["8958_completion"]="54,79",
-["8958_progress"]="47",
-["8959_completion"]="58,91",
-["8959_progress"]="44",
-["8979_completion"]="32,104",
-["8980_completion"]="21,44,86",
-["8982_completion"]="58,116",
-["8983_completion"]="61,115,142",
-["8984_completion"]="28,52,66,162,195,239,265,298,329",
-["8985_completion"]="58,162,233,305",
-["8987_completion"]="55,171,231,308",
-["8990_completion"]="39,68,102,131",
-["8990_progress"]="78",
-["8991_completion"]="76,122,148",
-["8998_completion"]="59",
-["8999_completion"]="72",
-["9001_completion"]="67",
-["9002_completion"]="69",
-["9003_completion"]="72",
-["9004_completion"]="65",
-["9005_completion"]="71",
-["9006_completion"]="64",
-["9007_completion"]="70,97",
-["9008_completion"]="79,109",
-["9009_completion"]="78,106",
-["9010_completion"]="78,109",
-["9011_completion"]="87,117",
-["9012_completion"]="87,115",
-["9013_completion"]="75,104",
-["9014_completion"]="76,103",
-["9016_completion"]="38,71,125",
-["9017_completion"]="41,73,127",
-["9018_completion"]="37,68,123",
-["9019_completion"]="42,75,127",
-["9020_completion"]="48,86,148",
-["9021_completion"]="45,82,141",
-["9022_completion"]="43,76,136",
-["9024_completion"]="44,70,108,134",
-["9025_completion"]="52,78",
-["9026_completion"]="38,79,103,117",
-["9027_completion"]="14,46,92,120,174,197",
-["9028_completion"]="35,59,77,174,206,255,277,308,339",
-["9032_completion"]="27,48,66,113,236,271",
-["9033_progress"]="24",
-["90750_completion"]="45,87",
-["90789_completion"]="34",
-["90789_progress"]="29",
-["90854_completion"]="20,42",
-["90854_description"]="51,77,103,144",
-["90865_completion"]="24",
-["90865_description"]="33,57,168",
-["910_completion"]="21,92,120",
-["911_completion"]="36,65,119",
-["9121_completion"]="53",
-["91488_completion"]="12,39",
-["91497_completion"]="43",
-["91500_completion"]="16,28,50,94",
-["91531_completion"]="25,79,124,168",
-["9153_completion"]="89,164",
-["9153_progress"]="37",
-["91547_completion"]="45,67",
-["9154_completion"]="45,71",
-["91564_completion"]="18,54,76,104",
-["91564_description"]="51,93,147",
-["91568_completion"]="21,79,113",
-["91569_completion"]="12,50",
-["91607_completion"]="16,40,52,133,164",
-["91608_completion"]="8,25",
-["91685_completion"]="22,37,45,58,90,95,138,164,181,201,227,251",
-["91696_completion"]="73,123,166,208",
-["91697_completion"]="n16,46,61",
-["91698_completion"]="36,78,109,133",
-["91734_completion"]="37",
-["91735_completion"]="40",
-["91737_completion"]="37",
-["91751_completion"]="39",
-["91754_completion"]="18",
-["91755_completion"]="11",
-["91755_description"]="39,76,101,130",
-["91770_completion"]="61,135",
-["91877_completion"]="19,55,112",
-["91881_completion"]="49,68,84",
-["91882_completion"]="25,58,110,179",
-["91923_completion"]="51",
-["91952_completion"]="11,74,119,169",
-["92008_completion"]="26,48,94,112",
-["92015_completion"]="32,75",
-["92016_completion"]="93,213",
-["92020_completion"]="46,97,130,149",
-["92064_completion"]="7,15,38",
-["92065_completion"]="40,101,140,183",
-["92066_completion"]="21,42,86",
-["92067_completion"]="32,90",
-["92067_progress"]="57,77",
-["92069_completion"]="59,88",
-["92070_completion"]="38,94,104,112,123,150,165,183,225,244,281,303",
-["92109_completion"]="15,26,44,87",
-["92109_progress"]="12",
-["92110_completion"]="22,54,112,146,220,257,264,280,330",
-["92110_progress"]="31,51",
-["92147_completion"]="75,159,204,230",
-["92171_completion"]="19,59,96,121",
-["9229_completion"]="16,36,64,90",
-["9230_completion"]="28",
-["92328_completion"]="28,75,96",
-["9232_completion"]="n26,42",
-["92335_completion"]="58,127",
-["9233_completion"]="36,69",
-["9233_progress"]="n25",
-["92343_completion"]="72,114",
-["92344_completion"]="50,84",
-["92344_progress"]="96",
-["92345_completion"]="35",
-["92346_completion"]="39",
-["9238_completion"]="38,57",
-["92415_completion"]="13,25,30,48,98,132",
-["92415_progress"]="22",
-["92433_completion"]="22,32,53,95",
-["92449_completion"]="27",
-["92459_completion_t2"]="29,50,119,170",
-["92468_completion"]="13,82,114,211,258",
-["92468_progress"]="47,152",
-["92482_completion"]="92,155,208",
-["92482_progress"]="n",
-["92484_completion"]="16,36,96,211,244",
-["92489_progress"]="38",
-["924_progress"]="29",
-["92500_completion"]="20",
-["9250_completion"]="21,52,79",
-["92516_progress"]="25,76",
-["92532_completion"]="37,117,154,203",
-["92533_completion"]="39",
-["92545_description"]="34,54,84,126,176,251,284",
-["9257_completion"]="55,92,114",
-["92591_completion"]="23,64,73",
-["92592_completion"]="20,29",
-["92593_completion"]="22,32",
-["92594_completion"]="24",
-["92596_description_t2"]="58",
-["925_completion"]="13,38,56,96,126,173",
-["925_progress"]="79",
-["9260_completion"]="16,88,135,173",
-["9260_progress"]="26",
-["92612_completion"]="n25,39,92,115,141,203",
-["9262_completion"]="10,76,121,161",
-["9262_progress"]="26",
-["9263_completion"]="14,91,143,186",
-["9263_progress"]="31",
-["92645_progress"]="39",
-["9264_completion"]="118",
-["9264_progress"]="40",
-["9265_completion"]="12,90,144,186",
-["9265_progress"]="31",
-["9269_completion"]="49,88,110",
-["92702_completion"]="29,36,112",
-["92707_completion"]="42,82,105,160",
-["92707_progress"]="18,30",
-["9271_completion"]="50,84,105",
-["9272_completion"]="76,118,162,194",
-["92743_completion"]="13,26,41,82,96",
-["92751_progress"]="29",
-["92819_completion"]="26",
-["92833_completion"]="8,36,94,159",
-["92846_completion"]="31,72,136,176",
-["92847_completion"]="14,46,70,84,137,153",
-["92847_progress"]="55",
-["92858_completion"]="22,55",
-["92859_completion"]="38,68,106,131,150,182,210",
-["92867_completion"]="28,79,104,128",
-["92873_completion"]="38,142,167",
-["92878_completion"]="n49,113",
-["92893_completion"]="74,150",
-["92893_progress"]="28",
-["92894_completion"]="49,98,152,186,233,290,312",
-["92911_completion"]="22,37,52,60,81",
-["92914_completion"]="58,102,143,229,264,295",
-["92914_progress"]="36,58,136",
-["9292_completion"]="47,98,133",
-["92959_completion"]="67",
-["9295_completion"]="13,61,106,131,174,219,242",
-["9295_progress"]="10",
-["92960_completion"]="19,66,91,164",
-["9299_completion"]="14,73,128,150,192,244,269",
-["9299_progress"]="9",
-["9300_completion"]="12,66,120,139,184,232,253",
-["9300_progress"]="10",
-["9301_completion"]="12,72,124,144,202,245,270",
-["9301_progress"]="10",
-["9302_completion"]="10,68,128,149,194,252,278",
-["9302_progress"]="10",
-["93030_completion"]="25",
-["93030_description"]="51,68,106,173",
-["9304_completion"]="14,73,136,157,201,247,269",
-["9304_progress"]="10",
-["93066_completion"]="60,98,177",
-["93072_completion"]="30,63,127,164,204",
-["9310_completion"]="38,91,126",
-["93127_completion"]="12",
-["93127_progress"]="32",
-["93129_completion"]="44,100,145,182",
-["93129_progress"]="32",
-["93161_completion"]="34,81,158,225,268,278,304",
-["93162_progress"]="29,62,84",
-["93188_completion"]="54,105,198,225,247",
-["93196_completion"]="68,93,152,204,231,260",
-["93197_completion"]="28,57",
-["9319_completion_f"]="39,98,164,174,185",
-["93224_completion"]="43,85,118",
-["93227_completion"]="25,94,113,158,216,249",
-["93227_progress"]="26",
-["9322_completion"]="42,61",
-["9322_completion_f"]="42,64",
-["9323_completion"]="16,53,134,201",
-["9323_completion_f"]="19,56,130,202",
-["9323_progress"]="21",
-["9323_progress_f"]="28",
-["93269_completion"]="29,58,74",
-["93314_description"]="n67,153,230",
-["93362_completion"]="44,82,140,171",
-["93383_completion"]="20,36,51",
-["9339_completion"]="26,73",
-["93404_completion"]="n40,62,98,116,129,144,172,195",
-["93422_completion"]="60,97",
-["93444_completion"]="26,45",
-["93450_completion"]="20,54,114,155,183,218,292,342",
-["93465_completion"]="18",
-["93465_progress"]="32",
-["934_completion"]="51,71,159,221",
-["934_progress"]="71",
-["93521_completion"]="18,67,115,151",
-["93547_completion"]="25",
-["93551_completion"]="38",
-["93567_completion"]="25,95,120",
-["93572_description"]="86,154,213,246,308",
-["93574_completion"]="n45,58,64,94,109,138,153,170,186,212,241,251",
-["93584_completion"]="12,35,56",
-["93604_completion"]="55,117,132,144,166,184",
-["93606_completion"]="14,45,73,95,126,166,214,229,278,294,309,324",
-["93609_completion"]="21,34,52,75,110,118,146,189,236,258",
-["93644_completion"]="n14,53,91,144,201,254",
-["9365_completion"]="25,85",
-["93663_completion"]="36,71,86",
-["93663_progress"]="30",
-["93678_completion"]="35,61,132,177,268,328,365,414",
-["93678_progress"]="25",
-["93679_completion"]="69",
-["9367_completion"]="15,87",
-["93684_completion"]="46",
-["93686_description"]="64,115,184",
-["93733_description"]="n",
-["93747_completion"]="40",
-["93759_completion"]="12",
-["93773_completion"]="16,44,64,113,186,199",
-["93825_completion"]="27",
-["93827_completion"]="30,39",
-["93830_completion"]="25,56",
-["93831_completion"]="n28,50",
-["93833_completion"]="62",
-["93834_completion"]="18",
-["93848_completion"]="37,84,115,208",
-["9388_completion"]="25,68",
-["9388_completion_f"]="30,75,97",
-["9389_completion"]="40,58,87",
-["9389_completion_f"]="52,68,100",
-["93925_completion"]="38,86",
-["93949_progress"]="45,82,93,102",
-["93952_completion"]="26,55",
-["93971_completion"]="38,70,97,145",
-["94003_completion"]="33,78,110,155,166,208",
-["94013_completion"]="17,38,89,108",
-["94050_completion"]="25,73,170,228,248",
-["9419_progress"]="29",
-["94212_completion"]="51,105,133,164,200",
-["94213_completion"]="29,60,101,141",
-["94213_progress"]="14,44",
-["94215_completion"]="47,84,113,150",
-["94220_completion"]="25,57,148,184",
-["94220_progress"]="44",
-["94221_completion"]="24,47,93,135,219",
-["94221_progress"]="57",
-["94226_completion"]="9,38,97,180,207,247,263,288",
-["94239_completion"]="11,23,88,133,172,194",
-["94240_completion"]="68,94,129,182,288",
-["94240_progress"]="40",
-["94241_completion"]="24,33,49,101,118,135",
-["94242_completion"]="14,47,79,109",
-["94245_completion"]="45,97,183,200",
-["94245_progress"]="27",
-["94249_completion"]="22,63,83,104",
-["94249_progress"]="7,32",
-["94251_completion"]="12,68,94",
-["94252_completion"]="44,125,137,157",
-["94255_completion"]="20,73,83,168,221,252",
-["94256_completion"]="45,80,107,153,232,297",
-["94256_progress"]="12",
-["94258_completion"]="32,84,111",
-["94258_progress"]="28",
-["94259_completion"]="44,108,161",
-["94260_completion"]="81,143",
-["94261_completion"]="84,159",
-["94261_progress"]="26",
-["94262_completion"]="17,77,94",
-["94262_progress"]="19",
-["94263_completion"]="10,45,138,194,205",
-["94265_completion"]="11,26,67,92,165,184,228,287",
-["94266_completion"]="61,134,225,279,370",
-["94277_completion"]="40,80,116,153,214,268",
-["94277_progress"]="12",
-["94279_completion"]="37,163,213,266",
-["94284_completion"]="43,110",
-["94287_progress"]="14,38",
-["94292_completion"]="18,56,76",
-["94303_completion"]="39",
-["94307_completion"]="50,141,192,242",
-["94312_completion"]="5,18,75,104,122,148,189,235,248,294",
-["94315_completion"]="50",
-["94315_progress"]="25",
-["94316_progress"]="60",
-["94317_completion"]="45,105,126,179,271,289",
-["94325_completion"]="15,36,92,211,297,333,340,364",
-["94325_progress"]="90",
-["94326_completion"]="n24,83,121,187,273,301",
-["94326_progress"]="42",
-["94328_completion"]="24,40,99",
-["94328_progress"]="n52",
-["94333_completion"]="23,70,115,161,179,253,276",
-["94399_completion"]="18,57,75",
-["94400_completion"]="99",
-["94400_description"]="99,185,221",
-["94401_description"]="43,121,206,318",
-["94449_completion"]="33,70,102,118,158,192,212,234,266",
-["94465_completion"]="32,59,81,166,205,249",
-["94465_progress"]="19,54,67,120,178",
-["94466_completion"]="29,61,101,123,150,174,207,252",
-["94466_progress"]="78,125,171,221",
-["94467_completion"]="53,130,190",
-["94467_progress"]="61,128",
-["94468_completion"]="76,116,150,215",
-["94468_progress"]="22",
-["94479_completion"]="72,106",
-["94481_progress"]="27",
-["94483_completion"]="18",
-["94535_completion"]="25",
-["94556_completion"]="34",
-["94614_completion"]="37",
-["94638_progress"]="26",
-["94672_completion"]="31",
-["94679_completion"]="56",
-["94745_completion"]="43",
-["94745_progress"]="26",
-["94748_progress"]="44",
-["94768_completion"]="n68,86",
-["94782_completion"]="36,70",
-["94819_completion"]="52,76",
-["94824_completion"]="29,68",
-["94829_progress"]="62",
-["94832_completion"]="8,24,43,56,64",
-["94842_completion"]="29,69",
-["94861_completion"]="16,52,87,120",
-["94872_completion"]="76,100,124,171,188,237,279",
-["94874_completion"]="105,190",
-["94885_completion"]="32,68",
-["94888_progress"]="51",
-["94889_completion"]="46",
-["94891_completion"]="44,73,85,108",
-["94893_completion"]="23,55,89,145",
-["94916_completion"]="72,87,120,167,203,231",
-["94922_completion"]="13,75",
-["94923_completion"]="13,50",
-["94924_completion"]="22,52",
-["94926_completion"]="25,42,75,106",
-["94927_completion"]="23,34,64,78",
-["94929_completion"]="18,40,60,88,111,172,266,287",
-["94963_completion"]="n59",
-["94965_completion"]="34",
-["94968_completion"]="28",
-["94971_completion"]="42,76",
-["94972_completion"]="51,87,135",
-["94973_completion"]="31",
-["94974_completion"]="23",
-["94978_completion"]="19",
-["94979_completion"]="18",
-["94980_completion"]="24",
-["94982_completion"]="35",
-["94984_completion"]="39,68,104",
-["94992_completion"]="22,43,120",
-["94997_completion"]="14,84,105,114,133",
-["94998_completion"]="31,56,69,123",
-["95006_completion"]="30,50,78,97,113,127,162",
-["95013_completion"]="40,86,103,169",
-["95013_progress"]="22,39",
-["95026_completion"]="16",
-["95027_completion"]="10",
-["95041_completion"]="34",
-["95063_completion"]="31,56,85",
-["95064_completion"]="30",
-["95066_completion"]="66",
-["95087_description"]="45,161,183,271",
-["95107_completion"]="41",
-["95118_completion"]="13,22",
-["95119_completion"]="20",
-["95120_completion"]="50",
-["95121_completion"]="40",
-["95122_completion"]="29,41",
-["95124_completion"]="n44,62,97,128",
-["95161_completion"]="13,85,178,209,229,275,308",
-["95161_progress"]="9",
-["95162_completion"]="13",
-["95184_description"]="132,200,250,289",
-["95189_completion"]="33,70,106",
-["95189_description"]="30",
-["95189_progress"]="16",
-["95194_completion"]="21,33,72",
-["95194_description"]="20,56,130,224,259,302",
-["95195_completion"]="32,87,125",
-["95195_description"]="43",
-["95196_completion"]="27,77",
-["95196_description"]="14,45,116",
-["95198_completion"]="47,96,138,245,365",
-["95198_description"]="14,79,138,201,237,270",
-["95204_completion"]="24,65,96,145,210",
-["95204_description"]="55",
-["95212_completion"]="30",
-["95212_description"]="87,142",
-["95212_progress"]="19",
-["95213_completion"]="41",
-["95213_description"]="107",
-["95214_completion"]="26,40,66",
-["95214_description"]="52",
-["95216_completion"]="18,31,92,146",
-["95216_completion_t2"]="17,30,100,142",
-["95216_description"]="67,122,188,260,311,331,369",
-["95216_progress"]="70",
-["95217_completion"]="31",
-["95217_description"]="28,47,96,132",
-["95217_progress"]="24",
-["95218_completion"]="15,143,164",
-["95218_description"]="17,47,78,192,226,252",
-["95219_description"]="23,47,85,156,207",
-["95248_completion"]="31,67,84,113,172,198,225",
-["95248_description"]="44,64,77,103,131,154,176,217",
-["95249_completion"]="36,51,136,207",
-["95249_progress"]="12,37",
-["95250_completion"]="12,56,84,135,188",
-["95250_completion_t2"]="36,80,111,209,246",
-["95250_description"]="26,58,119,147,220,264",
-["95250_progress"]="23,33,54",
-["95250_progress_t2"]="37,56",
-["95254_completion"]="34,47",
-["95254_description"]="19,42,82,137,183,212",
-["95260_description"]="44,106,124,153",
-["95261_description"]="40,79,125,155,174,214,222,240,265,287,305,330",
-["95262_completion"]="13,69,124",
-["95262_description"]="31,94,126",
-["95263_completion"]="48,64",
-["95263_description"]="44,84",
-["95264_completion"]="49,66,95,116,164,238,305",
-["95264_description"]="28,57,88",
-["95267_completion"]="n25,32,84,107",
-["95267_description"]="56,89,124,150,176,213",
-["95273_completion"]="27,67",
-["95273_description"]="95,139,194",
-["95278_description"]="29,50",
-["95283_completion"]="18",
-["95283_description"]="23,70,149,198,277,323",
-["95284_completion"]="10,27,46",
-["95284_description"]="45,81,122,194,257,280",
-["95285_completion"]="52",
-["95288_description"]="44,60,90,111,162,178,193,213,233,278",
-["95293_description"]="47,80,109,131,151,172,204,231",
-["95294_description"]="30,60,93,124,186,208",
-["95295_description"]="n32,64,105,139,177,200,218,255,299,316",
-["95296_description"]="31,90,160,176,200,273",
-["95309_completion"]="36,62,129,150",
-["95309_description"]="67,127,174",
-["95310_completion"]="59,101,153,180",
-["95312_description"]="20,85,101,120,133,167,205,227,265,290",
-["95314_completion"]="39,78,130,213,253,275",
-["95314_description"]="72,178,238,289",
-["95315_description"]="93,148,160,184,204,244,273",
-["95316_description"]="106,163,250,307,356",
-["95317_completion"]="n94,135,150,221,278,335",
-["95317_description"]="12,67,133,162,185,220,274,316",
-["95318_completion"]="109,118",
-["95318_description"]="126,248,384,431",
-["95319_completion"]="n60,106,122,145,256,265,277,284,328,349",
-["95319_description"]="90,183,315,345,371",
-["95320_completion"]="n70,91,144,166,268,288,323,352",
-["95320_description"]="145,213,258",
-["95321_description"]="30,49,94,123,190",
-["95321_progress"]="12",
-["95322_description"]="26,71,89,130,181,222,245,295",
-["95323_completion"]="61,92,137,175",
-["95325_description"]="30,55,70,121,148,168",
-["95326_description"]="33,93",
-["95327_description"]="22,78,124",
-["95328_description"]="55",
-["95329_description"]="36,82,118,146,195,229",
-["95330_description"]="27,60,113,137,172,220,254",
-["95333_description"]="58,104,129,183,192,211,285,300,316,333,353",
-["95349_completion"]="27,45,66,142,197",
-["95349_description"]="75,116,216,232,293",
-["95350_completion"]="40,98,182,214",
-["95350_description"]="52,107,175,204,277",
-["95357_description"]="101,204",
-["95358_description"]="91,193",
-["95359_description"]="101,202",
-["95360_description"]="92,191",
-["95378_completion"]="n28,41,75,111,132,192,225",
-["95378_description"]="64,141,200,260,387",
-["95379_description"]="51,112,167,237,358",
-["95380_completion"]="16,38,88,98,113",
-["95380_description"]="20,53,118,140,226,262,295,321",
-["95383_description"]="10,47,75,120,170,196,223",
-["95384_completion"]="19,49,62,82,106",
-["95384_description"]="37,96",
-["95385_completion"]="19,38,102,144",
-["95385_description"]="30,71",
-["95417_description"]="29,49,69,81,117,135,155,175,191,222,245",
-["95418_description"]="21,42,63,95,110,132,150,169,188,209,231,254,282,314,322,337,356",
-["95420_description"]="44,119,143,186,234,277",
-["95424_completion"]="25,53",
-["95424_description"]="30,49,70,84,101,135",
-["95425_description"]="34,48,70,87,106,123,145,179,206,228,262",
-["95426_description"]="30,89,136,175,220",
-["95427_completion"]="40,90,128",
-["95427_description"]="28,38,58,83,94,117",
-["95428_description"]="27,67,90,102",
-["95431_description"]="53,108,132,147,219",
-["95432_description"]="61,105,128,148,165",
-["95432_progress"]="24,39,60",
-["95433_completion"]="16,36,51,84",
-["95433_description"]="44,53,70,93,108,130,154,174,186,208,223,246",
-["95454_completion"]="n62",
-["95454_description"]="46,73,116,155,233,270,299",
-["95472_completion"]="n13,27,59,74,113,137,141,147",
-["95472_description"]="33,65",
-["95483_completion"]="76,131,211,241,275",
-["95483_description"]="27,138,162",
-["95494_completion"]="32,133",
-["95494_description"]="78,153,224",
-["95495_completion"]="15,26,51,85",
-["95495_description"]="47,103,199,240,262,296",
-["95495_progress"]="14",
-["95507_completion"]="22",
-["95507_description"]="64,98,131,167",
-["95508_completion"]="22,48,69,84,118",
-["95508_description"]="35,101,133,172",
-["95511_completion"]="22,56,103,146,181",
-["95511_description"]="16,68,138,175,205,253,296",
-["95534_completion"]="47,86,111",
-["95534_description"]="88,176",
-["95555_description"]="54,88,136",
-["95561_completion"]="20,51,74,95,103",
-["95561_description"]="25,43,91,103,142,208",
-["95562_completion"]="13,31,60",
-["95562_description"]="22,72,127,146,177,196,246,290",
-["95568_completion"]="19,45",
-["95568_description"]="39,86,125,179,209",
-["95569_completion"]="27,68",
-["95569_description"]="73,116,141,197,218",
-["95599_completion"]="21,48,72,92",
-["95599_description"]="61,106",
-["95601_description"]="35,91",
-["95602_description"]="25,46,64,78,117,132,148,162,185,215,243,260,277,294,313,336,350,376,397,417,429",
-["95602_progress"]="23",
-["95603_description"]="71,126,157,208,264",
-["95603_progress"]="22",
-["95611_completion"]="27,56,83,112,130,154",
-["95611_description"]="29,48,68,113,175,203,240",
-["95613_completion"]="20",
-["95613_description"]="81,141,180,197,253",
-["95615_completion"]="53,84",
-["95615_description"]="50,108,160",
-["95621_completion"]="26",
-["95621_description"]="46,114,178",
-["95621_progress"]="76",
-["95642_description"]="9,25,46,55,67,104,164,192,202,216,240,265",
-["95643_description"]="75,122,172,210,242",
-["95643_progress"]="19",
-["95646_completion"]="31,50",
-["95646_description"]="62,140,199,278",
-["95647_completion"]="16,61",
-["95647_description"]="44,115,141,175,230,261,276",
-["95663_completion"]="46",
-["95663_description"]="34,122,184,223,281,295",
-["95664_completion"]="36",
-["95664_description"]="39,72",
-["95664_progress"]="16",
-["95682_completion"]="43,70,99,122,180",
-["95682_description"]="16,121,168,254",
-["95682_progress"]="40",
-["95697_completion"]="18,36,61",
-["95697_description"]="32,98,114,153,170,204,265",
-["95737_completion"]="60,90",
-["95737_description"]="89,132,244",
-["95748_completion"]="30,74",
-["95748_description"]="13,82,131,181,221,245",
-["95748_progress"]="16,43",
-["95751_description"]="42,100,128,169",
-["95753_description"]="26,66,87",
-["95766_description"]="37,103,156,211,290",
-["95769_completion"]="14,36,68",
-["95769_description"]="36,71,91,124,142",
-["95770_completion"]="54,85,121,181,242,279",
-["95770_description"]="81,138,162,203,226",
-["95770_progress"]="13,35",
-["95771_completion"]="27,58,98,120,170,188,217",
-["95772_completion"]="36",
-["95772_description"]="58,126,188,219,266",
-["95773_completion"]="12,60",
-["95773_description"]="29,81,124,196,228",
-["95773_progress"]="63",
-["95774_completion"]="52,93,133,171",
-["95774_description"]="57,90,122,153,220",
-["95775_completion"]="55,135,168,267,304",
-["95775_description"]="65,111,156,221",
-["95775_progress"]="14,55",
-["95776_completion"]="23,56,66,99",
-["95776_description"]="104,178,236,311",
-["95776_progress"]="74",
-["95786_completion"]="34,54,80",
-["95786_description"]="70,126,198,231,284",
-["95787_completion"]="n15,40,150,161,184,198",
-["95787_description"]="16,107,137,209",
-["95787_progress"]="50,73,97",
-["95788_completion"]="66,120,160,174,310",
-["95788_description"]="104,218",
-["95788_progress"]="30,46",
-["95789_completion"]="13,38",
-["95789_description"]="40,87,193,224,275",
-["95790_completion"]="28,90,117,137,155,213,238,256,306",
-["95790_description"]="26,86,121",
-["95791_completion"]="18,56,81",
-["95791_description"]="72,135,156,226,282",
-["95792_description"]="39,73,100,130,150,215",
-["95792_progress"]="47,59",
-["95793_completion"]="11",
-["95793_description"]="17,68,121,145,163,181",
-["95795_completion"]="15,43,164,237,256",
-["95798_completion"]="11,56,81,122,148",
-["95798_description"]="56,99,177,193,238",
-["95799_completion"]="52,120,143",
-["95799_description"]="51,84,122",
-["957_progress"]="32,84,112,118",
-["95803_completion"]="72,168,246,289",
-["95803_description"]="51,101,131",
-["95805_description"]="96,152,263,308",
-["95809_completion"]="n24,60,88,113,130",
-["95809_description"]="n41,89,117,138,200",
-["95810_completion"]="44,73",
-["95810_description"]="45,120,168",
-["95816_description"]="26,129,210",
-["95817_description"]="24,52,87,155,220,250",
-["95818_description"]="70,110,215,274,323",
-["95819_completion"]="41",
-["95819_description"]="34,163,252",
-["95820_completion"]="35,94",
-["95820_description"]="57,153,188,241",
-["95821_completion"]="38,58",
-["95821_description"]="66,117,187,252",
-["95882_completion"]="28,55,105,127",
-["95882_description"]="53,108,151,171,215,248,287,320",
-["95883_completion"]="44",
-["95883_description"]="54,86,120,142",
-["95884_completion"]="36",
-["95884_description"]="25,68,97",
-["95885_completion"]="19,42,70,105",
-["95885_description"]="26,50",
-["95885_progress"]="n",
-["95912_completion"]="56,117",
-["95912_description"]="74,119,191,268,317,361",
-["95913_completion"]="12,32,82",
-["95913_description"]="31,102,157,181,263",
-["95924_completion"]="18,85,117,149",
-["95924_description"]="12,38,70,82,142,164,206,230",
-["95925_completion"]="14,40,71,93,100,140",
-["95925_description"]="27,59,98,132,210",
-["95926_completion"]="18,39,94",
-["95926_description"]="17,48,122,153,176,201,235",
-["95928_completion"]="16,46",
-["95928_description"]="31,113,200,268",
-["95934_description"]="49,72,92,152,215,245",
-["95935_completion"]="57,107,131,152",
-["95935_description"]="77,140",
-["95936_completion"]="35,81,110,167",
-["95936_description"]="73,139",
-["95943_description"]="n16,44,59,86,132,171,201,249,277,295,325",
-["95951_completion"]="18",
-["95951_description"]="37,67,158,180,203,227,242,275,288,333",
-["95951_description_pf"]="39,68,164,187,213,242,254,294,310,348",
-["95955_description"]="40,66,82,101,128,153,191",
-["95955_progress"]="26,52",
-["95957_description"]="16,43,74,107",
-["95961_description"]="18,47,77,102,146,177,198,242,263",
-["95975_description"]="27,48,60,69,83,131,169,226,272,292",
-["95981_completion"]="79,127",
-["95981_description"]="39,115,161,213",
-["95982_description"]="43,104,126,157,206,250,265",
-["95983_description"]="23,63,109,162",
-["95984_description"]="24,57,89,145,168,206,233,266,295",
-["95986_description"]="54,70,107,161,180",
-["95988_completion"]="17,46",
-["95988_description"]="20,44,79,96,120,149,186,208,267",
-["95991_completion"]="11,33,80",
-["95991_description"]="88,128,142,156,210,273,297",
-["95992_completion"]="14",
-["95992_description"]="28,107,119,169,217,258,287",
-["95998_completion"]="46",
-["95998_description"]="20,61,75,133,199,271,305",
-["95998_progress"]="45",
-["95999_completion"]="19,59",
-["95999_description"]="13,55,88,109,139",
-["96003_completion"]="12,33",
-["96003_description"]="46,98,159,175,229,261",
-["96003_progress"]="14,26",
-["96009_completion"]="26,58,73",
-["96009_description"]="46,112,121,155,175,230,298",
-["96010_description"]="117,224,272",
-["96015_completion"]="65",
-["96015_description"]="34,109,185,204,274",
-["96016_completion"]="33,70,102",
-["96016_description"]="53,100,121,178,227",
-["96016_progress"]="25,64",
-["96018_description"]="49,108,148,193,232",
-["96020_description"]="55,94,139",
-["96025_completion"]="29",
-["96025_description"]="21,51",
-["96026_completion"]="n23,58,121,143",
-["96026_description"]="20,49,63,91,114,154",
-["96027_description"]="27,55,66,88,99,139,158,182,202",
-["96028_description"]="15,30,39,66,82,94",
-["96031_completion"]="36,120,175,213,242",
-["96031_description"]="19,35,103",
-["96044_completion"]="48,125,167,196,222",
-["96044_description"]="23,61,116",
-["96045_completion"]="38,120,165,196,223",
-["96045_description"]="70",
-["96046_completion"]="42,124,170,200,226",
-["96046_description"]="63,107",
-["96047_completion"]="49,143,200,238,273",
-["96047_description"]="26,70,119",
-["96050_completion"]="44,131,174,205,232",
-["96050_description"]="65,116,173",
-["96055_completion"]="40,108,142,166,188",
-["96055_description"]="38,75,105,159",
-["96056_completion"]="44,122,160,197,225",
-["96056_description"]="80,123,203",
-["96057_completion"]="41,122,165,195,222",
-["96057_description"]="60,125",
-["96058_completion"]="44,126,165,193,218",
-["96058_description"]="62,114",
-["96059_completion"]="47,132,177,212,239",
-["96059_description"]="94",
-["96060_completion"]="18,39,128,175,302,348",
-["96060_description"]="49,92,172,260,297",
-["96063_completion"]="13,32",
-["96063_description"]="39,129,156,221",
-["96067_description"]="48,114,143,165,196,216",
-["96075_completion"]="13,37",
-["96075_description"]="55,75,128",
-["96076_completion"]="12,33",
-["96076_description"]="77,99,150",
-["96077_completion"]="12,31,67,84,107,135,164,220",
-["96077_description"]="n21,81,124,154,165,183,220",
-["96078_description"]="48,112,161,210,248",
-["96081_description"]="47,96,166,203,242",
-["96082_description"]="37,104,127,170",
-["96083_description"]="25,59,89",
-["96084_description"]="52,109,182,229",
-["96085_completion"]="22,40,62,90,155,176",
-["96085_description"]="35,68,129,159,216,246",
-["96087_completion"]="12,32",
-["96087_description"]="47,81,130",
-["96088_completion"]="12,34",
-["96088_description"]="80,116,148",
-["96101_completion"]="70",
-["96101_description"]="17,48,61,104,148,206,234",
-["96101_progress"]="40",
-["96102_completion"]="40,113,155,186,213",
-["96102_description"]="65,133",
-["96103_description"]="18,63,105,156",
-["96104_description"]="25,84,124,145,190,218,254,287",
-["96105_description"]="27,75,127,152",
-["96107_description"]="53,82,102,147",
-["96108_description"]="60,92,137,176,197,237",
-["96109_completion"]="41,68,100",
-["96109_description"]="34,91,130,186,231,259,283",
-["96125_description"]="62,126,190,218,228,253",
-["96126_description"]="61,108,176,226,255,298,347,379",
-["96130_completion"]="89,138",
-["96130_description"]="64,91,130,198,262,292",
-["96131_completion"]="n33,86,126,137,187,202",
-["96131_description"]="65,102,124,137,166,202,249,267",
-["96135_completion"]="21,42,83,94",
-["96135_description"]="70,138,187,212,257,287",
-["96135_progress"]="32",
-["96136_completion"]="62",
-["96136_description"]="62,140,211",
-["96137_completion"]="9,24,71,94",
-["96137_description"]="88",
-["96138_completion"]="19,46,76,107",
-["96138_description"]="73,148",
-["96139_completion"]="32,53,62,91,113",
-["96139_description"]="47,122,145,158,189,226,262",
-["96139_progress"]="22",
-["96145_description"]="28,112,207,257",
-["96204_completion"]="81,133,165",
-["96204_description"]="63",
-["96209_completion"]="24,35",
-["96209_description"]="44,57,86,182",
-["96222_completion"]="116,193",
-["96222_description"]="64,144,206,266",
-["96222_progress"]="18",
-["96241_completion"]="43,75,93",
-["96241_description"]="34,87,149,165,213",
-["96243_completion"]="31",
-["96243_description"]="40,140,174",
-["96246_progress"]="69",
-["96252_description"]="36,62,162,268,312",
-["96259_completion"]="39",
-["96259_description"]="78,133,234,298",
-["96260_completion"]="44,64,133,169",
-["96260_description"]="38,98,121,217,294",
-["96260_progress"]="74",
-["96261_completion"]="22,60,88,120,164,189",
-["96261_description"]="132,210,264,307",
-["96262_completion"]="14,117,142,199,236",
-["96262_description"]="36,99,124,168,199,262",
-["96264_completion"]="17,60,106,155",
-["96264_description"]="36,83,107,156,184,238,260,313,360",
-["96264_progress"]="18",
-["96265_description"]="40",
-["96266_description"]="59,108,174,263,290",
-["96294_completion"]="37,94,174,224,250,273",
-["96294_description"]="79,143,186",
-["96296_description"]="63,118,187,221",
-["96301_completion"]="66,213,273",
-["96301_description"]="87,168",
-["96302_completion"]="32",
-["96302_description"]="35,97,167,244",
-["96303_description"]="51,90,164,217,238",
-["96321_completion"]="n50,78,103,132,172,188,198,213,231,251,288,309,337",
-["96321_description"]="42,118,139,184,209",
-["96322_completion"]="n52,66,81,93,145,185,219,232,274,318,332",
-["96322_description"]="71,144,217,323",
-["96332_description"]="47,85,112,158,212,232",
-["96334_completion"]="35,89,173",
-["96334_description"]="38,140,235",
-["96335_completion"]="27,54,110,128",
-["96335_description"]="10,26,56,105,183,215",
-["96337_completion"]="n36,95,128,208,222",
-["96337_description"]="26,55,65,90,141",
-["96339_completion"]="22,28,48,95,156,176,217,222,232",
-["96344_completion"]="48,96,165,200",
-["96351_completion"]="26",
-["96351_description"]="29,59,110,176",
-["96369_completion"]="27,86,134,210,247,281,311",
-["96369_description"]="42,92",
-["96376_completion"]="55,81,123,161",
-["96377_completion"]="51,73,101,122",
-["96379_completion"]="n63,81,104,128,169,180,210,232",
-["96381_completion"]="75",
-["96381_description"]="71,98,144,241,294",
-["96383_completion"]="20,35,89,139,158,176,198,210,234,241,262",
-["96390_completion"]="44,122",
-["96390_description"]="39,108",
-["96390_progress"]="13",
-["96391_completion"]="76,117,137",
-["96391_description"]="94,193,265",
-["96392_completion"]="22,73,97",
-["96392_description"]="18,63,126,162",
-["96393_completion"]="35,85,126,200,236,269",
-["96393_description"]="48,85,144,170,207",
-["96394_completion"]="16",
-["96394_description"]="71,126,160",
-["96395_completion"]="8,39,52",
-["96395_description"]="13,29,57,87,118",
-["96403_completion"]="38,79,136",
-["96403_description"]="21,44,132,200,235,288",
-["96404_completion"]="20,94,157",
-["96408_completion"]="16",
-["96408_description"]="54,101,144,171",
-["96414_completion"]="36,141,171,229",
-["96422_completion"]="27,55,125,149,224,277",
-["96435_completion"]="n34",
-["96435_description"]="51,123,212,260,309,370",
-["96438_description"]="24,92,150,176,204,238",
-["96449_completion"]="36,85",
-["96449_description"]="47,98,121,178,213,242",
-["96476_completion"]="32",
-["96476_description"]="50,101",
-["96494_completion"]="14,40",
-["96494_description"]="52,104,131,146,216,249",
-["96529_completion"]="20,29,45,93,135,166",
-["96529_description"]="27,64,131,172",
-["96550_completion"]="30,66,106",
-["96550_description"]="47,83,121",
-["96558_completion"]="37,94",
-["96558_description"]="70,108,133,181,210,248",
-["96559_description"]="68,107,160,199,267",
-["96561_completion"]="55,89,125",
-["96561_description"]="92,107,149,208,239",
-["96602_completion"]="30",
-["96602_progress"]="48,94",
-["96603_completion"]="32,89",
-["96603_description"]="75,156,177,294",
-["96603_progress"]="46,159,217,274",
-["96604_completion"]="58",
-["96604_description"]="13,45,58,100,142,198,225",
-["96605_completion"]="66",
-["96605_description"]="18,55,66,110,159,223,253",
-["96606_completion"]="61",
-["96606_description"]="15,46,59,99,134,187,214",
-["96607_completion"]="62",
-["96607_description"]="14,46,59,101,143,203,232",
-["96608_completion"]="74",
-["96608_description"]="19,56,71,122,166,229,261",
-["96608_progress"]="43",
-["96609_completion"]="49,87",
-["96609_description"]="33,118,175,239",
-["96616_completion"]="28,46,105",
-["96616_description"]="14,38,58,99,164,179,204,283",
-["96616_progress"]="n27,137,155",
-["96622_completion"]="32,81,139,197",
-["96622_description"]="n40,82,112,166,227,242,271",
-["96626_completion"]="44,103,153",
-["96626_description"]="34,48,110,140",
-["96627_completion"]="29,52,90",
-["96627_description"]="44,77,108",
-["96628_completion"]="29,51,66,100",
-["96628_description"]="8,52,99",
-["96629_completion"]="45,104,155",
-["96629_description"]="36,55,120,153",
-["96630_completion"]="16,38,52,82",
-["96630_description"]="54,77",
-["96634_completion"]="42,97,136",
-["96634_description"]="26,41,95,120",
-["96638_description"]="77,163",
-["96646_completion"]="46,104,153",
-["96646_description"]="30,45,112,142",
-["9664_progress"]="67",
-["96652_completion"]="17,36,47,75",
-["96652_description"]="58,84",
-["96655_completion"]="54,120,182",
-["96655_description"]="29,43,93,117",
-["96656_completion"]="41,87,127",
-["96656_description"]="69,105,136",
-["96658_completion"]="48,102,159",
-["96658_description"]="32,48,104,132",
-["96659_completion"]="22,73,88,120",
-["96659_description"]="23,62,139,196",
-["9665_progress"]="72",
-["96661_completion"]="46,99,150",
-["96661_description"]="32,51,108,139",
-["96666_description"]="60,87,105",
-["96674_completion"]="10,19,36,52,86,106,118,133,148,166,182",
-["96674_description"]="15,41,82,104,122,152,205,224,249,266",
-["96676_completion"]="39,54,106,162,210,233",
-["96676_description"]="33,75,122,175,187",
-["96769_description"]="n14,43,87,102,141,180,186,222,233,241,260",
-["96770_completion"]="36,53,119",
-["96770_description"]="43,91,146,178",
-["96771_completion"]="15",
-["96771_description"]="74,143,179,264",
-["96772_completion"]="44,70,90,148,171,209,243",
-["96772_description"]="94,167,208,245",
-["96773_completion"]="17",
-["96773_description"]="72,155,202",
-["96774_completion"]="14,33,64",
-["96774_description"]="55,104,158,245",
-["96774_progress"]="19",
-["96775_completion"]="25,56,81,107",
-["96775_description"]="98,179,190,214",
-["96776_completion"]="28,46,96",
-["96776_description"]="14,99,137,181,217",
-["96779_completion"]="45,99,116",
-["96779_description"]="51,82,150,211,261",
-["96781_completion"]="38",
-["96781_description"]="72,130,183,267",
-["96782_completion"]="12,69,90",
-["96782_description"]="44,93,154,210,242",
-["96783_description"]="37,85,188,234",
-["96784_completion"]="32",
-["96784_description"]="63,106",
-["96785_completion"]="26,56,64,84",
-["96785_description"]="14,45,92",
-["96786_completion"]="41,66,133,170",
-["96786_description"]="55,83,129,162,176",
-["96796_completion"]="41,52,86",
-["96796_description"]="46,90,122,216,258",
-["96797_completion"]="13,52,81",
-["96797_description"]="60,95,136,165,203",
-["96798_completion"]="22,56",
-["96798_description"]="61,130,155,194",
-["96799_completion"]="39,74",
-["96799_description"]="35,90,142",
-["96800_completion"]="37,49,81,134,216,275",
-["96800_description"]="17,44,133,218,265",
-["96811_completion"]="27",
-["96811_description"]="22",
-["96812_completion"]="43,87,122,151",
-["96812_description"]="32,59,116,162,218",
-["96821_description"]="39,109,162",
-["96822_completion"]="50",
-["96822_description"]="51,124,185",
-["96825_completion"]="54",
-["96825_description"]="79,116,183,227",
-["96830_completion"]="46,71,154,233",
-["96830_description"]="44,82,120,150,203,274,298",
-["96833_completion"]="93,131,156",
-["96833_description"]="10,17,25,34,46,73,119,134,157,228,279,291,331,382,398",
-["96873_completion"]="11",
-["96873_description"]="49,160,235",
-["96874_completion"]="48",
-["96874_description"]="36,98,140,182",
-["96875_completion"]="22",
-["96875_description"]="28,80,140,176",
-["96876_completion"]="13,62",
-["96877_completion"]="23",
-["96895_completion"]="26",
-["96895_description"]="64,137,191,241,313",
-["96896_completion"]="86,142",
-["96896_description"]="72,150,219,286",
-["96897_completion"]="21",
-["96897_description"]="47,103",
-["96898_completion"]="8,32",
-["96898_description"]="73,124,201,227",
-["96898_progress"]="45",
-["96899_completion"]="38,77,179,241,327",
-["96899_description"]="42,114,145,213",
-["96912_completion"]="28,61",
-["96912_description"]="26,70,144",
-["96912_progress"]="56",
-["96913_completion"]="18",
-["96913_description"]="15,44,65",
-["96914_completion"]="33,64",
-["96914_description"]="23,67",
-["96915_completion"]="40",
-["96915_description"]="47,98,131",
-["96916_completion"]="49,96",
-["96916_progress"]="14,40,61",
-["96917_completion"]="35",
-["96917_description"]="20,63,84",
-["96917_progress"]="30",
-["96919_completion"]="13,54",
-["96919_description"]="31",
-["96930_description"]="53,83,114,160,187,247",
-["96931_description"]="21,113,188,246,294,346",
-["96939_description"]="80,165,228,262,290",
-["96957_completion"]="n48,107,132,194,241,301,331",
-["96957_description"]="21,94,152,232,308",
-["96959_completion"]="54",
-["96959_description"]="9,66,84,133,187,206,239,265",
-["96964_description"]="81,126,142,183,282",
-["96971_completion"]="8,26,48,87,155,187",
-["96971_description"]="63,108,163,188,205,260,306",
-["96978_description"]="153,197,252,265,350",
-["96979_completion"]="32,71,100,142",
-["96979_description"]="61,142,183,254,292",
-["96982_completion"]="24,57,99,141,181",
-["96982_description"]="30,61,81,161,188,250,293",
-["96983_completion"]="33,67,110,132,167,193,208,230,265",
-["96983_description"]="27,75,92,119,152,182",
-["96984_completion"]="46,78,123,138",
-["96984_description"]="48,97,120,128,172,213,249",
-["96984_progress"]="46",
-["96986_completion"]="16,48",
-["96986_description"]="49,79,129,216,230",
-["96987_completion"]="47,82,133,144",
-["96987_description"]="25,54,61,69,121,152,208,222,240,269",
-["96987_progress"]="8,27",
-["96988_completion"]="12,21,30,54,91,118,157",
-["96988_description"]="87,120,167,210,244",
-["96988_progress"]="36,78",
-["96989_completion"]="16,48,62,113,157",
-["96989_description"]="16,52,108,164,235,277,369",
-["96989_progress"]="22,60,107,172,228",
-["96991_completion"]="40,104,174,219",
-["96991_description"]="40,76,107,189,236,286",
-["96992_completion"]="19,54,87,92,107",
-["96992_description"]="59,92,122",
-["96994_completion"]="30,55,88,135,151,180",
-["96994_description"]="15,38,47,81,122,152,206,235,257,286",
-["96996_completion"]="18,47,128,160",
-["96996_description"]="54,94,143,194,227",
-["96997_completion"]="18,44,121,193,232,267,298",
-["96997_description"]="58,96,144,184,235,280",
-["96997_description_t2"]="19,63,135,189,276",
-["96998_completion"]="28,47,68,92,142,153",
-["96998_description"]="55,131,165",
-["96999_completion"]="17,32,71,102,132,150,175,184,203",
-["96999_description"]="25,72,120,158,175",
-["97000_completion"]="61,132",
-["97000_description"]="45,96,111,146,174,226,247",
-["97001_completion"]="22,63,137,146",
-["97001_description"]="60,106,188,224,255",
-["97003_completion"]="19,90,148",
-["97003_description"]="17,36,99,134,205,230,264,293,307,349",
-["97003_progress"]="96",
-["97005_completion"]="56,103,113",
-["97005_description"]="96,189,252,304,344",
-["97006_completion"]="30,68,135,169",
-["97006_description"]="42,91,125,208",
-["97007_completion"]="19,89,137,165,225,280",
-["97007_description"]="59,155",
-["97009_completion"]="18,73,95,133,164,205",
-["97009_description"]="41,64,124,138,155,204,220,245,284",
-["97010_completion"]="13,45,57,86,110,144,183",
-["97010_description"]="23,80,108,130,141,168,204",
-["97017_completion"]="50,94,134,175,204",
-["97017_description"]="65,113,144,209,246,299,353",
-["97017_progress"]="17,38,94,118",
-["97018_description"]="15,90,176,258",
-["97018_progress"]="73",
-["97022_description"]="49",
-["97029_completion"]="30,70,130,174",
-["97045_completion"]="24,64,100,140,171,196",
-["97045_description"]="13,39,99,134,194,235,270",
-["97045_progress"]="11,26,61",
-["97046_completion"]="34,51,102,137",
-["97046_description"]="16,88,127,152,191,222",
-["97046_progress"]="17,74,89,115,180",
-["97047_description"]="6,11,25,78,150,184,191,229",
-["97048_completion"]="24,64,97,128,138,163,212,250",
-["97048_description"]="56,100,132",
-["97049_completion"]="n23,73,113,172,204,215,254,271",
-["97049_description"]="43,96,162",
-["97074_description"]="12,74,148,218",
-["97119_completion"]="29,44,65",
-["97119_description"]="60,130,166,245,282,313",
-["97130_completion"]="17,55",
-["97130_description"]="77,106,190",
-["97168_completion"]="33,59,173",
-["97168_description"]="56,77,147,197,252,314",
-["97169_completion"]="41,101,173,205",
-["97169_description"]="46,100,138,215,266,283",
-["97170_description"]="11,91,171,257",
-["97170_progress"]="58,86",
-["97171_completion"]="20,67,105,142,177,204",
-["97171_description"]="11,34,88,120,181,228,264",
-["97173_completion"]="20",
-["97173_description"]="48,119,184",
-["97174_completion"]="24,86,171",
-["97174_description"]="20,79,130,162,186",
-["97174_description_pf"]="19,73,120,158,184",
-["97175_completion"]="18",
-["97175_description"]="64,108,159,197,240",
-["97176_completion"]="19,66,102",
-["97176_description"]="50,97,162,191,212",
-["97177_completion"]="21,104,180,217",
-["97177_description"]="36,123,159",
-["97178_completion"]="31,71,123,193",
-["97178_description"]="54,143,196,261",
-["97179_completion"]="18,66",
-["97179_description"]="133,210,259",
-["97180_completion"]="22,57,100,172,240",
-["97180_description"]="n44,53,116,152,192,252",
-["97182_description"]="43,98,141,179,240",
-["97183_completion"]="20,66,110,148,200",
-["97183_description"]="46,123,171,222",
-["97184_completion"]="20,70,166,201",
-["97184_description"]="45,135,179,226",
-["97185_description"]="46,127,186,227,259",
-["97186_completion"]="27,61",
-["97186_description"]="44,56,84,211,276",
-["97188_description"]="17,92,195,291",
-["97188_progress"]="55,81",
-["97194_description"]="10,95,196,286",
-["97194_progress"]="60,89",
-["97196_completion"]="19",
-["97196_description"]="70,139,231",
-["97197_completion"]="24",
-["97197_description"]="190,265",
-["97198_completion"]="28",
-["97198_description"]="73,189,260",
-["97198_progress"]="80",
-["97200_description"]="20,100,195,305",
-["97200_progress"]="66,137,167",
-["97203_description"]="19,84,172,255",
-["97203_progress"]="75,109",
-["97204_description"]="20,97,180,259",
-["97204_progress"]="73,104",
-["97205_description"]="12,78,160,231",
-["97205_progress"]="76,107",
-["97220_completion"]="10,36",
-["97220_description"]="38,71,106,149,192",
-["97222_completion"]="7,76,101",
-["97222_description"]="71,122,170",
-["97223_completion"]="22,77",
-["97223_description"]="67,147,252",
-["97223_progress"]="92,193,225",
-["97225_completion"]="36,113",
-["97225_description"]="96,128,203,285",
-["97225_progress"]="36",
-["97234_completion"]="11,26,45,92",
-["97234_description"]="36,44,91,142,210",
-["97235_completion"]="35",
-["97235_description"]="31,65,108,144,191,215",
-["97235_progress"]="32",
-["97236_completion"]="16",
-["97236_description"]="44",
-["97237_completion"]="15,35,80,101,147",
-["97237_description"]="49,82,134,223,247",
-["97237_progress"]="46",
-["97242_completion"]="41,140",
-["97242_description"]="32,65,120,162,225",
-["97243_description"]="52,98,141,177,214",
-["97244_completion"]="49,106,146",
-["97244_description"]="36,72,163,229,243,257",
-["97244_progress"]="29",
-["97245_completion"]="20",
-["97245_description"]="67,148,183,219,261,330",
-["97245_progress"]="58",
-["97246_completion"]="13,104",
-["97246_description"]="66,152,194,254,303",
-["97249_completion"]="16,30,36,64,72,97,169,198,210,229",
-["97249_description"]="56,117,176,229,240",
-["97250_completion"]="22,75,117,161,194,235",
-["97250_description"]="40,140,234,310",
-["97253_completion"]="9,29,84,126,154",
-["97253_description"]="20,87,142,241,330",
-["97257_completion"]="14,39,60,91,193",
-["97257_description"]="23,74,120,159,211",
-["97257_progress"]="44",
-["97263_completion"]="10,61,91,120,197,214,239,247,285",
-["97263_description"]="34,96",
-["97264_completion"]="78",
-["97264_description"]="32,83,125,152,202,218",
-["97265_completion"]="71,105,137,201,273,299",
-["97265_description"]="40,53,72,186,219,279,342,368,397,434",
-["97267_completion"]="34,100,162,190,232",
-["97267_description"]="n51,112,164",
-["97270_completion"]="14,55",
-["97270_description"]="28",
-["97275_completion"]="11,73,123,137,193,233",
-["97275_description"]="19,39,126,228,276",
-["97275_progress"]="23",
-["97277_completion"]="71,129,175",
-["97277_completion_f"]="66,114,160,178",
-["97277_description"]="71,112,125,159,194,215,260,313",
-["97277_progress"]="46,89,95",
-["97277_progress_f"]="43,83,92",
-["97279_completion"]="38",
-["97279_description"]="71,166,199,261,297",
-["97279_progress"]="18,50,75",
-["97281_completion"]="28",
-["97281_description"]="34,70,138,167",
-["97282_completion"]="13,48,81,124,137,159",
-["97282_description"]="54,103,172,204,250",
-["97282_progress"]="67,80,102",
-["97284_completion"]="12,84",
-["97284_description"]="79,100,222,257",
-["97286_completion"]="32",
-["97286_completion_npc211022"]="38",
-["97287_completion"]="24,98,162",
-["97287_description"]="111,221,312,389,412,464",
-["97288_completion"]="12,36,63,85",
-["97288_description"]="28,84",
-["97289_completion"]="n48",
-["97289_description"]="40,72,100,122,159,195,207,239,280,295",
-["97290_completion"]="21,32",
-["97290_description"]="29,63",
-["97291_completion"]="17",
-["97292_completion"]="12,39,70,121",
-["97292_description"]="55,66,96,148,168",
-["97292_progress"]="68",
-["97319_description"]="83,108,166",
-["97326_completion"]="28,40,64,123",
-["97326_description"]="10,30,78,132,180",
-["97327_completion"]="48",
-["97327_description"]="73,142",
-["97328_completion"]="78,120,173,209,252,260,272",
-["97328_description"]="99,160",
-["97329_description"]="10,22,46,61,178,239,277,299",
-["97331_completion"]="16,37,62,147,223,274",
-["97331_description"]="25,82,122",
-["97332_completion"]="n7,19,63,70,90,138,159,182,201,224,255",
-["97332_description"]="68,92,144,155,189,247",
-["97378_completion"]="22",
-["97378_description"]="71,112,205,240,282",
-["97386_completion"]="78",
-["97386_description"]="12,45,100,202,258",
-["97403_completion"]="28,50,58,71,99,122,153,175",
-["97403_description"]="29,66,90,144,204,245,255,274",
-["97404_completion"]="51,83,156",
-["97404_description"]="50,68,115,180,243",
-["97405_completion"]="15,43,148,188",
-["97405_description"]="66,154,228",
-["97411_completion"]="16,39,72",
-["97411_description"]="7,58,101,168,238",
-["97412_completion"]="25,65",
-["97412_description"]="39,109,137",
-["97413_completion"]="57,93,155",
-["97413_description"]="29,90,137,193,226,256",
-["97413_progress"]="40",
-["97414_completion"]="30,75,103",
-["97414_description"]="29,88,124",
-["97420_description"]="33,50,63,109,154,225,252",
-["97446_completion"]="27,67,118,170,212",
-["97446_description"]="35,78,110,209,246,316,360",
-["97447_completion"]="12,30,84",
-["97447_description"]="16,39,107,157,213,264",
-["97448_completion"]="40",
-["97448_description"]="37,87,122",
-["97449_completion"]="60,93",
-["97449_description"]="32,94,148,205,242,274",
-["97449_progress"]="18,47",
-["97450_completion"]="23,68",
-["97450_description"]="28,73,112",
-["97453_description"]="27,103,146,223,280",
-["97485_completion"]="26,135,206",
-["97485_description"]="23,93,212,273",
-["97485_progress"]="43,132,155,207",
-["97490_completion"]="24,56,91,124,141",
-["97490_description"]="64,88,98,144,199,238,289",
-["97530_completion"]="36,60,109",
-["97530_description"]="62,130,216,231",
-["97534_description"]="20,91,157,195,210",
-["97536_description"]="45,93,124,154,203,251",
-["97538_completion"]="129",
-["97538_description"]="16,42,162,235,279",
-["97538_progress"]="16,53,124",
-["97539_completion"]="14,65,87,96,122",
-["97539_description"]="29,80,104,146,163,213,263",
-["97539_progress"]="39",
-["97540_description"]="36",
-["97558_completion"]="15,35",
-["97558_description"]="50,90,103,120,157,220,306",
-["97558_progress"]="26,45,117,197",
-["97583_completion"]="n27",
-["97583_description"]="44,62,107,134",
-["97583_progress"]="n",
-["97617_completion"]="18,65,184,241",
-["97617_description"]="31,73,155,254",
-["97663_completion"]="n15,73,106,170,202",
-["97663_description"]="36,75,110,203,250",
-["97821_completion"]="60,69,84,143,170,223",
-["97821_description"]="43,99,145",
-["97883_completion"]="23,39,58",
-["97883_description"]="39,112,143",
-["97884_completion"]="18,82,107,138,170",
-["97884_description"]="95,124,212",
-["97884_description_t2"]="42,104,128,217",
-["97891_completion"]="18,51,105,131,172",
-["97891_description"]="n7,74,150,184,200,219",
-["97894_completion"]="22,44,82",
-["97894_description"]="27,70,108,172,230,241,294,338",
-["97899_completion"]="41,115,141,169,192",
-["97900_completion"]="55,142,184,214,244",
-["97900_description"]="22,54,100",
-["97901_completion"]="40,123,153,186,213",
-["97901_description"]="53,101",
-["97902_completion"]="43,128,165,195,219",
-["97902_description"]="68,122",
-["97903_completion"]="45,127,170,202,225",
-["97903_description"]="19,54,104",
-["97904_completion"]="41,130,155,197,229",
-["97904_description"]="50,86,135",
-["97905_completion"]="48,133,163,204,228",
-["97905_description"]="30,61,84,126",
-["97906_completion"]="33,119,161,192,218",
-["97906_description"]="18,29,103",
-["97907_completion"]="44,131,177,211,242",
-["97907_description"]="58,105",
-["97908_completion"]="38,107,142,168,192",
-["97908_description"]="70,116,188",
-["97914_description"]="21,59,114,125,147,168,221,281",
-["97914_progress"]="n53,74",
-["97915_completion"]="44,122,166,198,227",
-["97915_description"]="44,78,128",
-["97916_completion"]="42,113,147,172,196",
-["97916_description"]="24,66,120",
-["97917_completion"]="43,122,158,187,214",
-["97917_description"]="55,108",
-["97918_completion"]="46,131,171,206,235",
-["97918_description"]="73,130",
-["97919_completion"]="45,120,158,186,210",
-["97919_description"]="24,67,120",
-["97920_completion"]="40,118,159,186,210",
-["97920_description"]="69,121,177",
-["97921_completion"]="54,141,188,220,252",
-["97921_description"]="34,68,94,149",
-["97922_completion"]="32,134,181,220,249",
-["97922_description"]="25,41,129",
-["97923_completion"]="46,125,162,197,221",
-["97923_description"]="74,128",
-["97924_completion"]="45,120,163,195,220",
-["97924_description"]="89,136,222",
-["97925_completion"]="43,114,154,176,198",
-["97925_description"]="72,149",
-["97926_completion"]="15,42",
-["97926_description"]="29,41,89,143,176",
-["97926_progress"]="17",
-["97927_completion"]="47,142,188,224,255",
-["97927_description"]="45,75,122",
-["97928_completion"]="47,124,167,198,226",
-["97928_description"]="20,59,106",
-["97929_completion"]="49,141,189,228,260",
-["97929_description"]="55,101",
-["97930_completion"]="40,109,144,173,198",
-["97930_description"]="60,101",
-["97931_completion"]="57,154,196,239,272",
-["97931_description"]="21,60,106",
-["97932_completion"]="54,156,203,241,271",
-["97932_description"]="57,98,155",
-["97933_completion"]="41,115,153,181,205",
-["97933_description"]="37,71,96,143",
-["97934_completion"]="36,151,205,248,281",
-["97934_description"]="26,42,115",
-["97935_completion"]="48,136,178,208,235",
-["97935_description"]="63,105",
-["97936_completion"]="43,133,174,203,230",
-["97936_description"]="78,117,181",
-["97937_completion"]="46,140,181,211,245",
-["97937_description"]="60,136",
-["97938_completion"]="38,111,147,174,198",
-["97939_completion"]="37,103,142,169,194",
-["97939_description"]="22,58,103",
-["97940_completion"]="42,116,152,178,202",
-["97940_description"]="55,100",
-["97941_completion"]="39,111,146,172,196",
-["97941_description"]="56,95",
-["97942_completion"]="38,104,138,161,181",
-["97942_description"]="18,54,96",
-["97943_completion"]="33,101,135,162,187",
-["97943_description"]="52,98,145",
-["97944_completion"]="43,117,159,188,214",
-["97944_description"]="29,57,81,122",
-["97946_completion"]="30,112,158,191,220",
-["97946_description"]="16,30,94",
-["97948_completion"]="42,112,148,182,210",
-["97948_description"]="56,101",
-["97949_completion"]="44,136,183,223,249",
-["97949_description"]="69,109,176",
-["97950_completion"]="50,135,177,210,240",
-["97950_description"]="54,108",
-["97951_completion"]="59,164,227,267,306",
-["97951_description"]="43,69,105",
-["97952_completion"]="59,171,229,272,310",
-["97952_description"]="26,64,116",
-["97953_completion"]="64,184,238,282,316",
-["97953_description"]="48,96",
-["97954_completion"]="55,148,204,241,272",
-["97954_description"]="61,106",
-["97955_completion"]="41,112,147,173,194",
-["97955_description"]="22,66,120",
-["97956_completion"]="41,121,169,201,227",
-["97956_description"]="51,94,152",
-["97957_completion"]="43,120,160,187,209",
-["97957_description"]="27,57,83,120",
-["97958_completion"]="34,111,154,184,210",
-["97958_description"]="20,36,112",
-["97959_completion"]="47,140,185,219,251",
-["97959_description"]="64,114",
-["97960_completion"]="42,130,175,204,232",
-["97960_description"]="76,116,186",
-["97961_completion"]="45,148,185,226,255",
-["97961_description"]="56,110",
-["97963_completion"]="46,137,191,226,252",
-["97963_description"]="45,73,118",
-["97964_completion"]="46,127,168,199,229",
-["97964_description"]="23,68,142",
-["97965_completion"]="46,125,164,193,217",
-["97965_description"]="24,67,115",
-["97967_completion"]="37,110,151,180,206",
-["97967_description"]="64,115,177",
-["97968_completion"]="41,118,159,188,213",
-["97968_description"]="33,66,94,139",
-["97969_completion"]="34,111,150,179,209",
-["97969_description"]="19,36,101",
-["97970_completion"]="32,97,129,153,174",
-["97970_description"]="63,106",
-["97971_completion"]="44,133,176,208,239",
-["97971_description"]="89,134,210",
-["97972_completion"]="54,141,183,212,238",
-["97972_description"]="66,141",
-["97973_completion"]="48,132,172,203,234",
-["97973_description"]="62,121",
-["97977_completion"]="32,102,160,198,253",
-["97977_description"]="48,69,97,153",
-["97977_progress"]="26",
-["97979_completion"]="26",
-["97979_description"]="103,218,333,376",
-["97985_completion"]="15,42,78,93,128,204",
-["97985_description"]="26,81,126,147,224,258,275,294",
-["97985_progress"]="30",
-["97985_progress_t2"]="32",
-["97986_completion"]="27,41",
-["97986_completion_m"]="26,40",
-["97986_description"]="42,70,112,146,179,210",
-["97987_completion"]="14,25,64,112,197",
-["97987_description"]="44,88,126,155,180,223,293",
-["97988_completion"]="80",
-["97988_description"]="48,89,131,158,180,215,274",
-["98013_description"]="52,99,131,154,212,233",
-["98013_progress"]="26",
-["98021_completion"]="44,73",
-["98021_description"]="126,149,213,298",
-["98024_completion"]="n15,27,54,90,128,171",
-["98024_description"]="63,136,204,234,266",
-["98025_completion"]="64,158,190",
-["98025_description"]="9,56,119,163,199,247",
-["98025_progress"]="51",
-["98027_completion"]="11,30,47,104,126",
-["98027_description"]="38,84,132",
-["98027_description_t2"]="38,76,122",
-["98028_completion"]="60,87,98,116,145,219,254",
-["98028_description"]="96,197,253",
-["98042_completion"]="46,107",
-["98042_description"]="33,71",
-["98042_progress"]="23",
-["98046_completion"]="28,56,60,80",
-["98046_description"]="20,61,129,212",
-["98059_completion"]="21,64,108",
-["98059_description"]="42,106,193,270",
-["98065_completion"]="n59,118,137,154,202,254,341,385",
-["98065_description"]="30,69,82,112,149,186",
-["98065_progress"]="25",
-["98067_completion"]="17",
-["98067_description"]="46,106,125,246,266",
-["98069_completion"]="16",
-["98069_description"]="18,70,122,186,203",
-["98070_completion"]="19,60",
-["98070_description"]="62,111,170,198",
-["98070_progress"]="24",
-["98071_completion"]="23,90,142,182",
-["98071_description"]="35,81,138,219,257",
-["98072_description"]="18,68,130,159,181,225,260",
-["98093_completion"]="57,94,125",
-["98093_description"]="24,80,154,228",
-["98094_description"]="73,114,163,218",
-["98095_completion"]="12,31,47",
-["98095_description"]="47,86,104,222,323",
-["98095_progress"]="87",
-["98096_completion"]="28,45,94,140",
-["98096_description"]="40,71,98,134,159,173,194",
-["98109_completion"]="32,54,77,101",
-["98109_description"]="70,127,182,223",
-["98155_completion"]="20,54",
-["98155_description"]="46,100,189",
-["98155_progress"]="24,66",
-["98156_completion"]="19,38,56,88,118,142",
-["98156_description"]="57,111,170,221,277",
-["98166_description"]="12,34,83,116,164,200,232",
-["98189_description"]="30,74,89,137",
-["98190_description"]="39,152,171,259,302,336",
-["98191_completion"]="n29,58,83,154,192,250,263",
-["98191_description"]="26,41,101,172,215,258,327",
-["98192_description"]="16,60,117,157,170,215,239",
-["98197_completion"]="17,64,80",
-["98197_description"]="68,95,115,162,234",
-["98203_completion"]="15,32,82,109",
-["98203_description"]="38,96,128,206,242,284",
-["98205_completion"]="15,58,93,144",
-["98205_description"]="55,81,105,153,176,239",
-["98208_completion"]="17,38,61",
-["98208_description"]="87,157,262,284",
-["98209_completion"]="19,52,77,96,206",
-["98209_description"]="47,89,125",
-["98209_progress"]="27",
-["98215_completion"]="11,36,83,116",
-["98215_description"]="84,100,159,182,246,292",
-["98216_completion"]="50,83,111",
-["98216_description"]="14,36,85,118,176,212,236,275",
-["98219_description"]="33,55,105,149,171,200",
-["98221_completion"]="17,47,109",
-["98221_description"]="78,98,163,234,297,366",
-["98221_progress"]="39",
-["98223_completion"]="30,96,136,179",
-["98223_description"]="78,176,294,334",
-["98223_progress"]="50",
-["98230_completion"]="30",
-["98230_description"]="116,138,210,236,288,327,366",
-["98231_completion"]="18,47,69,86,103,121,170,213",
-["98231_description"]="36,54,80,101,171,235,271,298",
-["98233_completion"]="30,75,87,120,157,183",
-["98233_description"]="88,131,178,217,269",
-["98240_completion"]="18",
-["98240_description"]="33,56,106,147,177,217",
-["98245_description"]="53,71,90,168,263",
-["98246_description"]="33,89,119,176,227",
-["98247_completion"]="25,57,96,165,234,264",
-["98247_description"]="44,86,112,174,206",
-["98248_completion"]="38,69,117,166,220,242",
-["98248_description"]="50,105,200,241",
-["98248_progress"]="14",
-["98251_completion"]="7,26,34",
-["98251_description"]="8,24,48,60,69,82,126,174,225,251,282",
-["98252_description"]="49,82,118,160,206,235,250",
-["98282_completion"]="13,36,59,102",
-["98282_description"]="55,82,105,137,163,189,201,243,292",
-["98283_completion"]="39,87",
-["98283_description"]="40,97,157,230,304,336,353",
-["98283_progress"]="65",
-["98284_completion"]="51,147,189,224,253",
-["98284_description"]="60,109",
-["98285_completion"]="54,156,212,247,283",
-["98285_description"]="73,113",
-["98286_completion"]="42,125,173,206,232",
-["98286_description"]="62,108",
-["98287_description"]="47,85",
-["98291_completion"]="27",
-["98291_description"]="55,78,99,115,152,179,205,266,316",
-["98293_description"]="30,72",
-["98297_completion"]="24,62,145,211",
-["98297_description"]="29,72,128,142,153,171,196,234,255",
-["98298_completion"]="47,72,124,182,222",
-["98298_description"]="35,85,98,106,132,179,216,234,261,301,325",
-["98299_completion"]="51,74,124",
-["98299_description"]="95,120,174,253,316",
-["98299_description_t2"]="82,116,152,214,319",
-["98300_completion"]="16,32,104,162,220",
-["98300_description"]="26,85,105,123,184,260,280",
-["98300_progress"]="25",
-["98310_completion"]="n31,53,88,138,158,194,222",
-["98310_description"]="43,138,208,279,313,355",
-["98310_progress"]="24",
-["98313_completion"]="16,36,56,73,119,159",
-["98313_description"]="49,76,116,173",
-["98313_progress"]="48",
-["98319_completion"]="17",
-["98319_description"]="71,131,164,211,259,281,312",
-["98321_completion"]="19",
-["98321_description"]="13,56,126,197,235,312",
-["98321_progress"]="32",
-["98322_completion"]="22,44",
-["98322_description"]="42,84,129,206,281",
-["98323_completion"]="n21,48,79",
-["98323_description"]="37,57,109,169,192",
-["98323_progress"]="28,53",
-["98325_completion"]="n27",
-["98325_description"]="47,69,132,185,224,246,268",
-["98326_completion"]="25,74",
-["98326_description"]="32,103,124,162,188,223,246",
-["98340_completion"]="n29,72,103,168",
-["98340_description"]="51,113,196",
-["98341_completion"]="20,89,172,224",
-["98341_description"]="58,132,214,267",
-["98342_description"]="49,146,214,267,322,348",
-["98362_completion"]="27,89,161,213,303",
-["98362_description"]="87,144,164,218,236",
-["98372_completion"]="44,78,108,135",
-["98386_completion"]="13,29,79",
-["98386_description"]="23,65,100,173,220",
-["98387_completion"]="26",
-["98387_description"]="28,96,162",
-["98389_completion"]="42,106,158",
-["98389_description"]="36,58,118,194,249,269",
-["98389_description_t2"]="58,121,194,265,289,351",
-["98391_completion"]="27",
-["98391_description"]="21,78,170,216,252",
-["98392_completion"]="30,64,144",
-["98392_description"]="31,56,100,148",
-["98393_completion"]="n30,76,105,167",
-["98393_description"]="49,110,200",
-["98394_description"]="86,157,223",
-["98396_description"]="47,140,211,263,321,344",
-["98397_completion"]="77,142,196,280",
-["98397_description"]="81,134,154,210,227",
-["98398_completion"]="54",
-["98398_description"]="49,123,168,201",
-["98403_completion"]="42,88,162,202,262",
-["98403_description"]="47,74,128,183,230",
-["98404_completion"]="11,98",
-["98404_description"]="44,126,174,220,266",
-["98404_progress"]="21",
-["98405_description"]="92,166,225",
-["98407_description"]="81,96,141,214,251",
-["98417_completion"]="36,100",
-["98417_description"]="55,132,153,194,211,245",
-["98418_completion"]="13,37,106,185,241,258",
-["98418_description"]="46,90,183,220,333",
-["98418_progress"]="30,82",
-["98423_completion"]="116,188,252",
-["98423_description"]="76,156",
-["98424_completion"]="n40,66,86",
-["98424_description"]="68,159",
-["98427_completion"]="44",
-["98427_description"]="66,126,190,281",
-["98430_description"]="10,63,167,259,388",
-["98435_completion"]="55,80,169,217",
-["98435_description"]="64,118,146",
-["98447_description"]="51,103,153,212,242,276",
-["98459_description"]="36,70,104,159,238,283,298",
-["98461_completion"]="19,41,55,88,136,148,163,198,263",
-["98461_description"]="n43,80,107,170,205,230,238,251,296,314,340",
-["98462_completion"]="35,68",
-["98462_description"]="18,31",
-["98463_completion"]="25,81",
-["98463_description"]="54,67,102,131,144,158,193,256",
-["98471_description"]="13,46,96,124",
-["98476_completion"]="31",
-["98476_progress"]="59,136",
-["98477_completion"]="30,88",
-["98477_description"]="123,175,196,276",
-["98512_completion"]="17,48",
-["98512_description"]="17,37,50,117,149,180",
-["98517_completion"]="45",
-["98517_description"]="23,77,120,167",
-["98529_completion"]="38",
-["98529_progress"]="106,186,287",
-["98545_completion"]="24,48,64,72,100,146",
-["98545_description"]="n61,159,231,268",
-["98545_progress"]="14,35",
-["98574_description"]="55,85,115",
-["98575_completion"]="34,115,138,179,197",
-["98575_description"]="45,122,170",
-["98575_progress"]="26,37,108,141,195",
-["98576_description"]="36,54,94",
-["98581_description"]="43,68,141",
-["985_progress"]="38,112",
-["98601_completion"]="30,92,118",
-["98601_description"]="58,120,147,179",
-["98685_description"]="23,41,101,137,181,270,313",
-["98731_description"]="45,71,101",
-["98738_completion"]="90,158",
-["98738_description"]="36,55,90,128,156",
-["98739_description"]="41,63,87",
-["98815_completion"]="86,104",
-["98815_description"]="61,97,151,181",
-["98815_progress"]="16",
-["98823_completion"]="48,104,152,182,266",
-["98823_description"]="27,71,162,213",
-["98823_progress"]="11",
-["98824_completion"]="19,27,42,96,129,162,209,251",
-["98824_description"]="96,173,197,228,369",
-["98830_description"]="49,80,145,169,207",
-["98887_completion"]="57,79",
-["98887_description"]="87,114",
-["98888_completion"]="16",
-["98888_progress"]="44,101",
-["98889_completion"]="53,75",
-["98889_description"]="85,114",
-["98890_completion"]="18",
-["98890_progress"]="43,101",
-["98891_description"]="82,110",
-["98892_completion"]="15",
-["98892_progress"]="45,115",
-["98893_completion"]="55,75",
-["98893_description"]="80,108",
-["98894_completion"]="16",
-["98894_progress"]="33,100",
-["98895_completion"]="74,111",
-["98895_description"]="35,82,129",
-["98896_completion"]="21,89",
-["98896_progress"]="34,77",
-["98897_completion"]="71,102",
-["98897_description"]="38,86,134",
-["98898_completion"]="19,85",
-["98899_description"]="38,81,136",
-["98900_completion"]="23,87",
-["98900_progress"]="52,94",
-["98901_completion"]="72,104",
-["98901_description"]="37,87,141",
-["98902_completion"]="20,79",
-["98902_progress"]="50,88",
-["98903_completion"]="68",
-["98903_description"]="49",
-["98904_description"]="51",
-["98905_description"]="47",
-["98906_completion"]="48",
-["98906_description"]="41,75,115",
-["98906_progress"]="35",
-["98907_description"]="43,78,121",
-["98908_description"]="47,80,125",
-["98917_description"]="92,166",
-["98918_description"]="41,64,121",
-["98919_completion"]="19,33,71",
-["98919_description"]="27,73,105,139",
-["98969_completion"]="39,74",
-["98969_description"]="64,86,121,192,296,342",
-["98970_completion"]="44,86",
-["98970_description"]="72,94,134,203,289,329",
-["98974_completion"]="47,89",
-["98974_description"]="54,72,100,174,267,313",
-["98979_description"]="58,104,153,191",
-["98981_description"]="64,122,172,224",
-["99004_description"]="65,111,164,214",
-["99008_completion"]="64,114,130,176,202,286,303",
-["99008_progress"]="80",
-["99010_completion"]="62,121,136,182,208,291,307",
-["99010_progress"]="83",
-["99015_completion"]="70,134,152,195,220,297,314",
-["99015_progress"]="82",
-["99019_completion"]="43,88",
-["99020_completion"]="40,82",
-["99025_completion"]="43,86",
-["99027_completion"]="48,163",
-["99027_progress"]="47,112",
-["99030_completion"]="44,154",
-["99030_description"]="60,175,218,314",
-["99030_progress"]="44,104",
-["99033_completion"]="41,148",
-["99033_description"]="52,169,216,320",
-["99033_progress"]="47,108",
-["99036_completion"]="24,62",
-["99036_progress"]="29",
-["99039_completion"]="18,66",
-["99039_progress"]="28",
-["99042_completion"]="24,63",
-["99042_progress"]="31",
-["99046_description"]="64,124,171,226,278,331",
-["99047_completion"]="45,73,85",
-["99047_description"]="n22,34,46,66,100,132,142",
-["99048_completion"]="34,59",
-["99048_description"]="74,102,156,175",
-["99049_completion"]="32,57,88",
-["99049_description"]="40,72,99",
-["99050_completion"]="14,49,66",
-["99050_description"]="65,109,137,196,230",
-["99050_progress"]="19",
-["99051_completion"]="31",
-["99051_description"]="34,71,105,129",
-["99052_completion"]="9,30",
-["99052_description"]="46,94,153,166",
-["99053_completion"]="55,89,114",
-["99053_description"]="23,60,144,204,238",
-["99073_completion"]="38",
-["99073_description"]="13,30,53,89,117",
-["99073_progress"]="25",
-["99079_completion"]="36",
-["99079_description"]="44,120,142,225,280,317,350",
-["99080_completion"]="27,46,83,143,161,244",
-["99080_description"]="56,119,133,178",
-["99081_completion"]="31",
-["99081_description"]="64,124,161",
-["99082_completion"]="37,80,137,164",
-["99082_description"]="42,141,208,271",
-["99101_completion"]="38",
-["99101_description"]="28,56,81,111,123",
-["99108_completion"]="25,49",
-["99108_description"]="8,84,101,157,207,247,291",
-["99123_completion"]="30,57,68",
-["99123_description"]="37,89",
-["99127_completion"]="19,62",
-["99127_description"]="48,67,97,154",
-["99128_completion"]="36",
-["99128_description"]="40,84,130",
-["99129_completion"]="28,39,71",
-["99129_description"]="24,57,95",
-["99130_completion"]="17,72",
-["99130_description"]="29,57,129,182,212",
-["99131_completion"]="14,46",
-["99131_description"]="31,59,86",
-["99134_completion"]="38,65,106",
-["99134_description"]="55,138",
-["99141_completion"]="53,87,129",
-["99141_description"]="61,106,139,169,210,256,295",
-["99142_completion"]="n29,60,105,128,162",
-["99142_description"]="53,123,222,270,309,339",
-["99142_progress"]="17,35",
-["99143_completion"]="19,36,61",
-["99143_description"]="38,70",
-["99143_progress"]="20",
-["99144_completion"]="26,90,121,200",
-["99144_description"]="n31,105,169,212,238,286",
-["99144_description_t2"]="27,102,176,200,216",
-["99145_completion"]="30",
-["99152_completion"]="16",
-["99152_description"]="98,138,181,234",
-["99153_completion"]="17",
-["99153_description"]="11,36,84,125,153,187,233",
-["99156_completion"]="69",
-["99156_description"]="13,44,118,134,166,199,272,310",
-["99158_completion"]="7,24",
-["99158_description"]="61,116,182,222,258",
-["99159_completion"]="14,59",
-["99159_description"]="55,73",
-["99160_completion"]="23",
-["99160_description"]="26,77,140",
-["99161_completion"]="16",
-["99161_description"]="65,130",
-["99162_description"]="66,114,202,246",
-["99187_completion"]="16,68,140,170",
-["99187_description"]="44,90,144,171,217,265",
-["99191_progress"]="41,109,176",
-["99192_progress"]="59,119,176,227",
-["99193_completion"]="14",
-["99193_progress"]="71,138,186",
-["99194_completion"]="41,68,92,163",
-["99194_progress"]="49,115,159,197,251",
-["99195_completion"]="50",
-["99195_progress"]="23,101,196,256",
-["99196_progress"]="44,111",
-["99197_completion"]="14",
-["99197_progress"]="43,109,172",
-["99198_completion"]="14",
-["99198_progress"]="52,104,145,209",
-["99199_completion"]="42,64,85,158",
-["99199_progress"]="52,111,153,196,256",
-["99200_completion"]="44",
-["99200_progress"]="26,106,179,217",
-["99201_completion"]="26",
-["99201_description"]="26,146",
-["99202_completion"]="18,62,98",
-["99202_description"]="16,70,176,237",
-["99203_completion"]="43",
-["99203_description"]="20,32,65,168,206",
-["99204_completion"]="17,32,64,111,149",
-["99204_description"]="19,29,59,208",
-["99205_completion"]="19,42",
-["99205_description"]="17,28,68,150,225",
-["99206_completion"]="24,44",
-["99206_description"]="29,100,130,263",
-["99207_completion"]="45",
-["99207_description"]="68,194,235",
-["99208_completion"]="72",
-["99208_description"]="13,22,83,197",
-["99209_completion"]="19,32,63",
-["99209_description"]="11,22,56,171",
-["99210_completion"]="48,93,133,166,186",
-["99210_description"]="20,70,123,139,171,214,250",
-["99210_progress"]="63,89",
-["99211_completion"]="19,56,110,184,210",
-["99211_description"]="23,73,103,142,207,273",
-["99212_completion"]="24,42,84,125",
-["99212_description"]="15,100,136,182",
-["99213_completion"]="18,55,98,133,164,189",
-["99213_description"]="24,55,101,136,202,240",
-["99213_progress"]="14,32,73",
-["99214_completion"]="21,55,110,150,183",
-["99214_description"]="16,37,98,160,194,223,268",
-["99215_completion"]="31,55,87",
-["99215_description"]="21,39,137,194,245,274",
-["99216_completion"]="22,53,129,162",
-["99216_description"]="25,53,128,193,256",
-["99217_completion"]="28,62,116,160,202",
-["99217_description"]="35,105,144,193,271",
-["99217_progress"]="20,69,97",
-["99218_completion"]="16,48,62,107,150",
-["99218_description"]="20,49,94,145,178,194,229,307",
-["99233_completion"]="13,48",
-["99233_description"]="29",
-["99234_completion"]="10,50",
-["99234_description"]="23",
-["99257_completion"]="21,40,108,148,206",
-["99257_description"]="76,130,217,314",
-["99258_completion"]="11,21,47,74,128,202,226,272,280",
-["99258_description"]="122,201,231,279,316",
-["99258_progress"]="31",
-["99260_completion"]="21,57,112,192,241",
-["99260_description"]="64,112,182,230",
-["99267_completion"]="46,79,108,132,160",
-["99326_completion"]="23,60,94,135,176,206",
-["99326_description"]="10,33,86,115,168,199,228",
-["99366_completion"]="16,56,99,134,167,195",
-["99366_description"]="19,42,82,112,161,192",
-["99367_completion"]="23,60,121,162,197,224",
-["99367_description"]="21,50,102,144,207,248",
-["99411_completion"]="19,65",
-["99411_description"]="18,48,93,115,148,178,210,253,289",
-["99435_completion"]="32,68,98,173,219,281",
-["99435_description"]="55,82,108,185,230,305",
-["99435_progress"]="13,26",
-["99670_description"]="24,81,98",
-["996_progress"]="52,92",
-["crystallized_note_to_whom_it_may_concern_if_page1"]="78,106,128",
-["crystallized_note_to_whom_it_may_concern_if_page2"]="37,96,149",
-["crystallized_note_what_was_i_thinking_perhaps_a_page1"]="22,90,123,158,199,216,225",
-["crystallized_note_what_was_i_thinking_perhaps_a_page2"]="92",
-["dark_keeper_nameplate_bethek_stormbrow_betheks_wanderings_take_him_page1"]="41,68",
-["dark_keeper_nameplate_pelver_deepstomp_dark_keeper_pelver_is_page1"]="40,82,121",
-["dark_keeper_nameplate_vorfalk_irongourd_vorfalk_works_the_store_page1"]="69",
-["dark_keeper_nameplate_zimrel_darktooth_when_the_madness_of_page1"]="70,104",
-["decoded_twilight_text_for_immediate_dissemination_to_all_twilight_page1"]="37,146,195",
-["decoded_twilight_text_for_immediate_dissemination_to_all_twilights_page1"]="38,87,133,201,260",
-["decoded_twilight_text_for_immediate_dissemination_to_all_twilights_page2"]="78,150,233",
-["decoded_twilight_text_for_immediate_dissemination_to_all_twilights_page3"]="70,127",
-["decoded_twilight_text_for_immediate_dissemination_to_all_twilights_page4"]="95,173",
-["decoded_twilight_text_how_do_we_know_they_love_page1"]="19,56,71,102,140,170",
-["decoded_twilight_text_how_do_we_know_they_love_page2"]="8,54,90,134",
-["decoded_twilight_text_state_of_the_cult_volume_127_page1"]="50,84,158",
-["decoded_twilight_text_state_of_the_cult_volume_127_page2"]="42,105,121,136",
-["decoded_twilight_text_state_of_the_cult_volume_233_page1"]="57,111,146,157,182,215,239",
-["decoded_twilight_text_the_state_of_the_cult_volume_page1"]="86,122,144,256",
-["etched_note_mighty_warriors_defend_our_home_our_page1"]="25,64,95,149,216,247,268",
-["etched_note_this_anvil_is_the_property_of_page1"]="25",
-["item_a_bloodstained_envelope_page1"]="82,174,281,323,361,388,435",
-["item_a_bloodstained_journal_page_page1"]="4,8,22,55,112,165,197,201",
-["item_a_careworn_note_page1"]="48,80,153,204,222,270,300,337,403,444,491,519",
-["item_a_clue_to_sanders_treasure_page1"]="16,38,68,102",
-["item_a_crumpled_missive_page1"]="49,91,145,192,228,340",
-["item_a_dusty_unsent_letter_page1"]="84,159,225",
-["item_a_dusty_unsent_letter_page2"]="64,142,208",
-["item_a_faded_journal_page_page1"]="6,10,31,57,113,184,191,197",
-["item_a_letter_to_grelin_whitebeard_page1"]="80,182",
-["item_a_mysterious_message_page1"]="27,48,89,108,145,168,200,213",
-["item_a_ragged_page_page1"]="54,114,178,214,314,414",
-["item_a_short_note_page1"]="41,76,100",
-["item_a_smudged_document_page1"]="65,103,120,168,185,270,306",
-["item_a_torn_journal_page_page1"]="4,8,44,86,125,153,194,211,297",
-["item_a_torn_letter_page1"]="92,187,273,320,341,381,412,492,542,561,593",
-["item_a_treatise_on_military_ranks_page1"]="95,187",
-["item_admiral_proudmoores_orders_page1"]="73,108,145",
-["item_admiral_proudmoores_orders_page2"]="62,114,161,188,247,284",
-["item_advisor_emersons_instructions_page1"]="70",
-["item_advisor_emersons_instructions_page2"]="74,145,187,287",
-["item_advisor_emersons_instructions_page3"]="60,106,161,206,277,329",
-["item_advisor_emersons_instructions_page4"]="81",
-["item_advisor_nazgrels_instructions_page1"]="62",
-["item_advisor_nazgrels_instructions_page2"]="44,140,173",
-["item_advisor_nazgrels_instructions_page3"]="59,152,185,242",
-["item_advisor_nazgrels_instructions_page4"]="59,104,169,203,244,279,342",
-["item_aegwynn_and_the_dragon_hunt_page1"]="93,164",
-["item_aegwynn_and_the_dragon_hunt_page2"]="60",
-["item_aegwynn_and_the_dragon_hunt_page3"]="114",
-["item_aegwynn_and_the_dragon_hunt_page4"]="102,152",
-["item_aegwynn_and_the_dragon_hunt_page5"]="92,150",
-["item_aegwynn_and_the_dragon_hunt_page6"]="38,113",
-["item_aegwynn_and_the_dragon_hunt_page7"]="79,156",
-["item_aegwynn_and_the_dragon_hunt_page8"]="46,145",
-["item_aftermath_of_the_second_war_page1"]="74,192",
-["item_aftermath_of_the_second_war_page2"]="124,198",
-["item_aftermath_of_the_second_war_page3"]="96,159",
-["item_aftermath_of_the_second_war_page4"]="89",
-["item_aftermath_of_the_second_war_page5"]="82,165",
-["item_aftermath_of_the_second_war_page6"]="67",
-["item_alexstons_reply_page1"]="46,100,145,177,235,303,317,335",
-["item_altar_of_zanza_page1"]="27,55,88,108,118,147",
-["item_an_exotic_cookbook_page1"]="11,30,50,65,82",
-["item_an_undelivered_letter_page1"]="103,188,233",
-["item_an_undelivered_letter_page2"]="74",
-["item_ancient_tablet_page1"]="104,162",
-["item_annals_of_darrowshire_page1"]="90,167,194",
-["item_annals_of_darrowshire_page2"]="89",
-["item_annals_of_darrowshire_page3"]="40,101,194",
-["item_annals_of_darrowshire_page4"]="58,93,172,208",
-["item_annals_of_darrowshire_page5"]="48,113",
-["item_annals_of_darrowshire_page6"]="77,132",
-["item_another_clue_to_sanders_treasure_page1"]="35,107",
-["item_arathor_and_the_troll_wars_page1"]="108",
-["item_arathor_and_the_troll_wars_page10"]="77",
-["item_arathor_and_the_troll_wars_page11"]="81,160,272",
-["item_arathor_and_the_troll_wars_page2"]="62",
-["item_arathor_and_the_troll_wars_page3"]="67,153",
-["item_arathor_and_the_troll_wars_page4"]="121,176",
-["item_arathor_and_the_troll_wars_page5"]="58,178,234",
-["item_arathor_and_the_troll_wars_page6"]="103",
-["item_arathor_and_the_troll_wars_page7"]="52",
-["item_arathor_and_the_troll_wars_page8"]="84,174",
-["item_arathor_and_the_troll_wars_page9"]="72,158",
-["item_archbishop_alonsus_faol_page1"]="41,112,210",
-["item_archimondes_return_and_the_flight_to_kalimdor_page1"]="58,133,190",
-["item_archimondes_return_and_the_flight_to_kalimdor_page10"]="80,114",
-["item_archimondes_return_and_the_flight_to_kalimdor_page11"]="50,136",
-["item_archimondes_return_and_the_flight_to_kalimdor_page2"]="74,108",
-["item_archimondes_return_and_the_flight_to_kalimdor_page3"]="63,159",
-["item_archimondes_return_and_the_flight_to_kalimdor_page4"]="52,136",
-["item_archimondes_return_and_the_flight_to_kalimdor_page5"]="60,153",
-["item_archimondes_return_and_the_flight_to_kalimdor_page6"]="87,176",
-["item_archimondes_return_and_the_flight_to_kalimdor_page7"]="97",
-["item_archimondes_return_and_the_flight_to_kalimdor_page8"]="87,195",
-["item_archimondes_return_and_the_flight_to_kalimdor_page9"]="90",
-["item_archivists_of_the_monastery_page1"]="91",
-["item_archmage_khadgar_of_the_kirin_tor_page1"]="46,107,126,176,201,215",
-["item_baelogs_journal_page1"]="34,63,114,152,193,224",
-["item_bathrahs_parchment_page1"]="51,69",
-["item_bathrahs_parchment_page2"]="63",
-["item_bathrahs_parchment_page3"]="70",
-["item_bathrahs_parchment_page4"]="82,124",
-["item_beginnings_of_the_undead_threat_page1"]="84",
-["item_beginnings_of_the_undead_threat_page10"]="20,132,208,277",
-["item_beginnings_of_the_undead_threat_page11"]="63,141,214",
-["item_beginnings_of_the_undead_threat_page12"]="26,86,158",
-["item_beginnings_of_the_undead_threat_page13"]="67,121",
-["item_beginnings_of_the_undead_threat_page14"]="59,138",
-["item_beginnings_of_the_undead_threat_page2"]="61,102,141",
-["item_beginnings_of_the_undead_threat_page3"]="52,140",
-["item_beginnings_of_the_undead_threat_page4"]="85",
-["item_beginnings_of_the_undead_threat_page5"]="55,105,156,201",
-["item_beginnings_of_the_undead_threat_page6"]="93,156,224,256",
-["item_beginnings_of_the_undead_threat_page7"]="52,97",
-["item_beginnings_of_the_undead_threat_page8"]="94,147",
-["item_beginnings_of_the_undead_threat_page9"]="93",
-["item_belamoores_research_journal_page1"]="91,198",
-["item_belamoores_research_journal_page10"]="99",
-["item_belamoores_research_journal_page11"]="139,183,243,268,282",
-["item_belamoores_research_journal_page13"]="47,99,163",
-["item_belamoores_research_journal_page14"]="49,182",
-["item_belamoores_research_journal_page15"]="120",
-["item_belamoores_research_journal_page16"]="48,125",
-["item_belamoores_research_journal_page17"]="71,125",
-["item_belamoores_research_journal_page18"]="87,146",
-["item_belamoores_research_journal_page19"]="87",
-["item_belamoores_research_journal_page2"]="20,186",
-["item_belamoores_research_journal_page3"]="86,144,247,270,294",
-["item_belamoores_research_journal_page5"]="155",
-["item_belamoores_research_journal_page6"]="63,184",
-["item_belamoores_research_journal_page7"]="49,95,121,199",
-["item_belamoores_research_journal_page8"]="54,107,143,220",
-["item_belamoores_research_journal_page9"]="38,98",
-["item_beldugurs_note_page1"]="111",
-["item_beldugurs_note_page2"]="71,122,173,192",
-["item_beldugurs_note_page3"]="62,132",
-["item_beldugurs_note_page4"]="57",
-["item_berards_journal_page1"]="77,96,115",
-["item_berards_journal_page2"]="75,138,198",
-["item_berards_journal_page3"]="52,107,153,216,282",
-["item_beyond_the_dark_portal_page1"]="81,148",
-["item_beyond_the_dark_portal_page2"]="100,166",
-["item_beyond_the_dark_portal_page3"]="64,154",
-["item_blackthorne_intelligence_page1"]="40,72,117,168",
-["item_bloodsail_orders_page1"]="72,115,164,224",
-["item_bloodsail_orders_page2"]="43,72,106,138,167",
-["item_bloodsail_orders_page3"]="31,79,153,239",
-["item_bloodstained_journal_page1"]="34,73,122,161,188,210,261,300",
-["item_bloodstained_journal_page2"]="138,191",
-["item_bloodstained_journal_page3"]="87,138,158,179,210,272",
-["item_bloodstained_journal_page4"]="24,82",
-["item_bloodstained_journal_page5"]="47,102,159,199,230",
-["item_bloodstained_letter_page1"]="43,175,216,296,352,451",
-["item_bloody_note_page1"]="24,65,103,124,149",
-["item_bloody_note_page2"]="59,97,159",
-["item_bloody_note_page3"]="34,78,109,182,237",
-["item_bolvars_decree_page1"]="63,114,212",
-["item_bonegrips_note_page1"]="39,123",
-["item_bonegrips_note_page2"]="115,138,221,255,284",
-["item_bonegrips_note_page3"]="51,113,142",
-["item_bonegrips_note_page4"]="64",
-["item_book_from_svens_farm_page1"]="86",
-["item_book_from_svens_farm_page2"]="41,85",
-["item_book_from_svens_farm_page3"]="88,121,148",
-["item_book_from_svens_farm_page4"]="28,81,101,137,167,210,270",
-["item_book_from_svens_farm_page5"]="60,128,177,233,259",
-["item_brazier_of_invocation_users_manual_page1"]="141,253,294",
-["item_brazier_of_invocation_users_manual_page10"]="16,80,205,265,358",
-["item_brazier_of_invocation_users_manual_page11"]="102,201,285,340,422",
-["item_brazier_of_invocation_users_manual_page12"]="24,132,174,245,328",
-["item_brazier_of_invocation_users_manual_page13"]="27,112,172,212,266,334",
-["item_brazier_of_invocation_users_manual_page2"]="24,68,136,238,302",
-["item_brazier_of_invocation_users_manual_page3"]="143,231,292",
-["item_brazier_of_invocation_users_manual_page4"]="18,114,146,255",
-["item_brazier_of_invocation_users_manual_page5"]="85,134,202,250,312",
-["item_brazier_of_invocation_users_manual_page6"]="25,66,131,216",
-["item_brazier_of_invocation_users_manual_page7"]="85,176,236",
-["item_brazier_of_invocation_users_manual_page8"]="24,83,160,206,279,345",
-["item_brazier_of_invocation_users_manual_page9"]="54,111,171,270,314,400",
-["item_call_to_arms_announcement_page1"]="68,114,163,182",
-["item_calors_note_page1"]="143,248",
-["item_captains_documents_page1"]="33,65,110,146,179,212",
-["item_captains_documents_page2"]="37,74,142,179,205,254,288",
-["item_charge_of_the_dragonflights_page1"]="68,164",
-["item_charge_of_the_dragonflights_page2"]="35,81,135",
-["item_charge_of_the_dragonflights_page3"]="82,152",
-["item_charge_of_the_dragonflights_page4"]="68,138",
-["item_charge_of_the_dragonflights_page5"]="78,126",
-["item_charge_of_the_dragonflights_page6"]="77",
-["item_charge_of_the_dragonflights_page7"]="78,152",
-["item_charge_of_the_dragonflights_page8"]="52,110",
-["item_civil_war_in_the_plaguelands_page1"]="34,97,168",
-["item_civil_war_in_the_plaguelands_page2"]="67,143",
-["item_civil_war_in_the_plaguelands_page3"]="74",
-["item_civil_war_in_the_plaguelands_page4"]="76",
-["item_cliffwatcher_longhorn_report_page1"]="35,101,144,192,261",
-["item_cloth_request_page1"]="23,52,78,123,152",
-["item_compendium_of_the_fallen_page1"]="80",
-["item_compendium_of_the_fallen_page2"]="113,141,187",
-["item_compendium_of_the_fallen_page3"]="64,101,152",
-["item_consecrated_letter_page1"]="121,212,252,284",
-["item_consecrated_rune_page1"]="30,64,89,111,152,204,240,285,316",
-["item_consecrated_scroll_page1"]="79,129,204,252",
-["item_control_console_operating_manual_page1"]="76,132,170,213,268",
-["item_control_console_operating_manual_page2"]="74,165,198,258",
-["item_control_console_operating_manual_page4"]="7,42,88",
-["item_covert_ops_plans_alpha_beta_page1"]="40,60,84,108,216,238",
-["item_covert_ops_plans_alpha_beta_page2"]="18,60,112,153,208",
-["item_covert_ops_plans_alpha_beta_page3"]="66,159,195,225",
-["item_covert_ops_plans_alpha_beta_page4"]="25,104,126,159,198",
-["item_covert_ops_plans_alpha_beta_page5"]="76,132,185",
-["item_covert_ops_plans_alpha_beta_page6"]="10,25,53,75,143,197",
-["item_crate_of_horseshoes_page1"]="22,64,78,113,185,197,216",
-["item_crumpled_note_page1"]="74,119",
-["item_crystal_pylon_users_manual_page2"]="77",
-["item_crystal_pylon_users_manual_page3"]="81,127,156,194",
-["item_crystal_pylon_users_manual_page5"]="69",
-["item_crystal_pylon_users_manual_page6"]="88,128,164,202",
-["item_crystal_pylon_users_manual_page8"]="86",
-["item_crystal_pylon_users_manual_page9"]="103,142,178,206",
-["item_damp_diary_page_day_4_page1"]="68,114,180,237",
-["item_damp_diary_page_day_512_page1"]="67,121,163,206,272",
-["item_damp_diary_page_day_87_page1"]="56,69,79,83,92,156,175,196,239,272,323",
-["item_danath_trollbane_page1"]="109,127,159,229",
-["item_dark_iron_script_page1"]="25,86,177,239,287",
-["item_dark_keeper_nameplate_page1"]="56,101",
-["item_deathstalker_report_page2"]="42,81,132,202,251",
-["item_deathstalker_report_page3"]="42,99",
-["item_deathstalker_report_page4"]="105,177",
-["item_deathstalker_report_page5"]="121,221",
-["item_decoded_tablet_transcription_page1"]="27,62,118,148,203",
-["item_decoded_tablet_transcription_page2"]="52,126,174,250",
-["item_decoded_tablet_transcription_page3"]="33,77,129,182,244",
-["item_decorated_gravestone_page1"]="31",
-["item_decrypted_letter_page1"]="39,124,165",
-["item_decrypted_letter_page2"]="64,118,142",
-["item_decrypted_letter_page3"]="86,133,197",
-["item_decrypted_letter_page4"]="34,95",
-["item_decrypted_letter_page5"]="74,108",
-["item_deepfurys_orders_page1"]="18,58,88,141,156,195,246,281",
-["item_defias_docket_page1"]="26,143,167",
-["item_defias_docket_page2"]="48,106",
-["item_defias_docket_page3"]="37,70,134,154",
-["item_defias_script_page1"]="22,147,226,253",
-["item_diary_of_weavil_page1"]="80,97,112,176,187,207",
-["item_diary_of_weavil_page2"]="52,71,122,150",
-["item_diary_of_weavil_page3"]="27,65,75,96,103,126,142,165",
-["item_diary_of_weavil_page4"]="39,56,80,90,105,113,129,204,228,267,283",
-["item_diary_of_weavil_page5"]="28,68,149,212,224,242",
-["item_diary_of_weavil_page6"]="24,76,171,186,204,250,277,304",
-["item_diary_of_weavil_page7"]="13,94,103,189",
-["item_diary_of_weavil_page8"]="32,67,94,154,184,217,229",
-["item_diary_of_weavil_page9"]="79,165,175",
-["item_dillingers_report_page1"]="72,123,206,246,307,418",
-["item_ebonlockes_response_to_solomon_page1"]="65,115,183,208,226",
-["item_empires_fall_page1"]="80,185",
-["item_empires_fall_page2"]="52,110,198",
-["item_empires_fall_page3"]="56,106,145",
-["item_empires_fall_page4"]="68,111",
-["item_empires_fall_page5"]="94,185,247",
-["item_encrypted_letter_page1"]="46,89,190,229,270",
-["item_encrypted_memorandum_page1"]="47,96,128,170,191,218",
-["item_encrypted_parchment_page1"]="61,116,208,270",
-["item_encrypted_rune_page1"]="33,88,171,189",
-["item_encrypted_scroll_page1"]="88,146,220,245,257",
-["item_encrypted_sigil_page1"]="15,36,60,136,200,241,260",
-["item_encrypted_tablet_page1"]="15,77,130,202,237,258",
-["item_etched_parchment_page1"]="21,84,109,154",
-["item_etched_rune_page1"]="69,116,149,193,208,243,255",
-["item_etched_sigil_page1"]="94,126,161,212,255,274",
-["item_etched_tablet_page1"]="51,68,117,160,187,201,241",
-["item_exile_of_the_high_elves_page1"]="90,178",
-["item_exile_of_the_high_elves_page2"]="42,109,172",
-["item_exile_of_the_high_elves_page3"]="79",
-["item_exile_of_the_high_elves_page4"]="84,185",
-["item_exile_of_the_high_elves_page5"]="93,170",
-["item_extended_annals_of_darrowshire_page1"]="84,162,185",
-["item_extended_annals_of_darrowshire_page10"]="61,122,190",
-["item_extended_annals_of_darrowshire_page11"]="69,102,178,222",
-["item_extended_annals_of_darrowshire_page2"]="86",
-["item_extended_annals_of_darrowshire_page3"]="37,108,200",
-["item_extended_annals_of_darrowshire_page4"]="57,97,181,220",
-["item_extended_annals_of_darrowshire_page5"]="43,100",
-["item_extended_annals_of_darrowshire_page6"]="84,134",
-["item_extended_annals_of_darrowshire_page7"]="61,91,182,242",
-["item_extended_annals_of_darrowshire_page8"]="80,133,217",
-["item_extended_annals_of_darrowshire_page9"]="84,129",
-["item_fel_tracker_owners_manual_page1"]="66,127,179,282",
-["item_fel_tracker_owners_manual_page2"]="57,104,126,231",
-["item_fel_tracker_owners_manual_page3"]="50,99",
-["item_field_guide_page1"]="72",
-["item_field_guide_page2"]="96",
-["item_field_guide_page3"]="64,102",
-["item_field_marshals_log_page1"]="82,115",
-["item_field_marshals_log_page2"]="54,91,146,178,197",
-["item_final_clue_to_sanders_treasure_page1"]="40,72,95",
-["item_fishing_tournament_page1"]="24,53,128,194,257",
-["item_fizzle_brassbolts_letter_page1"]="33,74,96,125,159,186,200",
-["item_folded_parchment_page1"]="64,110,150,179",
-["item_fools_stout_report_page1"]="46,104,133,154,223",
-["item_for_the_light_page1"]="33,63",
-["item_for_the_light_page2"]="59",
-["item_for_the_light_page3"]="47,78",
-["item_foreboding_plans_page1"]="53",
-["item_forestlord_and_the_first_druids_page1"]="50,135",
-["item_forestlord_and_the_first_druids_page2"]="59",
-["item_forestlord_and_the_first_druids_page3"]="44,100",
-["item_forors_compendium_of_dragon_slaying_page1"]="44",
-["item_fossilized_egg_page1"]="73,112,168",
-["item_from_the_desk_of_lord_victor_nefarius_page1"]="38,117",
-["item_from_the_desk_of_lord_victor_nefarius_page2"]="75,186",
-["item_from_the_desk_of_lord_victor_nefarius_page3"]="53,115",
-["item_furens_instructions_page1"]="48,64",
-["item_furens_instructions_page2"]="98",
-["item_furens_instructions_page3"]="127",
-["item_furens_instructions_page4"]="89",
-["item_furens_instructions_page5"]="60,103,175",
-["item_furlbrows_deed_page1"]="44,141",
-["item_furlbrows_deed_page2"]="70,117,143",
-["item_general_turalyon_page1"]="39,63,123,137,179,222,254",
-["item_glowing_recall_crystal_page1"]="56,122,205,252,272",
-["item_glyphic_letter_page1"]="34,50,66,113,137,185,241,260",
-["item_glyphic_memorandum_page1"]="126,240",
-["item_glyphic_scroll_page1"]="75,125,213,268",
-["item_glyphic_tablet_page1"]="24,78,105,161,199,232",
-["item_goblin_rumors_page1"]="63,96,153,219",
-["item_goodsteel_ledger_page1"]="27,104,230",
-["item_goodsteel_ledger_page2"]="73,149,175",
-["item_goodsteel_ledger_page3"]="67,85,159,183,240,283",
-["item_goodsteel_ledger_page4"]="60,125,166,183,236",
-["item_gramma_stonefields_note_page1"]="92,115,172",
-["item_gramma_stonefields_note_page2"]="134,238,259,309,336",
-["item_grape_manifest_page1"]="22,120,183,222",
-["item_green_hills_of_stranglethorn_chapter_i_page1"]="48,113,153,220",
-["item_green_hills_of_stranglethorn_chapter_i_page2"]="81,133,161,192",
-["item_green_hills_of_stranglethorn_chapter_i_page3"]="44,92",
-["item_green_hills_of_stranglethorn_chapter_i_page4"]="87,152,166,221",
-["item_green_hills_of_stranglethorn_chapter_i_page5"]="20,48,88,134,171",
-["item_green_hills_of_stranglethorn_chapter_i_page6"]="114,146",
-["item_green_hills_of_stranglethorn_chapter_i_page7"]="45,102,134,173,249",
-["item_green_hills_of_stranglethorn_chapter_i_page8"]="51,132,188",
-["item_green_hills_of_stranglethorn_chapter_ii_page1"]="31,81,121,165",
-["item_green_hills_of_stranglethorn_chapter_ii_page2"]="36,63,87,152",
-["item_green_hills_of_stranglethorn_chapter_ii_page3"]="75,124,167",
-["item_green_hills_of_stranglethorn_chapter_ii_page4"]="72",
-["item_green_hills_of_stranglethorn_chapter_ii_page5"]="55,91",
-["item_green_hills_of_stranglethorn_chapter_ii_page6"]="43,82,140",
-["item_green_hills_of_stranglethorn_chapter_ii_page7"]="39,82,130,147,184,206,242,282",
-["item_green_hills_of_stranglethorn_chapter_ii_page8"]="76,103,159",
-["item_green_hills_of_stranglethorn_chapter_iii_page1"]="49,87,128,160,201",
-["item_green_hills_of_stranglethorn_chapter_iii_page2"]="33,74,110,171,218,248",
-["item_green_hills_of_stranglethorn_chapter_iii_page3"]="48,102,174",
-["item_green_hills_of_stranglethorn_chapter_iii_page4"]="44,92,159,197",
-["item_green_hills_of_stranglethorn_chapter_iii_page5"]="74,135,184,261",
-["item_green_hills_of_stranglethorn_chapter_iii_page6"]="32,83,149,206,252",
-["item_green_hills_of_stranglethorn_chapter_iii_page7"]="34,111,133,222",
-["item_green_hills_of_stranglethorn_chapter_iii_page8"]="39,77,141",
-["item_green_hills_of_stranglethorn_chapter_iv_page1"]="52,101,113,132",
-["item_green_hills_of_stranglethorn_chapter_iv_page2"]="29,55,74,123,140",
-["item_green_hills_of_stranglethorn_chapter_iv_page3"]="59,92,115,136",
-["item_green_hills_of_stranglethorn_chapter_iv_page4"]="25,73,117,173,194",
-["item_green_hills_of_stranglethorn_chapter_iv_page5"]="36,106,131,153,196",
-["item_green_hills_of_stranglethorn_page_10_page1"]="36,63,86,149",
-["item_green_hills_of_stranglethorn_page_11_page1"]="75,126,169",
-["item_green_hills_of_stranglethorn_page_14_page1"]="51,93,157",
-["item_green_hills_of_stranglethorn_page_16_page1"]="70,95,152",
-["item_green_hills_of_stranglethorn_page_18_page1"]="30,66,100,156,198,223",
-["item_green_hills_of_stranglethorn_page_1_page1"]="58,115,159,218",
-["item_green_hills_of_stranglethorn_page_20_page1"]="45,98,165,200",
-["item_green_hills_of_stranglethorn_page_21_page1"]="68,120,166,233",
-["item_green_hills_of_stranglethorn_page_24_page1"]="40,81,148",
-["item_green_hills_of_stranglethorn_page_25_page1"]="62,110,127,144",
-["item_green_hills_of_stranglethorn_page_26_page1"]="32,58,76,125,143",
-["item_green_hills_of_stranglethorn_page_27_page1"]="59,92,115,137",
-["item_green_hills_of_stranglethorn_page_4_page1"]="89,157,173,224",
-["item_green_hills_of_stranglethorn_page_6_page1"]="108,142",
-["item_green_hills_of_stranglethorn_page_8_page1"]="50,118,167",
-["item_grelin_whitebeards_journal_page1"]="43,74,136,162,194",
-["item_grelin_whitebeards_journal_page2"]="59,86,99,117,179",
-["item_grelin_whitebeards_journal_page3"]="58,85,145,177,247",
-["item_grelin_whitebeards_journal_page4"]="32,54,65,74,83,162,213",
-["item_grelin_whitebeards_journal_page5"]="31",
-["item_grelins_report_page1"]="176,230",
-["item_grelins_report_page2"]="95",
-["item_gryshkas_letter_page1"]="31,66,84,133,177,182,217,228,257,279",
-["item_hallowed_letter_page1"]="59,100,159,213,268",
-["item_hallowed_memorandum_page1"]="77,129,178,213,249,275,304",
-["item_hallowed_rune_page1"]="78,146,213,234,266",
-["item_hallowed_scroll_page1"]="42,90,127,172,199,246",
-["item_hallowed_sigil_page1"]="70,146,208,254",
-["item_hallowed_tablet_page1"]="37,102,147,177,226,252,278",
-["item_hatred_of_the_centaur_page1"]="93,154,213",
-["item_hatred_of_the_centaur_page2"]="64,122,174",
-["item_hatred_of_the_centaur_page3"]="81",
-["item_here_lies_king_terenas_menethil_ii_page1"]="56,106,138",
-["item_highborne_astrolabe_page1"]="94,162",
-["item_hildelves_journal_page1"]="64,98,126,170",
-["item_hildelves_journal_page2"]="32,83,134,182,197",
-["item_hildelves_journal_page3"]="78,100,121",
-["item_hildelves_journal_page4"]="30,116,187,226",
-["item_hildelves_journal_page5"]="34,80,132,179,213,257",
-["item_hildelves_journal_page6"]="55,81,107,140,158,192,211,224",
-["item_hillsbrad_town_registry_page1"]="136",
-["item_hillsbrad_town_registry_page2"]="40,82,117,143,170,195,221,261,286",
-["item_hillsbrad_town_registry_page3"]="28,72,98,121,151,187,214,254,284",
-["item_hillsbrad_town_registry_page4"]="33,74,102,140,170,192,217",
-["item_hollees_note_page1"]="84,120,162",
-["item_horatio_montgomery_md_page1"]="46,71,112,190",
-["item_icecrown_and_the_frozen_throne_page1"]="45,155",
-["item_icecrown_and_the_frozen_throne_page2"]="95,207",
-["item_icecrown_and_the_frozen_throne_page3"]="106",
-["item_icecrown_and_the_frozen_throne_page4"]="88,142,230",
-["item_icecrown_and_the_frozen_throne_page5"]="87",
-["item_icecrown_and_the_frozen_throne_page6"]="83",
-["item_important_blackrock_documents_page1"]="108,140,178,193",
-["item_ironbands_progress_report_page1"]="82,135",
-["item_ironbands_progress_report_page2"]="27,121,169",
-["item_ironbands_progress_report_page3"]="34,80,137,163",
-["item_ironforge_the_awakening_of_the_dwarves_page1"]="107",
-["item_ironforge_the_awakening_of_the_dwarves_page2"]="59,152,239",
-["item_ironforge_the_awakening_of_the_dwarves_page3"]="74,124,190",
-["item_ironforge_the_awakening_of_the_dwarves_page4"]="73",
-["item_ironforge_the_awakening_of_the_dwarves_page5"]="65,137",
-["item_ironforge_the_awakening_of_the_dwarves_page6"]="84",
-["item_jitters_completed_journal_page1"]="99,176,226,245",
-["item_jitters_completed_journal_page10"]="74,133,152,186",
-["item_jitters_completed_journal_page11"]="99,166",
-["item_jitters_completed_journal_page12"]="73,121,199,248,272",
-["item_jitters_completed_journal_page13"]="76,92,177,246,266",
-["item_jitters_completed_journal_page14"]="34,50,65,124,149,167,217,228",
-["item_jitters_completed_journal_page15"]="35,51,93,128,158,198,263,280",
-["item_jitters_completed_journal_page16"]="38,77,110,142,194,250,285",
-["item_jitters_completed_journal_page17"]="43,87,137,195,241",
-["item_jitters_completed_journal_page18"]="55,118",
-["item_jitters_completed_journal_page19"]="26,94,122,159,192,242",
-["item_jitters_completed_journal_page2"]="55,78,121,169",
-["item_jitters_completed_journal_page20"]="58,100,170,227,261",
-["item_jitters_completed_journal_page3"]="60,76,110,194,221",
-["item_jitters_completed_journal_page4"]="43,99,192,236,273",
-["item_jitters_completed_journal_page5"]="66,96,128,203",
-["item_jitters_completed_journal_page6"]="26,77,106,139,166,207,263",
-["item_jitters_completed_journal_page7"]="40,108,141,202",
-["item_jitters_completed_journal_page8"]="59,130,179,229,256,273",
-["item_jitters_completed_journal_page9"]="52,110,124,158,178,230,256",
-["item_jordans_weapon_notes_page1"]="60,118,130,179,235",
-["item_jordans_weapon_notes_page2"]="148,186,237",
-["item_jordans_weapon_notes_page3"]="83,128,198,222",
-["item_jordans_weapon_notes_page4"]="92,200",
-["item_jordans_weapon_notes_page5"]="38,134,184,229,268",
-["item_jordans_weapon_notes_page6"]="96,160,215",
-["item_journal_page_page1"]="53,134,170,298",
-["item_journal_page_page2"]="35,81,170",
-["item_kearnens_journal_page1"]="37,88,139,176,222",
-["item_kearnens_journal_page2"]="50,112,173",
-["item_kearnens_journal_page3"]="82,163",
-["item_kelthuzad_and_the_forming_of_the_scourge_page1"]="75,165",
-["item_kelthuzad_and_the_forming_of_the_scourge_page10"]="91,192",
-["item_kelthuzad_and_the_forming_of_the_scourge_page11"]="86",
-["item_kelthuzad_and_the_forming_of_the_scourge_page13"]="25,72",
-["item_kelthuzad_and_the_forming_of_the_scourge_page14"]="59,102,154",
-["item_kelthuzad_and_the_forming_of_the_scourge_page2"]="103,186",
-["item_kelthuzad_and_the_forming_of_the_scourge_page3"]="89,161",
-["item_kelthuzad_and_the_forming_of_the_scourge_page4"]="98,145",
-["item_kelthuzad_and_the_forming_of_the_scourge_page5"]="79",
-["item_kelthuzad_and_the_forming_of_the_scourge_page6"]="58",
-["item_kelthuzad_and_the_forming_of_the_scourge_page7"]="36,94",
-["item_kelthuzad_and_the_forming_of_the_scourge_page8"]="59,187",
-["item_kelthuzad_and_the_forming_of_the_scourge_page9"]="108",
-["item_khazgorms_journal_page1"]="82,130,199,238",
-["item_khazgorms_journal_page2"]="25,151,223",
-["item_khazgorms_journal_page3"]="68,214,235,264",
-["item_kiljaeden_and_the_shadow_pact_page1"]="76",
-["item_kiljaeden_and_the_shadow_pact_page2"]="31,100",
-["item_kiljaeden_and_the_shadow_pact_page3"]="71",
-["item_kiljaeden_and_the_shadow_pact_page4"]="94",
-["item_kiljaeden_and_the_shadow_pact_page5"]="59,138",
-["item_kiljaeden_and_the_shadow_pact_page6"]="45,119",
-["item_kiljaeden_and_the_shadow_pact_page7"]="71,133",
-["item_kiljaeden_and_the_shadow_pact_page8"]="67,126",
-["item_kiljaeden_and_the_shadow_pact_page9"]="118,191,266",
-["item_klaven_mortwakes_journal_page2"]="39",
-["item_klaven_mortwakes_journal_page3"]="16,73",
-["item_klaven_mortwakes_journal_page4"]="31,50,70",
-["item_klaven_mortwakes_journal_page5"]="14,27,44,60",
-["item_kodo_skin_scroll_page1"]="42,83,146,199",
-["item_kravels_scheme_page1"]="64,136",
-["item_kravels_scheme_page2"]="53,95,144,187",
-["item_kravels_scheme_page3"]="48,86,138,195",
-["item_kristofs_report_page1"]="61,138,188,238",
-["item_kurdran_wildhammer_page1"]="30,54,118,135,163,195,220,242",
-["item_lady_mara_fordragon_page1"]="73,95",
-["item_lairds_response_page1"]="26,65,140,182,217,248",
-["item_legacy_of_the_aspects_page1"]="68,138",
-["item_legacy_of_the_aspects_page10"]="81,163,225",
-["item_legacy_of_the_aspects_page11"]="60,94,177,225",
-["item_legacy_of_the_aspects_page2"]="42,77,116,192",
-["item_legacy_of_the_aspects_page3"]="47",
-["item_legacy_of_the_aspects_page4"]="77,123,168",
-["item_legacy_of_the_aspects_page6"]="40,64,162",
-["item_legacy_of_the_aspects_page7"]="48,99",
-["item_legacy_of_the_aspects_page8"]="55,104,204",
-["item_legacy_of_the_aspects_page9"]="65,137",
-["item_legends_of_the_gurubashi_volume_3_page1"]="222",
-["item_legends_of_the_gurubashi_volume_3_page10"]="33,194",
-["item_legends_of_the_gurubashi_volume_3_page11"]="16,86",
-["item_legends_of_the_gurubashi_volume_3_page2"]="88,196,257",
-["item_legends_of_the_gurubashi_volume_3_page3"]="36,113,250",
-["item_legends_of_the_gurubashi_volume_3_page4"]="120,231",
-["item_legends_of_the_gurubashi_volume_3_page5"]="67,148,221",
-["item_legends_of_the_gurubashi_volume_3_page6"]="63,148",
-["item_legends_of_the_gurubashi_volume_3_page7"]="108,165,216,271",
-["item_legends_of_the_gurubashi_volume_3_page8"]="88,152,209",
-["item_legends_of_the_gurubashi_volume_3_page9"]="18,130,202,238,282",
-["item_lethargy_of_the_orcs_page1"]="57,125",
-["item_lethargy_of_the_orcs_page2"]="67",
-["item_lethargy_of_the_orcs_page3"]="72,137",
-["item_lethargy_of_the_orcs_page4"]="83",
-["item_lethargy_of_the_orcs_page5"]="63,101",
-["item_lethargy_of_the_orcs_page6"]="62",
-["item_lethargy_of_the_orcs_page8"]="59,142",
-["item_letter_from_dragha_page1"]="56,108,174,205,234,285,316,335,349,371,387",
-["item_letter_to_delgren_page1"]="30,66,125,155,200,288",
-["item_letter_to_delgren_page2"]="61,163",
-["item_letter_to_ello_page1"]="45",
-["item_letter_to_jinzil_page1"]="61,100,149,179,195",
-["item_letter_to_jorgen_page1"]="54,94,128,176,234,248,266",
-["item_lewis_note_page1"]="87,208",
-["item_libram_of_constitution_page1"]="80,111,159,186,212",
-["item_libram_of_focus_page1"]="85,119,169,194,219",
-["item_libram_of_protection_page1"]="95,129,185,216,242",
-["item_libram_of_protection_page2"]="31",
-["item_libram_of_rapidity_page1"]="85,118,165,192,217",
-["item_libram_of_resilience_page1"]="78,106,152,182,207",
-["item_libram_of_rumination_page1"]="81,110,157,188,214",
-["item_libram_of_tenacity_page1"]="76,107,155,182,207",
-["item_libram_of_voracity_page1"]="88,128,181,213,241",
-["item_lonebrows_journal_page1"]="51,89,155,198,276",
-["item_lonebrows_journal_page10"]="34,59,99,215,238",
-["item_lonebrows_journal_page11"]="28,57,103,167,209",
-["item_lonebrows_journal_page12"]="81,120,182",
-["item_lonebrows_journal_page2"]="47,115,158,188,213,246",
-["item_lonebrows_journal_page3"]="36,103,136,170",
-["item_lonebrows_journal_page4"]="76,168,175,198",
-["item_lonebrows_journal_page5"]="20,43,68,114",
-["item_lonebrows_journal_page6"]="62,122,180",
-["item_lonebrows_journal_page7"]="43,139,166",
-["item_lonebrows_journal_page8"]="33,103,231,279",
-["item_lonebrows_journal_page9"]="46,80,129",
-["item_longwalker_malahs_report_page1"]="51,142",
-["item_longwalker_malahs_report_page2"]="82,186",
-["item_longwalker_malahs_report_page3"]="33,90,119,165,208",
-["item_lorgalis_manuscript_page1"]="26,55,99,129,163,197",
-["item_lorgalis_manuscript_page2"]="25,66,104,186,274,296",
-["item_lorgalis_manuscript_page3"]="46,116,136",
-["item_lorgalis_manuscript_page4"]="48,101,154,219,239,258",
-["item_maggrans_reserve_letter_page1"]="34,93,114",
-["item_magical_ledger_page1"]="40,50,81,109,118,185",
-["item_manual_of_engineering_disciplines_page1"]="126,227",
-["item_manual_of_engineering_disciplines_page2"]="82,181,229",
-["item_manual_of_engineering_disciplines_page3"]="86,161,251",
-["item_manual_of_engineering_disciplines_page4"]="94,185",
-["item_manual_of_engineering_disciplines_page5"]="88,157",
-["item_manual_of_engineering_disciplines_page6"]="30,85,104,121,186",
-["item_manual_of_engineering_disciplines_page7"]="16,104,116,190",
-["item_marshal_mcbrides_documents_page1"]="64,117,176,194",
-["item_marshal_mcbrides_documents_page2"]="66,102,158",
-["item_marshal_mcbrides_documents_page3"]="53,96,160",
-["item_marshal_mcbrides_documents_page4"]="108",
-["item_maybells_love_letter_page1"]="60,165,227,280,320",
-["item_memories_of_valor_page1"]="86,154,215",
-["item_memories_of_valor_page2"]="54,121,187,237",
-["item_memories_of_valor_page3"]="69,142,173,216,268,329",
-["item_memories_of_valor_page4"]="81,134,199,260,303",
-["item_memories_of_valor_page5"]="75,128,172,207,256,304",
-["item_memories_of_valor_page6"]="64,131,160",
-["item_merrins_letter_page1"]="70,123",
-["item_merrins_letter_page2"]="49,88,113,134,155",
-["item_merrins_letter_page3"]="47,88,134,155,191,220",
-["item_metzens_letters_and_notes_page1"]="44,96,137,194,231",
-["item_metzens_letters_and_notes_page2"]="41,109,153,213,222",
-["item_metzens_letters_and_notes_page3"]="77,150,185,255",
-["item_metzens_letters_and_notes_page4"]="101,138,164",
-["item_military_ranks_of_the_horde_alliance_page1"]="31,86,139",
-["item_missing_corporal_keeshan_page1"]="98,196",
-["item_mists_of_dawn_page1"]="50,103",
-["item_mists_of_dawn_page2"]="46,90,149,207",
-["item_mists_of_dawn_page3"]="72,124,173",
-["item_monument_of_remembrance_page1"]="84,105,128,147",
-["item_monument_to_grom_hellscream_page1"]="81,112,176,195,216",
-["item_morzuls_instructions_page1"]="64,120,154,202,245,292",
-["item_morzuls_instructions_page2"]="139,179,195",
-["item_morzuls_instructions_page3"]="64,115,216",
-["item_morzuls_instructions_page4"]="82,103,171,241",
-["item_morzuls_instructions_page5"]="73,131,186,250",
-["item_morzuls_instructions_page6"]="83",
-["item_morzuls_instructions_page7"]="59,130,203,238",
-["item_mount_hyjal_and_illidans_gift_page1"]="93,170",
-["item_mount_hyjal_and_illidans_gift_page2"]="83",
-["item_mount_hyjal_and_illidans_gift_page3"]="44,89",
-["item_mount_hyjal_and_illidans_gift_page4"]="91,180,261",
-["item_mount_hyjal_and_illidans_gift_page5"]="74",
-["item_mount_hyjal_and_illidans_gift_page6"]="54,137,228",
-["item_mount_hyjal_and_illidans_gift_page7"]="95,195",
-["item_mount_hyjal_and_illidans_gift_page8"]="80,133",
-["item_muddy_journal_pages_page1"]="5,8,32,57,91,116",
-["item_muddy_journal_pages_page2"]="8,14,38,54,129,147,205,219,229,254,273,276",
-["item_muddy_note_page1"]="153,201,236,265,285,329",
-["item_muddy_note_page2"]="38,88,154,210,242",
-["item_muddy_note_page3"]="52,96,127,169,188,209,246",
-["item_muddy_note_page4"]="37,61,130,178",
-["item_musty_letter_page1"]="40,94,110,156,168",
-["item_musty_missive_page1"]="47,70,113,147,182,212",
-["item_musty_note_page1"]="70,124,173,206",
-["item_musty_parchment_page1"]="35,78,147,166,186,228,304",
-["item_musty_scroll_page1"]="65,109,172",
-["item_mysterious_orders_page1"]="41,71,124,164,209,255,278,303",
-["item_mythology_of_the_titans_page1"]="31,142",
-["item_mythology_of_the_titans_page2"]="128,208",
-["item_mythology_of_the_titans_page3"]="82,143",
-["item_mythology_of_the_titans_page4"]="97",
-["item_nat_pagles_guide_to_extreme_anglin_page1"]="46",
-["item_neekas_report_page1"]="77,108,224,235",
-["item_neekas_report_page2"]="98,126,143,162,245",
-["item_neekas_report_page3"]="27,69,149,217,256",
-["item_neekas_report_page4"]="62,108,144",
-["item_note_from_the_master_of_vessels_page1"]="115,173,209,277,348,405,458",
-["item_old_hatreds_the_colonization_of_kalimdor_page1"]="57,131,175",
-["item_old_hatreds_the_colonization_of_kalimdor_page2"]="65",
-["item_old_hatreds_the_colonization_of_kalimdor_page3"]="106",
-["item_old_hatreds_the_colonization_of_kalimdor_page4"]="46,102,156",
-["item_old_hatreds_the_colonization_of_kalimdor_page5"]="61,140",
-["item_old_hatreds_the_colonization_of_kalimdor_page6"]="44",
-["item_old_hatreds_the_colonization_of_kalimdor_page7"]="127",
-["item_old_hatreds_the_colonization_of_kalimdor_page8"]="84",
-["item_on_the_windlord_page2"]="23,97,189,255,307",
-["item_on_the_windlord_page3"]="124,183",
-["item_on_the_windlord_page4"]="102",
-["item_on_the_windlord_page5"]="101,159,221,273",
-["item_peeling_the_onion_page1"]="99,144",
-["item_peeling_the_onion_page2"]="60,99,165,232",
-["item_peeling_the_onion_page3"]="70,126",
-["item_peeling_the_onion_page4"]="70,130",
-["item_peeling_the_onion_page5"]="66,116,136,151,207,243",
-["item_peeling_the_onion_page6"]="105,180",
-["item_peeling_the_onion_page7"]="14,110",
-["item_peeling_the_onion_page8"]="65,89,143",
-["item_petrified_bark_page1"]="49,72",
-["item_petrified_bark_page2"]="41",
-["item_petrified_bark_page3"]="62,92",
-["item_petrified_bark_page4"]="58",
-["item_petrified_bark_page5"]="46,80",
-["item_proof_of_deed_page1"]="70,137",
-["item_pteradon_skeleton_page1"]="50,119",
-["item_quelthalas_registry_page1"]="62,134",
-["item_quelthalas_registry_page2"]="38,79,106,173,230",
-["item_quelthalas_registry_page3"]="64,91,110",
-["item_rabines_letter_page1"]="46,89,150,182,202",
-["item_ranger_captain_alleria_windrunner_page1"]="65,155,172,224,256,287",
-["item_raven_hill_tome_page1"]="86,156,225",
-["item_raven_hill_tome_page2"]="50,117,182,233",
-["item_raven_hill_tome_page3"]="74,143,182,225,279,339",
-["item_raven_hill_tome_page4"]="86,139,205,269,310",
-["item_raven_hill_tome_page5"]="78,133,176,211,260,310",
-["item_raven_hill_tome_page6"]="64,130,157",
-["item_recruitment_letter_page1"]="77,109,135",
-["item_report_on_the_defias_brotherhood_page1"]="139,168,229",
-["item_report_on_the_defias_brotherhood_page2"]="69,145,221,260",
-["item_report_on_the_defias_brotherhood_page3"]="29,89,135,206,254",
-["item_report_on_the_defias_brotherhood_page4"]="119,192",
-["item_research_from_the_master_of_vessels_page1"]="32,92,164,249",
-["item_ripped_note_page1"]="47,92,136,171",
-["item_rise_of_the_blood_elves_page1"]="71,112",
-["item_rise_of_the_blood_elves_page2"]="49,124",
-["item_rise_of_the_blood_elves_page3"]="152",
-["item_rise_of_the_blood_elves_page4"]="92,169",
-["item_rise_of_the_horde_page1"]="60,120",
-["item_rise_of_the_horde_page2"]="73",
-["item_rise_of_the_horde_page3"]="64,130",
-["item_rise_of_the_horde_page4"]="78",
-["item_rise_of_the_horde_page5"]="69",
-["item_rise_of_the_horde_page6"]="106,178",
-["item_rise_of_the_horde_page7"]="58,105,146",
-["item_rise_of_the_horde_page8"]="32,65",
-["item_roc_talon_page1"]="44,82",
-["item_rock_of_durotan_page1"]="75,131,170,220",
-["item_rogmar_report_page1"]="51,134,169",
-["item_runeinscribed_note_page1"]="46,69,105,134,159,191,234",
-["item_runeinscribed_parchment_page1"]="15,53,111,153,187,218",
-["item_runeinscribed_tablet_page1"]="21,55,126,188,220,244,297",
-["item_sara_balloos_plea_page1"]="77",
-["item_sara_balloos_plea_page2"]="61,155,193",
-["item_sara_balloos_plea_page3"]="50,89,126,190,247,295",
-["item_sargeras_and_the_betrayal_page1"]="113,208",
-["item_sargeras_and_the_betrayal_page10"]="68,147",
-["item_sargeras_and_the_betrayal_page11"]="78",
-["item_sargeras_and_the_betrayal_page12"]="59,166,203",
-["item_sargeras_and_the_betrayal_page13"]="38",
-["item_sargeras_and_the_betrayal_page14"]="92,127",
-["item_sargeras_and_the_betrayal_page2"]="88",
-["item_sargeras_and_the_betrayal_page3"]="97,160",
-["item_sargeras_and_the_betrayal_page4"]="95",
-["item_sargeras_and_the_betrayal_page5"]="88",
-["item_sargeras_and_the_betrayal_page6"]="98",
-["item_sargeras_and_the_betrayal_page7"]="101,161",
-["item_sargeras_and_the_betrayal_page8"]="95",
-["item_sargeras_and_the_betrayal_page9"]="67",
-["item_saurial_egg_page1"]="65",
-["item_scarlet_crusade_attack_plans_page1"]="36,83,160,194,228,259,297",
-["item_scarlet_crusade_documents_page1"]="28,96,146,179,221",
-["item_scarlet_crusade_documents_page2"]="37,88,121,185,227",
-["item_scribbled_note_page1"]="77,162,200,214",
-["item_secret_note_1_page1"]="42,85",
-["item_secret_note_2_page1"]="62,89,133",
-["item_secret_note_3_page1"]="50,90",
-["item_senirs_report_page1"]="118,176,246",
-["item_senirs_report_page2"]="52,199,241",
-["item_senirs_report_page3"]="179,233",
-["item_senirs_report_page4"]="91",
-["item_sevrens_orders_page1"]="64,88,174",
-["item_shaws_report_page1"]="79,146",
-["item_shaws_report_page2"]="85,153",
-["item_shaws_report_page3"]="80,170,233",
-["item_signed_recruitment_letter_page1"]="75,107,143",
-["item_simple_letter_page1"]="36,76,101,136,159,246",
-["item_simple_memorandum_page1"]="42,95,173,216",
-["item_simple_note_page1"]="73,111,150,174",
-["item_simple_parchment_page1"]="20,50,65,84,101,116,137,192,245",
-["item_simple_rune_page1"]="88,103,167,249,264",
-["item_simple_scroll_page1"]="70,131,170,192,220",
-["item_simple_sigil_page1"]="90,180,194,225,258",
-["item_simple_tablet_page1"]="17,46,97,150,208,246",
-["item_skonks_list_page1"]="70,103,141,165",
-["item_skonks_list_page2"]="64,115,140",
-["item_snufflenose_owners_manual_page1"]="20,64,147,197,219,250,306",
-["item_snufflenose_owners_manual_page2"]="57,97,186",
-["item_snufflenose_owners_manual_page3"]="55,75,127,182,226",
-["item_snufflenose_owners_manual_page4"]="60,162,239",
-["item_snufflenose_owners_manual_page5"]="79,142,219",
-["item_snufflenose_owners_manual_page6"]="131,270",
-["item_solomons_plea_to_darkshire_page1"]="52,104,142,209",
-["item_solomons_plea_to_westfall_page1"]="56,122,158,222,260",
-["item_sorrow_of_the_earthmother_page1"]="72,116,179",
-["item_sorrow_of_the_earthmother_page2"]="62,121,196",
-["item_sorrow_of_the_earthmother_page3"]="45,103",
-["item_spys_report_page1"]="38,88,120,179,201,265",
-["item_spys_report_page2"]="56,96,128,178",
-["item_spys_report_page3"]="36,68,101,120,164",
-["item_stormpikes_request_page1"]="77,109",
-["item_stormpikes_request_page2"]="33,52,62,100,111,138",
-["item_stormpikes_request_page3"]="30,71,94",
-["item_stoutmantles_response_to_solomon_page1"]="70,108,144,208,254",
-["item_sully_balloos_letter_page1"]="86,112",
-["item_sully_balloos_letter_page2"]="72,117",
-["item_sully_balloos_letter_page6"]="116,194",
-["item_sully_balloos_letter_page7"]="93,105",
-["item_sully_balloos_letter_page8"]="213,264",
-["item_sunwell_the_fall_of_quelthalas_page1"]="69,117",
-["item_sunwell_the_fall_of_quelthalas_page2"]="53,150",
-["item_sunwell_the_fall_of_quelthalas_page3"]="56,124",
-["item_sunwell_the_fall_of_quelthalas_page4"]="68",
-["item_syndicate_missive_page1"]="34,64,114,172,204",
-["item_tabethas_instructions_page1"]="14,40",
-["item_tabethas_instructions_page2"]="22,87,146,199",
-["item_tainted_letter_page1"]="121,158,203,230,264",
-["item_tainted_memorandum_page1"]="24,42,72,147,210,248",
-["item_tainted_parchment_page1"]="84,102,138,178,208,229,275,304",
-["item_tainted_scroll_page1"]="39,62,96,155,201,225,250,322",
-["item_tainted_tablet_page1"]="90,171,229,266,291",
-["item_tale_of_ilalai_in_zandali_page1"]="33,62,103",
-["item_tale_of_ilalai_in_zandali_page2"]="62,92,119,148,176",
-["item_tale_of_ilalai_in_zandali_page3"]="49,94,150",
-["item_tale_of_ilalai_in_zandali_page4"]="53,99",
-["item_teronis_journal_page1"]="43,119,164",
-["item_teronis_journal_page10"]="64,130,173,212",
-["item_teronis_journal_page11"]="37",
-["item_teronis_journal_page2"]="113,132,224",
-["item_teronis_journal_page3"]="50,96,120,132,200",
-["item_teronis_journal_page4"]="14,84,133,180",
-["item_teronis_journal_page5"]="27,56,118,176",
-["item_teronis_journal_page6"]="70,113,174,213",
-["item_teronis_journal_page7"]="51,108,187,241",
-["item_teronis_journal_page8"]="50,88,149,196,235",
-["item_teronis_journal_page9"]="26,100,187,212",
-["item_the_alliance_of_lordaeron_page1"]="100",
-["item_the_alliance_of_lordaeron_page10"]="99",
-["item_the_alliance_of_lordaeron_page11"]="75",
-["item_the_alliance_of_lordaeron_page12"]="86,136",
-["item_the_alliance_of_lordaeron_page13"]="54",
-["item_the_alliance_of_lordaeron_page14"]="97,156",
-["item_the_alliance_of_lordaeron_page15"]="80",
-["item_the_alliance_of_lordaeron_page16"]="52,114",
-["item_the_alliance_of_lordaeron_page2"]="75",
-["item_the_alliance_of_lordaeron_page3"]="106",
-["item_the_alliance_of_lordaeron_page4"]="62",
-["item_the_alliance_of_lordaeron_page5"]="94",
-["item_the_alliance_of_lordaeron_page6"]="66,142,203",
-["item_the_alliance_of_lordaeron_page7"]="56,149,198",
-["item_the_alliance_of_lordaeron_page8"]="103",
-["item_the_armor_of_mannoroth_page1"]="50,86,111,166",
-["item_the_battle_of_grim_batol_page1"]="77,187",
-["item_the_battle_of_grim_batol_page2"]="74,184",
-["item_the_battle_of_grim_batol_page3"]="95",
-["item_the_battle_of_grim_batol_page4"]="83,194",
-["item_the_betrayer_ascendant_page1"]="76",
-["item_the_betrayer_ascendant_page10"]="87",
-["item_the_betrayer_ascendant_page2"]="52",
-["item_the_betrayer_ascendant_page3"]="79,133",
-["item_the_betrayer_ascendant_page4"]="126",
-["item_the_betrayer_ascendant_page5"]="88,141",
-["item_the_betrayer_ascendant_page6"]="69",
-["item_the_betrayer_ascendant_page7"]="58,120,210",
-["item_the_betrayer_ascendant_page8"]="103,161",
-["item_the_betrayer_ascendant_page9"]="126",
-["item_the_birth_of_the_lich_king_page1"]="79,120",
-["item_the_birth_of_the_lich_king_page2"]="77",
-["item_the_birth_of_the_lich_king_page3"]="88,154,190",
-["item_the_birth_of_the_lich_king_page4"]="80,118",
-["item_the_birth_of_the_lich_king_page5"]="59,122",
-["item_the_birth_of_the_lich_king_page6"]="62,107",
-["item_the_birth_of_the_lich_king_page7"]="48,112",
-["item_the_birth_of_the_lich_king_page9"]="71,161",
-["item_the_book_of_ur_page1"]="35,80,119,136,206",
-["item_the_book_of_ur_page2"]="112,156,172",
-["item_the_book_of_ur_page3"]="25,122",
-["item_the_book_of_ur_page4"]="59,129",
-["item_the_book_of_ur_page5"]="41,108,191",
-["item_the_book_of_ur_page6"]="40,108,170,267",
-["item_the_book_of_ur_page7"]="64",
-["item_the_book_of_ur_page8"]="60,118,140",
-["item_the_collectors_schedule_page1"]="77,188,249",
-["item_the_collectors_schedule_page2"]="67,114",
-["item_the_collectors_schedule_page3"]="34,85",
-["item_the_dark_portal_and_the_fall_of_stormwind_page1"]="72",
-["item_the_dark_portal_and_the_fall_of_stormwind_page10"]="70,146",
-["item_the_dark_portal_and_the_fall_of_stormwind_page11"]="83",
-["item_the_dark_portal_and_the_fall_of_stormwind_page12"]="66",
-["item_the_dark_portal_and_the_fall_of_stormwind_page13"]="54",
-["item_the_dark_portal_and_the_fall_of_stormwind_page14"]="60,128,205",
-["item_the_dark_portal_and_the_fall_of_stormwind_page15"]="110",
-["item_the_dark_portal_and_the_fall_of_stormwind_page16"]="78",
-["item_the_dark_portal_and_the_fall_of_stormwind_page17"]="75,125,178",
-["item_the_dark_portal_and_the_fall_of_stormwind_page2"]="78",
-["item_the_dark_portal_and_the_fall_of_stormwind_page3"]="70",
-["item_the_dark_portal_and_the_fall_of_stormwind_page4"]="72",
-["item_the_dark_portal_and_the_fall_of_stormwind_page5"]="73,138,187",
-["item_the_dark_portal_and_the_fall_of_stormwind_page6"]="70,143",
-["item_the_dark_portal_and_the_fall_of_stormwind_page7"]="54,138",
-["item_the_dark_portal_and_the_fall_of_stormwind_page8"]="73",
-["item_the_dark_portal_and_the_fall_of_stormwind_page9"]="88",
-["item_the_eye_of_divinity_page1"]="50,97,170,190",
-["item_the_eye_of_divinity_page2"]="20,71",
-["item_the_fall_of_ametharan_page1"]="55,143,200,279,297",
-["item_the_fall_of_ametharan_page2"]="7,31,68,109,183,239,277",
-["item_the_feast_of_winter_veil_page1"]="65,170",
-["item_the_feast_of_winter_veil_page2"]="82,133,210",
-["item_the_feast_of_winter_veil_page3"]="84,132",
-["item_the_feast_of_winter_veil_page4"]="96,191",
-["item_the_feast_of_winter_veil_page5"]="64,140,208",
-["item_the_feast_of_winter_veil_page6"]="104,190",
-["item_the_first_tablet_of_ilalai_page1"]="112",
-["item_the_first_troll_legend_page1"]="90",
-["item_the_first_troll_legend_page2"]="64,138",
-["item_the_founding_of_quelthalas_page1"]="59,132",
-["item_the_founding_of_quelthalas_page10"]="89,159",
-["item_the_founding_of_quelthalas_page11"]="58,95,148",
-["item_the_founding_of_quelthalas_page2"]="54,109,144,214",
-["item_the_founding_of_quelthalas_page3"]="61,148",
-["item_the_founding_of_quelthalas_page4"]="54,112,161",
-["item_the_founding_of_quelthalas_page5"]="86,166",
-["item_the_founding_of_quelthalas_page6"]="61,155,226",
-["item_the_founding_of_quelthalas_page7"]="91,149",
-["item_the_founding_of_quelthalas_page8"]="68,142",
-["item_the_founding_of_quelthalas_page9"]="66,162",
-["item_the_fourth_troll_legend_page1"]="61",
-["item_the_frostwolf_artichoke_page1"]="56,131,252",
-["item_the_frostwolf_artichoke_page2"]="66,119,176,211",
-["item_the_frostwolf_artichoke_page3"]="73,142,190,205",
-["item_the_frostwolf_artichoke_page4"]="80,96,119,171,244",
-["item_the_frostwolf_artichoke_page5"]="119,184",
-["item_the_frostwolf_artichoke_page6"]="49,78,111,156",
-["item_the_generals_response_page1"]="48,129,164,189",
-["item_the_guardians_of_tirisfal_page1"]="78",
-["item_the_guardians_of_tirisfal_page10"]="78,188",
-["item_the_guardians_of_tirisfal_page11"]="95,173",
-["item_the_guardians_of_tirisfal_page12"]="78,161",
-["item_the_guardians_of_tirisfal_page13"]="102,195",
-["item_the_guardians_of_tirisfal_page14"]="74,120,194",
-["item_the_guardians_of_tirisfal_page15"]="87",
-["item_the_guardians_of_tirisfal_page16"]="96,148",
-["item_the_guardians_of_tirisfal_page2"]="125",
-["item_the_guardians_of_tirisfal_page3"]="108",
-["item_the_guardians_of_tirisfal_page5"]="71,178",
-["item_the_guardians_of_tirisfal_page6"]="53,154",
-["item_the_guardians_of_tirisfal_page7"]="83",
-["item_the_guardians_of_tirisfal_page8"]="114",
-["item_the_guardians_of_tirisfal_page9"]="88",
-["item_the_hordes_hellscream_page1"]="19,50",
-["item_the_hordes_hellscream_page2"]="18,50,77",
-["item_the_hordes_hellscream_page3"]="18,46,78",
-["item_the_invasion_of_draenor_page1"]="62,123",
-["item_the_invasion_of_draenor_page10"]="98",
-["item_the_invasion_of_draenor_page3"]="68,130",
-["item_the_invasion_of_draenor_page4"]="48",
-["item_the_invasion_of_draenor_page5"]="111",
-["item_the_invasion_of_draenor_page6"]="76,164",
-["item_the_invasion_of_draenor_page8"]="64,108,175",
-["item_the_invasion_of_draenor_page9"]="72,141,221",
-["item_the_kaldorei_and_the_well_of_eternity_page1"]="105,196",
-["item_the_kaldorei_and_the_well_of_eternity_page10"]="93,176",
-["item_the_kaldorei_and_the_well_of_eternity_page11"]="53,108,151",
-["item_the_kaldorei_and_the_well_of_eternity_page12"]="117",
-["item_the_kaldorei_and_the_well_of_eternity_page2"]="64,176",
-["item_the_kaldorei_and_the_well_of_eternity_page3"]="71,141,194",
-["item_the_kaldorei_and_the_well_of_eternity_page4"]="106,186",
-["item_the_kaldorei_and_the_well_of_eternity_page5"]="44,112",
-["item_the_kaldorei_and_the_well_of_eternity_page6"]="112,185",
-["item_the_kaldorei_and_the_well_of_eternity_page7"]="73,122",
-["item_the_kaldorei_and_the_well_of_eternity_page8"]="95,160",
-["item_the_kaldorei_and_the_well_of_eternity_page9"]="47,97,172",
-["item_the_last_guardian_page1"]="62,147",
-["item_the_last_guardian_page2"]="60",
-["item_the_last_guardian_page3"]="48,111",
-["item_the_last_guardian_page4"]="41,77,150",
-["item_the_last_guardian_page5"]="48,132,217",
-["item_the_last_guardian_page6"]="92,140",
-["item_the_last_guardian_page7"]="46,190",
-["item_the_last_guardian_page8"]="88",
-["item_the_last_guardian_page9"]="79",
-["item_the_lay_of_ametharan_page1"]="57,152,249",
-["item_the_lay_of_ametharan_page2"]="89,229",
-["item_the_lay_of_ametharan_page3"]="87",
-["item_the_lich_king_triumphant_page1"]="71",
-["item_the_lich_king_triumphant_page2"]="59,129",
-["item_the_lich_king_triumphant_page3"]="83,139",
-["item_the_new_horde_page1"]="80,148,194,238,268",
-["item_the_new_horde_page2"]="95,188,248",
-["item_the_new_horde_page3"]="80,163",
-["item_the_new_horde_page4"]="72,167,227",
-["item_the_new_horde_page5"]="61,116",
-["item_the_new_horde_page6"]="105,178",
-["item_the_new_horde_page7"]="81,170",
-["item_the_new_horde_page8"]="125",
-["item_the_new_horde_page9"]="87,202",
-["item_the_old_gods_and_the_ordering_of_azeroth_page1"]="101",
-["item_the_old_gods_and_the_ordering_of_azeroth_page2"]="69",
-["item_the_old_gods_and_the_ordering_of_azeroth_page3"]="72",
-["item_the_old_gods_and_the_ordering_of_azeroth_page4"]="56,122",
-["item_the_old_gods_and_the_ordering_of_azeroth_page5"]="70,173,226",
-["item_the_old_gods_and_the_ordering_of_azeroth_page6"]="40,116,186",
-["item_the_old_gods_and_the_ordering_of_azeroth_page7"]="52,107,171",
-["item_the_pariahs_instructions_page1"]="41,116,199",
-["item_the_pariahs_instructions_page2"]="47,62,94,149",
-["item_the_pariahs_instructions_page3"]="27,99,151",
-["item_the_pariahs_instructions_page4"]="48,136",
-["item_the_pariahs_instructions_page5"]="54,102",
-["item_the_rebellion_in_eldrethalas_part_1_page2"]="67,150",
-["item_the_rebellion_in_eldrethalas_part_1_page3"]="108,198",
-["item_the_rebellion_in_eldrethalas_part_1_page4"]="105,185,240",
-["item_the_rebellion_in_eldrethalas_part_2_page2"]="74",
-["item_the_rebellion_in_eldrethalas_part_2_page3"]="65,110,179",
-["item_the_rebellion_in_eldrethalas_part_3_page1"]="46,74",
-["item_the_rebellion_in_eldrethalas_part_4_page2"]="49,156,249",
-["item_the_rebellion_in_eldrethalas_part_4_page3"]="75,134,196,273",
-["item_the_rebellion_in_eldrethalas_part_4_page4"]="56,128",
-["item_the_rebellion_in_eldrethalas_part_4_page5"]="128,232,305",
-["item_the_scourge_of_lordaeron_page1"]="91,152",
-["item_the_scourge_of_lordaeron_page2"]="77,147,213",
-["item_the_scourge_of_lordaeron_page3"]="42,92,141",
-["item_the_scourge_of_lordaeron_page4"]="85,141",
-["item_the_second_tablet_of_ilalai_page1"]="57,96,118,152,182",
-["item_the_second_troll_legend_page1"]="54,73,99,148,186,234",
-["item_the_second_troll_legend_page2"]="28,53,81,153,169",
-["item_the_sentinels_and_the_long_vigil_page1"]="68",
-["item_the_sentinels_and_the_long_vigil_page2"]="79",
-["item_the_sentinels_and_the_long_vigil_page3"]="86,150",
-["item_the_sentinels_and_the_long_vigil_page4"]="45,125",
-["item_the_sentinels_and_the_long_vigil_page5"]="76,136",
-["item_the_seven_kingdoms_page1"]="96",
-["item_the_seven_kingdoms_page2"]="79",
-["item_the_seven_kingdoms_page3"]="92,183",
-["item_the_seven_kingdoms_page4"]="84,176",
-["item_the_seven_kingdoms_page5"]="87",
-["item_the_seven_kingdoms_page6"]="82,152,192",
-["item_the_seven_kingdoms_page7"]="96,177",
-["item_the_seven_kingdoms_page8"]="64,131,202,272",
-["item_the_shalnans_abdication_page2"]="64,93,170",
-["item_the_shalnans_abdication_page3"]="90,176",
-["item_the_shalnans_abdication_page4"]="92,147",
-["item_the_shalnans_abdication_page5"]="65,105",
-["item_the_skull_of_tyrannistrasz_page1"]="58",
-["item_the_skytouched_mystery_page2"]="75,132,192,245,284",
-["item_the_skytouched_mystery_page3"]="87,192,264",
-["item_the_skytouched_mystery_page4"]="65,183,220,290",
-["item_the_state_of_lakeshire_page1"]="24,54,147",
-["item_the_state_of_lakeshire_page2"]="31,103,173",
-["item_the_state_of_lakeshire_page3"]="58,159,210",
-["item_the_state_of_lakeshire_page4"]="67,118,151,220,254",
-["item_the_state_of_lakeshire_page5"]="57,134,169,230",
-["item_the_state_of_lakeshire_page6"]="66,160",
-["item_the_story_of_morgan_ladimore_page1"]="70,158,204,266",
-["item_the_story_of_morgan_ladimore_page2"]="11,78,130,251",
-["item_the_story_of_morgan_ladimore_page3"]="33,93,151,231,294",
-["item_the_story_of_morgan_ladimore_page4"]="50,97,176,242,296",
-["item_the_story_of_morgan_ladimore_page5"]="53,88,138,196,227,276",
-["item_the_story_of_morgan_ladimore_page6"]="100,169,220,284",
-["item_the_story_of_morgan_ladimore_page7"]="29,120,216,283",
-["item_the_story_of_morgan_ladimore_page8"]="13,70,233,289",
-["item_the_story_of_morgan_ladimore_page9"]="68",
-["item_the_third_tablet_of_ilalai_page1"]="66,127,193",
-["item_the_third_troll_legend_page1"]="60,126,184",
-["item_the_third_troll_legend_page2"]="48,82,137,204",
-["item_the_third_troll_legend_page3"]="66,112,184",
-["item_the_third_troll_legend_page4"]="32,65,114,136,162,205",
-["item_the_third_troll_legend_page5"]="33,80,133,178,209",
-["item_the_third_troll_legend_page6"]="42,84,138,164,202,247",
-["item_the_third_troll_legend_page7"]="43,84,138,175,225",
-["item_the_third_troll_legend_page8"]="78,112",
-["item_the_twin_empires_page1"]="112",
-["item_the_twin_empires_page2"]="55",
-["item_the_twin_empires_page3"]="66,130,184,234",
-["item_the_twin_empires_page4"]="64",
-["item_the_twin_empires_page5"]="74",
-["item_the_twin_empires_page6"]="62,127",
-["item_the_twin_empires_page7"]="70",
-["item_the_walks_of_shaman_page1"]="33,54,117,202,292,331,392",
-["item_the_walks_of_shaman_page2"]="27,78,111,158,198,238,316,338,395,442",
-["item_the_walks_of_shaman_page3"]="30,90,143,207,246,339,395,445,468,529,582",
-["item_the_walks_of_shaman_page4"]="41,83,164,229,252,312,379,405,452,491,552",
-["item_the_walks_of_shaman_page5"]="27,60,131,193,221,275,328,366,434,468,496,549,577",
-["item_the_war_of_the_ancients_page1"]="81,121",
-["item_the_war_of_the_ancients_page10"]="96",
-["item_the_war_of_the_ancients_page11"]="88,152",
-["item_the_war_of_the_ancients_page12"]="86,144,223",
-["item_the_war_of_the_ancients_page13"]="59,154,197",
-["item_the_war_of_the_ancients_page14"]="55,117",
-["item_the_war_of_the_ancients_page15"]="78,142",
-["item_the_war_of_the_ancients_page2"]="91",
-["item_the_war_of_the_ancients_page3"]="60,142",
-["item_the_war_of_the_ancients_page4"]="96,170",
-["item_the_war_of_the_ancients_page5"]="59,146",
-["item_the_war_of_the_ancients_page6"]="81,159,208",
-["item_the_war_of_the_ancients_page7"]="43,121",
-["item_the_war_of_the_ancients_page8"]="55,132",
-["item_the_war_of_the_ancients_page9"]="88",
-["item_the_war_of_the_shifting_sands_page1"]="41,120",
-["item_the_war_of_the_shifting_sands_page10"]="70,115,163,219",
-["item_the_war_of_the_shifting_sands_page11"]="56,100,148",
-["item_the_war_of_the_shifting_sands_page12"]="36,118,175,215,247",
-["item_the_war_of_the_shifting_sands_page13"]="56",
-["item_the_war_of_the_shifting_sands_page14"]="54,130",
-["item_the_war_of_the_shifting_sands_page2"]="74",
-["item_the_war_of_the_shifting_sands_page3"]="61,142",
-["item_the_war_of_the_shifting_sands_page4"]="80",
-["item_the_war_of_the_shifting_sands_page5"]="50,110,134,165,195",
-["item_the_war_of_the_shifting_sands_page6"]="22,96",
-["item_the_war_of_the_shifting_sands_page7"]="54",
-["item_the_war_of_the_shifting_sands_page8"]="69,133",
-["item_the_war_of_the_shifting_sands_page9"]="33",
-["item_the_white_stag_and_the_moon_page1"]="55,94,155",
-["item_the_white_stag_and_the_moon_page2"]="25,83,152",
-["item_the_white_stag_and_the_moon_page3"]="46,108,160,212",
-["item_the_white_stag_and_the_moon_page4"]="88,128,181",
-["item_the_world_tree_and_the_emerald_dream_page1"]="61",
-["item_the_world_tree_and_the_emerald_dream_page2"]="106",
-["item_the_world_tree_and_the_emerald_dream_page3"]="105",
-["item_the_world_tree_and_the_emerald_dream_page4"]="75,136",
-["item_the_world_tree_and_the_emerald_dream_page5"]="98",
-["item_the_world_tree_and_the_emerald_dream_page7"]="96,165",
-["item_the_world_tree_and_the_emerald_dream_page8"]="62,161",
-["item_thunderhorns_report_page1"]="40,106,180,200,262",
-["item_thundris_letter_page1"]="61,110,141,173,229,270,302,391",
-["item_thungrims_instructions_page1"]="96,126,168",
-["item_thurmans_letter_page1"]="40,75,122",
-["item_thurmans_letter_page2"]="51,193",
-["item_thurmans_letter_page3"]="72,126,158,169",
-["item_thurmans_letter_page4"]="20,52,85,134,228,270",
-["item_thurmans_letter_page5"]="45,105,147,178",
-["item_thurmans_letter_page6"]="15,31,56,94,132,155",
-["item_tinkees_letter_page1"]="11,40,66,199",
-["item_toothgnashers_skeleton_page1"]="35,97",
-["item_torn_note_page1"]="25,90,153",
-["item_translated_letter_from_the_embalmer_page1"]="40,66,76,96,178,256,277",
-["item_translated_letter_page1"]="44,69,79,102,182,261,280",
-["item_translated_tale_of_ilalai_page1"]="59,95",
-["item_translated_tale_of_ilalai_page2"]="89,140,174",
-["item_translated_tale_of_ilalai_page3"]="24,49,80,121,150",
-["item_translated_tale_of_ilalai_page4"]="24,51,71,93,118",
-["item_trevans_weapon_notes_page1"]="92,176,262",
-["item_trevans_weapon_notes_page2"]="53,129,198,265,318",
-["item_trevans_weapon_notes_page3"]="119,217",
-["item_uldaman_relics_page1"]="46",
-["item_uldaman_reliefs_page1"]="60,111",
-["item_urgent_message_page1"]="84,123",
-["item_uther_the_lightbringer_page1"]="87,138,186,244",
-["item_velindes_journal_page1"]="22,90,165,208,262,308",
-["item_velindes_journal_page2"]="34,78,166,200,236,272,293,309",
-["item_velindes_journal_page3"]="14,87,125,201,219,246",
-["item_velindes_journal_page4"]="18,54,121,147,182,248",
-["item_velindes_journal_page5"]="18,91,136,208,227,272",
-["item_velindes_journal_page6"]="60,118,136,214,278,315",
-["item_velindes_journal_page7"]="38,81,138,176,236",
-["item_venture_co_documents_page1"]="75,154,242",
-["item_venture_co_documents_page2"]="85,131,165",
-["item_verdant_note_page1"]="31,79,162,237,251,264",
-["item_verdant_sigil_page1"]="44,96,135,188,217,245",
-["item_vernas_westfall_stew_recipe_page1"]="94",
-["item_verners_note_page1"]="46,88,111,175",
-["item_wanted_notice_page1"]="40,84,98,122,216,260,316",
-["item_war_of_the_spider_page1"]="77,143",
-["item_war_of_the_spider_page2"]="137",
-["item_war_of_the_spider_page3"]="78,156,214",
-["item_war_of_the_spider_page4"]="102",
-["item_war_of_the_spider_page5"]="58",
-["item_war_of_the_three_hammers_page1"]="48,104",
-["item_war_of_the_three_hammers_page10"]="90,148,236",
-["item_war_of_the_three_hammers_page11"]="75,124",
-["item_war_of_the_three_hammers_page12"]="76,164",
-["item_war_of_the_three_hammers_page14"]="51,87",
-["item_war_of_the_three_hammers_page15"]="37,115,153",
-["item_war_of_the_three_hammers_page16"]="125,164",
-["item_war_of_the_three_hammers_page17"]="92",
-["item_war_of_the_three_hammers_page18"]="81,154",
-["item_war_of_the_three_hammers_page2"]="99",
-["item_war_of_the_three_hammers_page3"]="53",
-["item_war_of_the_three_hammers_page4"]="82,129,167",
-["item_war_of_the_three_hammers_page5"]="98,137,175,229",
-["item_war_of_the_three_hammers_page6"]="61,137",
-["item_war_of_the_three_hammers_page7"]="59,125",
-["item_war_of_the_three_hammers_page8"]="71,164,218",
-["item_war_of_the_three_hammers_page9"]="52,125",
-["item_warchiefs_orders_page1"]="24,42,82,118,141",
-["item_waroshs_scroll_page1"]="16,95,142,150,173,231,276",
-["item_waroshs_scroll_page2"]="58,111,193",
-["item_waroshs_scroll_page3"]="39,96,130,160",
-["item_waroshs_scroll_page4"]="56,97,138,199,240,270",
-["item_waroshs_scroll_page5"]="11,124,203",
-["item_wileys_note_page1"]="55,85,98,139,183,226",
-["item_wileys_note_page2"]="32,54,84,127,158,203,247,262,270",
-["item_williams_shipment_page1"]="67,140",
-["item_words_of_the_high_chief_page1"]="22,40,56,64,75,91",
-["item_words_of_the_high_chief_page2"]="16,30,42,50",
-["item_words_of_the_high_chief_page3"]="10,21,34,51,69,89,106",
-["item_words_of_the_high_chief_page4"]="4,11",
-["item_wrath_of_soulflayer_page1"]="60,99,165",
-["item_wrath_of_soulflayer_page2"]="67,182",
-["item_wrath_of_soulflayer_page3"]="43,100,160",
-["item_wrath_of_soulflayer_page4"]="74,132",
-["item_wrath_of_soulflayer_page5"]="89",
-["item_wrath_of_soulflayer_page6"]="72,162",
-["item_yellow_punch_card_page1"]="16,23",
-["item_yurivs_tombstone_page1"]="73,91,149",
-["item_zamahs_note_page1"]="55,100,115,171",
-["item_zamahs_note_page2"]="69,118,148,179,230",
-["item_zizplinks_grocery_list_page1"]="24,90,109,140,148,197,231,260,270,309,348,358,405,421",
-["npc11025_gossip1"]="14",
-["npc1103_gossip3"]="31",
-["npc11052_gossip1"]="37",
-["npc11867_gossip2"]="101,192",
-["npc12807_gossip2"]="55",
-["npc1299_gossip2"]="49",
-["npc1310_gossip2"]="72",
-["npc1346_gossip10"]="7",
-["npc14450_gossip1"]="50,133,229,315",
-["npc1976_gossip8"]="50",
-["npc1976_gossip9"]="97,140,196",
-["npc247229_gossip2"]="21,46,101,131",
-["npc2489_gossip2"]="66",
-["npc254100_gossip7"]="48,87,133,222",
-["npc267674_gossip1"]="51,83,139,168,217,243",
-["npc2788_gossip2"]="22,53",
-["npc2998_gossip5"]="34,80,113",
-["npc4165_gossip2"]="86",
-["npc4568_gossip5"]="81",
-["npc4568_gossip6"]="46,86,142",
-["npc4568_gossip7"]="14",
-["npc4974_gossip1"]="40",
-["npc5145_gossip3"]="68",
-["npc5153_gossip4"]="50",
-["npc5193_gossip1"]="40",
-["npc5482_gossip3"]="33",
-["npc5509_gossip1"]="131",
-["npc5567_gossip2"]="23",
-["npc5567_gossip3"]="25",
-["npc5594_gossip1"]="32",
-["npc5595_gossip81"]="11,45,105,123,158",
-["npc5595_gossip81_f"]="11,45,103,118,155",
-["npc5595_gossip82"]="9,42,84,139",
-["npc5595_gossip82_f"]="8,36,68,120",
-["npc5882_gossip3"]="18",
-["npc7010_gossip1"]="40",
-["npc733_gossip1"]="31",
-["npc7406_gossip3"]="21,98",
-["npc7876_gossip1"]="40",
-["npc7882_gossip1"]="20",
-["npc8379_gossip1"]="60",
-["npc9620_gossip1"]="9",
-["sealed_research_report_ive_finally_unearthed_some_information_on_page1"]="43,127,190,218,288",
-["sealed_research_report_salutations_ive_at_last_found_the_page1"]="17,55,106,169,226",
-["sealed_research_report_the_keeper_passed_on_the_letter_page1"]="60,141,166,204",
-["translated_tale_of_ilalai_a_god_awoken_an_empire_in_page1"]="25,54,90",
-["translated_tale_of_ilalai_a_god_awoken_an_empire_in_page2"]="66,98,128,158,191",
-["translated_tale_of_ilalai_a_god_awoken_an_empire_in_page3"]="51,95,154",
-["translated_tale_of_ilalai_a_god_awoken_an_empire_in_page4"]="51,98",
-["translated_tale_of_ilalai_in_the_following_pages_you_can_page1"]="66,102,135,150,160,175,218,307,356,385,425",
-["translated_tale_of_ilalai_in_the_following_pages_you_can_page2"]="16,50,106,164,203,242,285,352,367,403,453,471,509,518,554,589",
-["translated_tale_of_ilalai_in_the_following_pages_you_can_page3"]="47,128,161,192,215,236,266,309,394",
-["translated_tale_of_ilalai_in_the_following_pages_you_can_page4"]="44,135,170,273,302",
-}
+local D = "\
+100246_description:98,160 #($'.&%($+&)&&<%)(*&(&'=&/&(,I$//%+(&%<-%(.,I'%+&.%)@&D)*&*-\
+100282_completion:26,89,136,156 #$$''&$-,A&''&$*)$%&#%/*.*&%$'(%%,<'+&$&%($+$%).&,C&&:(,:(+(\
+100360_completion:14,37,62,130 $%%,@%((%(%$,?*)'%%),=&&$&$'&*'%'/#&.%*&.%+,E('\
+100360_description:73,149,192 #%/%&($&*/%%<&&&&*/$'(%,?-&''&?&$&%%*$($%')-%(%&&$%',>$%')%#&&?'%%$.,<&''%%-;$&?\
+100360_progress:0 !'%&&=\
+100361_completion:17,39,62,126 ()$,@$'($($$,@)*&%$(,>%%$%$&%*'$'-$&;&(%-%+,C')\
+100361_description:67,138,180 #$=$%(#%)-%%=$&%%*.$%&%,?*%&&&C%#&%%($($%$(+%($%&#$',C$$%(&#&%C%%$#-,>%&'$%+:$%G\
+100362_completion:29,70,113,150,202 #%%()'%),C'%%$%($&%&+($%&&&$,;*'$%'$%-%&)**&,;&(*$&<''),>%&$&&%%-$(&%+%.%&#%),>%%=$&&$.)(*((-$\
+100362_description:50,159,194,234 #'%%((%-'%//-,B&%&=&$&$%('(>).(>/(%$%/>&+'%%,C(&&*$((%#),C*%.').-'%,@&(%-B%)%%(&$(*(%)(\
+100362_progress:0 #.%&&\
+100363_completion:29,69,109,142,202 %%%&('%+,C'%%$%/$&$%*&$$&$&$,:)&$$'#&;$&('*$,;%(*#&:'((,<$%$&&&$-$*&%-$:%*#&(,E%$?#&%$*)&-+)+%\
+100363_description:51,154,189,232 #((%'($;&&...,?'%'<'$'%$)&'@)+&?-&%%$/;%*'%$,@&&&+%)(&%),@*%/'*:-'%,?((%/@&)%$(&%)/'%*(\
+100363_progress:0 %.%&%\
+1012_progress:65 ('*$$K<)(&;,M$&+'\
+1025_progress:38 #&-&(*':,F'/D%%%&*$(&)=$(*\
+1036_description_pf:39,89,149,198 $I='($,@&&%&()%)($''&<,F(*/%)'+&.*('&'#/,;$&=)&%$$+*%(&%),@)(%%*)'$/'$$.$%-\
+1043_progress:28 !%($>%%,C'%)'$:$&''=$%()&$*:&%&\
+1048_progress:40,82,116,145,174,224 !-#&&.$'=,H$'*/.*'$),D%&'%+(%''($,?'';**,?'(%:%+,@'-;@%&.*,G+\
+1053_progress:57,148,193,243 #&/$%:&(&(%+)-%&,C%%'$$<*(/@+.>;&*;%/,='(&>-&()&%,E*<*%+%($%/)%,B+(':$(/\
+1057_progress:58,92 !&%('$%&)%)(%&+%$(+%',C)&'$()-,G(/&$)%.&)&\
+1068_progress:55 $%*>*$%*$&C,K&'<%FC(R%%*E).&\
+1071_progress:0 %()&*$+;\
+1086_progress:0 #%&'$)*+$$D\
+1087_progress:0 $B-(%%**&$B%%(&$\
+1103_description_pf:18,64,138,148,154,202,259 %?,<&&'&$-$*-%'&:',;&'-$*)*:$&&*$'&:$-(%)$$,=*,/,/=B'(*(-(,>.)&'&=#&$*$&%(*+,B(&#)*'(&&&%%;&(&&($&\
+111_progress:29 %$(($'&&+,>*+<\
+1125_progress:80 %.:B$)(<&'.$%*$&*%$.,A&+#')'&(>\
+1135_completion:46,95 %:($(%--':,B($.'+'(=&*,H$'%'*$+%&%\
+1135_progress:28 #&(*;,D'(%%.\
+1147_progress:122 #&%.&<+%%&+&(K'+&':):A%(*)),K(+'%('''-)'\
+1168_progress:45,88,109 &<)')%+%''(,A((*&$)'+)$'&&,?&))&',<))'\
+1173_progress:52 (&:&&'&*$+<%$$,C@%&&%%%\
+1185_completion:20,53,68,90,126,185,226,272 #/&&,A&$*%)&$$'&%,B'(&,;/&&(,?&(&'%+)$%%(%,@$&$;($%+*.$%%&&$<,D'&$:$%&#''$(,K$&%%$%%'+(<+$%,D%(+&/'\
+1193_progress:28,69,157,207,249 %$)))(),=%$'%)&(%'$*$'%$&,@$+('''%$:%*(%.+%$(%*/$+.%'+,:%$(=%(*&$&'-$&$,E/#&':&'((&%&,=\
+1201_progress:0 !%'*&T\
+1222_progress:25 %&&(*,E%'$'&)'(.$%*\
+1249_progress:18 %&&(,@((#+?&(%':\
+1265_progress:0 #<\
+1271_completion:66,112 $(+'((%&&-$>$%&'%;$$$),;/&*(=$%(+&,C((&->(&&$'$*$&\
+1273_progress:0 #+*@\
+128_progress:0 #B&$&:;/\
+1290_description:22 #)%+,E+/''\
+1324_progress:23 !+),J%'&'(&B'')%+A&=+&\
+1367_progress:11,35,49,86 #,C$+&&(%%,>&),=$%%%'&)''%%&,H+&&)'\
+1368_progress:25,44,69,87 #'''(%-,<'$&*,@'&(-&$,A(+,A+%$*&&&*\
+1382_progress:10,30,42 #$,>%+%%%&,<(,?)&(&/$%#&'%\
+1385_progress:42 $'&(=$&.'),C&&'=')*\
+1386_progress:26,48,71 %&&*$$,I'%&((,B)%-&%,@*&(/)&&\
+1396_progress:35 '&*-):,D:&'+$\
+1426_progress:16,50,96,161 &%$,C*%:&$'()&,?&'''&%$(%B&%(,B%%&')%%D$'+'-')'$&,D&)'-/(-(\
+1428_progress:0 $''%)%%%)%:'$&H:'?=\
+1434_progress:51,111,138,196,251 &%&)&$*/%%+%'&%(%,@&+&$*'%:%))&$-$'(,F&$&'+(,G&((&/-$&($%/$'&'),B%&/$&*$;'(%+*&,G*:%&'*%\
+1447_progress:46,66 ($(')&%+(&(%.,A*>,<(*\
+1448_progress:72,110,135,270 $$'*%?%&-'C%%+*%+,H(?'%(&($%,E%&(-&,B(%&$(&E&($$-&)@$%;<$&%()$%&'(%%*$<E%*:,/+&)%E%+:&%\
+1450_description_pf:51,73,111,142,152,203,258 !&'$;)(%'&=*;,:(&(&(,A$&%&&'(&*'%'%,@'$''+*:&,/*,.$)'-$%(=&'&&%+,C%%('*)&%(:%($&&&'+,=*&$*\
+1477_completion:23,39 '<*,?+,D%'%@+'\
+1479_completion:53,84,111,144,177 #=$()&'(/(&)$&,E$)'(&''&%,B&''$)%'%$,@$)&&%&.&&',>(&(%%C,B)\
+1487_progress:52,104,165 $B+$<$?(',F%-&:'%.*$'.,I%%&%-:&(%%+:').(,?&*%;)$.&+;$&;\
+1488_progress:47,90,174 #*$&?&+'%:,H&/%.($*(&',E'(%.%%.?&)$&$&)@)',^&;'$'(&.&&&*\
+1507_completion:5,21,74,105 %,(,O%%*'%&/'&(%='/$,;&&*(;,G(&&'))'\
+1508_completion:31 #&&&'/',I&'$'=*H($';\
+1509_completion:14,40,98,119 $,H-<*,>;&''/&((%(%*%&&''',=-*(,>'&(<%&.%&\
+1510_completion:25,49,59,82 &:D,-%'&*'%&,<%(),&(.'&&,>&'&)$+;&')\
+1511_completion:24,61 %-(),C.&&-&.+&,>&'%&(%%''<()$%+-/%&%$/\
+1511_progress:0 $G)(\
+1512_completion:54,72 $%'(%&(&>(%*/,J)%&)$,/C'?$'&(*/&$\
+1512_progress:24 $)*,L%(*'/&\
+1515_completion:29,79,136 %+;,M$('&.$&?)&*,K'(A$''+%%&)&',Q**\
+1529_completion:105,159 #$(+%)%$?%'%)(&-$&)%()&<&+%$($%$''$-$,?')&&$&/%&)&$%%)$)$',B&%(;%+$\
+1532_description_pf:71,115,211,267,310 #&+%:)&'.%('%-)&&&)/,A%&(&&%%'&(%'(&:,<'+'&&%:&%?'%)*%(.(>)/&%+%(#,/(%&.*&%@(.>,C%&-($'/&$&((,B))(&\
+1558_completion:33,71,92,121,146,171,193 #+*%)%((%%,>#&(&*'%$&&&%),B(#%&$''&%$,(.$&)#'+',;<&&%,E'&(&%&%,C&&)(%,A&''$'(&'\
+155_progress:32 D&*$%&&,<$%$*)\
+1560_progress:0 $C(\
+1599_completion:23,45,84,144,196,220 -).),.('(,G)&(&$((#)%:(,:)$%%($H&%(.)&&&)$%,>%<&/$&+)&'%(%#,E$'&'),F&#+;'&%*(.&*$$(\
+1599_progress:54,82 #-*+%/*''($-+&,>$&%/$.,B$(&.%&$\
+1638_completion:11,33,94 &.,)&$(&.,=&&($&=%'&#(&&($()%$($),@('%&&$\
+1640_progress:0 #&'%&&';&#'($&'?(\
+1646_completion:21,50,82,178 #-),E'))(%(%,B'%'%.$&+,D&(+.%%'+&*''?'%;%C*%':.%,.&-''$/%(<:(%%(@'*%'&$*$%:&%*\
+1647_completion:59,78,89,127 %*/&G(='&$)$+,:'&&*,?(&,:::($''''',<&&$)'$);&$(')@&*%)%&%-%&%+&+%)&\
+1648_completion:31,46,72,104,150,174,181,227 $(&*:$*,A'&,A'$*(&('',-(&*(*&(%,A%'%&'(#&+'&%'=*,.(&+'&,@,;*%&+/C+%',@&-%&$(-&#'\
+1648_progress:92,149,159 $'&%+$-)$-;)&-+%)'%%'=%%+%&,B+%-)&''&&&*&%%')$&,E(,:.&$%$)&$%(\
+1650_completion:20,137,187,199,224,264 #/,H&.(&*)'*$;*((%(%('=%'+/(+%'-'''.,@='&:D&-,E-%,/>('',<'(*%))%%/(+(,(('%-*;)$*$-%'/'';')(-'*'\
+1651_completion:23,38,59,95 #((*,G(&%&,.$'+.%,:%'&$-%-'(+&,/<-)<$':)C\
+1651_progress:0 ;)*'?&&\
+1652_completion:45,104,114,187 #/$&-=%%$$&-$,@%+&&$&&'-%&&*$&$%%&)$)$$,>&,<*$*%&$'?$'%)%?&'<%&$&$%,<%&.$%%\
+1653_completion:20,44,56,78,99,128,160,184,251,278,313,345 $'*,G%)%&+%,>*,?%&'&,G'-(%,?%(&%&$%)&$,B)'%?%',D&'(&),C%+&$*()'=()%(:*.,@)&&.&%,C*&%%''$+',G+'(&?,C$*($$**'+&\
+1654_completion:12,30,61,94,132,152,197 #($,<&*&',=#&%%+)%$((%,;&+(%)&('%&,=$'(&%:&*%,I)),G%+'%&%+*@%*,<&''&'$$'\
+1654_progress:87 #'('*&&-&?&$'+/&+$&+&)&&)&,@$&%'-(&;'(%-:%&*((\
+1655_description_pf:25,52,64,100,134,178,216,277,314 *'(.+,/)()$&+%,;+,<<<),Q?<%'*-,+::(&'('.',A:&*'%%:%',A%)%+&)'(*#&(A(&%&),:%%&%.($%'/*$,:*(%(;\
+1657_completion:16,86,144,203 &'&,A$&%-*$%(&&(+&%$&(%($$&$/$%,E'&%)$-)<?%%&$*,D&$)=&%(&$&.&)%'%,N%&%'(&%&)&:\
+1657_progress:n30 #%%*$'$%)$,D.**\
+1658_progress:36 #$&'$%:+&(+,;(*($.($&\
+1661_completion:0 #M%&$.*\
+1661_description_pf:27,78,105,203 %$''&),H%$&'$&$('&A;%#)%',:%(%%%$$*#((',)&'/&'$%%&=%.''>%%%$&)*&%;&(%*&,A'$%;%$&'%$(\
+1678_completion:30,56,89,138 #-(&&-;,./:,G&'&$;&'(',@&&&((&$*-&)-&$,B&)'/+>**A&=&(-\
+1678_progress:44 #(&*&:E,J%(-@&*$\
+1679_completion:25,69 &;,M%(%:%(-.'(,D%'%(*&'*%%\
+1680_completion:26,82,92 %-(-',?-$%&%$(<%*$%/$%$)&'#,=',;)+=%&(&:'/$'$*#*\
+1682_completion:58 $)%(;(%&:&&%$'(&$(,B/C(&\
+1683_completion:17,100 $'',C%$&$&+$?%%*?$$%&$&'+&%&%)/'$,A%%%'&\
+1683_progress:28 $%%&%:,I%%+(#%(\
+1684_completion:23,58 $%&&.,C%')*$<&&&,@$$''%$%)$*$+%($($%\
+1686_completion:19 #+(,C%%'$&$+'.>$%'&$*+$&$(*&\
+1686_progress:39 %&%/%)$=,J%&&'%-<\
+1687_completion:31,82,115,144,173,228 #?&&$)*,?&'-*.%(&&(+($',?->((&'$,?&%(&$'%$).,-)&)&%/,B$&%%+)%&$%*#>$%'$(%&%$,;(\
+1690_progress:19 !)',G%&$&&$''B?%(?.&@'&'/\
+1691_progress:44,97 &/'&'$(%(/(&,@%<)+$:.*$&/,A('%-\
+1692_completion:17,68,95 )(:,+&$%))%'.&%$*%%+',B$&$&)%*+',/(''$\
+1692_progress:19 !:),@&''-(\
+1698_completion:9,37,59 #,='&'$(:',>-'(%,A'$<'-:+%'%(\
+1699_completion:15,28 $++,.(,A+-'\
+1699_progress:25 %($>,D%$%.&&\
+1700_completion:15,30,59,91,106 !)(,?'',@;$'&+%,B&&$&'&)%,M,K?$'$)$%&%%%$\
+1700_progress:26 #@%),C')%'%+&\
+1701_completion:22,35,71 -((*,:,H$'*(/'%'$',@(('.$*\
+1701_progress:36 #*+&=*,G&'($\
+1702_completion:25,39,61,92 )-<,?*,@&&&%';,.$''&$>),@&(*$+-%+'\
+1702_progress:14 !,I-I)(\
+1703_completion:41,82,103 #+'@+/,I(**)%'($*,J(-,G$&%%*%)''-%'&\
+1703_progress:0 $%'&C\
+1704_completion:10,29,85,103,115 &%,:)(&,B%)+'<$'=%%'&(-&,;+'$,A%(,=-(&&(%'&\
+1704_progress:34,60 #*/';),B&)((((,?&%(*:-\
+1705_completion:14 #*,A($'./%&''%'\
+1705_progress:40 %C%'&$-)%,B&''%-(\
+1708_completion:13,24,90,109 $)$,<(,<&$%%&;%-&$%)++%&*%&%%&%,C%:%,>%'&'*&'*(%\
+1708_progress:19,45 $*.,?&'(&-,C&(-&''\
+1710_completion:15,37 &&(,<('(,I$&+.))\
+1710_progress:25 !%&&&+,G&%(B%'&+(#+$(/&'&*%'&*\
+1715_completion:28,69,118 %)'=(,?+/':'$'(+,>+)((*''(.%,L)&%/=)*%+/:&\
+1718_completion:12,38 !*,>'&$%&%$%),>$&%'$$&\
+1719_completion:18,36 %)*,@%')%,>&$$*:&$&)%)\
+1719_progress:0 #%&B'\
+1740_completion:11,59,105,153 #,C&'&'+<'+%$$+$,B%$%*'$..%'/),@$&.&'%%($%)-($&,E(&&&#)*&)%;($&$%&')*<)%#($&\
+1740_progress:0 %%('(-%)$-$'&$@-$'*%+&%%'&&$;'(\
+1758_completion:19,52,118,135,148 #+',CU,H#&)(%'-F:<$-()%,<,N%,F$&'/'$&;=\
+1778_completion:30,70,96,163,191,254 #/'+'-,>%')(%&/$&('',@&&'$($*,B*''%-%?&&+''<$&.%,A')(&&+%,>FD('*(+(&'+%,?(;*+%/%\
+1779_completion:32,78,108,141,151 )H&&'%,<''%:%'.*&&$%-$,/''%'$&($&&%'',*/&)''%$($(,<(,:&&$'%&$;%'/&($?%&)(/$**'\
+1780_description_pf:28,47,139 $&&&%$)'*,>)&-&,/%%(*&$%.%&*$%<%(*%%-&$>(('%*$'$,?\
+1783_completion:28,91,232 &%))'+,A%'(.&.$:'&(''&$&*&*%,<)B&(%%-.')&*$$$A$'&%*&((%(.&?&%.&+-&-%&(,>&)&&&;()'%./;.(:&.+%-%)\
+1783_completion_pf:32,92,282 %$)'&A,C$&(+&)%?'&%&'*$%)%*%,:*E&(&%-'')&+%$%M$('%)%'(&*/&K&&D'*.:I'%.,V&+&&(:))''?..-'<=/+&+%@\
+1784_completion:6,17,57,104 #,/'',-&)/$'&%'%('%&$%,:'$*$%&%$')*'*%)$,@(%+\
+1784_progress:12,30 $&,>&'%'$,>%(%-$%''&*%(&&$&%$'+&)&%&\
+1785_completion:39,104,221,263 #''%&:%)*+,@/(%'&)-%$&(%;$%&%)*(',:'+&))('*('&%=&')'%$&-.F.%/&:(&,B$&)'%.'/&,M'&??&).$*%@&;'\
+1791_completion:26,48,80,102 !&&++),?&(*$+,>&(%*%)>,<$&&%%&,D%%&&&&\
+1795_completion:30,71 $$&=&.,A&$''%=&*-%',?%(%&%$/$)%#$(:.$(\
+1795_progress:41 %+-'%%=%%,I(%&-%=%-$*%%C--%\
+1796_completion:24,64,110,147 #&&(+,D(/*')&&(%),@%((%*&'&-%*$+$%,=)$'::'%*,?%'(.)$*-&&'%&)&&-\
+1796_progress:25,44,90,118 #&'&(%$*,=%&+%,A(--$)&%-%*'',@%&&$*(%,F'%;$&)&)*%&%'&%/)*$&'&?\
+1798_completion:10,25,45,78 #,@)$,C&.,E%('%&&$$$.$%,@$'$%'%%(%$&%'(%\
+1799_completion:25,37,67,116,133 %/&-(,;(,?%*$&'%%(%%',>%&(&$'*+(*&')),@)%,D):'&''&&*\
+1799_progress:44,119,158 #(-'(#;%)$$&(&%,:$&)%)$%-$.%&'$%+%*$/%)'-%&,?.$/%+&&'&%&,>:)&%$%&%*\
+1800_completion:34,79,117,183,227 #')(&@,F''$(=$'&$+)&*,=%)G%%(((,<%.&$-'%'E$(*-&)',E()&)%%%(=,O%)#\
+1801_completion:18,61,88,131,165 $.,DED%,P$')&'),F&@E,TB%).,G%);'%-&'.*)*%&/&Q'%/%(:?\
+1802_completion:19,68,104,132,173 #,S)$()%)$%.%&-&,I&*''++',G+$%)(,J$%'*($%-$$.&,G'''>&$(&(&$\
+1802_progress:0 #-&::C\
+1803_completion:16,33,69,164 #+*,;'%&(,<(&D,U'+'*%E(*'&%)*?&@:$&,P+'&)(&B'*&-:)''\
+1803_progress:0 %&'(%'%:)+EN)-&&-$&-%'&>\
+1804_completion:11,65,80 #(,=$(#%*$(H-$@#,A%&#,C'&'''#')&$#.$&&\
+1804_progress:31 #)'&(')&#,C%$'$)$$\
+1805_completion:13,68,83 #(,?%($$-%(C-$=$,H%&&,?'('((#)*&$$.$&&\
+1805_progress:19 !<,C%'.($&%\
+1806_completion:26,62,106,126,143,174 %)'(,K$**$$-$&('$,D&(%)$)-/%&$)$,?')(,C>,>+'$%)$+%&,@&%&$(:%%)%%%*)&$$'**%\
+1818_completion:16,29 #('&#,=,F$'$:;'%%'(&(%B%&.$%-$$\
+1819_progress:40 $'*%(@,S%%'+&#-%)\
+1822_completion:88,184 (&)-*%'A&:'@&A%(-&,E)LT-*/%'K')&&,J+(.)H'':*T;\
+1823_completion:0 #&&*&(@\
+1824_completion:25 #-*,K&-%+%%)$>&*&'))$.\
+1824_progress:20 #%%'&,F%('&%%'>'-.%&(\
+1825_completion:20 #;$&,?'%:&$&'%=&-\
+1838_completion:20 #((&'',:<$''&\
+1838_progress:0 !%%&'*$'A\
+1839_completion:22,89 #/,M&.('%&$&<&%$()&+%&&$/,@%+)%-(/$&&$'))%)*\
+1840_completion:18 !;,D$)>&/)%%'$)\
+1841_completion:26,43,103,123,140,156,220 #'%&(),G,OC&%*()'C%%&*%',?'),G'&,G%+,B%+&*&H&)*$*%)&,J&&'%)*%+\
+1842_completion:15 &(%&,;-(%%*($)$>$&'%(''&*$)$%&\
+1842_progress:26 #%&'&-,F&**'%\
+1844_completion:58 #&%.&>D%'&':%,B%''%\
+1844_progress:17 !%%&%,A&%<(%\
+1846_completion:13,35,61,108,123,133,160 #',@(%',L%&(&(,J%%)'(%)'G,J-,A'%),(B',I%&)((B)\
+1846_progress:44 ('/%(I,I('$*+&''\
+1858_completion:31,66,84,119 %B'(%,D)'&)&'%-,G&%),C--%*)$%*,@%'=#&%$'&$&$$+$\
+1858_progress:0 %&$'*%%%+$%+(&B.%&'&%)'\
+1859_completion:43 #*@&)-&&$&#($,;&&&(%)/&%(%($&+&%\
+1860_completion:30,39,77,87,98 #%%&&&&$$&*,B,?$%*$&'+'$&%$,H&(&,($/(,%$&<%\
+1879_completion:30,54,86,117,149 #'$&%$$='%,>%$'%%*$$#&,<%$''$&/%'%),;'(*$&$$;((,(?(*($,D()$&\
+1880_completion:26,77,106,122,155,181 ((=,D&%&$:&)-&/$$$&,K($%)&-,G(&,D%A&&))%$,<(#':$'',;&%@%(&'$&\
+1880_progress:27 !%((%,P&(($+'*-*\
+1881_completion:18 !=,B$&)%'&@&-*$&'%%)\
+1882_completion:23,75,94,138 '+$)+',+#&'$$%*&%<%+%*$%.,?'+,E$&=$)#&&:'&&,D*%.$&&%)\
+1882_progress:22 !%$'$,L&($*%*.%*D%-$<&($$:%'$$%'&'/\
+1883_completion:14,50 #-,>(%.&'((&%(,?&%'$%$$%\
+1884_completion:88,117 %%(&;-)&C%(*$;%(%*%:&*%,A%()%&&%&*,<&'&''((;&.%$\
+1884_progress:18 #%'),B+%A\
+1885_completion:12,69,83 ),=**()(((%*-%(E,;&,F$'/(*'$@\
+1886_completion:44,74 E;B,J)*&+)$),=<+('&(*$'B&(&&'$.)&-+&.';'&\
+1886_progress:0 &F&\
+1898_completion:30,97,158 '%>'&/,:%''*%+<%*&%/&$%.(,M$/)'*%*<$(%&)&%',G+)&(+$$E\
+1898_progress:16 #,K/$')'\
+1899_completion:61 %<+':(<'&;$'&&,@'%#)%-*)%&&$&(\
+1899_progress:0 &I\
+1919_completion:58 %L%&$+'.($%*,J*@&&&)*&\
+1921_completion:34,59 #<'&**$,F#%&$)'&,E(($($&))&'%%-'&$\
+1921_progress:14,31 #),A+&%$&,/%$%*&\
+1939_completion:19 #/,F$$)%&*&&%%(%($%%)\
+1940_completion:23 %);,D%'&&\
+1940_progress:13,45 %%,@%*$$*.%'(',:$%%%.\
+1941_completion:18,40 #*$(,A&$$')',@($'<%%*.'%&(%$%-\
+1943_completion:20,71 $/&',?&*&($+)'-%%;%,C%('.$''%')%\
+1945_completion:45,108 ;%''&(&&(>,C%$$(%**&%&%'':'$&&%&'&$,E$=&&$+\
+1945_progress:20,61 $;,F*&%&;$%'%++,>$%'\
+1947_completion:14,55 %,E%%#-<&)%,Q'\
+1948_completion:10,32,46,74,121 %,=&%%($&$,C(,B$')$'*%',@&&%''*%%)'$)+%',B'&&*%'\
+1948_progress:19 #;,C&&'')%\
+1949_completion:20,33,60,102 >,C*,?'&'%$'$%%#,B-%%%&&$(&&&$&&(#$',;&.%%&&-*$&$/A%%'%\
+1950_completion:22,54 &/(%,?$%+&&&($&$,F#'*&%%$%%'$)&:%(\
+1951_completion:14,60 (.,-(('$&%+%%*&)',J$&$(&')&\
+1951_progress:18 #/,C&%($:-%\
+1952_completion:19 #(%%*%,;)&\
+1953_completion:16,45,56,77,127,137,152 (*,>&%&%''$$*,C(,=$(%%$%,E&'E/$$/&%&&',?%&,;/*,+/)('**?\
+1954_completion:23,69,102,117,126,149 &.)$+,:-$'').())&($$(,.%('(()%%%'(,;'&,B),-C,F'&&=$((&>'\
+1954_progress:0 !&%'$<:\
+1955_completion:25,56,120,143,202 #+:,I&&&*$)%'',?''*(%(%(''$'/(%%+)&',A.&*(,?*..&(*(&$(&(**,H$)(+(\
+1955_progress:0 #(%%)':&*&)&':\
+1956_completion:15,29,101,189,221,261,317 %&(,=),C$'*%%%%;$&%&'%%.''&:')'',?&'$).&'&):)&;E(+%.,R(<<),B+():&*%',E&%:*;&&(//.,C*(*).*\
+1956_progress:27 #%%'(;,B&&-&.\
+1957_completion:14,30,81 #)',;$')$%$,::($'#)$.)/$'&&,A\
+1957_progress:0 #%&()$.)$)>\
+1959_completion:15,54,95,119 %$',A%.;%&/%',C%&&(&$(/$'$%.$,>$&(*&,F%/E($%&\
+1960_completion:18,96,164 $'(,C%+'&.*%$*&&->$$((%*$%+&#,D$'-$)&$($%+'%=&%'+%%(',C%$&(A&*%*&'-=&%&+%@(.\
+1960_progress:32 #&%;$:,H%%*$\
+1961_completion:0 #*%('B&+$(%*%*%-$((<()($&+%*(&+<\
+1961_progress:56 $<(%&'%:&$%-%+',F&&&%-%%\
+1963_completion:66,92 $:'$$(%'&+%%+(/$(-'%&,>&&%;(,B'&)$+*?)&%+&)%*\
+1963_progress:0 $%%$<%*%*'&=%'.&$)$$\
+1978_completion:29,81,132 %B)&,D%?&+(;;&-),;&)%;'*->&&,H%(&&&)/&)F'B+(($$(\
+1978_progress:0 #\
+1998_completion:24 $)(*,G$*%'&%&/).%%C+':%&*%%(&&)&*$$-\
+1998_progress:0 &$&*(-)$'$-'/'+\
+1999_completion:24,86,123 $)<,D&'(%/&%;:&-&$%%.,E'*&$((&*'+$,=-'=&>'%&(-$'($\
+1999_progress:0 %*)<$E\
+2078_progress:28 %(&'):,@B%*(-/%((\
+2118_progress:24,78 #$$&%%(*,@&%'$'%<$'(?/'%,A#&*(<*%*$)'$\
+2138_progress:0 $%&)\
+2139_progress:69 #&%-&)D$:%*)))%)$,I;&A\
+2203_completion:34,72 #('+&<%+,<.''=%+$%&,A&%'%%/%-'$&(&&%\
+2203_progress:46,124 $''&%+%&&&++*)$,:@$(%%$/@'%-&&::+&,G+%/'@-%\
+2205_completion:104 #(*%<&&)$+&'&*':*%%%$(-$'@)C',<&'(-%&&$&&%>&%&)%'\
+2205_description_pf:13,58,138,196,257 #%,C+(+(.+%&/,A&$)$;'&>%*%+&%%*-=+%#*,@E'%+$<%&&$+%+$',=-$:*&+$C%&&&%$)+$,;'\
+2205_progress:0 #)%*)\
+2240_progress:0 !&&(/&\
+2259_completion:0 $%%)&-..*%+\
+2260_completion:0 #''+>-?&-'+*&)&/:'&'%%%\
+2298_completion:0 %**.%'%%;+)$\
+2299_completion:0 #''(?D&*&/\
+2300_completion:0 $%%'%'%/$%%&$'$()%&\
+2360_completion:40 $:+'+(%)&',>'$%''$&')\
+2378_completion:41 %/'%('-*%(,B+\
+2379_completion:35 $E<',ED\
+2380_completion:83 &%%?&%+)-.$%)$%=-+%()%%,A'./('&*':')->%A('\
+2382_completion:24,71 B-,=&**'-:(&(%%),>(&&*#'A\
+2458_completion:75 $)'%'-*%%+*%(@+%)&%&#'',?((%&$)'=*(&*+%&&&%%\
+245_progress:154 $..';(*&%B&)%(%''%.'*.%($-(&'#)*+($&=&%)'*&*&,B%.+'-&&&;+:(\
+2460_completion:22 %*-,D&%'*%\
+2460_progress:0 !\
+2479_completion:34,68 %((?<,B%(%))+&%+,>'*\
+2479_progress:0 #:\
+2520_progress:0 #&%)$;$%=\
+2607_completion:20,55 %'+,C(&&*$&*&,M*&&&$$)\
+2608_completion:44 #(&$+%;&)=,C-=-<('\
+2608_progress:0 #&(*&&Q)(%%=$&)$\
+2609_completion:35,74,109,133,147,153 #?C/,?(<(/=/,-)A#'&=,?'&.&&(,:'#&&,;,.(+=*?+*$/%'$%&-\
+2609_progress:57 %$%&&+='&$%%()&-,J'%%/&$\
+263_progress:18,95 #((,E%($'&+)%%%$'(;<&(;>,F(&&-\
+2681_progress:26 $%%'(:,B$&'\
+2741_progress:52,79 $%*>%$.%*;,N%%($/'%,@%);..$&*$+\
+2744_progress:0 $&%&)\
+2746_description_pf:39,70,142,148,202,249,277 #/)&=+&/,:+&&'*'&(,?%)/&)%*-'(&%('$&&-<,F,/=''%$&%$(*)#&'&)(,A%%&+>('/)),C'&((%#+,B'-&%:'/(+(-%+(&-.\
+2747_progress:58 #%&)+)(/'<$B,D(((%&:\
+2748_progress:0 #'.&&%%.%.A)($'()$%:)\
+2749_progress:38 $:<())(&,=%%%(%+'$&$(+%'\
+2759_completion:0 ;'/)**C$=%'<\
+2759_progress:36 '%+)'-<,>''(*\
+2767_progress:57 %@*/D--$',B:%'+$)+&\
+276_progress:0 #)/%;%F@\
+2773_completion:29,73 $'%%%%%%'&,E%+$-$%(+&((%$%,@\
+2773_progress:0 #''-$-$'A\
+2801_progress:0 $.%&%&&?\
+2843_progress:0 %;\
+2847_completion:29,102 #'?%'$%%%,<&&$(-%#>&%&)&&%+$&%%&$%'&$%'(',.''&'.&$%%%\
+2847_progress:43,126,162,208 #'%+&%)&'&%'))*,.)/$(/&C$*$)'*:%&*++%&$,;(*/'))&%%',:%)*%(&;%(+&),>&'%)&&%%'&&%(%'&*$\
+2848_completion:39,99 #)(-%%+;,F$%&&'$.$''(:%$($($&>$&,.&'(&%&<$'$'&%.%%(\
+2848_progress:45,166 !%&)&.-).$%:%,/((%+(*%:-&*-*%.$&'%+$';(*&-%%*)($'((,=&**$(*+%')&\
+2849_completion:27,93,118 #&$&'')',C-?$)'$&('('()<&%%((,-&('.%%&'%,)%)%*))>$&\
+2849_progress:44,66,136,222,260 #$(&$(**;%:&,>+((%,A&%&*/&(%%=&-;*''+,B).>&-%%*+=-&&%/+$'%+),>%$=+'(%&&,E:&*&\
+2850_completion:44,75,98 #'++$%-(&(.,B%*&'&$.$$,C$&/%&,B$&$#&+%&$&*&%\
+2850_progress:89,163 $$'(-&/:%$((')%;+$&(&'%*&)),?'*%*/-?($%#<+=$%;,;%?&;-&*+B&)(%/:$%(\
+2851_completion:41 $&(&(#/&%%(%#*,A$&&&+%&$&\
+2851_progress:65,73,168 #(*$%.-$?(%&**%'%+,A$%,-&&+'&+%)'$.%(%/&$.-(%)#:-*-%,<':%''&./')$+&+/&'*)*(+\
+2852_completion:27,66,91 $:&(%&),<*&'$&&$&*-$,E'$$*%$.&&$,+(('$&=$&&(-'&%-\
+2852_progress:37,61,109,166 !%&&%-+;&+,;')%':$,/&'&+&.$/*&*%+*,(')&('-%C%*;&$,B&-&($%<&A&&'(+&$/$$*\
+2853_completion:25,66,104,160,195,224 (%<(',<'%%#+&+%%&)',G'=$&*&*&,E&&$.'(%';$%$*%/%,F&$)%%%(%&&%-,@'%$)&*%',A'('$+'$%)&%+&+(\
+2853_progress:58 #:B&&;$%(&%$=&(,:&&'%(&'<%*%)'+'\
+2855_completion:38,100 #('(%%)=,J$&%%'$*$&'&.%$$&%'$&.-%%,A&'(%%&=$&$&%$.$$'\
+2855_progress:52,202,238 !%&&&**(C$&=$,B'%-()%#*%.$:C%;.(%>$&)'*&(@(+'.%&+)($'**,;)-'$C,G%%/&:)-\
+2856_completion:30,94,134 #'$&')+',C%=%)&$%(''$%*$++(%&,I''&A%&)(',B&+%*+(@%(\
+2856_progress:38,70,147,236 !%&'%(**;&,B='(%,O'%&-A'(%%=$:/(((.,D'+B%*$%*)=-&%%C)%&%-(,B$&+&&D&.%/'B*\
+2857_completion:58,94,131 #'.+%%--'%:$%(%',F%+''%$:$%,F&'&&*%.)(,D%%&*$&>%&$&*&(\
+2857_progress:90,163 %$''.%/B%$)&&'%:)#''&%%*&)(,E&(%)-*F(%%#;)B%$<,+%=%.+')+D%)($/.$$+\
+2858_completion:51 &'=&&-(%%*%#*,H&&'&>$'%&\
+2858_progress:80,99,205 #%@B&A&$%+%()%(%D,E$&;&',)'&.'%*&(%%?&(&A%$-((%+$.<+=%,;&(%&&&+@&(%*&)B&&)'**-\
+2859_completion:35,77,110 &<&-&(*,?*&'$&&$&*<&,E'%$)$%?)%&,:)''$%A$&')-)&&+\
+2859_progress:35,65,131,191 !%&%%)).%*,B()%'=$,B&@'*%/%::'+&*-,>'(&&'.%D&+<%$,F%*&($%.%;%&'*;(%/$&*\
+2860_completion:22,68,105,160,197,223 #&*-(,=$%)%&'$$')-&&$-$',<&=$&*'+%,D%&&-('%':%%$(%.%,F%%*%%')&&&%*,@)%%)&*&&,/'('%*'$$)&&+%*)\
+2860_progress:59 !<B&'<$&'&%#=&(,:%%'%(&&:%+&('-&\
+2863_progress:34 #-&*:,N$(&(&<&(*%&@&(.\
+2877_progress:41 $'&)%/$)$:,E%%)%)'+>%&&.%('/)\
+2878_progress:47,85 #%&'%+-*$%)$%$:,@$//*-&$,F%:'('$.$%$$%*'%\
+2881_progress:74,167 #)'%=&%&-$-')+-':&%*&*,)(*&%&+(/%*'/(%B$&'%('(&&%'&(&,<$(***<&'&/\
+2904_progress:8 ',-A)\
+2929_progress:19,40 %&%*,A&&)(,B&\
+2932_progress:0 #$'';'<\
+2936_progress:0 !%&>&:-\
+294_progress:42,76 #('(-%&*=,F&/%%*$'%%'(,:'(%'%\
+2954_progress:0 #&-$%(<(%()<\
+2969_progress:51 #&))%.)$;(-,J&'&+&\
+2970_progress:54,120,162 #+*)&<&%.-*$%,D$;*%&&)%%.$';$&)''(,C('+$'+%(%)'%,C'&'@'%*&'(*%(\
+2975_progress:23 $'=,D%$$)$-&\
+2980_progress:0 #&%'$G\
+2981_description_pf:53,124,167,236 #;&%+;'$:+&(,B$*&*($@%&/:(:$)-%,A&(&-('-&-%,F$/%'%))=.%'/%C'&,?&&(&($%F&&\
+2982_progress:42 #'/.%=,R'.)&(-$%*+&;\
+2985_completion:120,172 #%+-&+%%?&($+(&/$&+%)+&>&.%%)&%$('%.$,?(*&&%'.%&)%%%$*%)%',/$&(.%)%\
+2988_progress:37 %((*&A,H&(<\
+2989_progress:21 $;,F$%;*'=&%'%%&%(%\
+2994_progress:0 =/\
+2995_progress:45 #-%<.?&&,D('-&\
+2996_completion:25,55,96,121 $$)'%+',='%))$(%#(,B'(=''=&',B$'*$&#'&,?;$&%&&)\
+2997_completion:21 $'*,G%&%((%%(/%''('\
+2999_completion:19 $(',F$&$((&$'/$'&(&\
+3000_completion:0 %%(.'(*+\
+3001_completion:24,54,92,120 $#)'$+(,<'%))$)%#(,B''.''>&',?%&*$&$(%,E-%%&&$(\
+3063_progress:0 #&+$%=:&-%%;&''((&$.'&:(\
+3112_completion:140,204,252 #-*''$(*/$*(*$(@%)')&%+$*%'*'$)''&'''>%.(%%(,<'(&&'.''%(&/%&%(&(&+',;-(*%'--%$'&',F'\
+3112_progress:67,103,146 )*=+:%$+%$C*(,G.-&'+..,/(-%C('%*,B''*'/'/(*(+)F'(&/%):&)\
+3141_progress:0 #&+.;\
+323_progress:22 !)>,A$%%<%-&))\
+3321_progress:0 #-&<%/$&<%&\
+3362_progress:41 %&'%'$.'%&.%$,C''($%'&;.\
+3363_progress:44,75 $$%'$+-)$%)$%$/,?$./(*&$,=%.(%'$>$$$$%(&$\
+3377_progress:0 $(&&*&\
+3379_progress:0 %(:%&\
+3381_completion:29,48,59,85 #(?(&(,?$')(&,:(,=''%($($&,?-''*(;&+(&-$A&&$*/%(')\
+3381_progress:26,69,140,169,193,214 $%(&$$-,C&%'(%&&)$&%=$$&,?&@%&&&%'*&&?&$&+$&'/,A$&%?'$%,B%&&#)),C=%'%,<''*$&&%'&%\
+3385_completion:32,72,105 #%%)#/((%,B&(%')))&-'$,A)%$('(&&#%),?&&&(&(\
+3385_progress:0 #&)-;\
+3463_progress:0 #%&*\
+3505_progress:63,97,112 $%*$$)%<$$)(-%)C+%,:$''$<%&&$%&$'$$#%,&$%$$##%%&&,'&+&&%%&+:%')*%=%$)(%&\
+3514_progress:43 $'+)%.%%;,K()\
+3625_progress:56 !):&/;'.%&>,B*C\
+3631_completion:16 !&-,>%&($($$$\
+3634_completion:64,96 ';$'-.$-(.(/%,K*)&>,J(%:/=&*&*#'&%&)-*$%-($(\
+3634_progress:38 #-/&)$'(%(,A?$%$'$&&(&$&$*+%$+'(#$($/\
+3636_progress:27 '.'&,I?\
+3681_completion:0 %+$$/$:\
+3701_progress:0 !&)<-\
+3702_progress:0 $)&$*)+&;&\
+3721_completion:32,87,169,237,301 #)-'%('),@'))$*%%(+&$&%%);'%&,/&'%/<$)/-;'%&(&<&>',='.)()((#A+<&((%+,<@'&.@$%*/$*$&&,G)'/*()+\
+3785_completion:78,139 %))C$&&)%()%'(-@'&))%,;A*+(%$/$$>.,L'*'<')%A$%(%<):'->%$'I>&\
+3785_progress:78\
+3792_progress:18,80,136 !)(,E%*%.)/%$$&(&/%%'%&%%%,A&)%$-'$&:$'%$))$':%,./&++%)(%&'\
+3803_progress:82,156 #-(:(++(;@%%;/<,E'''':%?%+&&%+&;''=,>&')<&%;&$'/)\
+380_progress:37 #%+%$/=,I$%(%(-%%'$&$(\
+3823_progress:0 $(%(*)($(D\
+3825_progress:11 #,B(')'+%%\
+3841_description_pf:24,46,70,124,157,201,233,273,288,361 &;*,C'&'%'&,?&%&($,K<'%)%&%'((#&%/&&&,?(*+%*'&,DI%)++&(',>A&%(&&$,B&'%)B&''$(,?&$',?$'(N(%$&'&+$%)>&.,E()&\
+3901_progress:84 #('+$(.'%(&&.*:(&+-'-$&,E((%'))';\
+3906_progress:0 !&.%+%D\
+397_completion:40 %/=-+&,G/*&)+=*:--'&<\
+3981_completion:23,47 %&)'(,A:<,B'$&%'-%B$%*+\
+3982_completion:24 %(&$),G%%&-$'A('.\
+3982_progress:0 %+?\
+4001_completion:63,90 #*%%*%%(&*$/+%%)(*,K+?,G-$';&'&\
+4001_progress:0 #'*'%).\
+4002_completion:0 $'%')'+(@\
+4003_progress:0 %>/;)\
+4004_completion:n40,69,146,196,219 $*$)(%%-%%+%,A$&)'+$%,H%-)+<%''&+&(++-$*;',?&%:%&($)%&:('%,C').,E%);'C&\
+4041_progress:50,84,167 #)'%:'=%%&%&-,E$((*$)'*&,@C&'&%%*($*%<)%%+#&'%&&@,C($%\
+4081_progress:29 #.(.,J*'+%'$<%\
+4082_progress:18 $*,G%(%*$&)D'&\
+4103_progress:82,138,187 #/$:*-%%'#:*)$(+;%%&($%*,?%++'&*:&('*:*,?%)&(+%).+'+',@%:%(>#&&&';)-%&*\
+4104_progress:91,168,223 %$'+$:+(*&>&&'(%(..'.$)&),@$&%&.'=%(%($?&*(+<-,@%'+((+%+'(%%+'),B$&';'+>%%&(:*-#(-\
+4106_progress:75,154,203 $$<*&*$=*%)-%+*'+*%,B$+';-+'%)/'+%$:*&.*,>&&*')'%<'($'%*%,<%%++>'&&)&$&&&';*+&$&)\
+4111_progress:70,140,185 $$/*'($:*%)+%*)&+*%,A$+&:*-'%)*&)$$.)&.*,=&&(&*'$=%'%%$*%,;%%-):'&%'&#&%&'/)+%#&)\
+4113_progress:48,82 #&%(%-.*$&)$%$/,>$<;**&$,>$.)'&$;%%$$%)&%\
+4115_progress:54,94 #&&($-/*$&)%%#<,F$+&(&$***%,G%;(('$>%%%$%)&%\
+4116_progress:49,88 #%%'$+/+$%*$%$/,D%/;*-&$,E%:(('$:%%$%$)&&\
+4118_progress:48,81 !%&($-.+$&*$%#:,?$/:)-%$,>$/(''$/$%%%$*&%\
+4119_progress:53,93 #%%(%+--$&)$%$(*,H$)&(%%-).%,E$;)&'$<%%%$$(&&\
+4120_progress:46 %-+&%*-$.+,D%*%&/'$%)>+\
+4132_progress:0 #-&/&=(B\
+4144_progress:99,127,150,173,245 !-%>B('%+'/+#%<%)%((-+&'%,D%&%%&+(&,@&'(&,H*&'((,?*;$&$&%$/'(*&(%&?%*(,B)&&(((/:$'&'\
+4145_progress:0 #/(%==-&'%&\
+4148_progress:47,87,130,179 !%%*&:%($-$%+,I'&&%:%+#:,E<$'-$%($.(,E%%''A%&&%%&?,E&)>&&%&(&%&()()&'\
+4182_completion:21 $*-,C%%$&$%'*'B%%'$&*\
+4182_progress:0 $&*$-\
+4183_completion:0 #.*(%(&&>%*\
+4183_progress:19,32 !>,A&$&,>%'*\
+4184_completion:13 $,E\
+4184_progress:0 =)/.(D\
+4185_completion:n39 #/(':&'&*,@)$/*.?$-%'%$<%'>&&*&%&;'\
+4185_progress:0 #E.;\
+4186_completion:n21,44,83,110 #$$%%'$,F-)&',@$)%$$'$-'-#&,E%)/*(,A$)$$\
+4186_progress:0 #&(&\
+4221_progress:45,80 #$%(%*-*$&*$$$:,=%(&'&$()*%,C%.''&%.$$$$%)'%\
+4223_completion:0 $*/\
+4224_completion:0 %$&$*>&''%\
+4224_progress:0 #&&-&(\
+4241_completion:12 %($,:(*\
+4242_completion:n31,54,110,131 #(*>,K-)%'%,?%&;%%(*%(+&%(&$-&,A$'&)#(,=$')%$'@><\
+4245_progress:18,55 #%$&&%',:'))$('*%#&'$%%,<%%$%)+':$%%$&\
+4261_progress:0 $&%&($&-\
+4262_progress:0 #.*$&-$%\
+4263_progress:0 '$'=\
+4264_completion:0 #-=($/%-\
+4264_progress:n24 #)+&%&$&,<%$$&+\
+4265_progress:0 %))-&C\
+4281_completion:54,119,143,209,247,269 %)&.%.&/:'-,F'+'-$%%*(&'%%+<(+,G$)'+),>&)'/&<%*-:')*%(,D)''$%--$%%*,>>&&,?(%+%&.\
+4282_completion:n39 %*;-$&)&&,D&&$(&$\
+4282_progress:0 $=')B*(\
+4285_progress:0 $&%+%?\
+4287_progress:0 #%%*%>\
+4288_progress:0 $'&*%/\
+4295_progress:13,33,55 %.,.$&&$&(',<+&(,D%&&'-)%;$'($&&('$('\
+4322_completion:30,46,75,122,168 <B,E*,D**''&'(,?$'%):&-&%%-&%,D&%$&&&A)$-A%,**\
+4322_progress:25 !%'A,C+%%&#(&$*%\
+433_progress:0 &%'(.&-(;D$'%&**&:&%''&?&(:%)\
+4342_progress:0 %+''-D:\
+4343_progress:47,84 #$%'%+.-$&)$$#<,?%*&'&$()+%,C'.'''$;%%$%$)'%\
+434_progress:23,46,101,162,204,273 %<,J%()'',@&.&$%@%&'&':((%%,;-%&$)$$)$'*%A($'$))$,>)%)&'='$&%)*%,-))%-&=)%)')(=$&,P%/'')&\
+4381_progress:52 $%+*(%$-))+'(),A*%->&/%%&$'-%&\
+4382_progress:59 #$.+)%$/**/&'(,I*%.A&;&&&$*&\
+4385_progress:50 %$+*($$+((+&((,C*%+/&/&&&$($)/%%))$&\
+4386_progress:58 !$+-)&%-()-'+),H+%.?(;&&'$)$*&(+&\
+4403_progress:55,94 #(')%+/.$&+%&$;,@%*&(%%*)+%,D%/('&%:%$$%%*&&\
+4421_progress:0 $%<*-$B*\
+4443_progress:50,114 #&&($*-+$%*$%#)(,D$+)$$**+%?%$+*)&$,F&/((($.%%%$%)'%\
+4446_progress:55,118 #%&)$+/-%&*$%#**,E%-)$$*)*&=%$+)*'$,E$.(''$:%%$$%)'%\
+4447_progress:55,94 !%&)&..+$&)$%$(+,F$*&)%%*).%,E$.)&&%-%$&$$)'%\
+4448_progress:46,82 %$%'%-++#&)$%#'*,>$(&'%%*()%,F%-'('$.%$$$%('$\
+4461_progress:46,107 $%%(%+.*$%)$%$((,<%+)#%)**%>$$+)*%%,D$;(&'%A$&%$%('%\
+4464_progress:48,82 #&%'%*--$&)$&#:,@$</)-&$,>%/(('#<%%%$%)'&\
+4465_progress:48,78 %$%'%--+$%)$%$:,?%+.)*&$,>$-'&'%;$$$$$(&$\
+4466_progress:48,87 #%%(%+/+$&)$%$<,<%*&)%$+)+%,D$/(''$.%$%%$*'%\
+4467_progress:48,86 #$%'%.-.$%)$$$=,=%)%(%%-**%,C$-('&$/%$#$%('%\
+4485_completion:37,46,88,110 '<&(#$@,B,?$&%(=$$&&'%$%',F'-($,A$%%%&$'\
+4486_completion:37,45,85,109 %=&*$$?,A,?#&%(?$$%&'%$$',A(-(%,C$%&%&$(\
+4486_description_pf:48,78,126,172,197,288,302 #+)*'$'+.'%',F-=$((,C$(&$(+>&&(&$%(',<-(%'&='&*%(%*%,*)'+:%,;%&+%(%($-'-;*&?((%%$&%$$-%'%(,>-,@*'+-\
+4487_completion:32,46,70,88 $.'+$'&+,='($,<'+)#&&',;%&%%%%,>&*$;%%($&$)$&\
+4487_description_pf:19,73,83,139,162,229,269 '))&,=$&#.&%$%&;%$'$%&$&&(%(,;&,=&%'(()#')?%'&*-(&,-')&.,A%*+%('(+$-$:'<$.%,B**$$.('$'),F%(&*+\
+4488_completion:34,46,73,91 #;&-$(&+,>''$,:'-($('),:&&%%%&,=&*$=%%($&%(%%\
+4489_completion:40,57,84,105 #?'.$)&+,C&*$,B'.)#&'),;%'%&%&,A(+$@&$*%&%)%%\
+4490_completion:16 !'(,B$&($($$$\
+4491_progress:0 &(+)-*\
+4501_progress:53,97,126 #')&&;%)((*'&-,C(%(&%)$*$%(%$*,G*$;$&%),=$(:)*).&*\
+4521_progress:0 $.'%+(&&;&:%(\
+455_progress:28 #'-(*,H-$('?)-\
+4561_progress:67,106 $%&#*$+&-=%''$$&$+*&*$$,@$'($)%:%+*,@%$+))$%*/%%$**&%&:-**%+'%(&\
+456_progress:27 #($+'%$(,A+%)%&&*$@(+)\
+463_description_pf:46,69,121,178,209,223 %B<'E,F'%)')%,;/&&&+$&*%&'$&'%+'',:$$$)&(&%&%%$$;(%$(&%(&',>*)''$>,@%&&',.&(&$&&x%%%%'%*)$&(%%)%&:'\
+4641_progress:70 #'/$%:(*:&'.$$:*'%,F.>%+;%&/'+)\
+4661_progress:58,98 #%&#)%)'-%''$%&$++$*$%,?%('%*%<%**,?%$+)+$$*;$&#)*(%&)-*+%)'%%'\
+4701_progress:0 #%$/$(%$)$%)\
+4721_progress:0 #'+-D\
+4736_completion:18,26,58,73,124,214 &%/',.,=')&''&%'),A(+,<$%+$&/=&(+;%,>%%:.''&'+'&&;$&;%'*&).%.(,?%&&)%)(;%$%%/#&%&()%-%\
+4737_completion:22,30,64,80,131,217 (*.(,:,=&()''&%'*,B'-,=%$-$%+>%(:;%,@$%:>''%'*'&'/$&;$&(&).%*&,<$&&'$'':%$%$:#&%&(*%+&\
+4738_completion:21,29,64,79,131,221 '(/(,/,?&*('''%'),A(+,=$%+%%/=%(/:$,A$%;?'(%&()%&/$&.$')%*.%/*,>%'%($)'<%$&$<#&&%)*%-&\
+4739_completion:19,29,64,75,123,213 '&)(,<,B'()'('%'*,B'+,)%%-%$*?%'/:%,:$%:.'(%'/'%&;$%:$')%*.%-',C&&&(%+(<%$&$<$&&&*:&/&\
+4740_progress:44 !/)+''$/*&&,A+%&&%.'$-%\
+4741_progress:34 #)(<''(,D(\
+4767_completion:14,63 !,I'**$(%(%()%*%*,B+&%+$&Q((</+)>\
+4767_progress:50 $D&%/%/('%,H'.*&*(*)\
+4770_completion:15,90,141,194,223 %,G&%)'+;&'%))E$&&+'&$,I'+&C+$%'&%&.,C&)&%*%*.&.'-,I%:$'%%(,D%''+&<'(&*\
+4771_progress:0 $C:)&(&/)-$&\
+4781_completion:20,48,69,88,117,239 !?,D%'$&'#($&$%&,;%%%%&',B(*((,/&&&-&&,I%''&(%($/%'&$&?*'%%$&=&%&)$#+)'*$$;+;-,A%(;?'\
+4781_progress:27,70,118,143 #-?),@'('$(%%%%&)*&((,<)/$&*%)&)$-(,D'++%),>&):()&&(D:$'.%'&(\
+4782_completion:26,44,60,78,156,201 #:'/,B%(%%,B'%,E-%,D%+%&)&(*$A/$&=&%&'&$.',?'()&*'(&&)'$$,E%&-%%'\
+4783_completion:20,38,83 %:,D''&,C$'+'(&'(%$')(,G%'\
+4783_progress:122,179 #/%'$/=<@<&-B&$*$++/&'%):$'&,@'%&:$&&'''+%:%)&,F'-$(?\
+4784_completion:21,52 %/,H%/$/&&%,B&*$&%\
+4784_progress:19,33 %.,E%+,<%'&%'(*$&/&+%%()%&\
+4786_completion:20,31,46,78,133 $%%.,B'(,.'$&,?'()%$')($%,@<%)%-%'%%))**%,F&($''$*/&%').\
+4786_progress:0 %$>\
+4801_progress:40,75,132 $%?$&)))(,D(+*:.&,@%%'&'%+%&C&&).&((,.B&&&$($/$&<$%(&+'\
+4802_progress:55,98,156 #%A%'):.)'':,='%*$'<'&(:,B%&('&&-%'B'&(-&(&,/@&'&$)%-$&?$&'&%'\
+4805_progress:56,133,190 $%B%&*)>(*'+,@(*(<&'&(%-(+'&:&&-:,?%&'&'&+%(>'%'/&(&,>;%'%%($/#&=#%'%&'\
+4842_progress:46 !%)%$B($&'*',G$%)H$&$\
+4904_progress:0 $C\
+4906_progress:0 #B<(/%%<%:\
+4961_completion:23,49,71,139,156 %.',G&&&($(%'(,/'(()%,?*%*((&)$+&%:($$&&$&*,K(*,A-%:'*\
+4961_progress:0 !'%$('-%+&-C%()\
+4962_completion:27,48 (-&+%$,A(-,G&$&(%-%$.*$&*$'&.&((\
+4962_progress:15,29,49,94,157 $*,B%&,A/%,E(*%:%&+&:%,F$&')$&#-%*-;*%)%&*&,@;:%*&*$($;%+$(:*\
+4963_completion:21,38 %(%*$%,?'(,B&$&($*$$-+#')%'%-''(\
+4963_progress:15,26,46,91,157 $),B%&,;;$,E()%=%'*&-%,F%&)*&&$-%+.;*%)%&*%,@;/%.&)$($;%+$'/(\
+4964_completion:23,118,149,181,212 %%&.,F+'&''B$+%&*%'&(;&(+%%&&$/&)%%,?+$-%%(($&,@%%'''&'%)#%,@.%'($&',G$&%+-$&\
+4965_completion:42,71,132 &*())+<,I%$&(&#'+$,B'$-)%($%%*+'-%-(&(,B-%'(&.\
+4967_completion:33,62,125 &%&((*+,G&$&'&$&*%,B'$++$($%%++(-&-''(,C-%&('(\
+4968_completion:38,65,130 ')&((*:,I%$&&&#'+$,@($-+%(%%&-*(+%-'&),B/%(((-\
+4969_completion:36,62,126 &%&('*;,I$&'&$&+%,A&$++$)$$&-*(-%-'&*,D:%'(&.\
+4975_completion:20,108,159 $%%*,E)'%''=%*$&*&&&':%''%%'%$:&.%&,>+%-%#()#&-%'*%%%,C$&&**$&(\
+4976_completion:16,30,87 #(&,A&&$,@'&&'$%$($%+$')%%%%*'$+,?'.%$%%$/(($\
+4976_progress:35,75 #&'&(&/%'),A-%&&')%$'%)$&,B'(%%''.('#(&$(\
+4984_progress:50,88,103 #%+$%+%%)'%'*,T%/&+*%,R$,I%*($;%$*\
+4985_progress:30,81 $%('A,D&+'*&;%%)%&&))(,<%''%+$%E\
+498_progress:38 =%'':,O%)&'&%*&&-&;&\
+5047_description_pf:n40,92,141,183,254,292 #)-:>(.,<(&%<&<&'&)+,J/)&@)'%$*'%,C&/$'%+:)',E%&:&&&$.-=$%%&%&+'%/(,?+%*&%%'-*(,>(J\
+504_progress:49 $'&(>&@,V''''$%=%'J()(&'/\
+5054_progress:21 #):,B*)\
+5055_progress:0 !:*&$=\
+5056_progress:0 $A'-&F%&.'*'/\
+5059_progress:81,123,168 !$'%%+&(%-$&)$%/$&$&&;%<($%+,?%$++'*&%.$&,E$&)$*&'$-+'&,J+%*;$*'&)\
+505_progress:0 #((-'-@$\
+5060_progress:58,90,163 %$-*-**/--(%#+,>$&$$+$*-&,B%%$.$&'+$-)-$)**%++.&,=#%$%&&&=$%&%&%\
+507_progress:0 S)&&\
+5081_progress:0 %\
+5082_progress:0 (-B-\
+5092_progress:43,66,143 '&&%$*%$+/*(,@%)$&$$%&%,>%%*$+'%/)$($?%%%(%$--%(%(%,;'-)%*+&(%)&\
+5096_progress:79,110,164 #$/($%+:+*.&%&#)%($%&$(%,O%(&%&%+,K&'$;@%&&%);%,G%%&&%.$/&((%+%%*-$%))$%%'($(\
+5102_progress:0 %&$\
+5121_progress:0 #)%')'.%:C\
+5122_progress:63,99,178,216 %'-$'@'%%.%-&.%&,F&%);#&-%*,@&(%$L%;&D'&&%&.%'%,G;B/$,F%$*&-%@%-)$%*>%-'$%++%*\
+5125_completion:55,98 %G%'B')+%,H'@%$&'&*(,LB*D(;>:\
+5141_completion:56,118 %&'$&%+$($+'%&$+-&&(,>%(*</&)$$$>%/(%$%,<&($$&%$;)($-$$%&;&.%$%)$($\
+5141_progress:76 %$'(%)%$+/%+$<A&%'%&'&%#,@''$%$)%':%&*'\
+5143_completion:50,97 #&'&+;%(&'(&%'%$&,>&$%)&;&'&$%($.',?&(#&%%%>*(%(&#&&:%/%%&&%.%\
+5143_progress:57 $)%$)%'%-(%&%'$%'&'&%',A&$'($'?%$%''%%\
+5144_completion:32,87 #'(&-%&*+,<'#&)&<%'*$'%(&-$(,?%($%%%$;*)%*%#&&:%*%&&&%)%\
+5144_progress:51,96 #)''%<'..$,Q%%&(&&%%;&%'(&($,=(&)$%>%&&\
+5145_completion:60,126 %'(#&%-%($*($&$--&'',C%**;/&($%#?%:*%%%,@&*$(&%$<*)%-&$%'/&.%%&&%+$\
+5145_progress:88 #$((%*&$./'.$AF&&'&'(&&$,A''&&%(')/%')(\
+5146_completion:31,83 !'(&-$%**,='$%)%<%&-$(&*&*%(,/%)$&&%$?)(%&$$%&:&*%%&&$*$\
+5146_progress:52,101 #)'(%<(/?%,I&%&)%&&%A'%'(%)%,<'&($&C%&'\
+5148_completion:54,103 #'''*=%)&'))&'%$&,>'$%)%=&&%%$(%/(,?&($'%%%>)(%-'$&'/&.%%&&%+$\
+5148_progress:66 #*%$''&%=)%&&&&&(&*&&(,C&%'(%'<%$&''&%\
+5150_progress:27,46,59,108 $-(%$)$%*,.%($%(%,;'*,;'%$$(($$*%%%'%+(%$(,?.$'.*%')%%&$$$&$\
+5155_progress:25,177 #&'&/,D$'%)%(%($(&%:&-&&).&$*'<%'&++&)'<$&(#-&&'%()'&/&+%,?$&&\
+5156_progress:35,125 %%(())+,I%**('(:'$'?&($-$)$$/&&)-&)#,?%/&?&-)\
+5165_progress:70,119,143,208 #%:&&G%%%$''(%'.&$)+,A*$%%-)+&?&%-,?%'&*)'#,<%-.'-=&%*)'-%,P(&$*/$'%)\
+5166_completion:20,43,69,86,129,150 !$&'&,F%)%%,K%%')%(,E$(%,D(*%A%%$&-,J'',L';%*$<$((-\
+5166_progress:0 #%&=>\
+5167_completion:35 #$&)'($''&*,C(&%''\
+5167_progress:0 Q(&-(()\
+518_progress:44 &&<&'+&?,G(%BD$(\
+5203_progress:28 #&'<,K%%&@*$+\
+5204_progress:85,222 #(-%?%&%':')%$/$%/%&+>(,@'$;&'%;&B&*$(/)%)%($)/-&%/'D&/-?-,/)-*+%+'@((%'-(%/.'&++)&:\
+5211_progress:89 B&)<&N-&&'%*F,P).*\
+5218_progress:63,116 $%---**/+)(%.'&,?#:=**)$$'$$-*,C')+$+($+%@%$'%%$/.%$-$&#+($$\
+5237_completion_pf:n50,91,302 #?&+.#$:%#.*',;$'.(&-$*&*,A'&)&./'*%%?%%%'&#(;&*&&/;$$)'>)&:<(&%:$'-D)&+*(&-?&$**$%,G\
+5238_completion_pf:n55,92,262 #='/<$$<$$:)',:$+)%.%)&*,@(&(%+*&)%$)%>$$$-'$(%&$(($$)&;'$:<'&%.$%*+&%+('&.?$%()$%,A-%\
+5251_progress:0 $-/(&'%-(*%$\
+526_completion:19 '*&(,<+&%&;')&*+\
+526_progress:0 !%'.&>'&\
+5282_progress:46 $=$(/%%&>,G@\
+5283_completion:25,56,101 #*)&,K(/&&'&&),>('&($*#)/-,J&*('&(\
+5283_progress:28 '*&(&%(*,:%&&('&(&*%')\
+5284_completion:17,38,63 %+,C&(:,?)()%',D)'%'')*$(-&%\
+5284_description_pf:74,132,174,308 %&$C((')(%:-%:&$($&&,C(%-&%/$;%*&%'$%$'*&&,/%*A>%&'(&$,/$&(&*&?('%(%&%%'%$+%'<%:'%&&'&%)%&%(&:&)'<.,C((\
+5284_progress:0 (:%<.*+(((\
+528_progress:22 !&&(+,A)-'%*-%&%(%%*\
+5301_completion:62,105 #+%&+)*%('&-%%C,G''*%*.(&$&),DA..&$/%\
+5301_progress:0 )$((&+($*+%'+.\
+5302_completion:64,102 %:%%+((&(&'+%$@,N'&(%(*'&%&(,CA-%%/&\
+536_progress:54,97,126 %+<>%)&''$%,P/&(*&#&$%*&,K-)/,J%'().\
+5382_progress:0 )&.*(\
+5384_progress:0 $/>?%%/\
+539_progress:37 #%&)-(&*%.,>(*&*()'(%>%$&+%&\
+5401_completion:36,77,148,169,224 $%%('$)#%'(&($,>)&&&%'$'-%:%&,;'&<&%%%*;%):&%'%/$&-,?*&.$&%%,)&'&%()%%)$)%+)'('),>(&+('&$'\
+5402_progress:41,110,151 $$*<$%:$$*(%,>&$-($$($%*+$$@&$)+$*$$+$,;%;%(''%((&,G&))*)$))$.&+$&-+%-&'%-*%&''\
+5403_progress:46,91,146,191 #%-<%%;$%.*,@'$-)$$*$%+-$%,F*%$*$)$=&%%&%(&#*%*,<%()*(#()$+&'#',A&%%%+%#%&%%*%'\
+5404_progress:43,90,146,204 $$.<%$;$$-,C%-'%'#+$+&%*()+,.%(&#.(')*$($%(.&%',A#)#%(-$%%&$**$-%&$*%&,A&)%.+-*'*)$%$$)\
+5405_completion:50,107,202,238,309 %&&**$-$&))&)',E.'''&(%)-&G&',@*&A'&&&/>'*B(&)%<%':,D/(@&(&',>&''&*-%&+%+$/-'**),E*&==)%'\
+5406_progress:45,97,171,246 $$:<$%/$%.,G$-'&'$+%.%%*'(/,;%+'#;:(-+%(#&)<)((,E%+$&(?#'&&$*)%/&(&.&(,H(-$=.;-)/+$&$%/\
+5407_progress:55,103,176,237 &%.>$&=$&.),J'%/)$$-%$*.%$,F/'$-%-$B)%%'%+&$-%/,A'*-/*$)-%-'+$),F('%'>&$&'*&.(*\
+5408_progress:53,139,188 $%-=$(=%%-*&,C'%/($%)$&+/$$K&$(.$.$$.%,A&@%*(('()&,K(*-/)%*/%;'+%(:.%<&)%//%))*\
+541_progress:50,93,165 !)+)$%('%'.&-,I%(%'%%/-:%,F$(($%+$)+%=$');%&/*,D&&>?$&(%)))-&(=*(%/\
+549_progress:51 !%%(+(%-(*'**,I%)G$'(-.%&+$(+\
+5504_completion:44,101,196 $<)'*$%)$):,>%&@%$/$'&+.%%',I')$&-&+.*/(*&$:*)/=$(*,G&&D(\
+5504_progress:17,51 %*+,;&&'%(*/%,D&%'%%.#&'%---%&&\
+5508_progress:48,98,161,222 $$/>$%:$%.,K$-)%(#+$-&%*&*+,:$)'#:*')*%)$%(;&&',C$*$%(/#%%%%))$*%'$+%$',D'*%:*;)'-*%%$%+\
+5509_progress:48,92,152,203 $%/=$&/$%.(,D'$-($%-#%.-$%,@-&$*$*$?&$$&&(%#-%/,<')*+(%*)%-&&$',B(%%%:'$&'(&+(*\
+5510_progress:42,122,162 %#+;$&-$%+)%,='%-($$*#')+$$C&$)<%+$$-%,A&/%(''%('&,G&)(+(%*)%+%($&-*%/&(%+.%%('\
+5517_completion:55,126 #*::-$:)$%.%&,A$&$%-.-%%):%&%'&-./,C'&$'-$&:)&$$+\
+5517_description_pf:75,192,247 $*-+'+$*$')>&)'+%%.,E%%*@&('%%&-.-$%):#-&-%**'-$;.,O/*$$<%-(($/$%*,A'%&:(-%$'%>%%%%&-%&%\
+5517_progress:23,50 %C),<$%&$(*%(#,>%%&%$*#'(%)&+)$$\
+5521_completion:62,144 $->.(&:*$$;&(,F%'$&-.+%&):&'&'';?=,C(&%(=%(?+'%&;\
+5521_progress:29,58 &J+,>%&(%)-&'$,;%&(&%-$'*&)'/;%%\
+5524_completion:54,128 $).+/%:)#$)%(,F%&$%*.-%'(.&&&&%.//,H%&%'+$'/)&$$(\
+5524_description_pf:82,211,292 %-//(*$.$(*<&().%%;,B%$+?&'(%%&-:/$%*G$+&.%-*(-%=-,P>:%'?%;+*'<%%-,Q(&&?)/%%)&B&&'%';*('\
+5524_progress:29,63 %J*,@&%(%'.&'%,D&&'&%:#((&)&/;$&\
+5525_progress:61,114,150,191 %)*'.*')+(&'(%(&*,>%(%$&)&(*'%'&%&.&,E*%+&$)*%-,>(&%+)-'&$:',<$&%\
+5529_progress:35 %&$%C,Q)$(*.*/\
+5535_progress:35,117 !&)&*%$.-,A()&)%%*&-(C'&'*(+'%%$+&&,?-$%)/.((+G.%$.$%+=%%&&&''\
+5536_progress:33,53,69 #&('*)&+,C$&%*$&,=,N%.%'*%'&\
+5542_progress:32 !&'+%*.,E(%\
+5543_progress:37 !'(=&-/,C&+()*B\
+558_completion:10,36,52,95,158,184 #,?&&(++%,>'%',A%;&&$-*%&*%,D$&'%*-*)*%(%<&$)$)$&,>(%-,L('&*(*+\
+558_progress:0 '=$(%%/('</$(**\
+5621_completion:24,45,83,120,185 #&%'*%%&+,*&>$),.?&(*%$*%',B%;%''&+)',?$';($'<&'.%'+/&&%%',;%';?&(\
+5621_progress:37,121,161,208 $%.%;%):,>&*$<%(-+)&)%.%:%@&%'/,>&(%+'.'&;&,='$'*-&$A(%.,>'++&(%+%;\
+5622_completion:32 $&($%*%&$$'&,@*'/$)$)'%(\
+5622_description_pf:68,109,209 $F')-%;&'--&:%,A<%'+:,T%'+'+$%)%B%%%'(%%)')*.+&/$%:$,C(<%&(%/$&\
+5623_completion:21 $%('*,@%&($-&%:$&(($\
+5623_description_pf:21,56,117,163 #(/&,A$(%%$%$'()$,I&&-*+%&&$A)'%+<%,/%&'$'.$$&$%$)($$(#%,A%'(%*%\
+5624_completion:60,99,148,169,195,215 $>*(&&*(%&$'$/&$&',C&($&'*)&%%/,A$'(&%(&'+'':)&'%,:%%/&',;$%'('%%&%%&,-$&(%$'$),.(%%%(>$'(&-%\
+5624_description_pf:47,117,144,190,207,242 $+$''%)+%+$%&%'',>$'$&#&%*$'&)@($%*++$%/&-,)'&;&$(,A$%:.&&*(%%'$'&$,<'(%,B(&))-&(%*,<%%&&'':'$&-&+\
+5624_progress:125,165,249 $$%%%*:%)*&)$%.$&)$'(M%:%:%'('%)&((''*,?%&&(()*&-&+,<**&=%&<''-$;(%&&&%*$&$*($,@&'(*-(/'.\
+5625_completion:20,53,70,116,148,188,228 #':,A'&%(*/*&,=+&',='('%$$)$&(-%%#@$#%,*+%&$()%&%%&,=&%%'%&'&.$%'/,>'&'$$'%&+%&'&&,B%'')(&:%'\
+5625_progress:30,83,167 !'&+)),H(-))/'%-%:&+,@''%%'$&&$$=&&*$$/$%(?+%''$&#'&,?&:%+%($*%&?'%*)%&&=**&)\
+5626_completion:42,53,103 $'%AA)-,?-,-'<%%('%))$(-)'%,:')/$'&C$*%'(&'=-&;@%\
+5626_description_pf:8,17,29,95,188,205 #,=,?'$,=''-$*''(/&''&&&/;&,?'(&''%('@&%')<'&'('$)%)&<&$,F:(,=&'%''.(($>%-&\
+5628_completion:29,86,102,124 #='+(,B%*).%/&&&(&%&$)$)%%,?&%'&%,.')(&&,@-&&(&'$*$=$&&%'#&\
+5629_completion:27,89,105,129 #?&-,B&*+.%=%(&)&%&$(%)%%,?&&'&&,.))'(%,@+'%'''$*$=$%%&&$%\
+562_progress:41 %&$)($&&(:%,I'%'$%\
+5630_completion:27,81,95,117 #=&*&,B%()-%-&&&(&%&$'%(%%,>%&&&&,-'*'&&,?+'%(''$*$=%&'%($&\
+5630_description_pf:14,50,101,120,211 !)',>'%&%.($($+,@'*;&#&%&(&&&$').,='%%%&$+,.&&()%#&;'%'(&;*(&($.+$%)$%)'$,E&#&+#%%&&%\
+5631_completion:31,88,103,122 #=&*.,B%)).$<%&')%%&$($)%%,?%%(&&,-&*((%,.+'%'''$*$<%%&%($&\
+5632_completion:29,86,102,125 #=&**,C$))/%:%'&)&%%%($(%$,@&%'&&,.&*(&&,A+'%(('$*$<%%'%'#&\
+5633_completion:33,93,107,126 #>'+/,B%*+.$;%'&*&%&$)$*%%,?&%'&%,+)(('%,/-&&((&%+$<%&&%&$&\
+5633_description_pf:19,48,77,135,178,218 !/,F&&&&*%&),C#/(%*%&,A&%&-'&A%.#&+('*,?&&&&&$-$%*$%(%'%,A&*$('%.&$'),D%%%%%;(%$/\
+5639_completion:25,88,123 $&)'-,B&&*($&&$?'(>$(+$$($%,<'%:'+$$((,?%'%:');&%*\
+5641_description:53,102,159,190,234 $C'')*&%%*%&',G'<&*;&(++,F)%'$&'+%&+&+>&+$,?&&%'&''$',F.')&$%+*%'(%,B''&\
+5642_completion:25 %()&((,?&;&(%%)%'$&*&%+&%&)%&\
+5643_completion:23 #')&((,?&-%&%#(%&%%*&%'%&%*%&\
+5648_completion:55,144,166,184 #;&+(%&&$)%(&':,F'('$*(%;')&'%:%$%&)''-'%*%'',E''&'',@'&'(,?)%:''(/%((&$')%'%\
+5648_progress:58,105,172,190 $)'%-&(*&=%'':&,A%&)(-&)%&%)'(,H))+)&%-%?%&*/;$,B*.,@&.**+'=B:(+$\
+5649_completion:33,47,96,113,158,235,271,284 (+%&-'&,E)&,>(*(&&%'())())%%,?%''-,-&-'&D*)&(,@('*.'+&*.'/'%);%&.%,A&:(<&'',@((,=&)*%*&+(\
+564_progress:83,116 #--*&&-+%:%')'*&@(%+%),<&$'%).%-,A(+&)\
+5650_progress:47,167,233 %'+'&+&%'>,J()&%((;'+&+.'.$)$+%B&*)+$%':-%(+,>&''&.&&.'*%$C$&+%(,A?$&-'%-&*'-@*&+%(%'\
+5652_description:53,125,139,192 &%(&$((%''*'(':,E''&%''%+:-=.%%>(%(%,<(',>('%&)%.$('<%&*(,@&(&&\
+5654_completion:39,79 #&'')%()&&+*,<&*%-'%$*)%&%,A+$&&+&&&*>&)&*%&\
+5655_completion:37,74 #$'%)%&'%&;*,;%)%-&&$((%&%,A-$&&+%&&)=%'&)%$\
+5656_completion:49,91 %((')&*)&(=.,<&*&.'&$*(&&&,A@%'(+'('+?'+'+%%\
+5657_completion:39,78 %&(')%')%'+),;&)%.&&$))%&%,A>$&&+&&&+B&*')%%\
+5658_description:21,51,92,131,153 $&%('),;&$(/&$&(&$,<':&%&$(;%)&',/&&<&'%&)(',A(%+'',?$&%'$$(/&)%$*&*\
+5660_completion:29,70,110,135 &&<(&,E*%&(%.%%($%$',F&%'%$%/$&$'$'$(,?&*('&,E&;%%&&-\
+5661_completion:27,62,95,113 ')<)&,>'%&($'%%*$$$&,B&%'$%$)$%%&$&%(,/&*&(%,.&C%'''/\
+5662_completion:31,73,112,138 ');)&,G(%&'&*&&)%$$(,F&%'$%%.$%%&%&%(,@&*((%,F&>%%'&;\
+5663_completion:22,58,97,120 %&;(%,;'%%'$)&$($$$%,G&$'$%%.$%%&$'%(,A&*'(&,@'>%%'&/\
+5672_description:29,84,109,173 &$.'&.,B'(&&#'%+$:$*$-('&,B&$%(&(%*,<%'*$%($$;%)$+<$'$%)'$,A%&&%%(&<%(*%%'%(\
+5673_completion:31,88,119 $)(%%-'*&,:'$%-'$&>%$''%%&)(),B%')%%)';'$,*%%'+$>$&>&&&'&&%\
+5674_completion:62,105 #&-+%(&%;%&*#.&(%%$&,A$%-%%'$)'+-&&,A%&\
+5674_description_pf:27,81,104,168 #&/''(,B'((($'%;%)$;'((,>&$&'&'%(,<%'*$%)$%+%)%+:%'$%*&$,D%&('%*&='(+%&'')\
+5675_completion:29,84,115 #*(%%+&)&,:&%$.($%=%#((%%&''(,B%&)%&)+.&$,*$&&+%=$'@%'&(&&&\
+5676_description:37,73,132,226,271 $%%)%%%+$A(,:';(%(%(%',B')%-&/))%)(*)$''+,.%&(($'((%=;&+A%&-:&-$***,<%''$(%.'%-$'<$,/)&)-;''\
+5677_completion:33,78,162,173,191 '*&(.-,D$&*%-(&$%:%(,E&(%%&/.$&;'(&%$$*)(*%%)&**%,@%%,<(%'+#,:'*&((<&&**%)&)**'\
+5678_completion:33,80,170,179,196 '*&'/+,D$&+&/(&$&;&&,E'(%'&;-#&*'(%%$$:*;)&%*&**%,@%&,/(%'+$,+()%*(<%&(&$(%)()&\
+5679_description:72,103,168 $;'%)(-&(%&%$%'?%'$%%(%%,B%*$&B,E<$$(=&%(%'&'+'+$',I'>$%'(\
+5680_description:51,110,148,212 $()%%'.'&+'&'(%,F)*)(<./&%-%',G&(&*&)*)%&,B&)/%&*&;(E&-(,C&&+%'&+:%%\
+568_progress:0 &&.*%((+%%:*F\
+5713_progress:33 #%&)$//$%,@&($$.)%%''&\
+5721_progress:28 $&)%*.,A(./*-\
+5723_progress:36,54 $-+(+&&,H(',G'+*&*%B'*.)'>%$\
+5727_progress:31,81,147 H-,E'%/&:%%))&$&),H+.&;''&F%%*/-,@%&'*%>&%)&&'&/%&@&&&)$\
+5728_description_pf:59,112,123,193,244,282,321 %C-$&+@'<&,F$&%&($+&<')&&&(-,>(,>?%&'*G&/$K&,C-$$(%=&(<>,C)('*%%*;$(,;&%+'%'*'$(('(,.&(-(F&%%&/)\
+5728_progress:23,44,120,205 !%&'%*,C%*$%+,@$&$)+&%);$%$$'&/&$(+%)%%'%.%,.&*('*A%&&(');)-&%&%'+%&%,B#&&%&'.('\
+5742_progress:0 #-;*'('\
+574_progress:36 #+)(&%&-%+,=$$&($\
+578_progress:44,94 !%*))&--;,E%(<$%%.'(%&&:,D&$&&')&(%$\
+5821_progress:n41,61,82 #&&%(++$(.,I-),D$/''$,<&%'\
+5842_completion:35 #&&*$.<,E')%$%)'>'(&%$(*\
+5842_progress:13,33,57 !,F%%$*%(,=%&&%$/,A&$%&%$'('+%\
+5844_completion:35 #&&*$--,K'*%$$)%>&'&%$(+\
+5844_progress:15,38,63 %,G%%%.%(,@%&%%$+,E(#%/%#((&)%\
+5847_completion:26 %%%($*+,?&)%$$)%=%&&$$')\
+5847_progress:13,33,58 #,E&%$-%(,;$&&%$+,E'$$+$$('&)$\
+5863_progress:19 ')),@-'\
+5882_progress:92,156,203 #;%;+-&&*$;**$(-;%%()%&-,?$--('+>&*'-/+,@&)''*%).-'+',>%-%'=#&&%'/*+$(+\
+5883_progress:86,156,207 $%'+$:*'*%>&&&&&'+;'-$'%',?$'%%.'<%(%'$=&)'*:),>%&)')+&*&)$%+&(,B$&&.'+=%&%':)*$&*\
+5884_progress:91,188,247 $$:.*%./%.>))+#=-$/,E&((&(%%+&=(*)$/A)$&%'))&;*,?%%+)&@%&/%(+&)$%'%,/&=&&&(%/#&'(<<+\
+5885_progress:71,146,191 $$;)&)$;*%*+%+(')*%,A%+':+.'%)-&*$%/*%/(,>&')&*'%.&'%&$+%,;%%*+<'&&'%$&&&':*+&$&*\
+5886_progress:50,121,202,266 #&)%$=/)%($'*$,B&-$&&(*-&&;'$+<&-.(,/&)'$:*&<)/?'&+**.&,>&'&%+*+=%@#&&%:),<'-%=++#*/(%)\
+5889_progress:86,185,244 $$:+)%-/%+<)(.$;-$/,C')(&(%$+%=).'$.@($%&'*+&;*,A%%-)&<%'.%))&(%%&$,@%.%&%(%/$&&&/:)\
+5891_progress:51,121,201,265 #&*%#?/'%)&%*%,B&-$&$))-&&;($+.&-/),/%''$:+%<(.A('***.&,>%'&%+**>%B#&&&:*,;&+%;.-$)/*#)\
+5929_progress:44 %-&$%()*&)&)(,>'.-@*%\
+5930_progress:41 %-&%%&(*%*%((,<'++.(&\
+593_progress:0 #;-/-/'.%+\
+5942_description_pf:24,55,74,92,111,127,139,146 #*&$&%%',@&&$($*&')$,>%('$$',;&%&$)%,;&%%%$'%,<+(%,;%'$,<&,*'$*'\
+5943_progress:n44,81,97 %&;%'-%%'/#&&,?(%%)%(''%;%,<*(&,<(%-$\
+6002_progress:90 !&%&*%/&+-:'>$+&-%+%)&%(,I*(;$*''\
+6004_progress:26,49,63 #'%%/,H%(-%&,A%),@%&'$*(:'&($;$*%%((=&&'.''$\
+6023_progress:30,98,126 $&'(&/,G&%'$&+*.$&-'(;$($*'#(,A%-'%-(,@>*-%.'\
+6025_progress:29 $'%;.,C(*&\
+6029_completion:27,110,203,238,276 #;%$-.,:)')&$;-&();%%*'+%'&&*,O&((&$../(&'%&$-(@'*($-%+%,G&.$-%&*,H%&:(*)/&&',+/(C))\
+6029_description:56,111,219 %$)&#</&&%$$*'.-,?%'$$>$&)*>%$).$,@$&$&#+*&)**$$D'#(&(.'$+($$+F'%/,A%$&$')/&%%$-'%+*$%@%-'&(&\
+6029_progress:18,87 !:,D%-$&*<%('-&:'&%'&,O%(*&&%*'('%*))-\
+6030_completion:35,102,105,124,238,264,306 ';&$%)+%%%',/%%%&%&=$&)//%'+>%&*$%,(,*&$&&''',)G>.+)(A:=<);/'*,X*%&-%/,:%'+:%%$?$'+,/~)?L**)%)(*&((%\
+6030_description:121,185,221 %%**'$&*$$'%;&*&()%'$+I%%($'+$--#E&%(,.%%$+';?*+D%#-,A&&''%&'$*'#-%,/)')*('(.;($&*($&*\
+6030_progress:35 $&$')&$'+>,:%'&&$&)$'$$&%-$\
+6031_completion:27,53,73,94 (.&'$,F))/',C(&,J'%$),F**'$\
+6031_description:36,64,110,196,295,324 $'I(&,G'')),M)&()='%&+',I(*K&++':(%G&&.$@,.@&-*?&'+'-B(+*&%()>,G&'+(,N%&('K($'&(/&\
+6031_progress:20 !%&&%,H&+'/&**%\
+6032_completion:21,58,74 %-',E'/&%'&-)%%,@'*,>)$%)\
+6032_description:67,92 $*%*&/-%%*%D%%(+',B'=&,F(&$-.$&)E%$&('%-/\
+6032_progress:0 #((+&R\
+6041_completion:21,114,124,145 #(&*&$,=(%&&)&*&$&(*&*&$'/,~/,A('&$%,B&(%#(+*%()$\
+6041_description:n71,122,188,212,221 %(%&*%B$'&$&*-*%+*&',B-%?%'$&&*-$'.,?(&#'%%%=%(&)%*;&&%(%,H.*&,E,>(((\
+6041_progress:46 '%&-)%$'$&')$$+,C()'*'%%'\
+6042_completion:0 $+C'$<:*:&'\
+6042_description:66,146,218,238,246,259,279,340 #%(''+%$';-((%$';,N$&%$'$'&+('-/)):()=-,FE$&)(%&&':(<)+)%%*,;*-',?,<',A*$),D'&$%&;&(&''')$)'$((,I);\
+6042_progress:n22,54,80,86,92,103 %$&$&,I$&%%'>*,C-*$'%,E,:,/&#,='$'\
+6061_completion:0 *-&*%%&&D&&)\
+6061_description:78,160,232,275,311 $&$D%%/%)%:%(<(-*,M'+'C&'(&+'F.&$*-%%,F$&):+$)%(=()%/&'-+,AC%&)%)$)$&,E''+'@$%'(%,-.(+=-B')-%-\
+6061_progress:26 !-':,E+%+\
+6062_completion:27 #(&)+,H%+%&(%'(\
+6062_description:45,120,199,271,306 %%%&.+$.':&,B&$<&&.%('&%*%?-('-$(,B-/$%.&(%)@%&#+&&'/&',K''*B''+>('$&+%:.,>&'(((-&*,A-'.%*&$)$'@).$\
+6063_completion:37 %W,J%&)%-\
+6063_description:66,194,286,326,362 ('#/%&;%:%C'-$(,E;%&%+&&&+'-&H&'('%%&@&>$:C')-,F?&')'>$/.%')&/'+&.%(),I(*=%&)(.,@'+%'%'&-$;,/+/'.':%%\
+6063_progress:0 #&(.G((<&(*(/\
+6064_completion:0 *$;%-'+);-\
+6064_description:15,51,72,143,189,248 #(',>-&%*$&&%&'$'$(,-:)(,>**'+&&*%$'%:&&&((%&*+&&,:'-'*%)%'&(+*%,>&(&$($&%%(&*-%?''&&,=.(#*(.)%%*'%*\
+6064_progress:24 <)),A(&/'$&*&&$+&-\
+6065_description:18,69,107 !-(,@&&&&&%&*(%*$*%(&$%,E')').%+,I%&&&$%)&($&$(\
+6066_completion:0 #F%(<&&\
+6066_description:22,81,121 #/*,C&'$''&%-)&+$-&)%%',G'')*/%/,J%(('$&)')%($)\
+6067_completion:0 #D%&+&%\
+6067_description:18,79,115 #*),A&'$&&&&*(&+$=')%$',H''(./%-,B&&&'$%+')$'%(\
+6068_description:14,63,87 !)',>%&%$&%&*'%*$*%)%$&,C%&'-$*,;%&&%$%'&)$'$(\
+6069_description:14,63,85 #(&,=%'%'&%%*(%*$)%(&$%,B%&&+%),;%%&%$%(%($&$&\
+6070_completion:0 #Q;%.&(%)&\
+6070_description:16,66,89 #*&,?&&%&&%%)(%*%*&(%$%,D&&&+%),=$&&&$$)%($'$'\
+6071_completion:0 #D')@\
+6071_description:14,57,78 !)&,=&%%$&%$)'$)#*$'%$%,C$&&-$,@$&&%$$)%'#'#'\
+6072_completion:0 #O%;''*\
+6072_description:18,69,95 !-',C%'$%'$&*($*$*$)%$%,G&*(.%,A$&'&%$)'($'$'\
+6073_completion:0 $A&(=&/\
+6073_description:19,77,102 #-(,A%'$'&&%+(&+#:&(&$',I&'&:$,C%%(&$$+&(%'$(\
+6074_completion:0 #<$)'&&\
+6074_description:19,78,107 #/(,@&'$&&''-'&-$-&*%$',G&')):%,@&&''$$(&(%'$)\
+6075_completion:0 #<%)&%%*'&$&\
+6075_description:21,71,94 %;',@&&%%&&%)'%)$-%(%$',C&&&(-%,<%&&&$$)%)$&$*\
+6076_completion:0 $.<%&\
+6076_description:19,75,113 #-(,C%'$'&%&+(%+#/&)%$&,F&*)+>$,I%&'&$%*&($'$(\
+6081_description:58,79,127,162,193 #&(&$*%)$<%&(*(%-%),;*),G(%&(&$%%(+B+,B''&&%.%)'(,>%')&(%)$%,D(*\
+6082_description:71,142,252,305 #%-*&'$?(%&(.&B'),D%*-%D%+$?(%*%';&$,?&%B$&.:&$.%'<&+%)#'C(='%-%,J(&D))&(=;,?$'*'&&%*/%.+&'\
+6083_description:64,119,154,234,311 #&:$&-&*'B%->,G%&(/'*>&'*%)(,C'('+$<$,H%*-:&&*'%C%&)%*-$$/&%,B-(/=(&+>'&$:;)%+,>(%*(%)/+:'\
+6084_description:52,78,126,214,255 '(((%';'&'(%$'&,E)+&&)&,?)%'%-'))())*,C&'%A<)&-/($/=/$):,F('&$%'))%)%$(&,?'&+.''%&'&)\
+6085_completion:20,84 !'&&,H$''&&%*%($/$%%(*%.%$%,K'-$&*;&)%\
+6085_description:36,103,152,257 #)&'#*%-'%&(,;&&'(%&+/&#-(%?%%%-'%,@'$$*<(')%$-%'$%),/&&>&&%&+%&&&(%($&<)*&(%/&;&*:;,;$&(&$$%(+%+)%(\
+6085_progress:0 #%&<''()\
+6086_completion:18,48,88,168,220 $%(/,:'$%%$*$*-$,</#&)$%$)%%%($'&,=('%&%'$(&(&>%%&&&%&&/$&$+)'#($,=+%&(%'%(%&&)$%.$%(%,=$)&(%%%()\
+6086_description:61,91,137,179,221 &@'%%%)%(#/%%'('$+'),/)&;$'$'&,>'&%)%%$$'+(;-,?'%&$)%(%'/&'+,>*%$*.$&&&-(%,>(*\
+6087_completion:11 #,C&/<%'%*%%*\
+6087_description:52,109,192,240,278,307 #&&$.+?-.'(,D&(+%%(%?%#;*%%-,@(-%.'B%-(+$'>%)*(%',H*$<%&)()$&(&)#,A$''&(())-%,C)%%-+,F)$+?%-'\
+6087_progress:0 #&(:$/\
+6088_completion:37,78,104,168 #&&/($&*(,I&%/$&/)&%.$,>)(-,K#'(%%%*%($?$($*$%.%%&(,A%''+(-'*&\
+6088_description:64,147,312 #%-+&%'');&&)%+'.%,A&+%$/C/%(:$&.&)>%.,C)%)$&C&&:$'.+&%+%'-%)&*$'+$&&E'+'+%;'B%)F<,-#'+(&&&)+%.'%&\
+6088_progress:0 !%(+&E\
+6089_completion:20,73,161,182,211 $$'+%,?C$%-%&%+%'%*%)&,?(&&$&'&'')&A$&&&'&('-%'$--($(%,<=',A&&/((%&,@&(*@%$*\
+6089_description:58,78,124,172,253,304 !'(&%+%)$/%%(*(%.&*,;-%),@)%'(&%%&(+>+,<%%)&;$'&%%/%)'(,>)'+$)>&*-&A%:).-%',='-%%/&@$&%*)',>'<\
+608_progress:28 #+%?,G'(&/*%;;\
+60_description_pf:15,29,83,93,196 #:),-$%&#,=&)&$%%/%:%$&%()+%&,='&',)&&'**&@&$'*&-%.(***%:'%%(%/&%',>%-(&-&$$&\
+6101_completion:0 '%'&A%&%'=)$')<\
+6101_description:59,128,222,296,326 #&;%:%-&&%.=,N%'=%%(&')/&@%(=,E&>%'%*'&&%-%<'+>$%:&'/%(,G**-?('&%*&<@;&&,?;(:%$,C.%''%=&C&>(\
+6101_progress:0 &?&.-.&?%%*&<+.\
+6102_completion:32,87,134,190,213,273 #&&)%$&(+,E&&''%&'$=';&*&),@&&(%+$%;%%:%$&,B.$'--.('&%'&&'',E((',H$&&%$%(&(#:%&$($%+*$'.,@('(-'>(*)\
+6102_description:77,129,171,310 #&'-(.'+%='&(-()/%,K(%+-%)#/@+)%,=.'-&*:)$(,?&%@#&-&&%*%'(%*%($&-$%&B)+&*&;(=(*@>,A%(+'(&'**'=-(-\
+6102_progress:43 -&'+$'D,J%&:&-<$'\
+6103_completion:12,21,28,64,142,199,215 #%.,-$,=,/$%*%%$)%'%)%(%,=(&%%%&%'&'&>%&&%&$''/$&%+)'$'%,:AD**$.&%'%%+),*/&,=$''.$$'\
+6103_description:65,86,142,193,270,315 $)(&%*&*$/&&*+(&:'*,:-%,J+&&+'&&(-=@,C''&&%/&*((.(*,A)<)+A&&**&(+..(%,C)*&@&&&/',D(<\
+6121_description:72,156,257 !)(($))<$%-(&/*(<,I:(-%%&-&:(%--%;''$.,M*;&)$&-;%%.&)(-)+&+%-&>%%-,?+%<&+';I&+'/&:(\
+6122_description:139,224,270 $&:*$D*$%/(%*(%$?%.$.$$%/)$%=&$*%)*-.,H&'+$)&(&$'$%>%?%/*'-%$*%&,D';)$';/&,I'$&%%:&:$%&'%&%*'\
+6123_description:38,66,125,160,214 #%'''$%'$%+(%%%%,<&*<$%&,A-&$%)+&$&.$'(%%&%$($$'&,<*%A$&'(,B*)))%'/&%%$($)'$&'%,;-*$$*$'+%$;&%\
+6124_description:49,97,145,189 $%(%)&$$$+%'%$&&&'+,?&$&$$(%'$&%'<%%$%$'%%#&,.&'/%)=%%)#&%'%,A+/$*&%$'#%$&/&,='.+($$-)+%$%''%%-$%&&\
+6124_progress:49 %%%-&''%&&=:%,C'(&&+))\
+6125_description:54,130,172,250,269 $((%%(%*=)%-%>,<.')(+%*/C$'(+&-)(,A%''+&/C$;,*;&:'$(-*%'&.&%+:%++',>=',=&(*\
+6125_description_pf:55,125,170,246,265 $))&$*&)=(&*%<,>-'('+%)/@$'&+&+*',?%''+&.>$@,;>&;&$)+*$'%/%%*;$**(,;=(,<%(*\
+6126_description:65,147,246 !(()%();%%*'&-'(.,G;&+%&%/%-&$)+%C''$*,O*>%'%%+<%%-&('>((&+%+%>%%*,>+&A&*'.E')'-%-'\
+6127_description:73,121,169,214,258 #/($$.$$:$')$-<%$&)%$)#%,B()*'*%:(.%',D$+%)%'+&&A),B'&+%()%%*$&*($%,?':-%%*:$%,H'$%%%.(;%%&&&&&*'\
+6128_completion:92,185,265 #'%.@&((&$&%(%&')/$%+:#)(%'$'#,C+$)&/&%(:%A)(&):$):>%=,*.)&&($-%))(&*'&+;$&&.),B;&%&&)%\
+6128_description:57,93,166,227 #%)'+$&*$%/-$((%%,H'/C$'',B=(%%+;'$&$&-&%*'&$-&$(&,=/&C#'*-*(*&:&',;/&&++$+(#%D((*%%)($%*E&)%.&\
+6128_progress:36 #&%'$;$($'&,E&/'(')$);'%('+%&(&)\
+6129_completion:99,207 #&%')$)$&).$%A''+.$$*)$>'$;%*%,=&*%*'&.%'$B.%'*&):%)%$&%+@.+,CC((%(%%'$-%%*((.%%)%\
+6129_description:45,110,180,236 $#&'$'(+%(+%.,D'$'%*:$($&%(@%'$%$'$&$&,A')%++&*I(%+$*&*&,E/=$;&&%(%&%&<',=*.&)$%;)-%&&**$&>%%'(\
+6129_progress:48 #&&.%''$&&*/$%,I')%'/)+\
+6130_completion:97,192,224,288 $-(;&&*'.$'*'&=%%()$%.$('%;$%,B''())H%%:$(/'%<%*.$%,X'*.(+',@&:$'(()'%--&(.;),<'%-G*%\
+6130_description:55,127,178,255,275 $()%%)'*=)%+%;,=+&)(.%*.B%&(*%-*',@%''.%)>&):,F;&;'$)/-%'&-%&*/%))',>>',>&(*\
+6130_description_pf:49,120,163,237,253 %''&$(&*-(&*$=,=*&)'+%*.>%&'+%.*',A&&')%*:$*=,?=&/&#)-)&'&'%%+<%))(,<-(,=%(+\
+6132_completion:29 $(*.&'%,@)$'%(%$$%)%'*))*&*)/'.%$*\
+6132_description:16,50,88,106,139,171,187 #%'%$,?$'$%%)%-%&$%,C$&$%%#(+%*$&%&$,?%&%%&&,=%&%$&#%(-&(',;($%)&%%(+%',:(),@'&''#%&*'&'&$&\
+6132_progress:25 $'&('+,?*)%%/&'%(*&%\
+6133_completion:26 %&(%%&&$,E&&%%%)'\
+6133_description:91,142,189,255 !%+($%>+.*%-'(=%;/(*&%,F*)*.&(+%'+%',D)('%((>/&,I*?'(%(&(;'+&/$(,E).\
+6133_progress:0 !%()):\
+6134_completion:14,38,57,88 $(',<'%%&'$&$&,=*C,**(%%&%%),E')&$($>%$&+%.*%\
+6134_description:64,83,109,139,206,249,296 #-&+%'@&*%:*(.,D+/),/''%+%$%$,A+(&(&),D$&*%)$'':$%:%(=')'+',.-;(%%*%%',M$'$-?$*&*-$&,@%*&(%&\
+6134_progress:0 #/(N\
+6135_completion:27 %-.,K$*+'/)+&)\
+6135_description:67,96,106,158,212,235 $%*/&&/$-$&>'%&$%'-,B%+&'%&&(&$,=,@.>*&%''$':'$,E%:+::+%;+)$,;(&*$/,:>$%&#($&)($%'$\
+6135_progress:0 %$''-$&)%(-C\
+6136_completion:0 !''&%$%&$+%);(*C+\
+6136_description:74,104,130,166,227,263 #(%)(/$)(%($?%&(%/*:,A&)-/%',@&++(,E$(&)&+(),H&$&&)'/)&%(.-$&)&%%&,=%-&*%'%)%',C:&&(%.)<*&&*\
+6136_progress:0 %&%'&*&&(\
+6141_completion:33,59,100 &%*(%'-&&,A&)&+$(,A%&'($(%.-%%,G%;'-\
+6141_description:106,171,212,249 $%*&/.@)-%'.H%;A$$-(',I--*/%'/&/%<'.,@'%)&(%%.%.(&,>$'(&:(+*,B&%&>$%-(%+\
+6142_completion:58,86 #/@(%&&%)/(%%&&&,B(-:&(,?(&%(=(&(+B/\
+6142_description:35,66,130,160,193 ?&&%&%$.,B%)%((&*%',?%('(&%/(/&)'*?$&%$,>&($&)$*(%%,=;*&(*',A$&&&))+&<+>$&&&+%\
+6142_progress:0 :$)'$'.+(;@+?&%'&%)-%-%\
+6143_completion:70,116,146 $&.%$&*%.%&*%'A':(+,=%%&%&:$%&.%'*(,A):%<$&,<*-$=%$M%)%*?&'.;)'\
+6143_description:111,203,267,352 #(&<$'&E&*%$%'B&=G)$&)(&%@&,;(((()&&B;&%;%($$&'(?&&+,F%;-'%@:;.,P(:)*%>C$&%%;&):;',G&&')''C);%&'$'\
+6143_progress:66,116 :%)&&-(&(&%:*(.',E%#(''(=$&$'')*;,/').='((/$&*/*&`?\
+6144_completion:88,136 #%(.&-#%)>&%-(&&=-&-$.$(%,?&*(&+&$'&'<'$*,<B%)%@$%E\
+6144_description:n26,114,166,216,245,291 $'(&'+,A<.&/%&'&':*'%&/&$-//,JO&'.)&)')(,<$&<$%$/&/+,O?-.%,<+%'/(/%+&,L%&;-\
+6145_completion:47,55 s,F,=%<%/%/\
+6145_description:74,147,194,254,306,337,375 #*%'+*<)%?&(*.)&,L%?$':<//=(.,O&+G'%*')'&,>'<%&-)$%.$$/)%,N'>$-$'&')*%*,I(.%%=,E+%->&-',@/&%\
+6145_progress:0 $..$%%%-*'@\
+6146_completion:23 $;'&,A&&)&-).\
+6146_description:30,86,105,146,155,188,223,254,295 %$&'&:$',B'%().&&-%:/%%),C'&.,?'%%*&*%$/*,F,@'%&%)$%-,J'%+$')'%*,D&')&&-&&,B%&.'*./%$,D'%>&)$%$:>\
+6146_progress:0 ))-M\
+6147_completion:11,35,54 #%,>';(,F+.,?%'+'.\
+6147_description:44,89,152 $&+<)%>,M>E())'%,A/%%/=$:'&(+'&&),B)(**D';''+%&E\
+6148_completion:28,44 #$&%+&')&,>((,@%%''&&-&)(\
+6148_description:40,88,144,254,287,315,348 #:&(.$$*,M&$((+&%&H,M&&=+$/'+$&.)%,E((+'<%==$'-)-.@%'<&=((',@'%($:',M)''<&:,+%'%*%%)*$&,@&'<\
+6148_progress:0 $&$(A\
+615_completion:21 $**,E+'$'((@\
+6161_completion:0 $**$*-\
+6161_description:65,117,156 #-(*$&%'%)&+;%$%+%/,C$)%)&)'(=%&%)$/,=&&$(+'<$*$$,@&'$(&$$'$$'%-$)\
+6161_progress:0 $')$.\
+6162_completion:32,73,148 #&''%'%+'%&,='+(%K%%%($,:&#&%?($'$%:&%*)%&&':(%&$&,A&&=\
+6162_description:87,210,242,271 #&*+A&%(%%A)*(%*?%'+,G(&*(*C$+#(&&(&$*&%&'($(->(-P&%'&&,?$&&)*:,G$'$$(&*&$,C$-%-$%&G'':\
+6162_progress:34,56,100 !%&%$((>,G$&'%%,I#&&$'*$((%'%&#*,G&*&&-')')'%\
+6163_completion:n34,54,69,103,146 %%=&&)',H'')(:,$=,;$&)(-)(&,C%&($++$$&B,F-\
+6163_description:16,67,112,122,133,186,205,228,258,303,311,367 $$&,F$')<%;(&)#-$,E&)&&$$&+&$=(%,E&,=%,A%)).?*&'.*,E$(&,F'')$&,D&(&-&%),D&(&+@@$(&,=,=%-$&&&-:'/$&'&&%&,A:\
+6163_progress:53,80 $(/).%)%))'+),@%(%%*&,H&\
+6164_completion:12,24,49,75,82 #(&,/'%,=&*)($,F'$%/(,D,<=/&\
+6164_description:21,43,51,77,109,134,170,184,202,226 &&'&,F''',K%,/%(&$'(%+,:&%$$''$'(%*,B$&%'$%*,C%&#(#%-'*(&,B(%&,=+&$&,='$&-$',A&&%-#'%%'-%\
+6164_progress:26 !%(''/,C%+(&'(&\
+6181_completion:26 $&&$&'(%,B+'$<$&($$&\
+6181_description:65,84,127,179,198,246 #(%&&)&'.@$%%$.$%(%&+$(,.&&'+,<':+?%#%&($,C&/%(C%$'<-&,>'%'&',>&:'%;$(>'+,@((($;)''/%'($+&\
+6181_progress:21 #&'&%%$,B;'%($&)\
+6182_completion:77 %''-%/..$%)B=)%.%,C$+#&<%\
+6182_description:52,111,182,261,318,343 #/-%&*%*$$)+,O$/%<G(&.)$%,I%''&:%(*%<$%-$O)*,.*(*&)F%&<&$&'&%$$'+,S-)%&=%G%%&'',F+%*&,F';''J$(\
+6183_completion:n23 $:,K$&(&.&(&*&*$)-%(;:$%\
+6183_description:47,105,161,200,257,312 %*$')*)&/&+,E%L'&&%&%%=(),H&(;&'+$'%$(-E,?&'&'-E%,F$%%%%+/$+&=%/&&-,;$(&$%)$>&'%+-%&/%$,/'&\
+6184_completion:49,75 $(+.((=+,M)):(),;\
+6184_description:73,124,215,277 #'(:&(():$&;.%%'-%',F'*%;%%+)%/&*,C)E/<@%.$%-/%:($%.,I'';$&-&$%);$%.%&%$,F'*\
+6185_completion:n10,18,33,47,76,90 %,>,=,K*,B/-$/,B((,<'&=&(<))@'\
+6185_description:n43,65,120,160,238,255,294,334 )(%)().&$%,K::,@''*$&*=$&&(-&%',D)$$+%;)&.,C*(&:&'%>'&(%:(*(%@,C=+,*%.;./,I*(&)F,K:($.&&'.*&\
+6185_progress:9 (,/'\
+6186_completion:n29,62,122 %(-%%,M&;$'<,H)-),~>\
+6186_description:n38,45,63,84,91,132,171,202,208,283 !$'*%%.-'),C,;;',?/%%,C,;&+)')*$*(.(,-'(-')%*'%*,?/%.)$%,F,/$&)''&$'D()*(&:%)($*(,=G-%@&+%\
+6187_completion:20,35,76,170 $%$$,M$,G$*&&+'B,J&'<&*&/N':-E%:-,G'%/%F(<-CN.@G(I)?.*\
+6187_description:40,81,115,183,224,230,246,269,291,344,369 !%&&%(*)*$&,L&)--(&',Q/=',Q%&$.=<&.>.$-%,G&F&:$$,L,/'+,A)&&,L*&*,D/%%+&).%:$,S&''/,GC%((%%(\
+6187_progress:0 $C;@'-'\
+618_completion:25,49,88,100 '&&&*&,B#'(&+,C(&&(%'%%/'&+,<',@&%%&%#&($&'&)%;%&&&*\
+618_progress:0 !%&&'=\
+619_progress:10,227,506,512,520,533,544,556\
+6261_completion:24,44,64 %%(&C,.%$&$*,@%&&'$*$,;$%)$-'$'&\
+6261_description:46,62,111,158,204 %D%*&&*-*',=&''$&,/%')*%(%=&%&&$-(%,/*:&%+>($%*,@*';'''(%+$*$&,>%'(%*&%($/$&*(\
+6261_progress:26,45 %$()#'),B'&*',=(;($\
+6281_completion:34,61,108,130 (.%)'=,B&'.%'',@.($(/%$(:'&&,B*(.,@+&)%*&+\
+6281_description:66,94,143 !'$+/%&'$-%A&$&*.'',?%(&'-(',=%')>&'(%%)%'(%%,@'(%#-&)+&%(\
+6281_progress:21 #('?,.&&'/\
+6282_completion:25,77 #(&+.,?(%(%%+)'&**$(),H%;%&($-\
+6282_description:33,90,205 #*')%$.$',B:%%''$%*&$(%@&)(%,@&K$&)$%:(%-%B&.'&(&>/%.')',I$'%&($D\
+6282_progress:63,113 #&&&-&-A+)./$(,C)-B$&(-&((%%,?()%+*B'-()*$((&'\
+6283_completion:28,53,115,184 #-$((*),=%&%%'',G-+)'&*'&*G'(%&,CC($$(-)*#'+%%@&&+,>)*>%$.%&\
+6283_description:44,103,137,174,228 %-$)%.@&)&,?'(*)%&>%%%)';;,?'''&%)%(+,D);$&*(-,B'('&+>%$((&)%+,C&&%'(&F&%/&%\
+6283_progress:37,93 $=+$%/,K%%%;-''%+()$%-,J%<&$.'??%(.'\
+6284_completion:n22,51,66,99,131 !'=,C/$%'+%',A$&'%,>&&+$$*%'%),?:)$**',B+;''&*%*'>)*&)$%\
+6284_description:47,114,163 #@-'++($'#&&,@@$&.*$%@&+'>$&(,A*/%*'>&)%-%,=)/%'($&*%D*$&*&<&:*<\
+6284_progress:33,73,119,201 #B%%:,E&)&*'+:*%,A(('(%&-)+-,H%:))%&.)%@&/$&'%('+%&&,E$&)-&<'.\
+6285_completion:24,58,74,100 #?%'',<'&&)%(%'$,K(&,C&($&$)'',>&-&(&.$?%&'.%'(*&.:\
+6285_description:32,74,174,241 #%)+$<&,C$'+$%<&%%(%$'.%,*)$&)$/+&*)$(%&-/%(('%&$-)<('*',?))&%<(')&&*&'(%'$+%,F(/&%.*(%<\
+6285_progress:22 $)((,D+.'(\
+6301_completion:6,31,72\
+6301_description:47,78,121,191 %/)%.'')$)$,J&%+$%.%(',??$&+%$'#-.%),+&$((&%;='%)(*$/:%%),=%%&$%)$&'%%/)$'%\
+6301_progress:73,132 #%DG*%>%)''$*&(>&,&#%(&%#(&+%;$%%$%#?&'&#$,>$%%$%$&\
+6321_completion:33,72 &A')%,G$''%('&'A&,B&>%%@))%-)\
+6321_description:47,109,182,243 %.+'$$')%&-$$,I&%.&**$$)%(&%.&')&(,E%'%'&%-*?%%(''+%+(*#%,F(%$;($&$<%%(**-$%,F('''%(B.D&)&&(:$&\
+6321_progress:0 #')%/%+\
+6322_completion:55 $->-*%>',S.).A)//)\
+6322_description:37,101,136 %$&)%..'&,D$%%**%-%*&%(=%&&'$('%,A)%%/(**,D%%+$&$'%%\
+6322_progress:0 '&'+;%:M('@%+/\
+6323_completion:23,40 $&)&%,H*,E%%$*&))'+%*\
+6323_description:49,98,141 %%%&)&'&%'D'#+,?)&&)&&%;&&%'*&,E&&**;$%*:%%,=;$&*='(/)\
+6323_progress:31 '&(&-$(,G&&-&()\
+6324_completion:19,62 !'/,C(*&+%.'&(,I&&%$.)&%(\
+6324_description:55,117,266,336 $&-;%%<(;,S%''<(:&%'&&%*)+(&,A*.-=/%'E'(=)-:E);).+(<'-('+,F(')<$%I'&).;.,C-(*=(*&\
+6324_progress:27 )=&,H%&&%.&$\
+633_progress:0 !&)$J'%\
+6341_completion:24 ')%'%%&',/(\
+6341_description:81,128,192,233 #&/&:.(*=&%(+%?+%,N#&&$+&-/&*%%,I$&$-&)+'-&#%&)%$*$*$,M&'%=&%%()%$*&,;)(:&&:-G'+%-)/(\
+6341_progress:14 !%&%',;%%$'%\
+6342_completion:22,42,96,133,142,188,228 %$.),A(.,E&('%'''-$&-(*:,C&(&&&)+'%*(,;,>*.$**%+$&))),>%):%'*&%;,A\
+6342_description:58,122,169,210,226 !&>%%'*%)'?&+$&,D(%'$A%$%&&''(+&?&$-&,-$$(*%(%$--&((%),=%%(%$/%%((''&,B'%+,<)%&(%%$'&''<%)*-%\
+6342_progress:20 !&&'&,E(;'%&+\
+6343_completion:25,109,138,164,202,243 #/'+,D&*/'C&$(&%+%.-*%%/'+,F(*&$+%,F+(+,J$&-%%;%)&,G;%*%&(%*$),E&-/&)*&\
+6343_description:25,89,163,194,257 #$''$-&,A'%)-%&'*%'(%&;*=,E&&')%?&$%&<&%*(-%-%:*,:@&&/&,?$%'%'$.'%;'*&$.+*,F%%'%'&@)'/-%&)%%\
+6343_progress:37 $E))*,G'(-(\
+6344_completion:52 %A%(($%-$''#-&,E(')\
+6344_description:61,117,195 $$'$*)D%&-:*<,A&)$/*%C%&)'+&(,<%(@(&**'()%>$B(<,A''+&<-%&;\
+6344_progress:0 %'&%(\
+6361_completion:0 %$&&'')&):&'%*%%)\
+6361_description:60,113,136,185 #$&$*$+&&+$%B%''&'*,A$+??'&%*&)),A&%($+%(',*&-(&*=%%&(%$),B(&*%.&E''*/$&E')%)*;'+\
+6361_progress:25 %$'''$*,A%'+&\
+6362_completion:26,51,64,85 '-$')$,A$&%%(%(,E(%,>&%'&$(,?%%'-%&%'.&*\
+6362_description:46,73,118,201 #&$-=$&&&$(*&*,>*(.&%%,@%(%;)%&*'&%(&,A$&)(+'<'%&*%;=$&)$%)**%+,:%.(&&\
+6362_progress:44 #(&+$(/'))&$,E'&?&(=\
+6363_completion:32,51 #&(&('%&B,-*(#,C%(.(+&+&>&%'*%$))/('\
+6363_description:47,69,169 %%&.**%.&($%,H(&)(&,?$&'+)$&<&-$'()B&&'+%%'-)(<)%,<(%)*&D'+*-%*@&)&('/>%&\
+6363_progress:18 !@,>%'%&&\
+6364_completion:24,37,91,119,152 $+'&*,B(,@&$(-%;%$/;%+%,C%%&&('(),A'&&%&>,H%$%&\
+6364_description:80,179,203 %%(&)&$A%'&*(-&+&%(+/$(,A(&)%%G&-%'))*B'&$+*%&'$')%'&,@(&&+&&%,/)%$H%'(-%*-&/\
+6364_progress:38 %G'%((+,?'%+&-&\
+6365_completion:34,53 !+&%&''',N)'',B($-;()(&'%\
+6365_description:42,82,102,143 &%&&*($+%$&%'&$,B''%=':&,I&&*&(&,/'/&(@&&%*,=)%(%%<()>A&(%&(;)\
+6365_progress:50 o%&$%*,;&'(%$;\
+6381_completion:23,124,163 #&%'*%%,?%=&'&&$;%))%'$&(*%<%('*%/$$+%%(&$%,?'(=&=%*%,<&%'(/($$(-$($$%&%%*%\
+6381_description:56,81,132,232 %$%%*;&$(%$:&)%'%#-,>'&&&%(&%,>%&)'*#%*$$<%%*$%*,=-%-&))/))$*??&(-):%'&$*($,?%*%:&(\
+6381_progress:54,140 #((&(&;-<$($+%',=%%'%:'+;$)$).$'%*.;%$';',;%&<&#$)\
+6382_completion:28,105,176,212 #-%%%:,E;%$(%C%'$(*&/%&%(.-&*&,-')%.-$%&%*%$%-=$%'&)-'%,/&*''%%'&&(*'&,+*;&$&*(%%&%&%\
+6382_description:28,104,199,268 !(+/(,C'.&-%('':%%(*%&*>&),H&:&:.%+.+&$*(&-%&(<'>&,G$&(%'-%%//)%.$.>$=,+&:%()$%*+%%\
+6383_description:84,119,261 #&&);-'($':=$')(%(.)&*%,?$%/%&.))(,=%;(%+D&:(A%%/I+$';*&A$&((%(+&%*&,@$%'()'&*$&\
+6384_completion:20,40,67,106,132,150 '),H(&+,B&$'@%,B':((''($+,C+$(*&),>&(',A(%)+*'&\
+6384_description:47,79,148 #&'$':$&&$)*&%',E&%&-%&'*)&,:)'%$%)%C'(%%?'&()&(',;(&&(&$%'&%\
+6384_progress:27 &:/,E&&)*)%.-\
+6385_completion:46 $*&&'*&&@$&,HC&(((\
+6385_description:28,47,117 %&)#)%*%,A'&*&',:$')&%$<&*%&((A%&&)$(*(,.'&(%B&()+&C')&&(;%%\
+6385_progress:0 %''+%&(+\
+6386_completion:14,34,81,98,121 .,>%'&+,?*)&&$*)'%+/,G)&,D'&%%(,F)%&(%';&'&.%%*%&&\
+6386_description:119,210,260 %():%)&)(-.E&*$&&-(&'B&.%&*-.,@'&(&%F&+%(***?&)%&).&&',C&&%%C&%//+',?)':&*%)&\
+6386_progress:34 #)'/+,O(/'&*%:\
+6387_completion:32,98 $(&%'()@,/&%.)%&'&$&(&%%'D(((',>)'(\
+6387_description:49,93,152,189,204 (%'$'#(+$'.'%'$)$,@%$+&'$((&'=)$,>%&$)%*-%*($'<&($;,>(&'%+<',G)&%(,.'-'':%%$@'(%'&%*;.A')%&(/(\
+6387_progress:41 #(&()+&@),A%%)&;(.\
+6388_completion:33,51 #*%%&)%B,<''&#,B&'$')'%:$+&-?&$&'%$&+&&\
+6388_description:33,75 !*$%:(&),E$')&$=&%&($-',:(%(&%*=)='*%''$*&&\
+6388_progress:28 #*''%'+%,=+&$(\
+6389_completion:9,27,39,73,86 $,='+,B'',;%+*%')%$%&$,@'&,?%'&*$%&%'<+\
+6389_description:46,79 #(&(%)(&+-&'%*,=')$.%''#&%&,=*(&*%-%(%&$(%$$+)%:'$\
+6389_progress:20,39,87,98 #%&'&,C&%*%,C%('%$%*-%&%&''$($,B%'%,-('?$$*$$(=$'%&('*\
+6390_completion:22,43 #(<,C:'',?&*&'=&'$&'($(+%*/\
+6390_description:43,82 #&'(%('%+-&&%*,='($B&'&#&&%,>'('*&)&'%&%&%$%()$.'%\
+6390_progress:21,53 #%''%,F%%+&:$%),A$&('%'+('*%D'(%&%'&'-&)*&&(A<-@\
+6391_completion:41,76 ()&:)&*),H$(#)%/*'%,B&''%+%%+$%\
+6391_description:55,98,127,198 %')$)D%%&-''%(,F'<--)%/,C))&$%)++,./%%*--'G(%)'%+&((,<*%&<%'(&%\
+6391_progress:0 .(*$(&C\
+6392_completion:18,29,54,97,127 %))%,=,C&''%'*,@'''''&'$&&:%(,A)%&&/,L&%$(-&$'''&$')&+\
+6392_description:65,152,214,269 !'%-(%'(#-(&J&)$)+(,*-''(%%.')>'&(%)'()-&(%%%(%$,?()'%=%**%B&'%&*&,=*(&D&&*%*&*,K*&'%''%\
+6392_progress:23 +/,E&&+(\
+6393_completion:36,87 #%)+)'*%%,GE%%(%%:-%*%%:$$,%#$&#$$$#%##%\
+6393_description:65,225,267 !%.$%*%'$%(($%(@(%;,F-%B($&(A&($+.$)%+<IA%%'%))%%@%/%*<%+,G&B%*;',I+(%-%&\
+6393_progress:29,74,132 !%/$$*),E%'&%&)%%)*%.%,G&-')%()$%.;&%)(,E(%%=%$\
+6394_completion:18,36,55 !<'',-)$),C'%'+,<)%'.')*&(?)%&*$*-%\
+6394_description:28,52,113,171,223,247 $>%%$:,=&%($&&*,>('($&-%(%%(&?%$''-',='%)+%-+%'%(')'/,D&%'&&='+*=%'',@$'$%$+&,A(&&$*$$%%''$$%;%%'%&)(-+)*.\
+6394_progress:34 #%%)%-+-,C&'*(\
+6395_completion:30,110 #$%&$&'),M(%*)%+B&$&&+%+%)(+#&**,C%$)$%B(&$$%-%\
+6395_description:107,175,255,305 #&();'%%--*$L%&%)).>%*%/,M)&-$J)')$%*%').,G)-%&(E%%**;&$%*%$.,Q.)+$%)A($*-$,;++&:-F**$&D$%++&%\
+6401_completion:36,54 $)@&(-%,B&&'(,?'&\
+6401_description:53,68,106 !')=-%(%)(:'$&,@)%,B$%'%&*'$))&%,B($(%$.$&%('\
+6402_completion:52\
+6402_description:37,83,115,132,149 %&&$'&+$%)%,J'+$)%-''%(:$%,?&'(%))*,D&)(&,;)&,E)\
+6402_progress:0 &%'%&F\
+6403_completion:n33,67,97,167,206,268 $/)&+,M%*'+'&,N%/%(&,M/<(+%?%'(&:%&(%',F(;$&(&*%*,E%%-&('+';'*=%&,J-$.%*K'*%)\
+6403_description:31,57,84,170,213,253,272,296,337 $$$'(%<,G*$&$''$,F;&&$'$,C$&%&'/&;(+%<)$@)$%+$$;,G&'*%%)%*$%;,E'%.$.&&+(%,D&'(,C&.&&,G*.%>''&,K$&\
+6403_progress:25,35 I,C,A%)\
+6421_completion:n11,22,69,106,151,182,231,248 ),;,D+:%..&$-%*,A%:'&))/%,B**&&*%/.&%,E%('%)%*%(*,+))B%$>'-&,D-(%,<:$&.((E(**&/\
+6421_description:31,62,105,149,206,243 $-%*(%,K%&)%+$&',G:%')$)+%<,B%.'&.+$)<),;%'%$'((&:%&$&/(+$&,C%)&%%;%)$',B''<':$&((-&'\
+6421_progress:39,70,94 !))&%/'=,E$*&*'*',D$')(&*$,;*)'($$)$%(&.%+\
+6441_completion:24,43 #)'.,E'&)(,>:&($&(\
+6441_description:10,79,150,245,291 %,=&(.)?)+<%.$'$*&%,F&)*&%D%%)'+*%$'-%+(,@*++:&(&&.&(.?&?&'%)%*$%*,?'')&(?&&(&&*,>'$-')%+'*%%'$&&\
+6441_progress:46 '$&%%&)()(<,J')(&-\
+6442_completion:30 %%'&&$&))',='&%'\
+6442_description:38,108,136,184,251,277 #')*-((%*,B%$'+)%%-($?);%>)&,C;&*,K-&*&=%&)*&&(,>)?+;&'-%(%%)((%)&',;-$%&*$',>(&;(%%\
+6442_progress:31 #&.-%<,?+=(**\
+6461_completion:12,53,68 #),=&/)%%&-+'',A(),>%%+$%\
+6461_description:74,153,204 #&('%A&+&$?:**()&%%(,:=&&-&*(-%.%'+&&*%*%(($($,<$%%$'%'%'+'%%E'%$&,.A(-$=-'''&/$%&&&$$+\
+6461_progress:32,94,131 !'.&%)%((,A$(&'%<%#&&((&$=$$%%$',F$'%%'%&();&$,>&'%*\
+6462_completion:13,22,36,65,101 %&(,:',/'*,=%%&&''$&$%&&,;$'(%(%%'%(&(,A\
+6462_description:102,119,171,210,241,272 $'-(-/(*+(?%%:>/&(+(&-,F'),B%&%)%:$&>%%&(<$%,:?&(-)))#&,:$%';&$/',<A&'.$,A%$%=%:?%<#)%%/B.&\
+6462_progress:29 !%%'$C,C(:%.)&+>''*'\
+6481_completion:24,68,106,172 !')'+,B&(%?%'%*&(%,G*/'#+&'%''#,@&&(>&$>%A%:&.+,:+)$';(+\
+6481_description:36,106,176,247,278 !&'.$)*$%+,A&;*&'+$'++%:)%%&%,P%'.%+%%;@&'.'(?,C(&::?&.'%/;'-&,A&A.&%,@+.\
+6481_progress:68,110 %&*$&%';$')G&$?'%,C%)%&-&&'+)',C&E:'&*&'+C''$&=%&'';<))\
+6482_completion:18,43,120,152,193 #')&,@%&-%%,H'%/)%<')*/&*A&?%,A(&&.&/,E;%&&%($'&**,B%&*(*''\
+6482_description:9,20,31,45,58,100,118,175,190 &,:&%,<,C'',?&&,?&'#&%)'-/%%'*,<'+%,@&&B(*&'))$&;)%%,;,M%*\
+6482_progress:26 #&')'+,C%)'$+))%&(\
+6501_completion:56 %$&%(/#)$$***;,M'\
+6501_description:43,99,186,229,266,298,332,410 $%.#&+:&%&$&,F&')*%+()%*&&-$(,I&&-(G%(:%%W%:,S$%)%%'*&:,R(%+)-*&,HH$%',H''(',])))/')*EH'%$&<,D$(&\
+6501_progress:50 %%)(+*+;';,B(&':(=')\
+6502_completion:33,67,113 #))&(&&*&&,=&'$/%%(%/,?%'$&&&;&++*%(,@%'*)&/\
+6502_description:57,101,125,193,207,262,277 $%$%*$%B%-*<%,M<$'&.+%%-,E?%(,C%$-%*';%$'&&+%)%$(*,P&',@%$(&*A+$%=)%,I)%%'$,*/%&<C&#'+%=(*$&)(-(:\
+6502_progress:40,70 #&($)&'*&@,A'&(%;*%,>'&%(%%\
+6503_completion:22,46 $*:,B'*+%,D$($*<**%>$&&'?&%)+&*\
+6503_description:95,129,200 #%-<':/(/<'(;&()(%;$%,H&'&&-:&%,C.'&@'%%*:(.$%./$,E=&*'B(+&\
+6503_progress:0 '%+<$)/H\
+6504_completion:50 #-((-;&(&%&$'(%,>>\
+6504_description:98,183,226,302 '%**&(+(<'#'&&((&%<+:(%&.%*&,>%&)$;$'&+%>&%%(:%.+%-($'',@%*(>&&$''*'%,;&.&%(*-(*%B'%(&'(&%++,;('*('\
+6504_progress:38 &%&')$-*,N%(&$&&&\
+6521_completion:6,24,87,143 $,+*+,A'&/&=%%%*(%%:;&&,C$+-(%%&>&.%.'&%,>)&%&'%.$&/-'%D%&+$'.(D*\
+6521_description:34,93,207,249,282 #**%%+.,E(;''N)%-$''$&*,-(-)(/($&&/''A$%:&*/='++$%)$'&,F)&'%%)%''&+),B*+%)-,K/%.(&*&\
+6521_progress:26,36,78,131,192 $&''&:,?%&,<%)*%'&*$&%.%,D&%)%$(%%':$&%'&+&(,?():*%%(''%:$%&.),D&&('$&;&&.&))F+&&;&&*&<%%%&*%'\
+6522_completion:42,88,100,141,264 (%:%=$';,C)(($(+&-'<,B,F%:'/''/%,E*:I'&($A%$%;*B$-/%%+$<+A,D%%*%'%($/%C-%%%%&&\
+6522_description:42,93,121,171,207,265,298 #&>%&(('&'&&,A%:%%%'%.%%-;%$+,<'*'+($,B('&')*%')&%*%))$',.G($$-',A&(*+%&(&)&)*)'+,F$%*+/(%%',=(A/\
+6522_progress:40 $);%$%&&-.,B&)'%$=$&:&=\
+6523_completion:14 !+%,=@$&%$(&/\
+6523_description:19,52,76,94 #'%&.,;&&'-'%+%%%,>*)%$(,D&)$&&,<&*+;&%+%&%%%\
+6544_progress:40 #-&*$$+);,D(&-\
+6548_progress:0 #((*)\
+65593_completion:19,48 '',I<D,B\
+65593_progress:35 '?=&,H'''&/&-\
+65602_completion:40,107,142 #-*%*:($&,F')%<*.)(?=&%+%,@'.&%)&$&&*&,;/(\
+65602_progress:19 $-,GM)\
+6565_progress:30 #)&)&;,C:)&\
+6566_completion:0 #%'/%)%'\
+6566_progress:22 #A,D'\
+6567_completion:n37,101,170,238 #(%)%(&%/*,B':(%/#%(<%-*&%*$%),>)-'&:$')&(?.(+/,?)'%(%)G&'&(=%;,G/\
+6568_completion:n42,52,69,97,125,159,206,244,255,273,294 #/)%.<(,J)&,*-$,D'')%%&&,E%(%(<,E$*&$&/%($&,B)&&<%$&++($&,G*$$%-%($&.,D',>-%&&,=%$$-#)$,=/\
+6568_progress:40 #%&)(%'$$%'$&(%,E(&$%%&&\
+6569_completion:26,49 #'/'$(,A%-''&,B&';.%)%%$:&&(%+;%*%(<\
+6569_progress:n56,106 #&'$'&&'%*%$)+.&&/,?.(&$)+/(+*-,>.\
+6570_completion:49 $('(((%(-&:$)%,@*())&/\
+6582_completion:0 (')=\
+6582_progress:0 %E\
+6583_completion:0 *+\
+6583_progress:0 #&&*/(%'+$&(%%<&)$&\
+6584_completion:0 %'.>\
+6584_progress:0 '@:*'$%\
+6585_completion:28,67 &%'*&;,?&;.%/)'%%,=$'&)$*%&\
+6585_progress:14,35 &,E%'&((#',/(()')/\
+6601_completion:75 &&&+B=+)*'*-=,J>:>%&&>'+\
+6601_progress:0 $'*=\
+6602_completion:48,89 %&.&&%-')-,O'?*)+=,B))-$*/%&\
+6602_progress:59 (&(*%'%(&&>&'$&-,H%&&:(''*&&\
+6606_completion:23,44 &&&*%+,:(.&&&,<$)&%)&\
+660_progress:20 #&(%)$,=.>$%(&%'$+&\
+6622_progress:29 %>;,E>\
+6624_progress:21 #=),?.\
+6626_progress:21 #%'$-,A(&&))$&-).*%(%'$%+$$$$++&(&&\
+6627_progress:26 $*%'%/,@&&)&&'-&$.&'))%<+&%*#)'\
+66281_description:52 %&&&($)*%++.$:,@*--%%+%'&\
+66286_description:52 #&'&(%)*$-/-$:,?*.+&$/$'&\
+66287_description:57 !''')%*+%-).$<,E+/.&$.%(&\
+66288_description:50 #&&'(%)+$+).$;,>--/%%.$(&\
+66289_description:64 #((&+%+;%-*/$=,E-:.%%/%(&\
+6628_progress:89 !'$+'-&(&')$%(%:$'C%'&;%)),B$(?$'?&%&*&(*$&*(((/(\
+66290_description:63 #(('+%+-$-:/$;,E+-.&%.%('\
+66291_description:51 %&&&($)*%*)-$/,C*+-%%-$(&\
+66292_description:60 $&'(*$++$.+.$<,F+/-&%.&)&\
+66293_description:59 %&&&(%+.$+:-$<,D*++%$.$'%\
+66295_description:61 #%'()%-+%--/$<,H.-.&$.%('\
+6629_progress:0 #&&-.>%'.*&\
+66317_description:58 $&'&*%*+$.+.$>,C*..%%-%''\
+66318_description:63 #(''+%-+%-:.$=,C+..&%.$(&\
+664_progress:45,73 !>)#'')()),I)*'')%',=*$'(')<%%&'-\
+665_progress:20 #(&&(%,<%+&$%+%$($%\
+6721_completion:0 %C':E\
+6722_completion:0 %?%%.%*\
+6741_completion:23 %(<,C&%%)\
+6741_progress:35 '%'*(<,J$&-\
+676_progress:83 $$&'%)&*).&)(&-&**>%'*%*(,/&&''%&&<$%*&($==&%(*\
+677_progress:0 %%&&''/';&+&%$-%;&(%$.&\
+678_progress:14,23,58 $',B,?%&+*+'*,D&)*&\
+679_progress:28,85 '&&'+-,?%)'+&*(+'+&*+$&,D-%&%$+&&&:$+)\
+6801_completion:35,78 %&+'(-((,B%(*(*'&+&&',E''-%A('*(*(<?'+.%&>\
+6801_progress:32,93,123,173,229 '&((*<,A)/&)'$'$.%;.$(*,D''&(.&(,A(*+)(>&*%'',B(**''A&:&/&,E.'&:&':.&-)%>\
+6804_completion:20,62 #%%'),B%--&)%%+&%)$,@%+)$%>$$%%$'%'%%;%'+\
+6804_progress:0 !%')%\
+6805_progress:43 #/$'$'&)$?,I&%=$(&\
+681_progress:80 %E().<(.&C-.,K&()=$'*(-\
+6821_completion:27,90 &/&%'&$,B$%%%*$;&/-$&%$)&'),K-B%&''$+('\
+6821_progress:21 !%&&(',A%&%%*&&-\
+6822_completion:39,76,117 #&&(&)#')&',K%&(%*$$++&,D'')#=%%/(,G(=+%'+%):(&-$%\
+6822_progress:0 !(-$%*)@\
+6823_completion:60,130 #'-)&*(&$-$$G,M$&(&&%&(%'(%+%'%%C%%&'(,F&&&/(;&=\
+6823_progress:34 #&:$''),L(&$*%<&+'&''%<'%')%'&$)$$&$$\
+7002_progress:94,124,161,209,244,295 #('%&/%)/*&%+A*&-&$+=&),H%%-&).&,?&'+$&:-%&,B%*)+%%;;*&,C*.%+%%%',F&%%)(?%&-;%%,E%/(-'-'\
+7027_completion:41 !&:&'+')+(,A)&%(\
+7027_progress:47 #*&*%.')&%&(%(&,>'%%%)\
+7046_progress:0 $%(*':&E/<&+D%*-%(\
+7064_progress:143,180,200,278 $$'-'('-%';&*%*()*E')(>%%*&-(+($(%(.))%%',<'$&&/'+',H()($%,=?*&?))+$':(;$-((,C%(($'()''()%&'\
+7065_progress:63,147,163,228 %%'%(%-&*$$*?%%$''((,C%*&*&*($'%'.('%&'@'%%&)''&,C%('$&,/:)$=(()%&:%-$(%',D&%#)'&&$%$%%)&&'\
+7081_progress:40 &D&&&'.$,E-$%%&*&\
+7082_progress:0 &D$.(&%\
+7101_progress:36 %&((.$=,E%%)'(%'&\
+7102_progress:38 %))'/$;,G%$%)\
+7122_progress:40 -')+$(:,H'%+$<$&%))%(.%;(\
+7124_progress:33 %%(&+$;,E)%%$%'-$=%\
+7141_progress:20 !;,G&&+/%(&'\
+7142_progress:33 $&'()%-%&,C(('+$+'=.\
+7163_progress:23,42,118,130 #;-*,/%$'*,C$%''%$+;%%*.&$)$&&$*%.'+%$,?',>)&.\
+7164_progress:24,47,94,122,176 %$%&%&&(,@$%&-%$,C:%%(+$*&.*$$,D'(&&:,E$&'#&;&%/$%:+&(%,@*&\
+7165_progress:15,33,40,50,70,98,136 $&),>(+%,?,;',=%%,N%%'')%(,E&(/>%''$(,>;(\
+7166_progress:28,77,98,116 !'+*%*,C.$'&$/*&(+$%($&,?-*$,D.$&,@*&\
+7167_progress:18,48,98,117 #-&%,>-%)&*$%,D$-*)&-)%%(')&,E$%&&%$,C)&<.\
+7168_progress:47,92,107 %+&'(((&*('&,H''*-$'%?>,>&+',:+'\
+7169_progress:48,97,139 $%-+()$&;$%(%,F%&+)+-%)*-&,E&=$&&$('*'%,E=(\
+7170_progress:30,79,107,136,163 ($)=,I&&':'''$&/&'(,F&%(-$&,H()-&&%,F&((.(%,>-'\
+7171_progress:43,68,107,138,178,232 !-'.%:<$&,D:/,F)()(%)'%,P$'*'*)+,=%'(&/.$',M&&(&<'*'.%((&,I>*\
+7172_progress:43,62,104 %'(*(><,G''),A)''<&>*$',=?(\
+7221_description_pf:33,69,97,135,174,209 '+>*&(%,;<$/&'*$%,B'&./#',>)-&$(+)(,H'(;$%*$%'),C*&&&*$&&'',D)*$'%$;=)-;$&%)\
+7281_progress:0 #($((&%+%%$$)'&->'.%\
+7282_progress:0 ()&(--(%))'/\
+7301_progress:0 &@%)-'\
+7302_progress:0 %G%&?\
+731_progress:0 %%%@\
+7341_progress:17,54,93,153,223,289,318,395 !:,B%%@+)&,I'$%*$'<$(%&,F&-)%)*&$%:$'.-+,BE%'&*-$&?%%;&-%,GB'(/+('%(=(%:,A)=*,H$()%C&(;%.@&&:-,G\
+7342_progress:21,65,120,176,199,268 #&%*',A&*+%:'/(,K%&'(((%(B)(/,F($%+%$(%&'H.+,A''%<,@%%&(&/C')&-*)/:,?\
+7361_completion:39 &F$%*&&,H%+))\
+7361_progress:43 U'(%=,>$%)&(&\
+7362_completion:30 )-(&;,A()=%'%)*%$\
+7362_progress:0 &$(*)&**C\
+7363_completion:59,87,102 $$'&+$%(.';%*%%'-,D$&*-$(,F+,B&(C&+%\
+7363_progress:22,43,56 $=&&,@'+%$,B,H%/('*:\
+7364_completion:0 !))%.%$*/\
+7364_progress:29 #&%$<,O&()%&*:(($)\
+7365_completion:18 $'-,A&%$#&&\
+7365_progress:0 %$&+('/\
+7366_completion:19,72,98 !*'%,C-+;&%%*&&+'-$%,@(:&+%,<*''\
+7366_progress:17,51 $,L%%&%+$&+$&,H-\
+736_description_pf:25,67,105,131,163,201,250,277 #&(<,D*..&(--,G%+':&-$')(,.'(()',C%=/-&,@)&-%%:'&,J%-(%+$*.'$('',C'%'+$(,D$%&&.&'%-.&+((.''\
+7385_completion:35,77 %&-&&-'(,E%)((*&'*&&',E''-%?)')))(<-'+-%%=\
+7385_progress:65 $(((.(--<%%)-(',F$'%+&/./G\
+739_progress:28 #%'()(.,?'(*\
+7401_completion:n46,77 %&&&-%.+%%@,@.*&'$-&#,?')*(;\
+7401_progress:0 '$)%CB\
+7402_completion:21 %<,E&-$(\
+7402_progress:0 &&'$)%'%.\
+745_progress:0 %'%C&;%-%&=B*<&&*\
+7461_description_pf:16,40,71,110,165,199,255 #&&',>%'''&,G(;*)'&,@)($&:'-),E;%;:$:'*&+,F'(%:B,@'%:/:D=(',=*%/%'*(>\
+7461_progress:20 #&.,E&/+\
+7463_completion:38,53,69,84 $,w*%&,<%%*,@&&$*$',(<:'%&/*$'()\
+7463_progress:9 #,>'$&\
+7493_completion:30,56,71,97,157,186,235 #$-*&$*,F&%&(&.,B%%,D))%%$($(,=')&($%A$&%%.&+$%(,F*%)%%-$$(,=#&+&$'+($='#%'%,D\
+7497_completion:32,63,77,105,165,197,251 $$.+%%+,G%&)(&:,D%%,D)*&%$)%(,=(+&)$&A#&%$:&.%%(,@+%)&$.$$(,=$&+)$(+(&=.%%(%,?\
+7508_completion:0 %$%*&'%)#%=(%*'%-:&.)%%%;$(($*%)\
+7508_progress:0 'C*'\
+7509_completion:n33 %:-.,K&=;%*%\
+7509_progress:0 #-%;(&*$:\
+7541_completion:47,94,114 $$'()'$/&+&-&*,;&&(-$&*#&&&'&$+,D*',G+)*-&?-:\
+754_progress:29 $'&>,K&/-)'&\
+7562_completion:32,91,114,133,155,175,221 $A?%,C%%%%(&$($+%''*%*%)%&(,B-$&%%(%,;<$(',.&&$-#,D(%'),?$&&&')(%/<&$*,?&#:&/%$*'')*%?*\
+7563_completion:23,71 )-),C$%%''-'%+&&$%$.$+,;%*$'(&#'%>%$(%*'.\
+7563_progress:36 %&&'%-'=,C&)$(-$@%$;$%(&*'&/\
+7564_completion:20,45,85,125,154,176,219,234 '**,?%'%'--,<'&)+%%)%(%&%,C%<*%+&%)%%*,<$+*'.)%(,)*&<,?-'%*++&*$,G(,F%+;%''%+$/-')$&$((&)'\
+7564_progress:22,51,68,89 $((-(,;+)$(*.&,/%*$,B$('),B&)&+$%%&(\
+7581_completion:30 '.$).,E$''-%>/\
+7581_progress:0 %-$*)@=-\
+7582_completion:0 %%)'$-%($%>&)A%$=('-)\
+7582_progress:0 #&;(((&(-;+#?\
+7583_completion:25 #(&+&$(,?*%)$&(%.'@&E%\
+758_progress:46 !&;)/%*@,F<%'-$\
+7601_completion:0 (*A+(*\
+7602_completion:0 $+&$-&';&/*-\
+7602_progress:0 #+*/*+-'\
+7603_completion:26,58,72 '';'%,@?)(&((,?$&(,=(.B&+\
+7603_progress:0 !':(\
+7604_description_pf:110,247,295 #';+;%&>)%%.%&-:.@&A%&$>,@'<(/(&)%&'%'%#+$+%;=><;%&D&'%A%)$*,:)+'>)%+)'.*,-;\
+7623_completion:39 $*/;&;,D'&')&+''&$.%'\
+7624_completion:24,65,124,178 '(*,I(+$*'(&)%:,A/$'()/:&)%-('&,C)&''$-<&''.&&&,D\
+7624_progress:42 &$(+*%(&.%&,E*.%'+%%\
+7625_completion:16,38,89 !)',A#&*(&(,=%%%($&&%%?$&(#)<',/)&%%&(=%%$&*%$(?%$&&$*&<%&'%$$$)\
+7625_progress:30 #)&(';,D&''&;&'\
+7626_completion:15,43,80 %+,@$''+'&'%,=:*&&(*&%,F%&$(%'$'&(%&\
+7626_progress:28 #(&(:,G*($&&$'$B%)$#(($'%+\
+7627_completion:16,93,132,205,228 %(*,<&'(*(%&()$%*%@%'('*)'%+,@%&('$$A&.,B%';+%)+'(&%)A*'%)$&,C/%),D&*$)$($&*('(%'\
+7627_progress:49 #&*$$(*('%*%)#'$,G&&*%\
+7628_completion:20,49 '**,?&''$*%+$$,?&&$&$=&%%*%(($'&*%(&.%&)%*\
+7628_progress:34 !'')%C,G#&%$)$%*($(.&$()$%(\
+7629_completion:11,28,41,55,67,85,123 %*,-*)%,='%$,>*&$,:%$),;%&&,E((=&'%&-%,?&&$&$*;%('&\
+7629_progress:37 #)))%%@,G)(*':$/'%\
+7630_completion:13,26,46 #)),/-,<)$&)$,?%'+'%%:%*%)%):'&$-%&%%*(*\
+7630_progress:36 #'(''?,L)%))$&%%%)\
+7631_completion:29,82 $%//*%,>()+&&+<$%%$*($,H$*()%&+%-'%%*%($\
+7635_completion:34,78 %$*--*',D&>:.,W&%$)'+%)&(>%-&+\
+7635_progress:63 &%&*%%&%':&+%*#(;,K&&*&(('\
+7636_completion:36,89 $&&+&<,O((:%-$%%))'-%&$,B?'*%.<\
+7636_progress:0 I&''*%&\
+7637_completion:32,65,154 #:(=*,B&;('+&&,?);&'''%+&%&=()'%%(()%(:),H;&%&)'--&<%'*\
+7637_progress:25,84 !@*,C$&+&+.%%-%=%)$*%',>&/&(%(H'+*$'>')&/*-&((%\
+7638_description_pf:74,113,190,210 #%'&(=%$$&&%#%&$$%*'%%%'($$&>&,?'%&*<%$++,A$&&$&'%&'&%/$#.&*:$&+)%%*$$',>$'%%($%,>%%<)\
+7639_completion:16,81,152,192 #*%&,=$%%('%&&'&+%&&$?%%'%&%$%'$&',*;%#'/$&$(%+$*$($A%$&%$)%$,='A$%&$'(-$&,?$(-'*&&$')$-(+$+*%*(&\
+7639_progress:17 #*(,@%%+%.\
+7640_completion:17,125 $&',D%($+$$($'%(%-%$)$')&(&>%%'(&%&/&-%%+$%+%,;&')&'%':%+<$&')%)%)$#*+%')#'((%\
+7640_progress:26 $%$&&&&(,D%'')%\
+7641_completion:71,161 #*(/)>'')'%)&&$)*'&&',=%*%'&+'=&$(')+'@'&(&$')*%,H$)')?&.'('%'%'(;('+)+*-'&'<((\
+7642_completion:35,66 $<+'%/'%,>'($;<',;%&.'&'**%&\
+7642_progress:17,57 (%,F%(&&$(&))%*%,E&&..\
+7643_completion:119 $(.:/.&-$%D+C:%;%%*.%&/*',C*#&)$(&($%*&-$.-#&$'%%*&'%\
+7643_progress:0 $(.;?.%(O&)$*.'\
+7644_completion:22,60,107,146,176,215 #)')%,A(*$(*)$%')$,C$%%'%)$'%*&$'#+$,J('.$%%#/*&,C(*-(),E'%%(&%&#%%($)+,@*%<&'.)'%&(-\
+7644_progress:25,64 $@',D%%&$.'%)+$),D>%&%'$$$('$\
+7645_completion:40,140,147,169,206,231,255 #-'%)(''(%$-,>&(%%&)&=+'($$/C:&'%&='%*&',G,;%;&,C'&(():)(,@$&'$$)'%,B(/),C%%(%'%'&)'('($&>%&(%&\
+7645_progress:35,54 #;&)&)+.,;&)(',=$'-&\
+7646_completion:49,74,115,142,205,259 #'%)@-(%)*$%%,A%'(')&,C#%)#%'*$+$%+)$',;)'$';,C:.($&<'*$&*()*,G$%'%$&;%$$';$%%*/,B'/;%)%/&($%%*$%\
+7646_progress:28,83 #%%'&':,B&)%%=>%$$+&$$%+,G#&'$$$()$'\
+7647_completion:73,145,191,253,278 #$)%)&)-%%()'*%)'$&)&+*(&,;%'$)(%**)%$')$-$&;))%-,@%+*&*%%+$$+$*&$,>%&($&&&(('*%($'=&%',G%&*'+-,:\
+7647_progress:42 !$*$%*-*'%&#-,@;++''$&$'&'&)'\
+7648_completion:27,69,127,186,240 $'%)-,G%(%$+')&<-%,@('%'$%&&)%#&*'(*$$&%*&$$,<'&*$%$'*%&);%%'(%&$+,>(&&)(&$.(%$$$)%*$$*,@'('$&&(\
+7648_progress:27 #&.)+,C$%%%&/&$'$%%$%'\
+764_progress:84 !%--':-)(%C&$(*%&&'*)'%,A%)$*(%)+=%&)(.%*&+\
+7652_completion:39,113,150 %.C%'#(*&,=%)&.'$'):)(>%(+)%)$%,A'%(&/$).,D*\
+7653_progress:0 !'%)>&%.-.\
+7654_progress:n44,59,71,82 !&&)>&%**-,D/,?$%',;%%&$,-.\
+7655_progress:50,66 #&%+='&/-/,E%&.,<&)'\
+7656_progress:49,71,115,130 $&&*)>'%+*-,B%.'%&,?%$&%(&&';*&%%.,;+%,?+&'(\
+7657_progress:0 #)+(//?%%*<&\
+7658_progress:45,74 %)((+-)$$'+%,A%<&*$',C&&$%/%%&('*>\
+7659_progress:0 !&&-@&&<./\
+7667_completion:28,49,146 #%<&/,A%'%%&,G#&%&$)&.-;%$'%%%***('$A)$&%+$))$',-%$&#)/+%+D%')>(-=>&%/\
+7667_progress:99 $%*.*&/F%':-+%-$'$*:<%&,A$&*&/'/\
+7668_completion:27,87,152,183 #&%$+&-,C$+%?(.%+:(($*,E&**+&''$:'&%&'+$-%,G&%.$+$*&,@%')(%+%*)'%-B'+-.)-=&&\
+7668_progress:0 !*%?:+&&>&.(';\
+7670_completion:32,89,209,274,332 )+%'%&&,J%&$$%))#%%%+&<%&''&,G(*-:.&/A%%*AN%<'-)-+*),=&$&(%$).)'+$-/=,K)*)&).&&+%<'%'*%),(>-'&&\
+7670_description_pf:85,126,205,228 !&)'*<%&%''%$&&%$%+)$%&()%$';*,@)%'-/%..,A%%'%&'&(&&$:$$-'--&%+*%%+%#',>$&&%+$',>&$;-\
+7723_progress:0 %'-/\
+7724_progress:21 #-*,D)%)%)\
+7725_description_pf:100,204 '$-'++%&;&&%'*&'$%+/%&/=$&)&),A)%))+&'#%%%><&%'&+$)%('$&+*&'-+*,?/&;&%&'(/((*\
+7727_progress:n30,87,106,119,153 #/&/)',?)'+-(+'%$.&'&/',>))'#,?*,A+))%(&%%($,>:'%&\
+7729_progress:0 !''&&**;&//&&\
+7788_completion:43,82 !%'*&+&&*$:,G-%%%+%('(*$,A&?$%(*''%%\
+7788_progress:0 $%''$-?$<-\
+7789_completion:n26,49,100 #/<+&,-&''%%,G&&'.)(+$%-$%'%&%,C((&+\
+7789_progress:36 %%)%'/%%+&,A%&()$\
+7790_completion:42,94,151 %*$$*-%+<,E$*)%()'*)(:&$'(,<&%$&*$&%;'('$/'$/+,:%%%'%%&/%'\
+7793_progress:173 A~~W.('%<'&/&+)&(*$$,B$%%%))%&)$)%%'$*;&&$&&%%\
+7794_progress:0 <~.:R/*A@XWD@;U&$)/%&$&&%%\
+7795_description:42,121,180,216 %A'%#.-%$(,B$%''$+$@$'*''$$&*$$:.,U%%&/)&$A$&&%$%$&$'$$%&$$,?$%$=.%$%;%%,+'<)$'+%B$='&'\
+7795_progress:49,115,186,224 $H&&#/.%%(,E%%&'$-$C&'$;+-&<,?@%&;*'$>$&&%%%%&%'%#%&$$,C$%$>(&*&.%%,:&*=$(*$@$/%&%\
+7798_progress:66 $$/-'%/(&+&-+&(+#%,B$%&%+)%()$&$$'%*/%&%'&'&\
+779_progress:0 !&)$&(*-(+./%%+G&(=%$+\
+7800_description:43,117,179,222 &?'%#/.%%),A$&'(%-$>#'*('&$&.%%;),F&%':)'$A%%&%$&$&$(&$$'#%,<$%%:<'%&=%&,;'-*$(-%?%-(''\
+7800_progress:40,95,160,200 #=&&#-.&$),@%%'&%-$?%($)*+&),='%(;+&%:$&'$$&%%%)%$&'$%,A$%$;)(%&/$&,A(-+%(.%?%&'&&\
+7803_progress:53,133,201 %&&((?'*&)%%'.,?&-%(&&'(+*&(&&;$&%&%(%*%%*%,A$<)(&/(&-&.+&)+$$,C$%&%**%')$'%%'$*/&&&'%&'\
+7804_progress:53,148,199 $:%*;%&($'(%:%,A'-$%/%$<%(('#.&+*$-*'.&+%&(%,A*<&&'/'E%*,<$%&%**$.)$'&$($*<%'%'&'%\
+7805_description:52,137,217,258 'B(&$;:&&+,B&&((%:%@%'/((&%(/%%=*,G&%(?.(%B%')%%&''%)%$&&$%,E$&%/+(%&:%&,A(;+&-;%>&+'('\
+7805_progress:56,128,202,245 $H)'$>;'%*,C%'(*%/%?'*%*//'+,D)&(A.(%.%')%&&'&%(&$&'$%,?$&%--)&':%&,A-/*%+-%>&-))(\
+78088_progress:0 #&%))$$\
+7808_progress:63,163,243 ''*+(A(-%+&%':,B'/%)&'(*+*%('(/''''&-&/'&?),=$?))&/)(-(/-(*.$%,J%''&/-&)+%:&%)&-/(&')(''\
+7809_progress:0 =~?RJG--$~/Lv~+(%*%+:&'%'&''\
+7811_description:56,150,239,289 &A+($;=&&+,E&(()%<%B%)-*(+&):%&@*,C'%)>-(&C&')&&&%'&)+%')$&,G%(%:+(&'<'),F*/*$+.%@%:(('\
+7811_progress:54,133,211,256 'A*($;;&&*,C&'*-%=%D&)%.:.(*,E'&)>.'%-%&)%%&&'%)*%')$%,D$'%:+(%'>&(,>;=+%-<&A%;(*'\
+78124_completion_npc211022:19,49 $(',F'-.'(,D$&.).*&(-%A+('&\
+78124_progress:0 $(%(<.+'%\
+78124_progress_npc211022:0 #&&*>)&(&\
+78127_completion_npc211022:24,54 $*),K%+/'),F$%.'.)'(+%B-)('\
+78127_progress_npc211033:0 $'&(?+*'%\
+78142_completion_npc211022:16,44 #)&,A%-.'',C$%/)/(%'+%?.(''\
+78142_progress_npc211022:0 #&&)=)'(%\
+78143_completion_npc211022:17,48 #(&,D'-:'(,D$&-'.(&(+%C)'&'\
+78143_progress_npc211033:0 #+%*<)&&%\
+78145_completion_npc211022:17,47 #(',C'-.'(,C$&-'/(%'*%>)'&+\
+78145_progress_npc211033:0 #(&*;+-'%\
+78146_completion_npc211022:17,46 #(',C%./'(,C$%-(/(&(-%?+)&'\
+78146_progress_npc211033:0 $((*:.-+)\
+78147_completion_npc211022:20,50 $)),E&-:'',E$&.)/)&(-%@+)'&\
+78147_progress_npc211033:0 $'&*.(-'&\
+78148_completion_npc211022:20,51 $)(,F'.:(',C$'-(.)&'-%D-((-\
+78148_progress:0 #'/-/+*-)\
+78148_progress_npc211022:0 #&&*-(%'%\
+78149_completion_npc211022:19,48 $)',D'+.'(,C$&.'.(&(+%@*(''\
+78149_progress_npc211033:0 #)&(-)*(%\
+7814_progress:245 Q~~l~--('=)(-(/-&*/$$,G$&%%--&(*$/&%)&-:&'%(&'&\
+78150_completion_npc211022:50 #-%'L&=%,G@)\
+7815_progress:0 $*+)\
+7817_progress:0 C~*M@K.FD`~?@Z&%'&+:'&%'&'%\
+7818_description:57,146,225,269 )I)&$:;&&*,D%&()%/%B$(-((&$'/%&>+,M(&&=.)%E%&)%%&''$*&$&&$%,B$'%;)'%'/%',E*:-%-;%B$:)*(\
+7818_progress:55,127,195,241 'A('$=<&&*,E$&(($;$E')$*-/(+,G&&&=-(%.%''%%&%&%)&$%&$%,A$&%:)'&&:%&,K)=;$-;&F'/*)(\
+7822_progress:50,137,193 $.%):%$(&&($/&,B&+$$.%$;$'('#/&+*$..&(&+%%(%,;)>'&'/'+>%+,>%%'&++%/*$-&$(&+:&&%(&&&\
+7823_description:49,129,207,249 %D(&#/:%&),B%&((%-%?%'+)(%%'.&$<+,H&%)>.($D%&(%%&&'&(%$&'$%,A%&$:*'&':%&,B):*$+;%A%*(((\
+7823_progress:45,112,181,225 %?'&#::&$),@%&)&%-%C'(%)-.&+,E&%(<-'%.%''%%&&'%(&$&'%$,B$&%:-(&':%&,B(--$-/&B%;(''\
+7824_description:49,117,187,229 %G&&#/:&%),B%%''$.%D$(**(&$(-$$<!,+&%%<*($F%&'%$&%&%(%$%'#%,B$&%?('%&:$&,A(/*$*:%C%>''&\
+7824_progress:50,129,194,241 %E(&#/:&&),B%&((%.%?'(%://';,O&%%/*'%/%&'&%&%&%)&$&&$$,C$%%/*(&&;%',L'-*$).$B%-&&&\
+7826_progress:0 @jccU*s+s*$-%$'$*=&&$'%&$\
+7827_progress:45,119,175 &%&(&?%)$(%$%+,>%*%'%''(**$(&%=%&$&$'%'%$*$,@$.(&%)'&-&**%))#$,B$%&$*)$')$+%%'%*<%'%'&%&\
+7828_progress:0 $+)'@&\
+7829_progress:36 $+(*%/.,B>(&'\
+7831_progress:38,113,160 #+$'-$$&$%&$*%,?%($$*%#:$%&%$-%()$+-&+%)'%&%,;(<%&&+'D%*,;$$%%*)$+)$)$$'$*;&&%&%&%\
+7833_progress:0 ]~SW~aF+BCi~G$<&&(&-/)'&(('&\
+7834_progress:64,158,245 $%(/(G'+'+&$(:,B&/&(%)()++&('&@%'&(&*'.%%-(,:%?+(&?)(:'<-(+:%%,H$&'(/.&--%;&&)&.F+)&('''\
+7835_progress:65,189,266 #>%-B%&)&&)%=',E';$%>%%G%)))$=';/&:*(@':&%*',;-B(**J(%>;&-,A$''&/-'<.%='%(&-F**&*'((\
+7836_description:63,151,243,285 %O('$<<'%*,L$&((%/$I$'.)(%%':%$>.,E&&(;*(%J%&/'''('&('%&&%$,O$'%;<(%'/$&,/(:+%+;&K&@('(\
+7836_progress:69,155,234,280 %O('$@>&&+,O%%*)&:$H')&-<=);,H'&'=.)'<%&-&$&''&(&$&'$%,F$&$@*(%'<%',@(:/&+:&J%;(&'\
+7837_progress:43,137,237 $@(:,Z))'>'G%&).(<K$&&-&)&,.&%.*%-J#'''&&&=&&?-$.%$:,C.&&)&*%%*$D'+\
+7838_progress:16,89 '.,=)&--$&*<%&&(%$A%&@,>\
+7841_progress:18 #&%'(,=&((&$*&(%*%%\
+7843_progress:0 %+%)&\
+7844_progress:0 $%=B%;.&*';;$$\
+7861_progress:0 #%%(>'\
+7862_progress:0 $%';'%)\
+7863_completion:43,77,141,225 #*+)$(+'-,J%$>+('',B/)'):%>&(.)./,:%%:%)/.&=()%*''*/%&',J/).%&%+(-%;%'%\
+7864_completion:34,64,124,201 !(+(&(*&&,A&#<*'&(,?+$'(/&>%'.(--,A$'-%(--$.(+&++'(.%)&,C.*<%&%+&*&=&&&\
+7865_completion:32,61,116,195 !'*(%'*(%,A%$;('&',?-)'(-$<%&.)--,.%%.&(.-%;('&*(&).&&&,L>*/%%&*(+&;%&%\
+7866_completion:48,86,173,254 %+:*&(-).,G%$>-((),E/.')A'B''A-<=,C&&/&(.-%<)+&*(&).%'',E.*.&&%*(;(C&('\
+7867_completion:46,82,152,229 #/:-%(-((,G%#?+('(,C:)'):&:&'=);;,A%'/%(.+&<((%*(&).$&',E/).%%%*'/&=%'%\
+7868_completion:41,76,140,224 $)/)%'-'(,F&$?*''(,C.$').&=''/)./,A%&:&(-+&A()&*)&):&&(,G/+:%&&+(?'=''&\
+7871_completion:38,77 #&&)%*%'*$-,A-(&$.%'&))$,>&:$$(*&'%&\
+7871_progress:0 #%&(#.;$/.\
+7872_completion:40,74 !%&)&)&&+%/,D*&$%-%'&'($,=&?$$&('/%&\
+7872_progress:0 #&&($:?%::\
+7873_completion:38,74 !%&*%)&&)%.,C-&&$*%&&()$,>&>%$%'''%%\
+7873_progress:0 $%&)$.@%+/\
+7874_completion:n30,56,110 #;@-&,.''(%%,L&(&.('+#&+$%*&&%,F*+'?\
+7874_progress:30 %&'&%-%$)$,?%'(($\
+7875_completion:n28,51,100 #-=+&,<'''&%,F'''-)'*$%($%(%%%,C()%)\
+7875_progress:50 J&)%'>%%*',>%(+($\
+7876_completion:n26,49,103 #/<+&,.%&&&%,I%((.)(*$&+$%+%&%,B()&A\
+7876_progress:34 $&)&'.&$*$,?%'*(#\
+787_completion:39,105,117 %.'&/C,B%-*%-&*;'%*%&*&)(,E',A''*'(')%(&:*%$+.%%\
+7882_progress:43,122,185 %((-%&'**%),C&*')%-%%@%$)-&&-**;*,@$&'')*(%'%%/&&''$'%%),F&)&%(/(+&\
+7889_progress:35,83,104 '$($&$&$$%-(,C&''$''/$$&&(+%%&',>$$%%%&%%',;%&/&'%&$<(\
+7894_progress:71,108,128,167 $(%.$%.%%'?%$&)))';%,E%#''$'&/%%'$,D'+),?%''%:%$/($%,B&%(/$&'%&&$-'\
+7899_progress:42,53,81,110 $%(*#)$()(&'-$,<&%',.#())('%%,=%&''$$(#%*%,>'&&>%''&#.((&\
+79091_completion_npc211022:18,51,70 #((,C((($&':,F''&&(,;$&*'-(%'*%@('%&\
+79091_progress_npc211022:0 #''*:(''%\
+79092_completion_npc211022:19,49 #)(,D'./(&,C$&-(/)&(-%D*('(\
+79092_progress_npc211022:0 #&%)+'''%\
+79093_completion_npc211022:20,50 $)(,F&-:'',D$&/(-(&'-%A)('&\
+79093_progress_npc211022:0 #(&*;*')&\
+79094_completion_npc211033:13,38 #(&,=%).&&,A$%)'+&%&)$<<&&)\
+79094_progress_npc211033:0 $'%'/<&'%\
+79095_completion_npc211022:20,51 $)&,H&+/'),F$&/(.*&'-%D)'&+\
+79095_progress_npc211033:0 $(&)/)--+\
+79096_completion_npc211033:18,46 #(',E&+.&&,E$&+'-(&(-$>+'&+\
+79096_progress_npc211033:0 $&%(.:((&\
+79097_completion_npc211022:20,51 #+(,F'-.((,D$&/(/)%'-%B*(''\
+79097_progress_npc211033:0 $(&())++&\
+79358_progress:0 BC(*\
+79535_completion_npc211033:18,48 $(*,A'+:'',D$%+'+)&&*%>/(&)\
+79535_progress:0 $'(+?)')&\
+79535_progress_npc211033:0 $&%(-)*+'\
+79536_completion_npc211022:48 $)&&I&>&,FB)\
+79947_completion_npc211033:18,48 #*(,B&*/(',E$'.*.(''*%?:))+\
+79947_progress_npc211033:0 $'&(<*))(\
+79948_completion_npc211022:21,51 #*(,H&./'',E$&.(.(%'-%C*(&-\
+79948_progress_npc211033:0 $&%(+*+*'\
+79949_completion_npc211022:20,51 #)),G&-/'(,D$&/(.*'(+%A*('&\
+79949_progress_npc211033:0 $(&).)*)*\
+79950_completion_npc211033:19,47 $)(,D'*.'&,D$&.(+(&)*%>/(&+\
+79950_progress_npc211033:0 $&%*.=*-'\
+79951_completion_npc211022:18,45 #)',C&--'',A%&-'/)&&+%A-'&'\
+79951_progress_npc211033:0 #(()=)+)'\
+79952_completion_npc211033:19,47 %(',E&*/'&,E#&+)-'&&*%<)'%&\
+79952_progress_npc211033:0 $'&(-++.)\
+79953_completion_npc211022:18,51 #(',F&/;'',E%%.'.(&(+%C*)'&\
+79953_progress:0 $'&(<**)&\
+79953_progress_npc211022:0 #&&*-(''&\
+80001_progress:24 $%<),A%)&'''%'#\
+8042_progress:29,72,140,179 $%$'%&%%&(,C&/*$&/*'($',A+')'%.$?%%(')-)'-,@&%&B%#)-%,D&$*$.%+'\
+8043_progress:25,55,82,131 #*<&,C+&('$&(%$,@&'$)&$%(,A.%+$&$$.*)$+%',A'$&A%&$('+.&\
+8044_progress:n35,73,89,127 #'/'&=(,B'$'''%'&&*$-,@.,B%%%>%&$%+'&,?'%%($.$&:.$&)\
+8046_progress:34,77 &%%&&'*$'-,A%)%$&*'$''&'+*,<&$&<&$).%\
+8047_progress:52,84,99 $$&>%%&&%%%.%&&';,=.&+%$<,@'(,@&%%)%#(&)-$\
+8048_progress:29,82,109 $%(&-&/,=&$&($%($$-&/%$*)$,I%&$.*%&,@)&(&$')&/\
+8049_completion:45,104 &+'=%$)&%@,@)%%;&($-$&*&$*%/,F-$(G&$')%\
+8052_progress:n39,78,94,136 %&'%&:&&<,D'($+&$)%$)$$(%&,<.,AB'%$'%+%&,I&$$\
+8063_completion:88 %(*C'<$B)'%%'&)%:+%%,J$''$&=$%G&);+-'\
+8063_progress:61,107 $)%-&+;&:$%(:,M%'&)B%:),I(&&()).\
+8072_completion:62 %.&''<(%&+$')+'-,A&%$&)(%B$'&()&$).%'<%(*&&:\
+8072_progress:43,137 !(-/%&&$;$*$,?&*$<$)*$+%$/&((+%('($(%'%+%:&,C-&(*%'*''%?&)%(=+$\
+8075_completion:59,204 (%'&'&%(:%'&$<%@,>%))(.-')&)&$<'$*).&(&$&&'%=$(--%'%=*&>)*&,@)+'%(:%(%(\
+8075_progress:80 #&:%*%$)($*)-%)'%+'(&>(),:($'$<$&$&%(&+$=(:(%%@%)\
+8080_completion:20,35,93,108 #'&%,H*,C&($/&%D$'+.%&%,E)',@<.:*%&%&+$'*%)\
+8080_progress:38 !))'%:?,E(*%.+*%-+-\
+8101_completion:74,162,214,250 $@&*))%)%&;*((:$%),F':$&)-&=++'?&B.:,E%()%%-%/-'&'$*$&,>-%)$%)%)(&,A%&%=;A\
+8102_progress:20,48,86,106,136 %-(,B$'%%%)&'),>)$%)%*$';,F'+%',@%$(%%*%)$%,?'$$\
+8103_progress:27,68,92,113,139 %/'.,C&($)%(%&&+'%,I%%'%%$'%,A&%&'$&,B$$(%)*%,A&%%\
+8104_progress:36 %*&&F,I%(('\
+8105_progress:38 %B%(&+$(,C)%%%&:$\
+8106_completion:36,95,133,189,246,315 $.'D,M.;'%'<&+(%.,L''(''&)$(%,HC)($*K$&<,>D%'$)()&(%&((%,K+%&(%$)*$%G&%&(%@%',=B%(A.%/.D%'\
+8107_progress:40,83 %+(')%;-,D&*(--?,J(&$/&&$&-%\
+8108_progress:23,52,94 &%%'&(,B'/#'*&,E$(&%&*$%-$:%%,A&$%\
+8109_progress:25,54,77,95,105,149 !*('+,B&'($&)$.,@*'$$(%,A.',@,B&)''%)%*+&.,B)&&\
+8110_completion:19,38,98,126 %&')+,-%%&%(,A%'$$'+$$'/%$($%.()&',D'%+&$'/,='(%(&'#&%($*$)$*&&*\
+8111_progress:10,27,59,97 #',;%$&$&%,=%)%)&&($$-$%,.*'$%&%&'%)$&,G('#'$-&%\
+8112_progress:21,74,100 #&&&.,>$(&$')'&%)(-%.&&,D%($)-$(,>&$(%:)')\
+8113_progress:12,36,119,145,186 $,C$&$)*(%(,+&&&'(/=')*'''&)*''-%*%%,F/'),J$'&/$&&('$%(),A'$\
+8116_completion:29,44,85,119,172,228 $+%-&*%),.'(&,=--%'$%-%&%&$%,@/&('%%(/,@%#)$'#%'&%''%,g((-%&&+$-$&),['$''\
+8117_progress:16,42,79,114 #'),?+%)&-,A&&%&$*&%()&,F%(%&+%)'&&,C&$'&-&(%\
+8118_progress:n11,28,47,95,112,137 $,@;'$,;/,G+'&'$*&*('+$E,(+%,B/(*),?'$.\
+8119_progress:n26,46,61,86 #.(%&,G(&*,D)(,>&/*(),:'$%-&&&+'-\
+8123_completion:61 #;+.(:(&&(+%<,B'%&-+*%'$%((%%%\
+8123_progress:19,37 %&&&,C%%%%*$,=&&&-?*%.;%(.%&:%&+\
+8141_completion:25,83,134,183,233,294 !&+-),A+%$(%-&&%-)#D&*,@&.$*$%'%(%:%%<,B&'($%*=+$.$'%,B''&':&&))$-$$-+,.%%*$(>%(-%;%(*%&,D('@%'%+($'\
+8142_progress:21,69,110,138 &/,F&%$(&*'$&'.%+%(,C(.%+$%(%%&)%,C%$(%*&/,>'$&\
+8143_progress:52,79,116 &&)&%'*-=%%:,E&+%+$&,E%+$+:'-$$,@&$&(%('&/%\
+8144_progress:25,56,107 $$+%*,G%/()&%&%&,=&:%)/->'+%,A($%&&%''&.\
+8145_completion:42,94,154,217,255 %)%?%.%+%,F&-/*$''$$;%*&,E%%)$%(&(-%;*(=,I%*$(-(#;&&/&-':%,B%&('$*-$%/,C$'(&/C$(''+'%\
+8147_progress:n43,59,94,121,165,200,219,250 )-G%%'%(',?+,D(&'/'*$,H$'%**$,H%(%&&).:((,G&*%-(%&'(,@)%+,A%&**)$%,H*$&\
+8148_progress:38,84,118 #.-('';,D%)(%)*%&:$$.,D%$%*%%&))$%,E)$%\
+8149_progress:53,186 #'&'%*)*A&;&.,/%''#;)')=H%+'$-*:@(&%+*&%'')(;&$,H&+'#'&&/'*+*+$'%<:*$&:D&'%;&%\
+8151_completion:51,78,182 #%%(+'-&?%&)&,F'%''&+&,@-&($.+?$/&:(/-%&-&$'-;&,M%'*#&'&B'.''.\
+8152_completion:24,56 #'%(.,B&#)'$%$=&($,/&$$$&$*;%%+\
+8152_completion_m:25,56 #(%(;,A&#)'%%%-''%,/'#%%'%+B%%-\
+8152_progress:16 #&&',?$\
+8152_progress_m:12 $'&',*%\
+8153_completion:53 #('--+&).%'.,E-\
+8153_progress:0 $()@)\
+8154_completion:19,32,83,99 #)&%,D),?&'$-%&B%%*.%&%,?)),?.+/*'%%%<$'*%+\
+8154_progress:29 !&'&&/-,@')&-)($+)+\
+8155_completion:20,36,89,105 #''$,G.,D'&$-%%A%&).'&&,@)',A>/<+'%%'=%'+&+\
+8155_progress:30 $%((%/*,A'*%/))$-*+\
+8156_completion:17,31,85,99 #&&$,C),C'&$.%%C$'*-%&%,C)&,?:-:+&&$&+$'*&)\
+8156_progress:31 !'%'%./,C')%:+)$+**\
+8160_completion:61 #:*.(;(&&(+'.,D(%'<-*$'$%((%%%\
+8160_progress:16,32 #'%%,@%%%%(%,/('%-;*%-:%(/$&:%%*\
+8161_completion:68 #;*-);(&')*&B,H(%(+++%'$&))%%%\
+8161_progress:16,37 $'%%,A%&&%*$,?''&.?)&.=%'/$&<%&+\
+8162_completion:63 #<*-):(&&(*&;,F)$(=/-&($%)(%&$\
+8162_progress:21,42 %(&+,@&%&&*%,=''%-?-%.?%':%&<%&+\
+81944_completion:63,166,225,250,312,335,365 ):+/)B&%)$)+&,B%'%(+%)D%(*&&%%.(-&%++%?:&&,D$'>$%@-*&&$)),H%'$(&',F+%+'%*%)%:=*(,L&/%)&,>B)*,D($-&-&F'-%%\
+81947_completion_npc211022:20,54 #)),F&.<'(,G$'/(/*((-&D*)(*\
+81947_progress:0 $''*.)+D(\
+81947_progress_npc211022:0 #&').)&'%\
+81949_completion_npc211033:20,49 $)(,E&*/'',F$&.(+(&')%>+&&(\
+81949_progress:0 #&&*-(&'%\
+81949_progress_npc211033:0 $'&(;-*)&\
+81952_completion_npc211033:20,50 $)),E'+<'),?$&-)-)&'+$?.'&&\
+81952_progress:0 $'&)F)+)(\
+81952_progress_npc211022:0 #&&*-'&'%\
+81953_completion_npc211022:18,48 #)',D'-/(',B$&.).*%(.%B-('/\
+81953_progress:0 #'&+<*&)%\
+81953_progress_npc211033:0 $'%)<-++'\
+81954_completion_npc211022:21,54 #(*,G'.:'),F%&.(/*'(+%D-(&'\
+81954_progress:0 #'&)-*''%\
+81954_progress_npc211033:0 #'%)<)&'%\
+81955_completion_npc211022:19,48 #(',F&+-'(,E%&-'/)&'-&E+(''\
+81955_progress:0 $@')<+-'%\
+81955_progress_npc211022:0 #(&+/*'(%\
+81956_completion_npc211022:20,48 $)(,F%+/'',D$%.(/(&(.%C*((&\
+81956_progress_npc211033:0 $(&)<++*'\
+82062_completion:0 $&*#*-&$-*+(\
+82084_completion_npc211033:28 #(:&*,E'''%-&/:')&);$<'\
+82084_description_npc211033:42,70,156 #(.$%.&%&<,E$&&%'&'$+$',.(=%*%'.$%;(&:'-?<(),?$%%:'+-\
+82208_completion_npc211022:46 #)%(J&;&,E@)\
+8231_completion:61 #&=$(*C'))$&.,I%&)-*'))/\
+8231_progress:0 $'&*&\
+8232_completion:0 #'')&(.F&%)')%$+'(.&$\
+8232_progress:41 &'*-%.),N&')\
+8233_completion:15,54,126,165,183 %-*,-+;&$(%+$*(&,-&+?&-'*(%*$$&$;$&$-&&,A-+%%&))*',B%.*(,*.''%A%(*%'\
+8234_completion:30 '%'&)(/,>&'&'+\
+8234_progress:0 !'$'\
+8235_completion:30 $$'&&($&$%(,A)%&-(\
+8235_progress:0 #%&()@%.&\
+8236_completion:n11,27,100,131,175 !&,>$'$(,@=&$.)&%.(%%+&*$<-&,C$&$'&:%&$%+,/+)$*%&+&$+*%,@(*=$&\
+8236_progress:0 #&*&**(.>&%(%\
+8240_progress:35 $'&/$.$&($,A'/$&$&%+)&\
+8249_progress:96,176 $&*'$(&/=%%&*'*:*%())%&+&%%%/,='%=#&&'*(D&+$&&$&+*+'%,D%&*$+%('+%'%%'$($(-$+($*%-*\
+8250_completion:n29 E)*$,=/+(&\
+8254_completion:47 #);'+$)'(,S&()&\
+8255_completion:47,104 $%&(%.+('&'',K(/%':&%.:%:',E':&/$.%$;E&*(&'F&)(C:'\
+8255_progress:21 #(',L&(\
+8256_completion:74 %&+('+&-'%+H&%&%=,E);\
+8256_progress:38 #(*:)/,J''+\
+8257_completion:44,73,137 $&'*B&*&)',@$&*-'(,E%&-%:(-&*+&.'.&,D$''$/(*&&*..%&(%&)%'\
+8257_progress:0 !&&)=<&\
+8258_completion:34,93,156,185 #'%%+&:,J%.$?&-%.+((%+,D%&)-&)'%;'%&&&)%-%,I&%*$+%(&,@#&'(%)%*(&%)>'-+*(+(&&\
+8258_progress:0 !+%?:-&&/%-((;\
+8260_completion:45,77,141,217 #*.)%(-(),M%#/-''(,B.$((/%:&'=)/+,B%'-&'-*$=((%)(&)-&&',J/).%%&)'-&;%'%\
+8261_completion:43,78,154,240 #).*%(-';,B%$>.(((,?:)():%@''=-<-,F&&/&(/-%=(*&**&).&&',M/)/&%&+'.':&''\
+8262_completion:42,69,133,206 #(-*&).&),F&$-*'&(,>-$''/%.&&=-/-,C%'.%'+)%<()%)*&(-%&&,F:).&%&+'-&<&&%\
+8263_completion:42,81,150,231 #(-)%(-(-,G%#@-'(),G.$'(/%A%'=-A.,;$'/$).-$=()&+)&)/%'',G.)/%&%*&>'>&&%\
+8264_completion:45,81,141,217 #(-(&(-(.,L$$<-''',H-$'(.%.%&.*<+,D$%-%'-*$=(*%*)&(.&'&,G/)-&%%*&?&;&&%\
+8265_completion:42,75,134,216 #'+(%(+)+,I%$/*''),E-$''.%.&&.*:.,A%&/%(.+%=*)&++&).%'&,H:*.%%&)'>%:&&$\
+82662_description_pf:79,147,198,330 &'$D))&((';.%;&$)%&&,C)%.&&;%>'*'%(&%%(*&&,=%*C=$(((&%,F$&(&*%@)&&'&%%&&&$-$'<$>''%'&&$(%&%'&*&((:-,E)(\
+8266_completion:33,96 $:%%''$$(#,D&'&*A$&$(''()'$&(&$(,@&'%%&(<&A&'&&'\
+8266_description:55,119,200 %%.&$&&/$*%'%%($.,E;(*%%)+''-$'-:%,E&%-$$%-+/=$')A%%(*$*$,G'$&'%%'/&*&')%%E&$%)&%)(\
+8266_progress:50,105,179 %%.$$%%-$*$&&$(%-,D*)(%$*$&&+$'-:%,D&%+$$%**-*&'*A%%')$*$,E'$%&%%%-&*%&(&$<'$%)'%)(\
+8268_completion:34,102 %.&&'&$%)$,C'('+?$'%(((')'$'(&%),C&'%&()B&D()*&(\
+8268_description:61,134,213 '&;&$&'/%+%(&%(%/,C?+*%%-/'(;%(:;',>'&.$$%*)-;&&*=%&(*$+$,G'$$&%%%.&*%()%%=(%%*''*(\
+8268_progress:58,129,214 )%;%$%%.%*%&&%*$:,B=')%%+/'(-$'/>',G(&/$$&.+-+%&)@'')+$*%,I'$%'&$&/%+&((%%@(%&)'%'(\
+8271_completion:0 %&$*%$A&'.))&(.C+/\
+8272_completion:33,88,113 #)'&=,N'&&)&)';%('-*,I%*/+,?&(%:%':>\
+8273_completion:n32,131,157,220,267,323 $:*(,P(*'*(;$%:>-$'/>$%A,Y/;,I+>(&->'+':,J)**'*/&*,P'//)(/:((,MF/*&;)\
+8280_progress:0 &%(.%$-@$'$(&\
+8281_progress:0 #%*-%$.B$'&(&(\
+8286_progress:0 %+G\
+8291_completion:41,81 #&&*&+&&*%/,A.'&$<%'&')$,?&?$$')(($&\
+8291_progress:0 #&&($/=%..\
+8294_completion:n29,56,111 #:@+',.&(*&%,I&((/*(-$%+$%)%&&,B)('-\
+8294_progress:39 %'.&(.%%*&,B'')(%\
+8297_completion:20,35,79,95 #''%,F+,C&&%+&$A%%(*$%%,;)',@;+/*'%$%;$'*$*\
+8297_progress:32 #''&%./,E&*':+($+))\
+8299_completion:69 #=./);)%'(+&?,F)%(A-+%(%%))&&%\
+8299_progress:19,42 %(%$,E'&%%)%,C''&.>*%.<%'/%&;%&*\
+8304_progress:0 )+)B\
+8316_completion:n53,105,144,173,199 #+;E%(&.:,C%&+&%&'*$<%$(%&',C(=(=()%,@==;,:%+%(&&%%%,;(+&):$&?$'\
+8320_progress:57 $)&=&*%.G,O+%:(&%\
+8366_progress:17 #((,B%&%('//$*&))\
+8367_completion:72,105,135,168 %).&&'/''-&&-+%&-&',E('*+&-,F)((&%#.#',=?%?,H;%&&&')%'%#\
+8367_progress:80 ):$+(&&(%)<%%)&;*(-,J&&)'/)')+''\
+8369_completion:45 #)*)-$.%)%.,@$&'&<$'\
+8369_progress:39 $'*$&)&%+$%,K(&&+'/+\
+8370_completion:42 %;%/%/%$;,>'(:\
+8371_completion:34,73,137,160 #()'%C,E&')())+%,K&')$&&'''D%%-&'+$$)%,=)(+,E+%;:$%\
+8371_progress:0 #/&-</\
+8372_completion:23 $(=,C)*%/\
+8372_progress:0 #-(*).('D\
+8373_progress:0 #)-F(*((%'?&&%(&+&%)+*$&\
+8374_completion:19 %(+,B'&$$'&$(*&$&&(\
+8374_progress:0 !)D)&%.&&\
+8375_completion:27\
+8375_progress:24\
+8376_completion:n52,99,135,163,190 $)/D%'%.:,E%%+'&%'($-$%(%&&,D&/(:'(%,D;<+,@%-$(&&&$&,<)-(+:%'D$(\
+8377_completion:n43,89,121,147,175 #)*?%'%)-,F%%*&&&&($-$%($&&,C&/'/&'%,?;/+,?&-$&&''$&,<)-&(/%&?$(\
+8378_completion:n55,103,146,175,214 #*/C&(&/;,I%%)&&&'($)%%'&&%,H&>+?)(%,E<;+,?&.&-''-)(,=++'.;$'B%)\
+8379_completion:n42,89,122,149,180 #)+A$'%*-,@%$*&&%')$-%$)&&&,B'.'<''%,?;<*,>&.&(&&'%',=(<')<%'=%(\
+8380_completion:n49,96,139,164,191 #):@$'%.<,C%&)&&&&'%(*%&&(&,A'?*<'(%,H=;+,.%+%'&&&%%,=)+&).$&;$'\
+8381_completion:n55,102,144,171,199 #*>F$'%::,C%&*&%&(*$.$$'%&%,D'D)='(%,A<=-,:%-%'%&'%%,<).'*:%&.$&\
+8382_completion:n44,86,120,146,172 #).A$'&*.,@%$(&%&&'$+$%&%&&,C&='/'($,@::+,=%+%(&&%$&,;(*'(/$&.$(\
+8387_progress:30 %&*(/:,;&'-'.:((-*%/%%:D\
+8391_progress:54,114 !%-)%+%*/%D,G%%+$/+%-;&'%*%;,@%&($)$+\
+8394_completion:19 #'+,C)&&$''%<*&%&((\
+8394_progress:0 !)A*&&.('\
+8395_completion:19 #(*,D(&&$('%()&$&''\
+8395_progress:0 #)A)&&+(&\
+8396_completion:19 #(+,C)%&$&&%*(&$&'&\
+8396_progress:0 #(?+%%-'&\
+8399_completion:21 #**,E*%@%.:&=&.-'*\
+8399_progress:0 #*)((-'%?\
+8400_completion:21 $)*,E)*&.\
+8400_progress:0 #+)((.(&D\
+8402_completion:25 #(=,H(*%:\
+8402_progress:0 #)(('.(&@\
+8403_completion:25 %+<,C((%.\
+8403_progress:0 #*(''*&%B\
+8404_progress:58,107 !)+%)%:+&)(&(;,D))*$-.+=%%,E%&('*'%?\
+8405_progress:57,103 #)*&)&:*%*''(/,D')*$+.+;$%,C%&)'+&%?\
+8409_completion:n21,71,103,155,179 %+,J&)'+&);.+$',E/()%'%(,D%'$%'&.''(&+(%%,J%%;'&,@%@%&*)'%\
+8414_completion:73 $'%)$.'(&$D&$+%.'+&-,A%&&+$%;@%%%((%\
+8414_progress:0 %/.'&*\
+8415_completion:15 $)(,<(&%&(\
+8417_progress:0 !&+)%&\
+8419_completion:n25,60 #($.+*,/.)':%&,I%(%(&)%.%(%*'*%-*)'%\
+8419_progress:0 #()**\
+8420_completion:n11,30,54,93 %,?'%(,F='',C.*&<&',K&(%(')&.&(&+(.&-**'&\
+8420_progress:0 !((+.\
+8424_completion:38 $+&&.&*'*,B((\
+8424_progress:42 !&>&(+E%,>%(%$@$%'='/\
+8426_completion:12,57 %,B('%(&.(;%:,A'&$%()'$'*&\
+8426_progress:53,140,162 #')$.((&.;%%+,D'%*$.$+&)*%/&+)%+$+%%&.+&,E''&&*,>*(%-(-%+%/%&.\
+8427_completion:14,55 (,C)'&'&.%/$-,A''$&**)%;+&\
+8428_completion:14,62 &,E((&*&/%<$.,E(($')*+%*-%\
+8428_progress:55,137,161 !&*$:)(%/=$%(,I&%*$-$+%(*$.%+(&*%*$%%-.&,B&&%&+,F&&%)'(&)%'$%)\
+8429_completion:14,63 %,E((&(&/(;$;,G''$&)**%*-&\
+8429_progress:50,125,147 $%)#/(($-=$&',D'%)$+$)%')$-&+($)%($$&*-%,C&%&&*,B('%$'.%*%'$$*\
+8430_completion:12,55 %,B'(%(&.&:%-,B''$&)+*%)*$\
+8431_progress:36 #'*$.)/+,?%&'%(%//%%$\
+84338_description_pf:103,233,278 #&/-/%&<(&$-%%+/-?'@%&$>,?'=(:(')%&&%'%#*$-$;>:=/%&@%'%@$($),.(-&?'%-&&-*,*-\
+8436_completion:43 %<%/%.%$:,A**;\
+8436_progress:0 #)'('-)<\
+8437_completion:45 &;%;%:$%;,@*);\
+8437_progress:0 #)'((-':\
+8438_completion:42 %:':$/%$:,@)(=\
+8438_progress:0 #((''*'>\
+84394_completion_npc7825:47 %-$'F%>',E?)\
+84395_completion_npc5497:17,44 #(&,D&+.&',B$&-(-)%')%B('%&\
+84395_progress:0 $'')-(()'\
+84395_progress_npc5497:0 #%%(*&&%%\
+84396_completion_npc7825:21,51 $)&,I&+:'&,H$%.).)%(+$>.'%%\
+84396_progress:0 $*'+=+))(\
+84396_progress_npc5497:0 #%&(*(%&%\
+84397_completion_npc7825:18,51 %((,B%-:((,H$&-(-)&)-%@+(&(\
+84397_progress:0 #&$)*'%&%\
+84397_progress_npc7825:0 $'')-+.+(\
+84398_completion_npc7825:19,48 %)',C%+.(&,F$&+'-(&(*%>*'%&\
+84398_progress:0 #%%)*'&&%\
+84398_progress_npc7825:0 %/)*;-(+(\
+84399_completion_npc7825:20,50 %(*,D%+/(&,H$%.'-)%(+%A+(%&\
+84399_progress:0 #&%(+'%&$\
+84399_progress_npc7825:0 $'&-<*(('\
+8439_completion:42 &;%:$-%%:,@)(;\
+8439_progress:0 #((''+':\
+84400_completion_npc5497:16,42 #'&,B&++'&,C$%+'-)%'*%A)'&&\
+84400_progress:0 $)'+<-)+'\
+84400_progress_npc5497:0 #%%(*'&%%\
+84401_completion_npc7825:24,52 %**,I%-:'(,@$&.(.*&(-%E.)&&\
+84401_progress:0 #&%(+'&&$\
+84401_progress_npc7825:0 $&'*-)((&\
+84402_completion_npc7825:28,64 %*=,I&.=)(,J$':):-'*/(D/*('\
+84402_progress:0 $'(+/*)-'\
+84402_progress_npc5497:0 #%%(*(%&%\
+8460_progress:23 #)%&,L$'%'(&@%'(&):(\
+8461_progress:81 %&'+%+%%J%&:&&&.$&&(%(&,C%:&'*(I:').'&\
+8464_progress:55 #'+'<%%&(%%B,L(.*(-'&--%\
+8466_progress:98,148,248 #)%'+.&>&')%/&)-*;&%=+%&,G%+B%('(%::,?.%%.F)$<B&&)*%%+&=&*(,H''%)*(:'H*+(&+&(>&((>+%\
+8467_progress:100,151,236 #)'&-.%@&('%/%)-*/%&<-%(,I&*C%'))&//,@'%%-;($;?&&(($%*%<')',G*'&.((<'G(*'&+')B%)*G+%\
+8492_completion:15,72,112,130 #&($,=(&&))&$/$&&%(&($'/&,='&(%(&%&%%(%($,D(),D(%&'*%'*'*?('%&(%&&\
+8492_progress:0 #)(/*/+%+?\
+8494_completion:22,31,55,83,111 #)*%$(,=$&(,*$('&%$''&$,+%(%$'*&'%(,/%+(;%)*,(*&&)%(%*%.')\
+8494_progress:0 %$&''+)'=$&&$&'&&%\
+8499_completion:39 $'.**&<,G$(\
+8499_progress:29,48 '.%/&',>,S.-.%&\
+849_progress:0 %&%*)+%&G$&($)D%\
+8503_completion:9,27,41,74,102 #,>**),:'%,@$+%$&&&&('(&,<&'A&(,=)/\
+8503_progress:20,63,138 &+(,A(**'@%%)$%+,;%'&+(//&(;$A&A,IT'&(%&'?&=\
+8505_completion:38,132,179 !(?).;,@%'*'$;*('%%'$&%*&.+$'?'-)&*',>(&-%/'':'.,B&&'-:+.$'\
+8505_progress:0 #%&('.-.-&\
+8509_completion:16,41,99 #'(,@$&&%&.,D%%'(%(%)%$'<*$/'(,B&&%&'&$/&*$&(%:$&$&'('($')$'\
+8509_progress:26,49 />,D/&,K''')-'+<')\
+8511_completion:49,71 .&('%+#&#$'(%%(',D&%$%%$%&%,@(<$'%$%'($&&&%)&%%&$%'\
+8511_progress:0 $C$&&()%))&\
+8513_completion:9,35,52,73 #,?($%%&'-$,>'$&%%$,<%%%&&($$,;()%&%$)#)\
+8513_progress:24 #-:$*,;$%%*(&&&%\
+8515_completion:34,62,79,110,151 $)&&%%&$-'(',/&$&&%%(&'%$,>*(&,<.&%$)%''',>%&&'%$%(#)%%'($%#%&,<'$%-&$$$&#&)$$%\
+8515_progress:32,40,61 $%'''(&&&$%),;&,.%'&$%$&%,>*$&$&')&&&$\
+8517_completion:50,92,187 $'$%+%&*%&;&;,F$'&%&:$%-$&($&,@)&#)$((/:%*&I$&%'(''&%'%$%%(%,H'&'%-*()\
+8517_progress:0 #$%%%((.&$B\
+8520_completion:63,83\
+8520_progress:14,32\
+8522_completion:43 $%$$%.=$&:$&,C$&%&->$%#&%$&$%'&$;$%+'(/\
+8522_progress:36 #%'*%'%/%)%',;<%%&/\
+8524_completion:48,79,113,150,178 !'%%>%&-'%%@%&,<&+A+,?$'&%&&$&%)*%%,=($&&&-''$'/,<&&%&%&$)%$',=%%&&-.\
+8524_progress:0 &%)%)'&'+(&#'-'-$&)'?:\
+8526_completion:19,52,75,100 $.*,?'%((%$&)(*,<%&&$&%(&,=&'&(%&(%,<%-$%''($&)%&&&$'%\
+8526_progress:0 %:%&)%%')+\
+8528_completion:53,92 #''&(*@&&'%-*&,B(-'-')'*',<'%&%(')(B%&&&%&+$*'$&\
+8528_progress:0 %$&/&&%/()&%+/&\
+8532_completion:39,105,161 #(*&;&*&'+,<'*&(&)%&($%.&*/($&(%$,C'''$'%%$>%%'(%&%&&.,A)$&-$':$+&)\
+8532_progress:0 %$(*%**)&''&<\
+8542_completion:39\
+8545_completion:38,93,132 $)(&))&(%:,=(&++*(&$&%)%$+%*%$%,>(%(&&&-'+&(,=&/)%')(%&-'&'%&:'&'*(($'+\
+8545_progress:62,81 $''%&($&+%$%*)&%&)%'.(,?&&&%&(,/&'&\
+8549_completion:120\
+8555_completion:40,75,163,279,327,343 #DA),J')'*$)<,B%'*D<%&'.+=?'>&(,DD%'&=&+%/(&*$&&.%/&)%&''>).&+$,C&-%''-''=(',B)),?(=.:&$\
+8576_completion:20,49,92,112,140,213 %(((,A%&$'%%/%$&,=&&%''$$$&*+$%'$%,D+$$%%&$,<&&''$'&(,C$&$%$.&&#&&+<$(((($)'#.%,E&:#'\
+8579_progress:123,213,252,272 %)+&/&&=/-<P('('*$;&&*'/;,C'..'/-'+&/(>B'&('/',<()+'?),G(*&,B*.'#).'):\
+8580_completion:93\
+8580_progress:41\
+8582_completion:7,70,115\
+8588_completion:48,85,133,163,253 %/E($&-%',HI&-'%(,>('%&<%>>-,>&.(.$(',<().%'/E'>%/%(;(-$(,H%((&+\
+8588_progress:51,103 '&&&&&+$''(&>,I'%').&*B&',L&-'&'%+)'\
+8590_completion:18,95,124 #(*,A''&())*&%'('>=$*')((&,?&''/&+%$,=&(*$&&*)()$&?'(&'\
+8590_progress:0 $?&%-')%%*))%%\
+8600_completion:99,159 %..$/((%-/*&/)(%);'#):((,E&.&.%J&('((,K('(./.(->))'*'&(\
+8600_progress:68,107 %%+:%+&'*&/&***',L.%(-'-,L&.%$D%''&*$(\
+8604_completion:35 #'''P,@EC&BR-OjJ\
+8607_completion:20,49,58,114,134 #:%,C+%=$/,=,A%-$()@%%)'$%$%-$$,C&'&$%$&,>$&)&$(*$&&&/%&&+*%.\
+8607_progress:29 #$&)$%%&/,A(&$($A%$..%\
+8609_completion:0 ';&*\
+8609_progress:0 #('(&\
+8611_completion:9,22,64,72,92,136\
+8611_progress:13,34,50\
+8613_completion:8,26,75,85,113,163\
+8615_completion:15,36,84,96,124,182 $;,;'&%,J&&)&$&$(&;&.(,F',A$&%'(',J&)$:%&'%(@%).(',@(&<\
+8615_progress:44,72,109,155 #(.-%'<*',E'.')&&,B%&((+%'*($&,>%<A'%(%$$/,A&&*($&B'&@&'*%+'\
+8619_completion:65 &(&*%)%+$(++(/%'*,H%('-J')')\
+8635_completion:42,69,97 #%+&)-&+&'.,?+%#)%/(,/&'*)),E%&&*C&(%'\
+8636_completion:78 #&*&-%+%-$.%'>%&*&--,H&(&/E(('(\
+863_progress:0 #*%*\
+8642_completion:65 %&&)%'%-$)+/)-%(),I$''-G()')\
+8643_completion:60 $&&(%(%)$(+*'/%&),I&((-F&'&(\
+8644_completion:59 $%&'%(&*$(+*(.%'*,G%'&*C'('(\
+8645_completion:58 $&%'%(%*$(+)'.&&(,H%''*F&)%'\
+8646_completion:61 %'%'%'%+$'-+'.%'*,I%'(*I'(&(\
+8647_completion:58 $&%($(&*$(-*'-%'),G%('.E')'(\
+8648_completion:64 $%&'%)%+$).+(/&'*,J%('-H')((\
+8649_completion:64 %&&)%'&*$)+*(.&'+,J%(&+I()()\
+8650_completion:65 %&&)%)%.$)-*(.%'*,J%'&-G&(&(\
+8651_completion:58 %&%'$'%-$'++(.%&),G%(&-H&*&(\
+8652_completion:57 %%%($'%*$'-*'-%'*,G%&')E&&&'\
+8653_completion:62 %'&($(%+%(++(.&&*,G%(')I')'(\
+8654_completion:57 #&%(%(&)$(-(&-$'),H%'&*H'(&'\
+86574_completion:22,59,97 #('%*,B=$&&)$&+((,;)A%.)$,H%%&+&(:%(&&&A%-&\
+86574_progress:0 &%''.*\
+86577_completion:29,60,99,126,148 (+(.',B&%%%)&-%,E+*(.E,B-'+',F&$%'&&&-,)%+%-)$C%%+(&\
+86577_progress:0 %&&%$$($$<'$**'#K\
+86585_completion:24,41,84,133,172,191,230,248 %))-,B%&(,A&%%$'$&%((-&)'%',=$&)%$&-&'+&$+'*,?&)+'D$&,E(%&&,D&&%*(%&&'+$$,C&''%,A'$(%()%\
+86585_progress:0 %)<('((%#\
+86670_description_pf:29,57 #%%-$'%-(,;?-',E&&(&$=$%'>)&*&%';\
+8670_completion:36 #(-+':),C%-%+'=)+$.(\
+8671_completion:37 #(..'+*,C%/%-'=)-%:(\
+8672_completion:26 !&*)'((,>%)$)%<&($*%\
+8673_completion:36 #(.+(**,D%+&+'+))%.'\
+86747_completion:45 !%&)/$&$<.(,D$(*+$(.:)%<%\
+8674_completion:37 !)-*'<*,B%)%)&>'*$*&\
+86758_completion:17,25,66,127 &,J&(,)%&&&&&&%%<%'&%,@)=;$%$%%(/&(($&&%&',>&(').\
+86758_progress:0 %*:'\
+8675_completion:40 #*/+(;*,C%.%+(<)+%.)\
+8676_completion:39 $*/-)-),C%.&-'>)-&.(\
+86777_completion:19,84 #+,H($$'(:C()$;*)%,J'-G&)$%\
+8677_completion:38 %(/-'+*,C&.%+'=)-%.(\
+8678_completion:41 #)..'=*,E%*&*'<&*%-'\
+86792_completion:62 #(-%.(B&(*&*(&,H.&&-&'-$G%'&*(\
+86798_completion:45 $'*-&&C%,M(&+)(\
+8679_completion:29 !(-)')',@%)%)&<%)$*%\
+8680_completion:41 #(/-(?*,B&-&-(=)+%/(\
+8681_completion:38 #(-+'<),C%+%*&;')%+&\
+8682_completion:36 %*-*'*),D$*%)&+')$+'\
+8683_completion:47 #(@.(?+,D%-&+'>)-%-(\
+8684_completion:38 #).-(-),E&*&*&='+$-'\
+8685_completion:39 #)--';*,D%/%-'=(+%/)\
+8686_completion:36 #(--&.*,B%*%*&<'(%+'\
+8688_completion:62 %&=$&+>*)&-=,E)*&-%$.+%%(\
+86925_completion:0 #)%.+&$<$($&($$++\
+86926_completion:0 !$(*&/)%'*$%*%\
+86926_progress:0 '\
+86927_completion:14 $,G-(--'\
+8700_description_pf:47,126,177 #%)'%$..$(%'&.,B%.(&('/$;%*%%''/%*/-$%,?%(&):'%''-$&-$,C&$%'&-%%'$.'%+)\
+8713_completion:50 #%+$%+;*(&).,C*)%+$$.*$%'\
+8714_completion:62 #%;$&.=++'*>,E++&+%$.*%%*\
+8715_completion:59 #%<$%+>(*%*/,L&*%.$$<(%%'\
+8716_completion:64 $%>$'+<**&*;,N()%/$$<+%%*\
+8717_completion:60 #%<$&-;-+%+>,E+(&;%%/+%&)\
+8718_completion:60 #&/$'.;)+(.;,E)*&/$%<+'&*\
+8719_completion:64 #&?$&.?++'+:,F:*&/$%;*&%)\
+871_progress:0 #&-$*&*)?&-$&'$-=%%*$%\
+8720_completion:53 #%/$&*:)(&);,G..&:%&:+$%)\
+8721_completion:57 #%-$'./**'+<,F)*&*%&-*$%*\
+8722_completion:60 #%/$&+?-+'+:,F*-%.$$<)&$)\
+8723_completion:63 #%=$&.>**(+?,E)/&>%%;+&&)\
+8724_completion:60 #$;$&-<*+&+=,F-+%<%$;*'%)\
+8725_completion:56 #%-$'.<**'+.,D*+&/$%))%%(\
+8726_completion:66 #&:$'.?++&+A,H)+&:%%;+'%)\
+8727_completion:61 %&.%'/:**'+;,G+)&/%$++%&*\
+87295_completion:19,57 $*(,B('$+'%.%$+,C*'(\
+8742_description:64,99,132,162,185,239 %$.+(/%)%$'@'/-,A&%(''+'$+,A'(-?,I&=%.),@-%:$,?$)'-..%&(*%*&,G%'($&&)&&$;+$')'%=%$/\
+8742_progress:60,97,131,160,182,229 $%.*'.&(%$'>'--,@''()'-'$+,@'(+C,G&<&+(,@+%;%,>$'&(+*%&()%)%,G%''%&%(&&%?&$')'%/%%.\
+8743_progress:28,93,129 #$*(--*,.):?''$*(%/%('<&&,;%%*'$%*&&'*$,?*&\
+87451_completion:38,118,155,180,221,250 #'&&('&')&-,C$>&'$=&*(&/%%-*+%'%-&,C$*&(-%$&(#(,B((':,A&'&%&(%(':+,@%=%*&%,C(.\
+8745_completion:28,96,176 #B,O''E+%&-/';.$%-,@$&&:&%;%/&)&&;$(-&';*,@)&()$(:?\
+8748_progress:49 $)/:$%*%=&&,E)&(++%&$':&\
+8749_progress:31,60,108,136 #)+)/,F+'&-%,H(''%-%.%*&/,H&'+-,I)&(-)&&#(.'\
+874_description_pf:28,48,78,112,138,149,164,195,221 %'')%*$%,@(-%,D&$+(+&,F%()'*))',@.&+'&*,:''%,*('*,/''%(**($,@%'%'+$&,@&&*$'(&/%%.*%''\
+8750_progress:36,77,123 #=%'>%%,D&&*&(+&A,E%'%+.&':*((,A)'(-+%&%(<&\
+8751_progress:32,71,107 &('&+),I%-*+*(+,F&;&.':$,@)')+:%'%('&<\
+8753_progress:56 $';:$%-%@'*,H*()+*&'%*;&\
+8754_progress:33,64,108,135 #(*)@,F+(&-&,I(&&%*%.%*&.,E&(*+,G(%(+/&%$(/'\
+8755_progress:35,82,139 $<%'<%$,G&&*'(+&H,H&(&-;&';?)',C*'(..%($';&\
+8756_progress:29,71,106 %''%**,H%..*+(+,G&:%/&/%,?)&(+*&&%()&=\
+8758_progress:49 #(:.$%+%>&&,F(&'+*%&$'-%\
+8759_progress:31,60,106,137 #)*(:,G*)&-%,H(&&$*$-%*%/,L()*-,J*&(++&&$'/'\
+8760_progress:35,81,134 #=$(<%$,E&'+&(/'B,H'(%-;&'<+*',B*)(./&'$'<'\
+8761_progress:31,69,102 $)(&-(,G&.**((*,F%;%.&/%,=*(*+.%'$((&<\
+878_progress:95,114 %-d'%<&&)%;+:,]'$),C/&'\
+8792_completion:18,104,186 #<,@&&''($$/'$=@)$%'&+$(%.%%-:,-'((&-&%%<(&@$)(.(*:,F('%'%<''%(&$-A'('=%-(=%&'*\
+8793_completion:19,113,197 %=,A&&'''$%/'$<A)$%&&+$(%<&&.;,>&))&*%%%;(%C$)(:)/:,E'(%'%<('&(%%-A'(&>%-'@&&':\
+8794_completion:17,111,193 #/,A'%(&($%:'$/>)&%&&=$(%/%%.<,>'()'*%%%<)%?$))<)*:,D&&&%%=&&&(%%+A''&=%+'/&%&)\
+8795_completion:25,126,229 #.%((,E'&'(($&=($:B*&%&'-%(%@&&/<,.(*='.&&$C)&A%+*A+*;,F''&&%>((&)&%/E')'E%/(@&&&+\
+8796_completion:25,129,226 #-&'(,E'&(()$&?($?B*$&&&-$($@%&.>,:')/'-&%%D((@%++>*)/,G''&'&>((&*&&.G&)&@%.(?&'&:\
+8797_completion:24,122,222 %*%(',C&%(''$%='%@C)%%&&-$(%A%&./,/'))':'%%>+&C%**B+)=,J('%&%>')&)'%/E()'C&.(E''';\
+8798_completion:10,23,44,111,151,186,206 %,>%(,>'$.,D;(&(%(&($;%%$&%%$&&)%:,?%%'%'$-%)%$&(*%,;.%$&'$$.%'$(,;%#%:,@%$%$&%<%(#/\
+8802_description_pf:35,66 $%%.%*'--,<@.(,H'&(%&B%&(?)&+*%)<\
+8857_completion:46 +*&.#((&(-,H(*(-\
+8857_progress:11 %,@+'(+\
+8858_completion:13,65 %,D&'-.(>;(&(,A/%-%'\
+8859_completion:15 %+$,=''\
+8859_progress:0 #&&$&)$%+\
+8862_progress:54,95 $);%&-%'*%$-$$',I)'$)%'C($%,A&/%*$&=%$&&&&$%)%;%*'\
+8866_completion:61 $%%(%(&*$'+-(.%'*,H%(&+G')'(\
+887_progress:57 $$%&%%&&$-%'').&%&&%($%,=((%$./&&'))\
+88917_progress:0 Y\
+8893_progress:42,66 %$):$$*%*:,D$$'$+'%,A$*./.$%)$+\
+8897_completion:23,54,78,89,113,136 &+'',C'$%''*((%,A%%/(),=+,;%+$&%'&,@%'&)&%,@(\
+8897_progress:17 #+(,?-$&(&\
+8898_completion:13,39,71 !,G%;%(*,?%&($)(&+,D+$'(%;\
+8898_progress:17 #*(,A)$&&%\
+8899_completion:33 %)).+&&,C(\
+8899_progress:21 #.*,B+$%'%\
+8900_completion:38,89 $&)+'&%&),L&<&)'&$+&'%-,K(-&))*\
+8900_progress:0 %+%%&&'&'\
+8901_completion:43,106,151,193 @(*-)*&,D?&'%&**C%+-%&%$,C%J+&*%%(,E%%<#%%&$+'($&$,C$&&(%&&\
+8901_progress:0 %+%&''&%(\
+8902_completion:48,63,90,127,168,192,237 '(('-&$.C,F-,A&&&$&&;%,<$%%$+/%$$)$$,F%%E'(%*%-,?(>,D%$%'%B$&&'&.%,A(-?&$(\
+8902_progress:0 '-%&&''&'\
+89037_progress:0 )\
+8903_completion:16,36,54,70 $'&&,>(),H'&%&,@%%'&#,?&'%%.+\
+8903_progress:15 !&$'$,=$%)+%'\
+8904_completion:33,64,86,106 >(&',O);,U(&&&,H''('#,?'&%&+-\
+8904_progress:21 %*&(%,?(():&\
+8905_completion:13,33,97 %,D(-%),:)*%)&(/(&%+$'&+''*,B%(:%.')'>%&&(%'%&*$%\
+8905_progress:0 #&&'%&$/$-\
+8906_completion:11,32,91 $,B'*%*,>('%&%);.&&)$'&(&&*,?$&.$.()':%'%)%'%&.$$\
+8906_progress:0 #&&(&'$:$.\
+8908_completion:16,39,99 %,J)+%+,>('$'%(//&&(%'&((&*,A$':$.'('=$'$($&%&)$%\
+8908_progress:0 #&&(%&$/%+\
+8909_completion:12,29,97 %,C')%(,:'*%*$):;&&+$'&(''.,@$'.$-'(&:%'%(%(%&)$%\
+8909_progress:0 $%&('%%.%-\
+8910_completion:14,35,98 %,E(/$),='(&(%).(-&*$'%)&&+,B$(-$.'(&<$'%)%(&&*$%\
+8910_progress:0 $%&(&&%.$+\
+8911_completion:14,31,86 %,E&*$(,;()%(%'./$&($&$(&&),>$'.%+'(%;$&%(%'%%($$\
+8911_progress:0 #%%(%&%-$+\
+8912_completion:16,35,95 *,E'*$),='*%(%'/.%%)$'%)%&-,A$(;%/((&>%'%*%'%&+$$\
+8912_progress:0 #&%'%&%.$(\
+8913_completion:19,42,75 (/,@(%%()&,?)+&'%#/(,@$'+$-%&)@%%'$+*%%(%\
+8913_progress:0 #$&*%)$@\
+8914_completion:17,41,72 '*,B('%((&,?(-&&$$.(,>#'+$+$&*D%$($*)&$($\
+8914_progress:0 #$'.'+$D\
+8915_completion:16,37,67 '*,?(&$('%,>(+&'$$-(,=$&+$+%%*=%%($-*%$(%\
+8915_progress:0 #%&)')%?\
+8916_completion:12,33,62 &&,>&%%'(%,=(*&&$$-(,?#'*$+$&)@%%'%+*%%($\
+8916_progress:0 #$'+&)$D\
+8917_completion:18,40,70 &:,@'&%')&,=()&&%#.(,>#'+$+%&)>%$($+*%%(%\
+8917_progress:0 #$'*&)%<\
+8919_completion:18,42,72 '/,A(&%('&,?)+&&$$.(,=$'+$+$&(>&$($+)&$'%\
+8919_progress:0 $%(+'+%A\
+8920_completion:17,41,74 '*,B)&&((&,>)-&&%$/(,>$'+%+%'*A&%*%.+&%(%\
+8920_progress:0 #&&+&)$B\
+8926_completion:34 #(''$$%;$&(,?'*%%+%$%)-(&'%\
+8926_progress:0 #((%.%\
+8927_completion:28,69 %'//%,C'@'&&&*$&+,?(&%'+()('+&(*'-(\
+8927_progress:0 !')&;&\
+8929_completion:28 !<&'/,A'%'(%(;%)$(&&*+$\
+8931_completion:34 #''&%$%;$&(,?(*%%+$%$)+)%(%\
+8931_progress:0 #'(%+&\
+8932_completion:35 #''&&$%<$'(,?'*%&-$$%*-)''%\
+8932_progress:0 $((%-%\
+8933_completion:34 #'''%$$<$&(,?'+$&*%$$)-(&'%\
+8933_progress:0 #&(%.%\
+8934_completion:35 #(&'%$$=$'(,@(*%%*%$%*/(&(%\
+8934_progress:0 #&'%*%\
+8935_completion:35 #'''%$%<$'',@'+%%*%%$).)&'%\
+8935_progress:0 #((%/%\
+8936_completion:34 #''&&$$<$&(,?'*%&+%$$(+(%($\
+8936_progress:0 #'(%.%\
+8937_completion:36 !'(&&$$?#'(,?'+%&+$%%*-(&($\
+8937_progress:0 #((&+%\
+8939_completion:26,59 %'--%,A';&%&#)$&*,<&&#&):%$&)%((&))\
+8939_progress:0 !'(%.%\
+8941_completion:23,60 #'++%,@(>(%%$($&),>(&$%(''%%+'()%+'\
+8941_progress:0 #((%/%\
+8942_completion:26,63 $'--%,B'@(%&#)$%*,>'%$&)-%$&+&(+%+(\
+8942_progress:0 #(+&:&\
+8943_completion:27,63 $'/-&,B'@&%&$)$&),='&$&)'&%&+&')$*(\
+8943_progress:0 #'*%/&\
+8944_completion:26,62 %'+/%,@'@'$&$)#&*,>'&$')/*&&+&))%*(\
+8944_progress:0 !')%+%\
+8945_progress:0 $'A&;\
+89470_completion:71,87,123,162,215,272,294 !%+&)-*%$:$'&:%)<*(,A&%',B(;%%)'(*$',.'(%%&$.$)'*,D%$%($/&:%%'&*+,J$$)>%-%A$%:)$$,B&%&&&%,D')$\
+8951_completion:61,90 %$)+%+(&(;&($&-,O$(*-+,B<'&'=&'&&:%$$\
+8951_progress:17,44 #&(,D%'%'&'%&),<%(&$+%%\
+8952_completion:56,85 %$(*&*'%'<&(%$+,K$(+++,C-&&%)&&%&+$$%\
+8952_progress:18,46 #&(,E&'&'&'%&*,<'-&%*%&\
+8953_completion:56,87 %$'*&+'%':&'$%-,M$'*+-,G/&&%*&'%&-$$%\
+8953_progress:19,47 #'(,F%'&'&'&&*,<&)&%)%&\
+8954_completion:56,85 %$)-%*'%':%)$$-,K$'*-+,D-(&&*&(%%+%$$\
+8954_progress:17,46 #'(,D%''&&(%&*,;')&$*%%\
+8955_completion:56,83 %$)*%)%%&:&($&-,N$'*+),D-'%&/%&%%+%$$\
+8955_progress:18,43 #&),E%'&'&(%&*,*&)'%+$'\
+8956_completion:59,87 %$(+%*(&':&($&-,N%(.+*,@.'&%(%'%&+%$$\
+8956_progress:18,48 #'(,F%'&(%(%'*,='(&%*&%\
+8957_completion:26,50,85\
+8957_progress:17,46 !'),D$&(('(%'),;&;&%)%&\
+8958_completion:59,86 %$)+&*(&':&($$-,N$(-*+,@.'%%*%'&%+%#%\
+8958_progress:18,46 #'(,D&'&(&'%'),<&*&%*&%\
+8959_completion:62,90 $%*/%-'&(-%)%%.,O$'++*,E+*&&:&(%&/$%$\
+8959_progress:16,43 #&&,E%'&&&&%&),<'+'%*%%\
+8979_completion:32,104 $-%$:;%,=&$'%&+;:'*)$.&%+&(,L)>$&)''\
+8979_progress:0 #))'>\
+8980_completion:20,43,86 %+$',C%(+(,C$'.'*$(/,OB&-+%&+$%+%\
+8982_completion:59,117 (%=&'/-*%$.%,O$&&&($'(%$&-+('(%''*%,;$'(:$''&%)-\
+8983_completion:66,119,144 ('-%*&--%/%-&=',E$'((&')&%-:&(&,F&*)'),B%''($:\
+8984_completion:28,47,66,162,195,239,265,298,330 #>$'(,F.-(,.,S(%/$/&(+%+&(+%@%&%/&(&+$%*,H%%%B,Q&&*%&*/%&(),F%.'(,H'&$'%')%'(,A&-''$'%,L%(%*%'.&*&\
+8985_completion:23,59,162,235,305 %%)(&,E$&-&($%.&%,B:%'%+$%%%%)%-$%'&%(/(%$+&)'%*%'*>,G&+&'/&%-%$'%;;%%+$'(*,=*&%+$%&..%%'&-*&%&%&%.',<'&\
+8985_progress:0 #$&.*+?%&$&%%%\
+8987_completion:25,55,171,234,310 %$(((,G$'*%*$$-&%,;;%&%'$$%&$-))%**%>'&%+%))$-$'*=?',C(*$&-)%%-#;*-%$*,I-&%.$&&.-%%'&*-($'$''/',?&%\
+8987_progress:0 #%&.*/<%%%&%%$\
+898_progress:0 #\
+8990_completion:39,69,101,131 #''<').+%,>'+$&((&%,C&&'$>.%,?&&)&%+)&%,<%&%$-$%*%)((A&&$()*&'$&=&)'%&\
+8990_progress:78 #(%()'%$/%/;$%-$%'(%';+,B&&%+$)$%.()$%\
+8991_completion:77,122,149 %%-(%&)%&)$'&&+%&&<'%$'&&&$',@%&-%&%$&-%%'+$,G%%(&$*(&%,;%'%$-$%)%)((>'%%&((&&#%;%)&%%\
+8991_progress:0 #&&''/%()'$*#'&+&.%;$*$(:\
+8998_completion:33,59 $$%(%%%%%;,E%')%&#&',A/&%''%&\
+8999_completion:26,75 $&'&'(,G&$'&$&%A$'&('&%-,=$'$&*%&(%*-$&$+%&#'(%\
+8999_progress:0 $%'%:$%'%(&&./$/$&'.*%\
+9001_completion:23,70 $%&&&&,E&$&'#&%A$'&'%'%+,>$&%%)&&'%)/$%$+%&#)'%\
+9001_progress:0 $&(%/$&'&)&%//$-%&'/)$\
+9002_completion:24,72 #&($'&,F&%''#'$A$&&(&&%+,<%&$&)&''$++$&$+&%$)($\
+9002_progress:0 $&'%:$%($'&%--$-%%&**%\
+9003_completion:24,76 #&'%'',F%%'($'$A$''(&'%-,?$'%%)&''$*.$&$+&&#))$\
+9003_progress:0 #&'%;%%'%)&%+.$:%&(.)%\
+9004_completion:23,67 $&'$'%,E&$&'#&$>%&&&&&%+,<$&%%*&&&%*+$%$+%&#(($\
+9004_progress:0 #&&%;$$'%(&&/:%-%&&/(%\
+9005_completion:24,71 #&'%'&,F&%&'$&%@$'&'&&%-,;$&$&)&&&%*:$$$-%&#)'%\
+9005_progress:0 $&(%;$%($)&&/-%/%&'/)&\
+9006_completion:22,67 $%'%&&,D%%&'$&$?$&&'%&$+,=$&%&)%&'%)-$%$+%&#('%\
+9006_progress:0 $&)%<$%(%*&%)-$.$&''%.$\
+9007_completion:27,70,97 %$'-'(,D&%%'&'&)&$&(&&%,E-'&(&*,>'%*&%$*(%>%'%&*(+\
+9007_progress:0 $&)'B%&'&(&&:?%/%&(::%\
+9008_completion:33,80,109 $$)/'.,I&%%'&'&+'$'(''%,E-&&-&+,>'$*%&#('%@%'&&/+/\
+9008_progress:0 $&('A$&(')'';=%.%&(?)%\
+9009_completion:33,79,105 %%(.(/,E'%$(&'&+'#')'($,D.&((&*,<'$+&'#)(%?%&%&/(*\
+9009_progress:0 $%('B%&'&)&&+=%.&&(.)%\
+9010_completion:33,78,109 $$).):,E&%%'&'%*'#'('&%,H+&'-'.,>'$-(&$**&?&&&&;)+\
+9010_progress:0 $''(A%%(&(&'=B%/%')<.'\
+9011_completion:39,87,117 ('(:)<,G&%$)&&%/'$')''%,G-&((&.,?)%+''$*)%?%(&%;)-\
+9011_progress:0 %&&(@$&'&*&(+=%/%&'<&)%%*\
+9012_completion:37,88,115 %%)+(:,M(%%)''&:($()&'%,D.&&(%+,>&%)$&$''%:%&%%*')\
+9012_progress:0 $&'&>%%($(&&.?%+$&(/)%\
+9013_completion:30,75,105 %$).(',F'%%(&(&-&$'(%&%,E-')'&+,?&$*&&#)($>%&&&/*+\
+9013_progress:0 %%(%@%%'&)&&(=%.%'')%-$\
+9014_completion:32,77,104 %$(-(/,F&%%'&'&-'#&(&&%,F-&&(%+,>'$+%'$*)%@&'&&-)+\
+9014_progress:0 $%&(@%%(%*%&.=$/%'+.+&\
+9016_completion:39,71,125 #()%-)%&&$),D';-(%$'#,@&+%&%+*.-($'%.,A%).&$&'&\
+9016_progress:44 !'-&%'$)&&''%'&,C&$('$&+\
+9017_completion:41,72,128 !'(%-)-&&%(,E':+'%$'$,@'*$'$++--)$'$-,F%*:&%&'&\
+9017_progress:48 #&.%&'$)'%&)%(+,C&$''$&+\
+9018_completion:37,68,122 $'(%-(%%&$',E':+'%$'#,A')$'%*+.-)#&&.,C%*;&$&'&\
+9018_progress:46 !'+%&'$)&%''%(+,C&$&'$&+\
+9019_completion:43,75,128 %'(%-(/%&$(,F(:-'%$'#,A')$'$**-+)#($.,D%);'$&'&\
+9019_progress:49 !'/%%&$)(%'(%(&,J&%(&$&-\
+9020_completion:48,85,147 %')'-);&'$),H(<-(&%($,D'*%'$.+-.)%(';,F%+=&%''&\
+9020_progress:47 !'/&%'$)(%'(%(&,D&%('$&.\
+9021_completion:45,82,140 #(*%.*-%'$(,I(=-*%%'#,A'+&'$.+*.)$&':,D%*<'%('&\
+9021_progress:45 !'-&%'$)'%&'%'&,E&$''$'-\
+9022_completion:43,76,136 %&(&+):%&$(,F(:-'&$'#,A')%(%-*.-*$&':,E&*:'$''&\
+9022_progress:47 !'/$&'$*'%'(%(&,E%%&'$%.\
+9024_completion:44,71,109,134 $%///&%)&),C&''$*&&&,?$(+%+&$'%%)%$,@%#&%)&&(%,;)-\
+9024_progress:0 %.$&(&\
+9025_completion:51,78 #'$'%%%%/*$&%.%)%),?%&+.%(,>:%*&$%*$$*%\
+9026_completion:38,79,103,117 &$<$%%$*$(%(,A&&)&;$%%$&$%'#$$,@$&'-&&$,?)($,:%*;%\
+9027_completion:14,46,92,120,174,198 #(%,>(;%%-(',?%&&%)&--&(&/),;&)&+%'+,<$'(.&(*':&/$%+,@&*)&*,=%'''&*&&\
+9028_completion:35,60,78,174,207,254,277,309,339 $?$((,R:-*,>,Q(%:$:%(+%+%(+%C%%&.%)%)$%*,J%&%B,P&&-%&-/&)**,A&.&(,A(&%(&')$'),<%/(&&(&,D%&&)%&('*&\
+9032_completion:26,47,66,113,232,271 '%%(($%&&,=.*$(,<&%)%,B''(%(%(A&()',@%''&%)'%()%&;;*%)$&'%$%'.%*%''?/+%'%$&&#,>A'%-;&'%,;(&)\
+9033_progress:25 %::,A&$&(&&\
+90750_completion:45,82 #-C+(%'*'%,>$)&&')$(%%+%,A.<%$'&'\
+90789_completion:44 %$'A(*'$A,>%*'*%'$&/&/$%&%<(-\
+90789_progress:29 /'%()&,C'&%\
+90854_completion:20,43 $+'(,?)(&%),@&&)&$(%+\
+90854_description:51,77,104,144 %-&%))'))('$*%%,C&&$''(&,C%(%'*%$,E$'$)&%''%-$)$',?%'&#'%(('$%*(/%&%'$'*\
+9085_progress:0 $(&')<\
+90865_completion:24 $)=,C'&+;('$(%)(%-+-&&\
+90865_description:33,57,155 #'($'($*$*,A$-**,A&%.*%$'C%--$:%%))&=)-$%**&',;+%;'-'(@(''+\
+90902_progress:0 $;$%(&.&\
+910_completion:22,74,104,135 #:')$,=%&#&%%($'&*''&)%$+%$'$%,-&%-&'&*',?'%&($%.,I')>\
+911_completion:36,64,118,150 $:=%'(-,>%&&(%>,@&$)#)%$&*$&&&<%'%$*,B'%&(%%$:,E(%\
+9121_completion:25,53 #$&($**,@/;'',B&<$&$'&(:&+&%(*%\
+9121_progress:0 %&&(?%'%&$\
+9123_progress:0 $'&'@$'$&%\
+91488_completion:11,39 !&%,=$%%%%&&#(&$&,=&$&%-$%\
+91497_completion:43 #+'/%&&&+()$$,@$%($($%-.$+%&>$-+(&\
+91497_progress:0 &\
+91500_completion:16,29,50,94 %,I+(,/-&&,E.%-'-%%.'&%,A*-\
+91531_completion:25,62,98,169 $);,G*(&$+$'.+,@$&&'$>&$&$(,A&-$&*e,h*)-'=C=\
+91538_completion:0 #*=-=+*'.%A/(((\
+9153_completion:28,89,165 $)).,K((=>%'/('..,E-%;%&%&(%%&)<''*&+%(:,@(&'$'->&')'%':+-&'&<&*:\
+9153_progress:37 &%'(+%.)&,C-&'/\
+91547_completion:45,67 $B*'+*+%,F&(.,C).))&(\
+9154_completion:45,72 #&((($''-&=*,=&$&'&$$(%%,A&'%'#&/$%$&'%$(&&+\
+9154_progress:0 #*(&.((&&\
+91564_completion:18,55,78,104 +(,B(#%&%(%$(/,H)$$),I'.%'*',>&%#&$'$'%&/.\
+91564_description:53,93,147 #(&)&&)=%&%$')',I$%'&&&%';&$&&,C?$&%'%%&&C$&'$(%,>)($)$*:$$/+;%&$&(%'A$&&%$&*$+\
+91564_progress:0 &';(%\
+91568_completion:21,79,114 #'('&&,>&&&%$%)&(%>%(('$%)'',>)$&%*)(&%*,>$'*$'(&%\
+91569_completion:12,45 &,@'))(-&&-&,+/)%\
+91607_completion:15,40,52,132,158 %-,>'%&'%(%%,?(,>'%&+(%+&'/'*&%+--'-+'%$,?&'&))&%&%,.'&%..*%\
+91608_completion:8,25 #%,.'%$),?$&(&\
+91685_completion:22,45,59,72,110,116,152,181,201,227,251,271 %/&(*,/'%*),C),B%),=)(&(%./$&%,>,:'(')%&;%%'$&%,*)((&%<,>'%%((%,;('%&&'%.,/($%&($&&&,/%%%&)%%,;&(%%$&\
+91696_completion:73,123,166,209 #F%&&E*&)(&%-$&)*,C(*'A%%%)&((%&,C'*%%-:%$-&,E)B%*%%:,J%-&\
+91697_completion:15,45,61 $%((,;(&%*%(,J),F/'(-\
+91698_completion:37,78,110,133 !$-(C)+,@$'')<''+(,C(*)%)&,I.**,B+('\
+91734_completion:37 +&&'&%:()&,;(;&%(*%\
+91735_completion:40 ('&&&&:&>',;(<($(+%\
+91737_completion:37 (&&'&%.(/&,<(:'$(*&\
+91751_completion:41 %/>+(-,G%&&+*%\
+91754_completion:19 %.(,>%%))'&&;&;&%<&(\
+91755_completion:11 $,A&)$%)%-&@%&&%)%%-'$.\
+91755_description:39,75,101,129 !%$''*+.+'&,=')%-%&$%$%-,B'(%&.,C%%$'($%'%&*,:&%$%$'+%\
+91770_completion:61,135 '`>(:,K(+&:&=''#):%=&&-,I:-%P%)(+\
+91877_completion:18,55,95 #+%&,@'-%>&$&(,E&%+%+$$)%&'&*%&,-*)%=%.%(+%+&.)$$%\
+91881_completion:49,68,83 #%$-%%&)'#'$-$$*%',C%''%.,.$&&&,>%%*$+$$*$%\
+91882_completion:26,59,110,179 #*&%%.&,>$%&'&&($+*,A'$($-%=*:)$$+,>&-$'%'*$$($%;$&&+%'=&%$,A%$.%+-'\
+91923_completion:51 #%':)?&-'&$($#,B.&)\
+91952_completion:17,73,119,169 $+$,A%.&+$'%$$)(('.(&(%,?&$%&*$<%A-%,?(&--A$%+&'(,B>%$&$($&%*'(&\
+92008_completion:26,48,94,113 #*$)%%.,>$%*%$%&&,=&'%&$'(*'#')$'('&,:'%$&&,A='$&$);%(&)%\
+92015_completion:34,76 #&$&%.%%?%,<%&*''&'=&%&',?'%#&%%&$'A%%*#'$&=&&&&)\
+92015_progress:0 G&<&%(\
+92016_completion:93,213 $'*=')(%F%*%*&:-.(>,F&&)$&#+%$:G%/-:*C&+$.B(:,N)/':=\
+92020_completion:46,97,130,149 #$&$.%'.*+'.,A=$$&%)%'$'#'-%&&&#),:%*%;&+$,E'&$-,?%'('&%$:%+@$%.\
+92064_completion:9,15,38 $,<,:*$(%%'%',/&&'$*+&%$)\
+92065_completion:41,101,140,183 %-*&-&<,J&/&(%;%&&(**&+&,H'(%%%$'+/&(%,=D(&+%&%)%,D&/&-'&\
+92065_progress:0 '\
+92066_completion:21,43,86 $.(,C&/&,E+$-&);(-&),:)(\
+92066_progress:0 E\
+92067_completion:33,90 $&:+'$(&,B%*:$'&.*%-%)*)%,@%*(&&&&$=%$-/\
+92067_progress:57,77 #&.)$/++/:+&&,?&-),?*%\
+92069_completion:60,88 $*(->*)(;%%,Q'@),F/'\
+92070_completion:38,96,104,113,123,151,165,183,224,244,279,305 !&/+%<*.,:+%%&:&(&&(''<%+,F,<,>,B*)(&)&,A$&',>&(*,?)%*(+).%.,?)*,E)$'%)$&*+$,B&<*&,A'(%'\
+92070_progress:0 K\
+92101_progress:0 U\
+92109_completion:15,26,44,87 &&',>'$,<%%&%(,>-*;$$'$&%$&&%&',;$$%#\
+92109_progress:12 !),>%$'*+\
+92110_completion:22,54,113,145,220,257,263,288,332 !&'&=,=$&('+&%((,?%)&$*#&'(&%&)$(**+,H/&&&$.(,B&-.H$&'%E%&):$'&),;%;'%$++%',D,.=$),F$)(:&*&-$%)%',;((\
+92110_progress:31,51 #()(.&$(,A$&''$,A'&**%$*.($(\
+92147_completion:76,160,204,230 $'-F&=)-&*/((.,F'%))'/'+;&%/'B&:&(,J/@'(+*&',B<<,D'%-$/$%A<'%%.'\
+92147_progress:0 +\
+92171_completion:18,59,96,120 #/(,>%'%?%'-*&,D&(%('&(&%%-,@>#&%'&,=%(&:)@%$+$%)%&$)%$\
+9229_completion:n16,36,64,83,109 $%%',?&%%,M&'+$/&,?:,G''&))%,C%*;%''\
+9229_progress:0 &'@+\
+9230_completion:28 #;-(%&,>)%%*&\
+9230_progress:0 #-/'.%+.\
+92328_completion:27,75,96 $<&'&'$,?'%&$#/$'%'&$&)$($%$',<(')&%$),+%%%*$%$&&(=$$-\
+9232_completion:n26,43,62 %;(%'&%,:)'(,>*%),@%&''$$(*\
+9232_progress:0 %(+()B-\
+92335_completion:59,127 $B&(&&+(%/-%&&),?$*%'%+-%$B%$&'&+%%*'$%,B':\
+9233_completion:36,70,121 %&-(&&&+%%),<.)#*&'(%,C>'.)%&&C,J%$'&$))*('$)-%++%\
+9233_progress:n25 '&)'%)',<.*%&\
+92343_completion:73,114 #B%).)./'':$&:,L%&)(-%/+',D))+C\
+92344_completion:50,86 #()')$&)(-&&/,F&&&)$%'*+,F%&&D\
+92344_progress:96 !&.''S&$*'@'(<?,^DH'-)&&N&C&C%\
+92345_completion:35 %%-/B',=);('\
+92346_completion:39 #(.%/-%.,BD'\
+9237_completion:24 %(%':,?+%\
+9237_progress:0 %)(+(\
+9238_completion:38,57 %(+&($%'-$&&,?'')$(,;=$('&$&\
+9238_progress:0 %)(+%\
+9239_completion:27 %(%);,B/%\
+9239_progress:0 %*+.(\
+9240_completion:25 %*$)/,>-%\
+9240_progress:0 %)'*&\
+92415_completion:13,41,48,66,99,134 %,D,g,;)+,A%$'%()'%)$,B('#%*$$>),A%'+-&&''&%(*%$\
+92415_progress:22 #+&(,D'%%*\
+9241_completion:28 %*%);,B/&\
+9241_progress:0 &*)+$\
+9242_completion:27 %)%':,D/&\
+9242_progress:0 %*(+(\
+92433_completion:23,33,54,95 #?($,@,A%(&',E*$''$'+*'%(%,A:'$%%\
+9243_completion:25 %)$'/,B-%\
+9243_progress:0 %)(+%\
+92449_completion:26 #&*((%'$,?*'$(($'-%-&-&$(\
+9244_completion:26 %)$).,B.%\
+9244_progress:0 %*'+&\
+92457_progress:0 #&&*'*\
+92459_completion_t2:n19,30,88,130,170 #(&&*,=%,?./>.<)-&,I%'%%-&-+&'/,?&;%+'-$)$&,@-%\
+9245_completion:26 %)$):,A-%\
+9245_progress:0 %))+%\
+92465_progress:0 &&%\
+92468_completion:7,87,123,211,241 #,;-/#'(&($&&%+#'.(=)/+,F''$%-&%&-(,A).%+%&:&%&(*%)='$&(/&%':%,@$+'(&%%'&),:%&-)-.\
+92468_progress:47,129 &%$&'%/%(&*$'%-%$',-'%(%($*)%)%$-$$=%.&'%$&/:$',;('BAF&&(;&%:%)&.'%+$%\
+9246_completion:27 %)$)/,D.%\
+9246_progress:0 %*(+%\
+92474_progress:0 $'&+%('&%&''=:H.'\
+9247_completion:41 $)'(%-%%$&+,I'(*%(%&&*<'%$%'&$'))*&''$'(&-\
+9247_progress:0 )&?%&'%'\
+92482_completion:93,156,209 #%)$%.&)&@(()%&//'+:&+$%,K$&$&'%$-$-&$(*%A')),@%+%&(&%A&$'&&&$%(,B)&&*%&(%((+\
+92482_progress:0 #>+%&\
+92484_completion:16,36,96,211,245 #(%),;%/$%,AD.&%+*-&%&&(&'(,=()%$%(+%$*$$'+()(';$%.$%+/))%<$-%&(-,>&%)'+%*&,F'%&+$&'%&&')'%&(\
+92484_progress:0 #/)+\
+92489_progress:37 %%*)%&&(%.,D'%%($B%')%\
+924_progress:35 $%:.-,L%)*&\
+92500_completion:20 #%*$%,C&'$'$&?$&&&$'(.-($\
+9250_completion:23,55,82 #&/',D&()';,J(**',G)%'*%*$%.)\
+9250_progress:0 %$')?\
+92516_progress:25,76 #/%)+,?'.%)%%**&)&%&(%%,A(&)%$='<')%%&\
+92517_progress:0 $)*/'<)&.$)'-(%K&(*+%(:&*(%;'-'\
+9251_completion:0 #(&$*B$:-%(\
+9251_progress:0 $%&*=%*%((/%'$%)$$\
+92532_completion:41,123,154,203 #&&(&/'&;,H&*%?%$'((%&$(&/%.*$&*'%,P$&'%;$&(,B(%B'%&%(&)%%%,I')E&%*(\
+92532_progress:0 #)+*&.\
+92533_completion:40 #*%:(&'%((,E$'/=$&$;A%&&#*$:(\
+92533_progress:0 !%&(&)-=&%&&'%-%='(\
+92545_description:35,54,83,127,177,251,284 #'&+&);,F$&$)$),<&%$(/-$,A&>-'/&*&&,?%&(%/;+''+(,F%)(B%D%%-)-'&'%/&,@<)*%&*',<&((&($(>%%);/%+$'\
+9257_completion:55,93,114 $%=$'>(''B,I%'((*%%(%',I<%&,A&.&('\
+9257_progress:0 %$)-B\
+92591_completion:23,64,73 $%+%&#(,@$($(%)%---&,?(,/'%&%.\
+92592_completion:29,38 &:$$;,E(,/&%+':$#%$(&+&&$&\
+92592_progress:0 B%'(&;)&;$\
+92593_completion:34,47 #;)%(:%,B(,B#&+$&D&'$&$<*%(>$%'$+(-'$%\
+92594_completion:23 $'$&*&,B)$$-%((*&(%'\
+92596_description_t2:58 !(('-(&+%%='&$*&%,B/&$'%(&$%)#'-%$*$%\
+925_completion:16,40,59,97,125,174,194 &,J&&+-&,='&(,C%=%&#++$'!%,C$%&%+*$',A)*&'&A&%)$(%%,C'$),H&%%(&(*\
+925_progress:79 #&&'')$+<%+*&&#.*&(%%+*)$,<-/\
+92609_completion:0 !*'*\
+92609_progress:0 $&&+(?)*/\
+9260_completion:15,89,135,173 $,I&%'(*%-)%C&)()%<%',G%)$((;)%;&(,B?%'$&.-%,A&():'\
+9260_progress:26 #$&=%-,>*'+&\
+92612_completion:25,39,92,115,141,203 &'(&(&$',:-,?/'&*)'%%')&''$&-,?&-*(*,-.+%+,@*A$%-%*$(=%'.&&,A%.$)\
+9262_completion:9,76,121,160 #,?%%&(.%+(%A&(''%=%&,?%)$'(:*%;'(,@D&'$%.*&,@%((-&\
+9262_progress:27 $&'<%+,>*'(&\
+9263_completion:13,92,143,186 %,E&&'*'%:*&F&(((&?%(,F&*&(';-%=((,AE&(%&..%,A&*<=(\
+9263_progress:31 %&'>&:,<.(+'\
+92645_progress:43 #=)B&&(%%,B$(*;''+'&-((%&(%):\
+9264_completion:151 THH~'<n,Zl>:(\
+9264_progress:47 $''@%/,_=&%&\
+9265_completion:12,91,144,187 %,A&&'*)&-*&C&()(&@%),H&*$((<+&>(),BC%($&.-&,E(+-@(\
+9265_progress:31 $'&@&/,=)'-&\
+9269_completion:49,89,110 $%;$&=(&'>,F&&.(*%%(%&,H=$(,@%-&(&\
+9269_progress:0 %$+/>\
+92702_completion:29,36,112 !+)%$&%'$$$(,:,;+-$&.**$*/.*$(%%($$(%),@>(&=$&$%&'%)%&')$'-%$&\
+92707_completion:42,84,106,160 #&;/%*)%(,F%'+-&$*/%',E$(&(',A<'*'&-&&(')/,E+&)&)\
+92707_progress:18,31 %+&(,:),B%%&*%\
+9271_completion:49,84,105 #%<$&>))&=,D%&)')%%'$%,H;%&,A%+')(\
+9271_progress:0 '%..>\
+9272_completion:77,118,162,195 #@$'&*$-%+&%;&/()**&$,?.(%+):%.&,>.&&'%''&)'/.,.*)%%)%$-%,B(&'=\
+92743_completion:16,27,44,83,98 #&$,E($,=&$,G:%$@&$&-',?$&,E%&(&)%/)++%\
+92743_progress:0 $(>'\
+92745_progress:0 !%%(/&%\
+92751_progress:30 #'&'%-,M&;:.<\
+92752_progress:0 #&(+&B\
+92753_completion:0 #&''$=&.%>.')/%$\
+92753_progress:0 %>/%)C\
+92819_completion:26 %$'&&&),C%'':&&':;'&:$'\
+92833_completion:6,36,95,159 $%,*&*(%'&$%,D%%++$D%$&:)&-&$$,?&+$*:%)%&()$/%%;%*,?$)%'&$$)?%-)%)%)$*%'+\
+92842_completion:0 %%C**'/$+\
+92846_completion:31,66,136,183 !B$%&'&,C%+$$'$*&%'%)&,<*%%''%*$%%($&=%$%%%%)%'$.,C$&&;%&%(%$($),O($@*$\
+92847_completion:14,46,71,83,136,153 $(,@>*$(+&,@&%$''$($,A$%*,:%(&$%%/%+($>'&),A%)$,B*&$(#'=*((\
+92847_progress:55 !'/%%%*(&)%+%($%)%,D(')=&%(&%$:)*'(\
+92858_completion:23,55 %%:*,?&>%*(%&,A&*&#.%(\
+92859_completion:38,67,110,132,150,182,210 &'.'''&$%%&&$$,?&:+('%,?$()-?'''&,C-&&$$((%,)%((&,?&$/(%&'$%),<&.+&*&,>&\
+92867_completion:29,79,104,129 %<%%.,D'*&(%.*'%(&%),G*&-'$&,>((-$,I%&)'&)+%\
+92873_completion:38,142,167 %$&'#')(+#(',C%%:&-%)'&>*+%$&:%(:%)%<%&+$)&,B$(&%&+'$,<$&%'$%%%($'\
+92873_progress:0 #+&&'@$%%)%'%'%'-&$*%'&%\
+92878_completion:49,113 #-'&%./&.)&',A%(-*&&**.$'*)')-%,B)'\
+92893_completion:74,150 $%&$$%%'$&&)&&/'*%'&-$%+<%%,?%(*'-'*&%'?$%&'('<%*,F&(.<%+()\
+92893_progress:29 #%+%'*)%,?%('+%%)%G*&+'\
+92894_completion:48,98,151,186,233,290,312 $-+$(G*%+$,A&(*A&':&*&$,B&'(')&.&;*&>,?&&#(%%()%&(&,>%(%%&&%(-%'$&))$',?-'+B&&;'/,L#''%*&,>'%()%\
+92910_completion:0 -?\
+92911_completion:27,39,52,61,82 $-'/,F'(,:(&$$,:,=='*,:')&)):\
+92911_progress:0 #;'<A\
+92914_completion:58,102,144,230,264,296 !&'&%+(%++.$$-(&&,E$')%%-&*%)-),A%&(&/$&/&),G%%&'C%<%)/.'<%&&)-%(,G%'&-<*+,=&&+A(,AE\
+92914_progress:36,58,135 &$+C%%&%,C':+,>$'+$(&$&(%.%&>?%&:)'&,D%%''&'.\
+9292_completion:47,99,133 !=%''%%*&$$%+,K$%+)'$:()%$'+%%,F%-&'$*%+,G$%(%%&\
+9292_progress:0 $%(+&\
+92959_completion:68 &%A&&)-:;&(/,P:'*'.%&C('='+-$H(&\
+92959_progress:0 U\
+9295_completion:12,56,106,130,174,219,233 #&,A&-*%%(%)-'%$$$,@%)+)):%&&#%+-(,<'&(;,@%$)$.$:$&%%%)%,C$&&&<%$;$/'%$,>'%%'%%,)$&-%%$&$'*)$)$\
+9295_progress:10 $,?&$%(\
+92960_completion:25,70,91,169 #:,P%(&$$/%%:%)%,K'%$%*$%,=-*%.%''-)%=&($%%'%%%,X&&#*\
+92960_progress:0 %;@\
+9299_completion:16,73,128,150,196,244,270 #*,D(<-&&(%*/'&$$&,J%*-*):%&&#%*.',C'%(.,A%%*$.&/$'%&$*&,@$''&-%$:$;'%&,E(-()&%,=&&-&$%%$((&%)%\
+9299_progress:9 #,>&$%)\
+9300_completion:16,67,121,139,187,234,253 #(,G&)*&&)$*/''$$&,I%+++-<%%&$$*-(,;&&'',?%%+$/%.$'$&%*%,F$%&&<%$/%/'($,C(%%(%%,;&'+%%#%#(''$'#\
+9300_progress:9 #,?%%%'\
+93016_completion:57,193,285 &$'&<<&/&&%?,E%&:$&))%$'*C$'*%*%<+&%*&*'%&E%($)&&%.**,@%%.%)&*$=@'$''')*%*$+&*%&:,>=$&&\
+93016_progress:0 !%')-\
+9301_completion:16,73,144,162,204,247,270 #(,G';*(%*$+/(&$$&,I%--+*<&'(#&+:*,Q'%)',>%%)$-%-%'%'%+$,=$&&%/%%/%.%%$,B'%$(%%,E%%-%%&&$)*)&:%\
+9301_progress:10 #,@&$&'\
+9302_completion:16,68,127,148,192,252,278 #(,E(:+&&(%+/('#$&,A&*.+*<%'&$$-.),B'&)(,A&%)%-%.%'&&%*$,>%'&&?'%?%>()%,E('&*'',?&%-%%%%%(*)%)%\
+9302_progress:10 $,>&$%'\
+93030_completion:24 $.''',A&&+'.%)&$\
+93030_description:51,73,107,174 %':($*(>%%+$%,C<%,H%*&')&''&,C**=%%)$()'$-?&+,G$%&A$'''$'?&)\
+9304_completion:14,72,136,157,204,249,264 #(,B(++'%+$-/)'$$&,M&..:):&%'$%.;+,='&(.,>%%*$/$-&(&&$)%,E$%&%:%$/$;&&$,B'$%(%%,+D:;%%$&$())$*$\
+9304_progress:10 $,?&%&(\
+93066_completion:61,98,177 %%&)&&'%&'C%&$'*$%*,C*%&/&''&+%,?+'*%'?&*?$(&*%#<-($,C'''<'.%\
+93072_completion:30,63,128,164,203 $&+%)-&,C&+%&.%+%,?'-'%(%(>%%?*&+(%+,/$&&&A&&&),A&'%)&'()-$&',>%&)%&;.\
+9310_completion:38,93,126 $'(&&*&%(-%,A%%-+$%<))%$(*%&,F&-$&($*$$%,E&''&(;%%\
+9310_progress:0 #'%'&'\
+93127_completion:12 #',>&)%&&%@%)%**%+&'%&+>$$:)&%A\
+93127_progress:32 #&%-$)%$*,F&%+$*+$\
+93129_completion:44,100,144,181 #:)(+$%))$)%,A&&*$(%%$(/$%%)C,F'$(*&($/%;(,C(+%(%&-',I&+-&&*+\
+93129_progress:31 $('.%+$,E&(/('%$/+()&'\
+93161_completion:34,82,159,225,269,279,305 #('%+%&)+,A''&*&%.D,N:-%)%&'%A%'$%+''%$<)&,E($%+%'&&*%+)%-$%*$&;,D$)%-$&*;&'*,A),:(($(&$;,/-&&\
+93162_progress:29,62,84 #(%(%&$$)(,?(/#&*%%'&',<%'$$/',<'&&(%\
+93172_progress:0 #%&'*%)+G&&&)M).G&(\
+93188_completion:54,105,197,225,238 %%-:&.)-*'&*,C$%%&%:..%%.*&$.,-&'*($&(B$%&.:$'&');.(.&&,C&'%'.,I'%%,<%;%%?%%\
+93196_completion:68,93,155,203,231,260 #%-+/%-.(A'%(&&&%%,?%.&'',D%.%%<*-%$-:-(',C$%&%&>&$:.',J%%&;$%%&,@'/%%%*$,C')&%\
+93197_completion:28,57 #/&&)'%$,>&$&'%($%$%',@$%;%&\
+93197_progress:0 /'&&%(--\
+9319_completion:0 $&'+%$%&<-\
+9319_completion_f:39,97,168,174,185 #'*(%%($%(%),F'(&-%<$%$(:'+&%,H$/)%>$$<.D'(%#*,E,.'',:&'('=%(('\
+9319_progress:0 %&&((&($\
+9319_progress_f:0 #%&(')'%\
+93224_completion:45,87,121 %%%&<%&&$%$.)%,D'+$&<$%%+%%),A$')%*$&)'$',=(%$%%$'$%%A'%#%$((%$)%'\
+93224_progress:0 #&'+&$\
+93227_completion:26,93,113,158,216,250 #:*'%,B%++$&.(-'.%%(#+$%-),B&.%'(,.$%&&&-%/$(&-'#,A$%#))&%>$%+)%&/+&$,=&%)'%(.%%,D$'-=%'+%%\
+93227_progress:26 $&/''$%,A&(&)\
+9322_completion:42,62 #'--%$)%$:-,?$%'&,G&%*(&++'%':%\
+9322_completion_f:43,65 #&*+%%+$$.-,D%$(',J&%**%:+'&'.%\
+9322_progress:0 %%%-%B.\
+9322_progress_f:0 $$%+%;)\
+9323_completion:17,53,129,201 &(&(,:$(;$&=&,E&'+%&)'<&.+')(+%%+$%*&,@*'(+=%+&%*).%()%$-$,B((:&-&\
+9323_completion_f:20,55,132,208 (+%',?#(<#&:&,F%'*%&(%:&+:&*(*&$)$%)&,H:%():%+$$**.&))$%*%,O)(;%-%\
+9323_progress:21\
+9323_progress_f:28 !&%+-%,H=+\
+93269_completion:28,58,74 &+&('(&,@%&&%%.$$+,>'(',>&%&''&+$%'(&($$.\
+93314_description:67,153,230 #/(&?(-+':%%)&($,F$%&%&+%@%&%';)$.'%D#&')&,E*+$+$&-+.?F%(&(&,F'*)%&-&G'+((.='/\
+93341_completion:n44,60,85,117,134,210,282 $-+;$(;$%,F%.&,=&.:,B%+.+'&,D#'%/%,-$.$$*%%+')%&$''%=%%*%%):%,@C'%%+%(&%@$&/)(&%'&%,=&%%(%\
+93362_completion:44,82,140,171 #B%&$.'+:,?(+%()&&-'%$,@$'&&>*#'F&.#&$,B%&&$)+.,D&'*/\
+93383_completion:22,37,51 /:,@)*,=%$(,=%+*#=\
+93394_completion:49,82,141,176,202 $%%:%'%%/))-&,C%$/$()(&,G$&*%'%($&((%)<%%&%)%,A(%&+%'%'&,I(%'&%&,H(''+%;&'(\
+9339_completion:25,73 #()++,@'$%'&$&'$&'&+$)(%$,A'$''\
+93404_completion:40,63,98,116,129,144,172,198 !%(&.(&$%*+'&,=;&)%,=$())$*($+&,?'+&,>)-,-&'%,>&'%&%($%+,?:$'')&$,:&''$'\
+93404_progress:0 #\
+93406_completion:0 #.&%%%*\
+93407_completion:0 #'%'@$&'#-+)\
+93407_progress:0 #$($$*%#)($(?$%$&/&)\
+93422_completion:60,97 $D&$$&&+%%)%(($)'$$$&,?$%&%&$%'%&-&)$,?'\
+93443_completion:23,52,59,66,121 #&%%&%(,D%+&(),J),(,;$%$$($*<%%)%')&&$&&',@')'(&#\
+93444_completion:25,44 !%)$(%$'),=&',J%&)%-(&&\
+93450_completion:23,55,117,162,183,218,292,342 (/(',?<$=+(,<)-(*='&:;/(,E$)>(=)%,M&&)%,D&&.*('&/,=='*'&;<'.'=:',G(--('/%+%'/,A')+*;&&-&\
+93465_completion:28 ':,RA(%$($-'(&)+%.-))?(\
+93465_progress:32 %)+$('.,A&+<$&&(;%$%)&((%(\
+934_completion:51,71,158,221 !%&$$+#&*;$%($(-),A&%-%,?(;:')*-$-%%@%%-%((:'*,@&C'&*.$&&.-$-%',B$+&?>*-@%'%=='%(-(\
+934_progress:70 $(%%>'+)$''*%&//%*$,F&'&&$&<&.-(''\
+93510_completion:0 %$$($$'&)$*;-(/'\
+93521_completion:17,67,115,151 $'.,>-(*$%*'*$'%$-$&',=%&+&:%%+)%)%*$),.+&$$&'&)&)%,B$%%*&+B$($&%%)+$&(&$.\
+93547_completion:24 #$-($/,=-%%(&%%;$$&)#(\
+93551_completion:39 $-%'%-%&(+,D&'%&&'$\
+93567_completion:25,99,120 #&&$+),C)'-&>+';&-*%'((&(,F(%&*&,@%('-(*&*\
+93568_completion:38,47,72,113,138,188,210,248,274 #()$+&()%*,C,?%()-&,B$&%<$&#.*+$%,>&)%$'(,D%&*&&++$$*&&'*)%$,='/,H%*%'%$.:&&,@'&%'+($,>**%&='&&;&&\
+93568_progress:0 B\
+93572_description:86,153,213,247,308 $''&)>#=@&)(+<'%<),G%&((''?%'(>>%;,C<)''+'($<('/&(,>./)-%(,?&'%;-'/%<&'*)(,D$&+\
+93574_completion:44,57,64,93,108,138,153,170,186,213,241,251 !%/(*&'$/*%%%,A&.,.,/().)'%(,<'),>(-((<,?(&,?;%,?'+,>).+$,F(/*%.,>',<'(-\
+93584_completion:12,36,56 #&$,>*'%(&,B$'&$%&%,>@%%%'&)&\
+93604_completion:55,117,132,144,166,184 $%+.&%A'*(#%:,B$/$$-%':&$-%+*=&&,=*%,@'(,::.%%,;&'*,?(+':&;\
+93606_completion:13,45,73,95,126,166,215,229,278,294,309,324 &%,A/()+,J*+*%(&,?%'-&,B%'/'%%(),@+*$))-:$%,@%;%;.%%.%+%$,@+,@(+'%%*(($&**%',D'*,?)%,A($,C'\
+93606_progress:0 F\
+93609_completion:21,34,51,75,110,118,146,189,236,258 #%'&-,@%,C&-$,@%%)%.&,>%%+/$&((&(%,/,<$&'*)%*,@'%-)@&%%*%%,?&:%&$/'>%)',A*$&)$%,?&.$'(%\
+93644_completion:15,53,91,148,201,255 #(,D:<%&-:,@+.&*)%/%,?(*)%E&&-('.%,C&'-(&-&A&&$&+%,@$&&/&'A&$&&(%*&%$,='&.'*-B&'&.%)%/\
+9365_completion:24,85 $'*-),>($'('%&:$'&'B$)*&$,?&%('\
+93663_completion:36,71,86 #-)%:/%,D$%-/)'&%%',>'',@'%+%'&(&&\
+93663_progress:30 %(*$;),A/&''%\
+93678_completion:35,63,133,178,268,327,363,415 #=./'&,C*&-,M=(.%=))E$'))%,I&+&++%%$*'<,>(&+/-*(((=%+'&')&)/&+/,>:&.)@'-.-,J('*&<'=,:'**+>:+/,C;A))/\
+93678_progress:26 $*.&&,C-+&%'(\
+93679_completion:69 #;(&;&&:'.@%@,C-(+\
+9367_completion:16,87 ',G%)(..<'.%%<%%B%&,?)&'/&'/+((%%-+%&\
+9367_progress:0 &%'<\
+93684_completion:48 #((%?;%A,E'&&;)%)%\
+93686_description:64,114,186 '((%('($-@;(;',B%($%/&%.$*+&/,C')&&)+<%:=<B,D'>'+&+%(=&@)&(\
+9368_progress:0 $(&&';\
+93733_description:55 %-+%%('%%'$.$&$.)%%&$$,)\
+93739_progress:0 #E\
+93747_completion:40 #$'&'#&(=%$'(,A&($($.%'&%%*%(%$%=&*$)*%'%%$)\
+93759_completion:12 $,C'%*'*&&\
+93773_completion:16,45,70,115,180,199 #'%,C'&#)%&&$),B%%@,F%&-$#'%.+&''%%,D%-:&&=&&'&(%%%%-%)&,A;&,A(\
+93786_completion:7 $,.%(+)-)\
+93786_progress:0 %>&-%'\
+93787_completion:31,67 '/&)%.,A(;''&&&'%,C+''$.-(:'+/(&.$;/(;-\
+93788_completion:35,49 #&+$';&-,B,H'(%&'$&(%$.&:'(()'/*\
+93825_completion:27 $)/+,E+%B;\
+93825_progress:0 E\
+93827_completion:29,39 %)(%>,D,@(+'?('-'\
+93830_completion:28,57 #*.)%,G>)&/,?$&&?*'-*%$'%*&'*\
+93830_progress:0 #\
+93831_completion:27,50 #*/*$'%,=(()-,=D$'($(*\
+93833_completion:62 %//%G%&).';,E)*@+\
+93833_progress:0 S\
+93834_completion:18\
+93848_completion:37,85,121,209 %$$*$'%%)%+&,C%(%(-%$*%&&%)**$,>$&)+.>,C&%&'&?&%'%%&&(&>%*$/%@$&$(,E$&'%(@#;%&'\
+9388_completion:26,68,88 $)(&'),B$%)$&&&%'*&)&(&,>'%(),@(&&'\
+9388_completion_f:30,75,97 #>%&&(,G$%<$%&'%&*$(&'&,A$&'),F''%&\
+9388_progress:0 $&.+;)%:%\
+9388_progress_f:0 #&+*;(&=%\
+9389_completion:40,58,92 #%'.$'($&)+$%,B%%&;,.%*&..%',D$%);'.-%)?'.''%&\
+9389_completion_f:45,68,100 #&&=$&'$&*+$$,H%$%@,@%)&-:%%,C$%+>'.-%(I&;(&$&\
+9389_progress:0 #&'(&(\
+9389_progress_f:0 #&&*%&\
+93925_completion:38,87 $*@&&:,H)*'&--':,P)C$'(&.&*$(%%\
+93949_progress:45,84,93,102 '&%$:-&(**,I&''%)@$%),B,@,?\
+93952_completion:25,55 #&((&&,F&*%&-&,G)@&&)&+'(-&\
+93971_completion:38,71,98,145 #'/<'((),@B/&-,@;:&%,@=%A)&-:,C*(=\
+93976_completion:12,28,47 !',@(%',>'+)&',+-\
+94003_completion:33,81,111,148,166,208 #%%%%$&(%-%*,>&.#&)#'(+%+%(%,D#&&%%:$%/,=($&%$($%%%%%'%&,C:'(,/%&(%&%%%%:-$&+$,:=\
+94003_progress:0 %)*-%\
+94013_completion:18,40,85,107 $:,A&&)$),A%%$%$+$%'%$&'$+'%&(,>%%&+$,D%%)%.&'%%\
+94050_completion:27,73,170,229,248 $$/-&,E;$%-%&%)%&%)$(&,=)(&%%&%'''&E%&&&&&(&=&($.:'%)$,@:B+-%.%'(%%+*,<.),B&')@%$*\
+9419_progress:29 #&-&''*%,@%%'(%\
+94212_completion:54,106,134,166,203 %$'.%.$-($$+%&&'%,C$%&+%(&&&);%)*$)$,=&)%*%-,B$*&((&&,K(&$)%)$($'#&,F&+%\
+94212_progress:0 #>).&&\
+94213_completion:29,60,101,141 &;$%%)%,B&'(='$)',:&+%/$&=*,F$*=$'%$))$&,C'/%%&\
+94213_progress:14,45 !%',A$-$*%&-%,@$$%&&>)&$&\
+94215_completion:47,84,113,150 #%''))$*'%*(*%&,A$)(*$&-%)$(&,/$)%($+'($,=$&*$'%*+$&$($,>(%*'+)%&\
+94215_progress:0 #&-%+.))$+:$$-:%)\
+94220_completion:25,58,148,185 ''&%.',=.$+')'():,$%')%'*(&*/&/);<&+/+).,;(&'(+%%(&$*,@%'''%&\
+94220_progress:45 ('&;'+&%?,B+?&-\
+94221_completion:25,49,93,138,219 &)$)'$,D%'-#&,E$&.'&&;&+%%%),<'(&$/*'&'+(&,A%%%&&'$'$&&)%$+:&'%$':%$+'(&%(,A$$(/.%$($%#&\
+94221_progress:57 #%*($%$$(($;*(+.&,A@%+*\
+94226_completion:9,39,102,180,209,247,266,291 ',:(%$&$/,L$&'&&+(J>:*',@.)%.$'A*-%.&<-'*',@:)+(*,<$+$)')'%'&$,E+',F-';,B..-\
+94226_progress:0 !;%'*\
+9422_progress:34 #'*%$.$%-,C%%.+$%?'(&%&\
+94239_completion:7,27,88,134,172,194 &,+-,K*%+((''%$'%(&%*:&+,C$#&%&$$'<$+$(($,F*'&'&&+(%),C(/(,B&+$#*&))\
+94239_progress:0 #'+=%(&$'.&\
+94240_completion:68,94,129,182,288 !:-&%.(%)/';;,N(-%,O$%'.'&$&),H$)&%'&(&$-&D'-,>%*%()-%%F&+-&>A%&%)-&$&-&,J%%.+H&'&&*%.\
+94240_progress:39 '.%'%&&&(&&$,D'%*&('\
+94241_completion:23,33,49,101,118,135 &(')%,C,@&'',@)%&/&#&'(''(&*&&,A%&+,@($&,B)%++%&&#'$';&%%&>\
+94242_completion:15,48,79,109 #.,?%/$>$%,G$&&$$&($&:(,;&';$%-,C($$&.$&+&%+%\
+94242_progress:0 #='\
+94245_completion:41,71,124,136 &+()%&=+,E%%&)&'#%%)%,>%'&*-$)@%)%%($,E&$,?&')**'&.:&*&')'%#&\
+94245_progress:34 G/%:,<?%&$'''&&%%%%\
+94249_completion:22,63,83,105 /%&&&,?&(')%(;&&(,D''*,B&(&$*,B)%)$\
+94249_progress:14,32 %,F)%'#,A(\
+94251_completion:12,68,94 %,B&&&%$))$%''*)%B%',A%&($&),F%'(&*/%*$)\
+94251_progress:0 $'@''\
+94252_completion:56,126,138,158 )($($%*+$%$''+'>),<$(#&%&$&(&$%+$%&+%$(&$$(($-(,C(,@%&'',B)&&$''\
+94255_completion:20,75,84,169,222,253 %&)'&,?*().'%+/)(''(,@,?')$'+%'&A'%+'*#&%%)($:%'*-,<$($&(%+):&'+*+,@&/*)+&,?&(*&\
+94256_completion:47,83,107,153,232,298 !D&(-G,F/%%&%(%#'&(,C%)'&'),=&-$&%*$%/='%/,+$-A+%'$.:&&'$-.+'&'-,;%'$:.%%%'):&*&*-',F>=)&*\
+94256_progress:11 $*,/'*$'(&%&%%%/\
+94258_completion:32,84,111 !*)(<.,=/*%+&&A+*&)',/&)%')$+,>(@%:)(%*\
+94258_progress:29 #-*):,@>&($\
+94259_completion:44,109,160 #&&&-)%($(.(%,B&%%'.-$(.*.%(%)&.&,?$-&&'&%((%/&>,D'&-%&\
+94259_progress:0 #&'))((+\
+94260_completion:81,143 $=%<%$$/%+(%+=&)&-&-,C/:'/$''%)$:>-,@'>&('':\
+94260_progress:0 %&))(?%&\
+94261_completion:84,160 #-'%/$'<&-$>&+/-+%%*%,B%>$((%/+-%*=-(%$'%%($,>$(*;'%=%#.'$&'+%+>&*'';$&(''&\
+94261_progress:26 #F(,A$&$&-')$\
+94262_completion:18,77,94 &%(%,@)-&%'/.%?&$(%+$&,=*(,B.'%'.'\
+94262_progress:20 '&&(,B(-\
+94263_completion:10,45,138,194,205 &,=&')$&'(*#%$&,@.)%'%+&%%(*.'$&'&('$?(*('++,?/-%E%==)%,@,C(&)'.&&$'\
+94263_progress:0 #'&#)&%=%%(.&**\
+94265_completion:11,26,68,92,165,184,228,287 %&,<*(,<;($-*&&)%*$,>$'%($:$$,/-*)/%&%&+%:+&)$&#/,M&%-,B%'&*-&/%&'%,H;&(&(&+'&&%)%%%$&(%%,B((\
+94265_progress:0 #/%'%&&/&'&\
+94266_completion:61,134,225,279,370 $%+(((B&((&()(%%,E'&DD%.)%'D/,G%%-%*'&-'&:%&G%(''@$%,T'=$'H'%&-.(,;$:&-%-+.()E&%+'/&$+%,M?''(%'\
+94266_progress:0 #/:A$&G'$;*&(*E&((\
+94277_completion:39,80,116,153,215,269 #&($:)%%+'%*,<&$((($((:'*,=*&$(/$$$))),;%'$%&%($(%%&&)',;&$%$$*%%)-;.=%%-',?&;*+/&)&%%)%'&$,?$&$(%&+\
+94277_progress:15 +,B&%'%(\
+94279_completion:37,164,214,267 #=:$*<,A$;%+C?'$B(*..E'(%?:)'**%,B%)(-/'%<'%.,A%')*&(--*&%.,G))\
+94279_progress:0 $E\
+94284_completion:43,110 $%=@%%)),G%(%:$()(*'();;((,C(:&&'&\
+94284_progress:0 #(')&+.%&\
+94287_progress:14,38 #&%%,=(%%&%%(,B-+'&(.$%($.'%%\
+94292_completion:18,56,76 %%''%,=%$%:%.&%%)%'',/(%&$&%,@$'$&))F%%&%$'%$-=%('%&-%&':&%&*&')%\
+94292_progress:0 $\
+94303_completion:39 ?(%&&%*((+,/%&%&%$'(.%(%*&#\
+94303_progress:0 %&%&*)(&'/\
+94307_completion:51,141,192,242 $$&/#*'#'.%%-%%,I$&)%%%%*%)'/'C&'C$%*%'$&''+$%,/*$C*A&'%*,D%&<%%).<$-',C#&%&%*-\
+94307_progress:0 #''&\
+94312_completion:6,20,77,107,124,151,194,237,250,293 #,.+,?&.)&)%;$&$=:,J(&$''&&&,F&%),A%'%*'),E*<&$'+''&+,@&*&$-%.-%%,I&$,A$&%&((:%&+'%%,C&&($%\
+94312_progress:0 #'&($$$;$%&)'%\
+94315_completion:50 #).*('(&%++%,I(\
+94315_progress:25 #&'(&(%,B:&-/)$*%(\
+94316_progress:60 !?%&++.%%-&*%%+,C>%(%\
+94317_completion:47,106,125,179,270,289 #*//;(>,D'&.&(<$-)&$+%'*,D-&+,>'%)&A&%:%);,E)'&-$'(=/%$+%;'.<-':(,A&'',D'(&%')*&&)%\
+94317_progress:0 #>*'\
+94325_completion:15,36,93,208,298,335,339,364 *,B&/,H$.K'%&;&A,B%&*:$<%:B<%%.-&<@*'-&&:),=A&*(+&+(-:&(%->%'.,N$&($$&)'/(,E,)'+/,F=&-E/(\
+94325_progress:90 %$'''&//+C&%&-#':':-%',F(.%'\
+94326_completion:24,83,121,187,273,302 #;.%,@'+*:E*$'&'.%,A&$%&'-&&&(%'),<''+++*>@*+',K()$).$%*%%/>%&)$)'$&.=&,G'&)$;&(,<(((%&-%\
+94326_progress:42 $')%)=&/&%,C('>&(+#\
+94328_completion:24,42,99 %$'%)+$,?&*,E&;(%%$(?'%$%'*&$,F($'\
+94328_progress:55 #$-+.(.$+).'#,G&+$+'\
+94333_completion:23,65,115,161,179,255,277 #&('+,A($((&+;&%&%),=*$)%)'*)-.%*,C>&)(*%+<(,>'%&&,A$%%&((%%(''(&;''(%''$$-&**,?<'$),>)*%?'&)'\
+94333_progress:0 #;)%(+&$'=\
+94399_completion:18,56,75 %(%(,?%(&%*%$*:&$&,>%&&($,@)+&$&%*/&#>\
+94400_completion:99 '%)'%)(&$)%%-*$.-*'=%$%<&&(&-&,>&-(%&'(&)&%\
+94400_description:108,185,221 %(/.%<$%<%%$+;&&%..&-/':$$<&,<%$(&%('$(#=&'.$%'*(''+)&$(,?*-$=$&*%$,>'')$%-A$)'\
+94401_description:43,121,206,318 #%&%&$?%&'($$,I&+%:%&*E&+&%&*=&<',=)$%?%&($()();%)(&'+(=:,>&&$A%)(*$')(@)/=&.-+(-&)'+,B*%:(&-*\
+94449_completion:33,77,102,118,158,191,212,234,265 !A)*)-,:-%-(%<''),E&''(%%(,?%*&,@%'$$*'*)%<',<).<%(%(,>%(.,A-&%*(,;/($+&)%,A(&%(\
+94465_completion:32,60,81,172,205,249 *)(?,E*)%+$&,D%*%'',@)#:-(;--%.%A(%+((/%,J%&'*(;,F(.)+)*%%-(,@)-(%-;&*%&\
+94465_progress:19,52,68,122,178 #.,G)&$%%+%$-:,+((,B():$%-+'*%+(),@*&(%&''$$);.')'',@'&%-=&$'%((''(\
+94466_completion:29,61,103,124,149,174,207,252 #/&>,D)%)*%@%,=):(?'$($,E&($($,D'(*%('$,;-**&$,?+;-(+,@/*)+'%=&(,@+*.\
+94466_progress:83,125,170,221 )@%(&$&%%*=K(%))$%*,F%*)%(';$$.*$,/%)&&%(&$>)$%*,C(<&*&>&&)-',>(-+'%)\
+94467_completion:53,130,190 %$*)*.*$+%&*'*,A%'*&.-$%-/&':%%*::+,<**%'$%*(%?%%</&,@%-)&-/%*$&+\
+94467_progress:61,128 #$-*($*&*&)<'&-),A$)*&)$(&$/%$)*$%&%&*)%$,F:-*%$?%)'&)&'*\
+94468_completion:76,117,150,215 #&:.'*()'&)$('%C*)%$*,<')'/%&/($(,@''&'$'&+&,E&&&%%($(*+O*&%(),?*))\
+94468_progress:22 ++,G'&'(\
+94479_completion:72,105 '/A%*)*$*&$&$&+&+&(',?&&(&-%:$,B')%F$%%$.*&'%(\
+94480_completion:11,21,43,80 !,C,A'*$',F%*&%;%;,D'&%'#+*%'\
+94481_completion:39 &&(/$%&'&$%,I%&+%&($/&;&%%A/&&\
+94481_progress:30 )(;',J'(((\
+94483_completion:18 ';,>))>%>\
+94483_progress:0 &(%*$&-?&(B)+%<\
+94504_progress:0 !%$%'+&&;&%)&'%(%(%\
+94532_completion:0 %'-%B'.'(./\
+94533_completion:0 #-'&A%%=:)\
+94535_completion:25 $))+,E&:)'&;&;'<&-&\
+94556_completion:43 #@+)/@,@.''\
+94613_completion:23 $''-'',;''$)+%'%)%&+&%)\
+94614_completion:38 !(:$.(%&-,C$;'\
+94614_progress:0 #@)((B$(\
+94615_completion:13 &&(,/)..\
+94615_progress:0 I\
+94617_completion:n32,81,100,124 $-''%)%/,>*)/)'''$'*)$&,B-(&%,<'';,D&(&$*?'%($)%:%\
+94618_completion:0 !%')#&*$+&\
+94638_progress:31 $&%&$&%'(,J''$&(%)%$%%'%\
+94668_completion:11,28,75,93 !),=&%%(,>*>*(%'-$%-$,@+('%,:+%(/%\
+94670_completion:7,20 #,/)%',/&'$'(\
+94672_completion:31 %/A,H&(:C&(*&.%&C=A\
+94678_completion:n21,32,120 &%&+-$,.&,>*((>'*'&):(=+/%%)'*%',B*&&')&\
+94679_completion:57 &%/A*&&'-(&.,D=\
+94680_completion:38,92,120 %*-(%:+,E'%((@.*%%-(*,@&/*%(&$,@%&.%\
+94680_progress:0 E\
+94727_completion:13,21,38 ),@,>)*,>)'\
+94727_progress:0 +\
+94733_completion:19,47,64,82 !:),?(?((,A')',>&&),C&)\
+94734_completion:20 %))),=-A)+\
+94737_completion:14,25,37 !(',=*,=%%,=((&+%++D&@/%(G%+\
+94739_completion:8,21 %(,)*,@$&%;&'&&)%'&\
+94744_completion:14,48 !/',.();%%;,B'%&+()\
+94745_completion:43 &*%:-%&+'(,B(('+%-(&\
+94745_progress:26 '(((&-,;((*$&\
+94748_completion:16,62 !)*,=(/%$'+&/$&/%,?&'(%%&'(\
+94748_progress:44 !%//*'%'%&-,D*+'(&\
+94768_completion:68,86 &$%')%%%)%.)&')'('/&+,B%)$,E/)%%+-((%\
+94768_progress:0 )\
+94782_completion:37,70 #&)+%'*(&'',=)*%&''%'+%,<'*'*%'*$':'%*\
+94819_completion:46,76 $.&($%+$%%)&**,@>&;&,C&%&%''(%\
+94824_completion:29,71 %''&).,D&&&%;'%:*$%,C('*-%'\
+94829_completion:0 %%)*))<&%((''%'(+%(&\
+94829_progress:62 ))=(:+-&'%%-&&,D(&$>&((&(\
+94832_completion:8,23,45,56,64 !,<''&,?&&'',E*,;,>)\
+94842_completion:30,69 %$'$&('(&&,?%/%(&*(()%%,?.')$$%()%%%+&\
+94842_progress:0 %\
+94843_completion:40 %*'$)*=.,B'%&&+\
+94857_completion:0 $':\
+94858_progress:0 -\
+94861_completion:17,52,87,120 #'*,A'$&%#@+$',@/&*&*%*(,?(()$()$&'&,=(%)%&\
+94864_progress:0 #':@%)$.')\
+94872_completion:76,100,128,171,188,239,279 !/'+$&)$$*$)?%')-$(&(($),>$%'*,I'.%&),G&)>('/%'&,F$&&',>&%+($&<%<)%($',A$<$%'(%&-)',=.&+=\
+94872_progress:0 $'-&%/&&\
+94874_completion:106,179 %$&&*)?&:&-$'F'$''&?*&(&&&-(,>'('%-&&&<)C&&%)$$(*',A&H&:+<&%$)&&)%\
+94877_completion:36 $'(':;,H$%;?&('':&%)(<)\
+94877_completion_t2:26 #&%%);,B$&<A&((&:%%('*)\
+94879_completion:20,53,90 #+$$',B%$+'*($$+,A%-+'(%(%$)',;%&&&)%)$$&'\
+94879_progress:0 .\
+94881_completion:20 %+),A$&(%)&*('()$\
+94881_progress:0 C\
+94885_completion:31,70 $(*'&;&,A%%('*$%.+,H*(.$%%%*\
+94886_completion:59 $$':-&&*$(:)%($,K'&%))('''&)$&'$&(\
+94887_completion:33 #*++*$&,E$&%$$%(%\
+94888_completion:71 $$*+&%%--&:'@$&+**,@$)%&'('\
+94888_progress:53 %%'&)')C'()$(,E&**%*\
+94889_completion:46 #'$):/%*&&((,B&$+*%&'$&\
+94890_completion:0 #))'%)%'&$+&=&*'%('&$\
+94891_completion:43,73,85,108 #%&&%%*#%*$+$.&,A%%)$&'$(($%,>$&,?)()+%,;$(&%&%&(\
+94892_completion:28 %*:'',C('&)'&+\
+94893_completion:23,56,89,171 $'%%(',C$-%&))'&%'%,:$%$&%'%&+('#,@*$$/%)$&)>+$*'),r\
+94893_progress:0 a\
+94894_progress:0 #\
+94907_completion:13,49,86,99 #'&&',*#()&)%&&&$-,@%-(&&$&%$*)',<%,E(%<$&.%(($&\
+94916_completion:72,87,119,167,203,232 $*+.%&;-.%($*&-.$$,E$&$,C&*$'$%*%+&&,/(*%;?$&(-&$,A*&$()%@%,?$'<&/%,?&-$(\
+94922_completion:14,75 $+,=$(''%-*%()*&'')#*)%,B/&&%$&*\
+94923_completion:14,50 $(,B&)().)*,C($\
+94923_progress:0 F\
+94924_completion:22,52 #&)'$&%',/)'&%(%%(&&,=$'$*$(%($(\
+94925_completion:22 #/'&&,@%&*&%&'%\
+94926_completion:27,43,75,109 #''(**$,@(,G&($(()&%%(,=(($-+'%,I&.+\
+94927_completion:24,34,65,78 #.('&,A,B&($')&$)%%,?'$$%,<#')%$&$()\
+94928_completion:n32,46,65,91,108 #/&-'-,B*,B*)',>*-%.$%,=(,I'&*%-&&(\
+94929_completion:18,32,60,83,111,172,266,287 #(%(,B$&%&,;=%:',?&'&$:(,:'-'&$.),/'%-$%-(:($'*<&&-,=''&%'&A(%+%+(&)%;$($)+;%$*'%,>-)&&,=&'/)&\
+94930_completion:24,52,59,68,120 $'&%&&(,A%-&(),G*,(,>$&#$)%*<%&(%))%&%%'&,.')'(&$\
+94931_completion:16 %-,?+%)*'%\
+94931_progress:0 T\
+94961_completion:33 !L;(,;'&&&%)%'&\
+94962_completion:26,73 %&'&(%'',>&$'&((&(&')'&$%',B'%$%$&\
+94963_completion:59 %%+-&-$-'%/$)(),E(''-\
+94964_completion:20,41 &;',?%%%&%%%%',.')$&%')\
+94965_completion:34 %'$&-%'')*,<&%%&#&$$(&.:\
+94968_completion:28 #*)+'&,C\
+94971_completion:42,76 $%.$#*$$''%+&&,D%$($*%&%&*%,C&&.'&A+$%\
+94972_completion:51,87,137 %&%J-<%%.,B$'(+'+%.,CF*+&&')+,J%&-()(\
+94973_completion:32 $%:>,J&(&&%D&('\
+94974_completion:23 !&;),B(('&.\
+94975_completion:0 '&)(&?@)\
+94978_completion:19 $'/,?&$**\
+94979_completion:21 $)*,F?;\
+94980_completion:24 #)$+&(,@)*&&'\
+94981_completion:0 $=..\
+94982_completion:38 #('-B,N)-&%:')\
+94983_completion:n21,47,55,94,127 #'+',B%:&&(,C',/*;-$)&*$$,C'($)C'$,=$&'\
+94984_completion:39,68,104 $%$=*:%$+,A$&')&-%,D:&'%&%.(,D#')'\
+94992_completion:21,43,121 #)&+&,?)$)),A)::)&'(';&-'(#'$'<+,A'&&)&<&%.**%($\
+94997_completion:11,85,105,114,133 #-(,'(()&&-()?&*%*&+%(%($&,A(&**,;*,+&:%$,>(&%&\
+94998_completion:31,56,69,114 #&-(%'&(,E$%%%)$%&%,A&%,?$&)$%'$*)$&&&%+*',-''-$'(%%)%%B%*\
+94999_completion:n8,23,36,54,79 %,:*',>('%,/'*)#,<&%$)%*,C(&&-\
+95006_completion:30,50,77,99,113,127,162 $;).,G%)%)&,=$+*$%;,>%*%+,@%&$&,<&+,=%*&$*/$$;,;='()%%)''&/\
+95013_completion:40,81,116,169 %/<&'(('&%%,:&&$(&&%>&),HZ,G$(%$((*A(&-%*(%,;%&$*\
+95013_progress:24,44 $:$-,B'$%&,G$'%%+'\
+95026_completion:18 %$'<,.(((*&&\
+95027_completion:17 #,N&'((.$''**\
+95033_completion:28,36 %:&;(,=&%,+(()$%)\
+95041_completion:33 #'('$'.%$%'%,<(*\
+95041_progress:0 #(%%+:\
+95059_completion:40 #)-%*(&$-%&,C&%+/&'%(%-';'.&&\
+95062_completion:66 #):*D&%B:'&,K)/)&=(\
+95063_completion:30,51,85 #-*)+&,C*+),>?.(*%,C)+')(-\
+95064_completion:30 $'&&)%.',?+*%%+/$&\
+95066_completion:66 $%/=(-(:$'>%()%,CE<<'&-=:&(@M:-$-&.&%?&&\
+95087_description:45,167,193,271 #(&$*.$%*&%%*'+,/'+&-%A%-%C$%&;*$(++)%.%$;+%(&.,G)+%:&,=$%($(%$;*%%(''%<%:(&($--,=%-'%%(($&\
+95107_completion:42 #(-)-.%(,K+:(*%$*((\
+95107_progress:0 '\
+95118_completion:13,23 %&),.,A&'*$'-'$)$%'&)%*)\
+95118_progress:0 '$')&%&-(('-.'(\
+95119_completion:21 &-(,C*&%%&(\
+95120_completion:50 %-*%'&$('(-%-%%%,<+'(%%&%\
+95120_progress:0 :\
+95121_completion:41 #D@++,B()%;+**\
+95121_progress:0 .\
+95122_completion:30,41 '%%&&($%%(,A%',;(%*'&)$%%$&'/(%\
+95123_completion:n24,44 %.(%#/,::($,?'&%&&*(&'&-\
+95124_completion:44,62,92,128 &&%=$)'&-$)',@''$(,?$%&'#)%&)%&,>:%'(#&'&(&%(,.=/&&$.&$*\
+95141_completion:25,87,136 '>),A%/'-%:);(&?%(,B*)/%A&&?,C()-(.(&/%*&/';%%+%&\
+95143_completion:38,59,92,135,158,180,188,207,225,262 $.')&&&()%),<&*%*%',:=&&*&.,>&$(&*&)%&)=,C*-',D-&)$,B,>.)',;*'),=+%*:*)$&&,=&<&&'(*''&')\
+95144_completion:32,53,109,140 $$+&&'+,J&%%&),A&():)%%'&)+'*%',E&%')(&$&#&,C$(&&/%\
+95147_completion:22,60,106 #;),D(((-(&'%',E$*&&&'+?(+,D%)-''$)%))\
+95148_completion:41,82,139,193,272 $&&<<&%&',G'=%)-'*',C&&)*$-))%+%(-%/,A+));%&'%;&)%,I&&&$?$&(-.?A$%%);,F&*)%/-&/\
+95156_completion:0 $*.$*(=++)\
+95161_completion:24,85,179,209,230,275,299 G%,@))$(&(+I$&'.%(%(,:*>=&(+*/(%+$K$%)-&*&,@*&''((&',?'&%&(,@$''&)&=&%)(%,F%'&%&&+,<(&%+@/':()%&\
+95161_progress:9 $,>%%%\
+95162_completion:13 #(,?&'%(%&&):&)&*(%\
+95163_completion:69 ~$&'&&.%,E&*%/%M(&:-&'=(>*+B)'*/)\
+95165_completion:40,72,105 %&$-)&%%+&'&,C*'$')&/%,@(%'%#)%'%.,?((&\
+95165_progress:0 -\
+95183_completion:18 %+),=/)->.\
+95184_completion:0 %=+-\
+95184_description:133,200,250,291 $&:&.&;)&<&)@*)C&*+$..%%;;%%;,C%(((''%.&%-+%%%.-.',?%&&*%#(/<(&'%+,=(&.;*&*(,B'@;\
+95189_completion:20,70,105 #&$$(%%(,:((;>C'),D(%%-&'$--,?%&%()%%'-'\
+95189_description:30 $$*)-$'$,B%&&*(&$*-($-%$'($%%)$\
+95189_progress:16 #+$$,>'&$\
+95194_completion:21,35,72 $*'&,D,I$(;'.('',A($=(((%)\
+95194_description:20,57,130,224,259,303 #;,F)$))<(%&',>&(%:&*$'):/'($$**+&%$,A.&(%%'*'&%&)%')'%-%$'''%%'$H/,A'%:$&$*)*%',-*:(%&&&>%&,C-&+-\
+95195_completion:32,87,125,162 #&*%&'$%%(,E'/'$%=()'$'+'%,F&%*&%($('.,E')$;$A,E&*:'=%)$:(\
+95195_description:42 !&%*>)$%)%$($,A()$*'$)(%(*%%)$%)$\
+95195_progress:35 #&'%#'-$(*,F(%\
+95196_completion:29,77 $).&-,E%'&%+''=&*&&&,B*-\
+95196_description:15,45,116 #/,?&($*%'(-,<*((('(&=%:('&%*$/+%,?=)(\
+95196_progress:0 C\
+95198_completion:47,97,139,246,365 %.&+%*'/*',F'%/'F'%<,J&*(>)&(,K&+%-%')%A%&$&)'%&>('$'%<%&'.'+%&,C+:&&**)$%&>&))%$&-)%(%)%'%H%.(&&$($,A%&':\
+95198_description:15,80,139,202,237,270 #),B*$-&%/&&-(*&+%'%(,J(&%''%(->(')-&(,C+%%$.&''($*&&-$$'&)&$$,C$)%)&&'(+%,B'')()(,I')&''$&'&E''&%%$&\
+95204_completion:n45,66,97,121,160,213 %/+&:&:,M/),D%;+&&,H<:,B('$(-/&+,F)'&-*%>&>,K-*(-&'/+.&\
+95204_description:55 '%:B;&*&,S(**.@(%:C/$'<').-&&'.&\
+95204_progress:35 $C'%(/,A&/\
+95212_completion:32 '(*&)/,C('%/.\
+95212_description:87,143 #'((%(#)$/&;'/C%'(%$:%'',C--&$<..%'/%(&&,/).-%*&&.:+%(/+&(&\
+95212_progress:19 #&)+,>&(%\
+95213_completion:50 #'+*.%'+&*,Q(%&(\
+95213_description:107 $&)$=/*)*)&&)(*$<;'&*&%$*)%$*)&,=%&%'%*%%%:*)&\
+95213_progress:0 $:)'\
+95214_completion:26,40,66 #(''&%-,?((,>)*'=,=%/$$'(&'+'\
+95214_description:52 %()&'*%(&+)&&$(&,B(&$&$&&$*($'%%%)\
+95214_progress:0 -$'&'(+'\
+95216_completion:23,38,92,145 #(.,H,K+''''%--$./&,I&&&(%&&+%&-?,O)&'.\
+95216_completion_t2:19,38,101,142 #(+,B,T+)(%(&.+%..&,V%&%<*&%-,N.'&)\
+95216_description:66,122,189,261,311,332,369 #=&$*;*$(F&,X('>$$)/':/,L*)'%$)>($'&(&%'/,Q&/'%$?:<.$-+&*,J':%'(&*.>,I(,R%)'<+,P'&(.-('&B%**%\
+95216_progress:72 %'-''%%):=:+-''&,H%)+)/&\
+95217_completion:32 #($A-,E'*%)&%($*\
+95217_description:29,47,96,133 #%''%'%:,@)%&'&,;%---&$'.&%.'%,?#&&$'%+''%&$&,B)\
+95217_progress:24 #*-&,G:(&&\
+95218_completion:15,143,163 %',C'$$'&*)%''(=-*%'%>$&>>'%%*:)$)$&*$A&,:(&&&%',=*&#*%%%%&%%(%.'$&&#\
+95218_description:17,47,80,192,228,253 !%&%-,;#*.%&<,>'&$'$(&$''$,E%''$)%()%#?$%&'$&&.&<&'()%-@:%('%$',B&*&*':&%,D)*$''&&,:=($+&%'&&=$(%(\
+95219_description:23,47,76,156,208 #&+)&&,=$$&&'+$,B'&$%#&*&&&)',)-*((('%-&$$%@&%&&%:/%,J%())*$''(<%''(&,>%$&-)%<%+(*&''&.')';*\
+95248_completion:31,67,84,113,172,194,226 %:%&&$.$$,>+%%.:&%*&,<.$%%,<*'$&$'%%'(,<%%%)(>-%'%$&(&)$(%*,<%$&&$&%%$,?-((/%)$,>$($%'\
+95248_description:44,65,77,103,131,154,176,217 $'&*&'$&*'&*&$',@%/&%,@%&,=&'(&%+$',;'+(*-%(,-'(**+,+'&**,A'&((((%+(**,<()'(%)+&+\
+95249_completion:36,52,137,207 $$;=%%:,?(-,=$&($*%&-'%$='*$(%A&%%*<&/,/%(%&?$&&(%-%:%(&/%(),B)=&&%)&(&)$E&&&&&\
+95249_progress:12,37 #',?*%%'*$,B&'%+\
+95250_completion:n57,86,118,136,187,222 #E)$&&%&*($=$,K%@('%,D&%%'%&=,F'%$',B$'$)(%%='-*'',H'*(%/&-%,?%'%:(+'/'(%%.'\
+95250_completion_t2:n45,81,118,138,209,247 #-($%&#'-)&*$,I%A''&,O*&%'%&?,J&%$',G%&%*=&'-*')=%%)%(%,H'*($>&/%,@%'&;)-&;')&%C%)&-&&'\
+95250_description:26,58,119,147,219,264 )'%&;,@)((&$$)%%,D'+&--&$:$((%(<&,E$%)*(*,D$(')&($;%$$''((.&&&(%&*,F'%&.);('&)(,=(&%%%'\
+95250_progress:23,33,57 $)*,I,C=+',>&'(&)\
+95250_progress_t2:37,56 !('(()>&,C)*%,A&&(&\
+95254_completion:32,46 %***&)+,>,J'$*;&%*%'--;*')'(%$\
+95254_description:19,42,83,139,182,209 %+',B&$%*%&),=''&**/%+(,A&($)&+)&%:.)&),E('$-'*&*''+,B)(&$*%%+%),$(.\
+95260_completion:14,22 %(,A,;'.(%\
+95260_description:44,105,124,153 $%*%*&++%()%+,<$*%+((%(=/$&%.&$*,>&&'*,<&+*&=,?%'+%=%''<%*'&+(\
+95261_completion:n43,64 '))$*&&($/%&,D<(,A(''())$((\
+95261_description:34,67,142,174,185,214,222,241,266,281,305,330 $(@$))'%&,:&*()()'&$',.&O*(.'-(N/(,>)(N,?)%,.(&=%%&',>,='-,D$((;$(#,/(*&*,'-<',?&''&&/,=(($&)'\
+95262_completion:13,69,124 !$'$,=%<$&(.$*$$&*%+',J$**%'$)))$*&$)*%+,@%'$&%+*$&'\
+95262_description:32,94,126 #((''('),C*&$'='%:/&&((%(,I))<($+,@>.-)=&%&&%)&''%'=<$+#*&&)&\
+95263_completion:48,65 #'+*%)$&<;$&+,/)),B<(;\
+95263_description:46,84 !%($;$%*.&)%*,A'%;:$&(-&%,:&&$*%:$'%%&(%)$\
+95264_completion:53,67,95,117,164,218,283 $+)%*$%.&*-*,K),B)&%*%',I&'$&),A&)@<''('%,H%(*%(')&$)$''*$%(%,C&(&'+.''#;)&A%%)',?X'(%$++(BA%'\
+95264_description:27,57,88 $)($(%'%,B''%;%)%,@@%('(&%,='&%/%>%$(%$+\
+95267_completion:25,33,84,107 %&A+(,)&$,-)++$**$'$$&&+*'$,>&&%&'$%&,?(%%%-\
+95267_description:74,104,149,168,187,213 $&+SC''((%.)($$%,><'<%$,B%$O.)&&'$,?&%()$$,:(&%''%,:&$&')%'%)&,)&%$:$+$\
+95273_completion:27,67 #-;)$,A(.'<&((,H)'&&&)'=%')&%*&)(\
+95273_description:95,139,194 #(&&(-))%+-%'E&''';&*&*'*,B((&$%*$%/-((,A*'+%(')'%;)&+,E-&%%%%)'-%)(\
+95278_completion:137 '&%>;((&:>%(()&&/'(($)'-*/$%;-&+)-,D;%:)=)\
+95278_description:29,50 $&+(-&(,>/(&,A&()(-%'\
+95283_completion:18 %.(,>'&('*\
+95283_description:24,71,149,216,282,324 %A,F%);%(%<&&:,B))-&;$>&/*&<=%$.,B%.;(%++):C()*(,.'(&:)%/;&)&&(*.,D(%%(/'&)%/',?)&&&\
+95284_completion:12,28,46 $,C&',C';,>)+(\
+95284_description:45,81,122,195,257,280 %$*)%.-(''#&),?''&'&&/&%-,=%(?&#&%/&-,=&.%%*$&+&*&(=&%('*&*&,C$&.%$&*(=$*%)-/)&%,:'%*.,@&':$''&.(\
+95285_completion:53 #%)%%+:$'%:%*&''%,=:%%(%&&)%&\
+95285_description:n34,71 &.)+%&%%'%,>%'%(&(%%*)$,C/C)((-\
+95288_completion:32,65,89 #'%&'%(*(,C&%%&(($%''%,D&%#()%,E&''%+$&?('%$'(\
+95288_description:40,60,91,111,157,179,193,213,232,270 #&&%&$%)%(*')(,=%''%$,C&%)*%&&$+,?(&&%%,B:&$')-'%&$*$&-,;+*,F%(&,=.+,A(.$,A'&$%''%$)-%'(&,/'-\
+95288_progress:0 ?\
+95293_completion:19,51 %$((,B''('*.,D(%'+\
+95293_description:47,80,109,131,151,172,203,231 #(&&*&&)*&*$%(+%,:&(%/'$&*$$&,;(&**%($(,='*&.,<*/,@%&&$)$&,>&'($&/%%',@'&%$%(&%+,=%*$*%%)/\
+95293_progress:0 +\
+95294_completion:17,61 #-,E&*'%$(%&&&&(-,E)(=\
+95294_description:30,59,93,124,186,209 #)'(&$&%(,C.$''&.',<&*.(-%%,D$>($&&$$,D/$(-%%&$--*.;'&&,=&)&$'+,;'(&)$'*%<$&.$/:%%\
+95295_completion:38,61,112,125 '%(''%&#+&;,=)'),I&+$&'%$&%&$'%&%%'<-,.'(&,/\
+95295_description:n31,63,107,139,177,200,217,258,300,316 $(&(%'.,F&*$+%'%&'%,?('&)$A(*&,G$&**-+',?%+&))'()'),=.(%(,A'$%%',<&=$%$$$%)&%%%&,E%('&$)+<(,H+%&',.&+$\
+95296_completion:n50,104,112 $*('%'%'&((&*'-,A$=*&):$%;%/',?,>\
+95296_description:32,91,160,176,197,273 $)%'(%&(+,?%%&<$&&$'&$-%$&%$&$''%%&%,>&$&%$'%&&(''&%%*%+&($&/$:,?()&,=(&*-',+)$+%&&*&')'*$&+A'$*)(,C()&\
+95296_progress:0 &\
+95309_completion:36,62,129,151 #((<%(%%'),>''&:&,B*%%*%%.%#(('$&''%+:%&%),<'*)(,@&.&((\
+95309_description:67,122,175 $**&>+)%<*%*%*;,>('%&=$(&&*(&#%-)%*&,(+&*+&&(*%&);#),@%'%(@=/\
+95310_completion:62,105,153,182 @-.%(+$&#'')%&),I/'))'$**&',D&+'''&%#>'%')$:,*)()$,P%(*'*)$.&&&*(:\
+95310_progress:0 #:(\
+95312_completion:27 #=-,H%&$:$$;:\
+95312_description:20,84,101,120,136,168,206,227,265,289 %&%&+,=/$'&:%%'%&%&:%%;*%,F()',<$%%*,D$*,B&&'&$)$(&*,>$'-'((%'%&'$&,>%&$)(%,>/$%%$&'$%)(*',;=$(*$,;&*+\
+95314_completion:42,78,130,217,253,268 $*+()+(,R'E%&),I&-('%);%('()&,F*-%/-.&@$%//&&--&-,G')$?&-,G('%%,/<*-&\
+95314_description:72,179,238,304 $.%-@%=+&;&*%':,A/&+-)%*>&+&('C<&//)((*$%,@'&/'%+%=(%&'+&',F-%%.&C)%%<A'&,D&.')?E$&&-(/'\
+95314_progress:0 )(:'())\
+95315_description:97,148,161,185,204,245,273 #*'%%'</%-*'/.%&-+<)-%,M((/$(.%%%;:',?,H%*-,G))*&,.)%)$E*((,A')&*)%',>('G%.%%+.$%&+%&\
+95316_description:106,163,251,308,358 %*E&''-%<&G&B.&)F$'),@&'@+)F*))'&,;'(<%JAI'*%$/.,J'>&*)&(+((+,N%%)%+%%/')&*,N'(;*&\
+95317_completion:94,134,150,221,278,336 #&))(A&+'-'/'&I&$)'%+$(,C'>'&(+%/,A'('%,:&-/$**.$F&&.&&),F':%%B.+&*&%),E*:>%(%&)/)%&&,E(*$-=&))*&%\
+95317_description:24,67,133,162,186,220,274,316 $B,E&%&)+-:*&%,C&%+%-&(*+;&@&.),?)++&,I(=$*,<%&&%'+%<',?'$%%'&')%'&=(-&&$,A.'+&+')+$',?:&%;.%(\
+95317_progress:0 P\
+95318_completion:109,119 #&'+);)$--%&+%'B()'(-&+**.',E,A*))$&'.=&**\
+95318_description:126,248,385,423 %>&()/=@<((('%)>)*&('--.=,G+/'=;&&)*'A/)+'=%*+*)*(%.&,F;(*(=&'(+)(&(%'%((A'&)-*&'.<+%()(.,B)-%)%(;',BB\
+95319_completion:59,100,116,145,243,256,265,278,327,350 &C+*(*$**=,H'''&()%$&/&,E/(,<.(>,F/-'$*'=*(%&;($('$+%&#(-*%+,I%,D,?-,<%+.);)'=,I..,C>.*-\
+95319_description:90,184,315,345,374 $A$)%(-&**-./%'))(&.'+&%,;+/(/<&*+)A*/>&(*$',D:*(('=*(@)%:*?(&%*/'-)/&&'+(*,E$(&'.)',?+%($),N(+)'+*(-\
+95320_completion:70,91,145,167,267,289,324,359 $<)&+%%')+'):?(,G(/,G-&*I&*=,I+)&,E-)'+:%(&C'%*(?'=)?$%,M*)<,:;)'*.,FA*&*?,:'')$('.:$)+-%;&*F.\
+95320_description:n100,145,184,213,258 #(%$.>*%&*&':$%+/E&%&*%)-%,D''/%.)?',E:*;=%,D%()'%%&#-,>$$&@%&-%()%$$%,A(*$&*&$*'%'I'(&&*));-\
+95321_completion:21,70,94 '-',B&'/%*$()&)%*&%)&,/&%(((&,@&(&&&\
+95321_description:30,49,94,123,190 #/(&%+',@-$+,?)=.)')'*$%,@)+*(%-,=*)%(.;&'%';'/(%=,.(&-'+%.&)'.&.*$'%())\
+95321_progress:12 &,B)'>%'-\
+95322_completion:11,27,52,93 #*,;$%(',;(*)*&,?$&*%';+&(%,D*&'%#'&.%''&\
+95322_description:27,71,90,130,181,222,244,294 $(+(&*,@%&'%&%%)'*&%:,D(&($,A+($/+*%*$(,<./(%;%('%%$&',G$'<($)'%)%$(,@($%.%,@'''(((%%*$%(+$'%,D%&$'#&%(\
+95323_completion:61,92,139,175 #-+%%)-)'($'#&'&''(%,B<%'&)&&,B&'%&$)(&$&('&#'&%,F$('$;&&%&&$&,>&&')\
+95323_progress:0 #*\
+95325_completion:0 %%=+>)')$+))&*=%%\
+95325_description:33,55,69,121,148,169 '%(((+%(,C&&%&%%&(,/&&$,A&$%)()%(%)%(;$',F(&)+.,>'&.,B&-$*-)\
+95326_completion:21,70 $:(*,:%$<('-&#>'&&&,?/%&&()'%</'\
+95326_description:32,93 !%(-$'%'$+,@&((($+#/&-/-%#*+',;%'%&&&\
+95327_completion:21,35,80,121,126 #''-&%,;'&,@&'&%&$%'&&(($&*,H&%&(&*&$''<,B&,)='(\
+95327_description:22,79,124 %''$*$,?&*-&'A.'&.%-,A/$))=%%(((,C(@%'***&)&&:\
+95328_completion:20,47,90,138 #'%.,@&+%.+',;((+&**%+&%,F&+&;&/%/&-,A)&&('-&'(\
+95328_description:56 %(&(.'+&$*&..$%,D-%/&&&'&\
+95328_progress:0 #$&(*'F\
+95329_completion:11,30 $&,=(('$,@%)$*&(%/$%&')(+%*%$/&\
+95329_description:38,84,120,146,196,231 #'%$(-.%*%%,A%)%%:'%+&*$$(,G%-++$*,K($*%&#-,@&&&+%.&$'%(%%&',J(=%&&$,Q''%'-(#+)%$(\
+95330_completion:22,67,96,113 #$.%(,A;/&(&&.)&(&,<%')+($($,@'&%$,@&%$)&+'\
+95330_description:27,61,112,137,172,220,254 #&*%$%$(($,=%&%.'%+$'%$,?%'=%%$&()%''$%%($&$',<('&$%-%,=($)'(%%.'$$,?&&'(&%&'%.%%%%/$%,@#''&.%%&&$$*,<(+\
+95333_description:57,103,130,184,193,212,282,300,316,333,354 &.=:';<*%&),<)-C*'$&($$,E'.(%%%,B%)/-/($)$='&&%,=,?%)%),?$&)()&/*%;*;::',A)'(,?&-,?(+,@&:,F%)(/\
+95349_completion:29,45,72,143,197 #'.'-%,D,M%/+-,A&'%'$')$&*.=%&&&$'&)&-&&,<.%$/&C%(*$/,C&&($*+$(%/%=*&$+\
+95349_description:75,117,216,232,294 #$+)%$)%+&)%)&C%%&)($/%$,?(&$+%&;&&&:,>-;&%+%*(:'-$E%&+%%.-&%)%+,>%%(%,>&%%;)*$%()-&)$'$.',B@\
+95350_completion:16,41,98,182,214 #/,A$%+.$%,?&*'.&%&+*$$G%((,;%&&-%&$)'+)&)&D%%(&**%&*%&,?&&&+&*'(,A&';\
+95350_description:52,107,175,204,277 %&$(*(?%%(*$$(%%,B&*(%$($%A$*+%/,B%-(%)($$'$%A%)%%)($+%,G'%%(*$%(%),-%&'&&:%%%&-$%'Q$*$$,K-((\
+95357_description:104,204 $%'%&E$)$((%($-$$/-%&(*&*%+$.%#*,I%$&)$+%&.$&;$&/$+$')$)%'&)%%&&)%*&%'$,>).)'%.$*%;$-$'%%.*&\
+95358_description:91,193 #%%$&=%)$&($'$*$%.;%%((%+$*$-$$*,B%$$)$*%&-$&>#%+$+#&/$(%&&*$%+&)%/%%'%,>'-'&$+$)$?$*$)&$*(&\
+95359_description:101,201 #$'%'@$)$'&%'$+$$:<%%)/%-%*%-$$+,B%$$)$*%&.$&;$%+&*#&<$(%'&'%$&&(&/%&&%,@'.(&$-$)$B%+$'%$-)&\
+95360_description:92,191 #%&$&>%)$&($&$*$$.+$%(*&*%*%.%$*,C%$$)$*%&/#'>$$-%*$%+$)%'&)$%&&)&+&%&%,?(-'($*$)$>$*$'&$*)%\
+95378_completion:28,44,75,111,132,193,226 #=;,E*),?*$'(%:(,?--.)'(,F')',EA(-E&.+-(,C:.*&*,C&*(+;&=\
+95378_description:64,129,200,260,372 &''-')''-%(?&(*),A*'-/'(%(<%((-'?,/P*-($':&/&:%(,BC'&-$%+%C((:,;@'%(:-('&B%*-/'=($%.()%+($%,C++/'-(-\
+95379_completion:n43,61,82,101,134,175,183,220,262,327,368 %($);(*+(*,>+((,=(*-,>)+,C+>'-,F:-'$+-.,B,=<'+&<,G&))<$))(%+,?%+$(+&'(>@%'/(,E;/((+%*,E/)+)-(.\
+95379_description:n51,80,124,167,237,362 #CK=&,I:--'#,A*)*&*?)%',@.&(<&&-%%+,?+)(/@C''@&*,E;-DC(:;$)D%()')-@'*>,J()=:&/*A-'&'&<'+)*\
+95380_completion:16,38,88,99,114 #:,>(%$*%,D)&'*%'/(%&&&*',D,B',F%(''&+%&%:\
+95380_description:20,54,118,137,228,262,296,321 #*+,D$)&%)%-,L%')-*+'$%(;%'%)('%&,A(*$'%,;&(&>$'(<&%:*>&'%+$%()*-,C'%*%;)%,E()&(&-(-,=%-%&,K'&@()(+#)&(%)&\
+95383_completion:16,43,66,74,92,126,169 %-,@+*.+,>%($%/%,?,<(''%,?$(&%%*%')+%,<)%&=(.(*',?;.%&'>(*(%\
+95383_description:n38,47,75,92,120,170,195,223 $<;.$)&(,;,A%+'%($&.,:;%%*,&'%%*$)%)$*,+$&%)(*&&%:&&'&-$%,;&'$%+$'&,>+((($+,=('(($*-(\
+95384_completion:23,53,63,83,108 $;/&,<.&'&':,=%',:(%+$),:'(%$+%&,?+%%&%(:&.&*$=('\
+95384_description:36,96 $%.+$%+*.,;&$%'(%+;%&)&=/+,@-$-%&+&'(&%%\
+95385_completion:18,38,98,138 '%-,@(%%&),=&%(')%$&)#'%$-'%%)$$'<,>)(&':$%%#%$&&&,@$-$&%%$%\
+95385_description:29,74 %)+*&$*$,=%*%>&%='%%&,A'&'$.>%&&&%)+%'''&%%\
+953_progress:0 #%%%)%.$(&<<#&'$-&&:%-$)%\
+95417_completion:59 #)</?<'%(&+,E$-%&)D&%:$%@;\
+95417_description:29,50,69,81,118,135,156,175,192,223,245 %C)-,>(/(,=*'),@*,=/.)&(+',@+*,@'&((,@*;,?'',C(&(++&,E-(*,A--\
+95418_completion:7,36,74,95 #),)&&&(%'%',D&*$-$$%+*(%,A$%*($%,>&'&$'\
+95418_description:21,42,63,95,110,133,151,169,188,209,232,254,282,315,322,338,356 #)((,C/)),>'(),C(<(;*,=&(,B(**',>&;,?(*),>'&&%,C:(,C((;,@)&),H'*('*&,@&)<)(%,E,=-&,='*',@+\
+95418_progress:0 $\
+95420_completion:21,40 #(.,E)'),?'&('\
+95420_description:44,120,142,188,234,277 #-(-+%'+%%.,>((&$*-*<>&$&&(%('(%<,?%'('(%,>&%%.&).$%+)%%,D$'-$%$>''%%&*),<'%&C&('<##%$$,:)>%')&&?-()%\
+95424_completion:25,53 #//),?.)'),H(*'\
+95424_description:31,49,70,84,102,136 #)+-.%,A*'(,>''%.,?(',?)',D)+-%+*,E&..\
+95424_progress:0 =((=()\
+95425_completion:35 $A-'.,B;;((\
+95425_description:34,48,70,84,106,123,144,179,206,228,261 #.+<.,A+,A&'-*,='.,;*)),A(),B.&;,<*+&)&.'&,=---',B(<,C**+%((,H'/\
+95426_completion:23 #-:,C.&'&A-$&:'$(\
+95426_description:31,89,136,175,219 #)+$&)$'),>')$;-*$%%?'(&%(#%,=+%(+)&$$/&*/,=%$&'%)#(*%&&*,A'(%-$&**&(&+,A%-)*.%++*((;-'*(&%\
+95427_completion:28,116,148 #-=*,Ac|<)&,BC(:,B*;(\
+95427_description:28,38,57,83,94,117 !<C,A,@)<,=)'&)*,B&,?((;,@-.*@-:-+\
+95427_progress:0 &\
+95428_completion:24,72,115,173,204 %(.,H'()'('*(-'%:,@*:&+%+$:&&,=)'(';;%%'<'+',A+)<,M'=+&*%;'&A(&>\
+95428_description:36,70,90,101 %*/-B,>)&*/'/,A'&%(%,A',?('+&*(.\
+95431_completion:n63,70,91 %@+(*&-+&*%.*%,A,=<*,@**'\
+95431_description:54,109,132,147,219 $%'+%+@#&-$-'',A(-&)%=+%)+$&.,A*$&*',?&(-,.&+%;=(%%.)%/&)$&+&,E+;&*&*'*&\
+95432_completion:27,40,71,86 %*+:,B),@(*/<,A*,D-':*\
+95432_description:63,108,129,149,166 $(;'@-</')),E(--('.:,J)(,I(),I+,E)'+&.(\
+95432_progress:24,40,62 %:(),A'&,B+),J('+%)$=\
+95433_completion:15,36,51,84 %*&,=--'$,:.',</)*(($,E((\
+95433_description:44,53,71,93,108,130,155,174,186,208,223,246 %(/(A&(+%,A,=*.,>+%-$,B'),>''-%-,//)(),>)'(),;),=))-',>*,B))'%,D):)&.&'\
+95454_completion:62 &%*%*$-+)%-&&*+&(,C((&+%-//$'(\
+95454_description:46,73,115,155,233,271,300 $'))&%>&'%&*%,@%)$%.'%&,>%&'&$+$>&&(&,B'%&%%($D.,?(;:&$&():'%-.%%'%&(:,B&+%(A;,B%'&%*%%*,A$''&':'&)&\
+95472_completion:13,27,60,74,113,137,141,147 !&',=&(,?))%%(&*$&$,A&),@('#<%&%%(*$,B.(&&$$,@,),:)&>%\
+95472_description:37,69 '(*:%()+,=%'*(&%(&',A)%%)%&&\
+95483_completion:76,132,213,243,275 $%*%%(&(%.-&)%&%'B'$&.&%',/'(%(&'+&:&@.,D+&%-*&$&'-&?)+&-&-:%,B&'-&.%&,@%.&&#>,DE*-%$*%&<&)\
+95483_description:27,138,161 #+(%&&+,?#''$(;%'%$%&%'&=)-&E&%%+&%'';%$>$&,?&:*$%,>'$:'*.+\
+95494_completion:33,135 #;*(&%'&,B%&%:&$+-&+((>&;'.+)/(''&(%',?()(&+$)'$&A+*&)A%'':'.\
+95494_description:78,154,230 #$(*'$+..$)*($';%)%*'*,D%-';''%.%*A'$&&.%&*,E)%?%%()%'*B'$'?&,O%))$)*.'$*G&-%)\
+95495_completion:15,26,51,85 #*'%,:',>%.%+&*%,+(/&('&$),B&%#+$&%*%%\
+95495_description:46,103,201,230,257,299 #*/%+&$;'%)+,='%-%#;&&*-$%($%+.,;/&$+=(.$&.-*-(&'$()$%('&<',C-&((/,A')*),H'.%):+&+,C'/(&\
+95495_progress:14 !/,=&'&$$&+\
+95507_completion:23 $)&&*',>$&-&+&%&$'%)+/-).-%'\
+95507_description:66,98,131,167 $*&&&:%'%%*'&.$%')%'+&,='''=((&,>-)'-*'',=(+'&&&)=,?**%'<$'(+\
+95507_progress:0 $:/%>&)\
+95508_completion:23,48,69,85,118 &)'&%&&,;*&&*$&($$,.&$''%&'%,./',=('-%(%*$&,?(+\
+95508_description:37,94,133,172 #>$%$%#'#%'+,B&()%/$)%+$<$):%%,>C$*-/,E*'$&->;),-*#'&.)%%\
+95511_completion:22,56,104,146,181 %:,I$''$)&&'&(%,B%&)*%'&&/%)%&',D$'('%&'++*%',C%'%&&')%('%$,?&%(('%*&-\
+95511_description:16,69,137,175,205,253,287 !/,A%&+%$'(=)%&)&&),B%&'%&'''-%.@%:*&&.,?%()#(-%;,G%(&%%/)%,>&$&*&.%*>'*,D('-)&('$&/,(@-%/$-%&%%&('\
+95511_progress:0 ?\
+95534_completion:47,86,111 #%%&$+/($%&-%%,J&)-$&%'/$,K'=',C'(&%\
+95534_description:n35,88,141,169,215 $%'%*%=%$',A(&$'&*&$'#'.+&'&%$%,@#&'$'$(?&(&$%*$$*$,B)(*$G$',$/%'$%'%-%=%$)'(,)\
+95555_description:54,88,136 #$*+*&$>)+$*'$*(,-+%?$(($&$,<?%($-)();)%,:*%%&%'$&-\
+95561_completion:20,41,58,88,108 $'&&(,@&(:,@&(-,:(%D,K,T'\
+95561_description:n43,70,91,103,142,158,183,238 !%*+%(;():,>*)$%%$),C*)&,D($%,:)&&'$%')-%%&(,;('&&,;$%&%%%%')%$%,*%+)%#&%A%%)$#(''$%&,B$%%(#()('#&%$*)&\
+95561_progress:0 .\
+95562_completion:15,31,60 %),@&'&,A'&%);,F:((%%\
+95562_description:22,72,127,145,177,195,245,290 %#&#.%,B))&'$%)'<&$)%,I.%%''%&&$&+%#&'((*(),.&%)%,A'%'+'&*&,A))%,B'>+'=%&%&((,B%'&&:$$)$&:%&%%%,==&*%\
+95568_completion:19,44 %$.(,>&(+#)$&,=(-/'-'$%=$%+%)$\
+95568_description:39,86,125,179,209 %%%*$'.$$'$.,B%$&&%$.$)%%&(%)&',C&-%C*'',A$%$'%&%)(&&$%-B$&$,B(*'$$(*&%,<&%)($)\
+95568_progress:0 !&$*%-*%+#%'$'K%%%%%'.)$%&$%\
+95569_completion:27,68 $$&&&'($),@&$%*%=$&)&&%,B;&)+$($*%)&;#&$''($(\
+95569_description:73,116,141,197,218 #&(%''$%'-%*$E%$+-$-$(,C((%+&*&)*($%,A'&(%*$&,=%')$&$=(&&%?$&/,A'%.'%,<%&('%-;$$($+)''$\
+95569_progress:0 !%&)&:'\
+95599_completion:21,50,74,92 !%&(-$$&,.%&+%)$'%*,;%+(%$.,<%))&,;*&'&%\
+95599_description:60,106 #%&%($$(($--$%%%&.%#.(%,=%%%$)')+&&%)%&%$)',-(%'$)$$-$&(%%!&'$\
+95599_progress:0 )\
+95601_completion:35,46 #.A++,@,D.+\
+95601_description:38,94 $&)(&&$$%+-$),:%+('$$-+$&>:'$),='/%%<&$*&$\
+95602_completion:28,60 #<*/,A):*&.,B)+\
+95602_description:27,46,64,75,117,132,148,162,185,216,244,260,276,295,314,336,350,376,398,416,428 %(*=,B()',@=(,<((,+('-@&(&(&,B),C).,=&(,=+-(%,@;(<&,D%'('-),@*'(,:(*(,;&(.(,-:)),.():*,-(),;&*/.,?(<',@/,E*,=.E\
+95602_progress:24 &*'.,A/)\
+95603_completion:33 %/&$+=,@<\
+95603_description:71,126,158,208,264 #((*&%))-$#'+A%('&)',E%&$&'%%(&<%%&&%&%''$(,@-$'&&%%&#',C?%%$&%'%+;$%'&%',;&);#-$)%)%*$%(-$%,A$%$$)($%%)\
+95603_progress:22 $%/(&,>))'$'$)'&*)'%\
+95611_completion:27,56,82,112,130,155 #(%+%&%$,E%%(%%(+%(,=:&'$'#$,@%&'%:&$$'$,='%%),A&(&'',F&+&*%%$(&'%\
+95611_description:29,48,68,113,175,203,235 &%*'))%,C($&)%,=$&&(,D($(;&/$$+&.%,<?$%'%'$*%&<&(%**&$$,@'&*$($)$$,?%&/%%$)'$+,:=$&&%+%\
+95613_completion:20 #&&&,I$(%)%&)\
+95613_description:72,141,180,197,253 #&%%(')$%?$&%-$&$+(#%)%%*$$+,.&;)$*)+$$'%$%&?$&<%'$,?$%:&%+%%$&+',@$%&$'(%,+#'''&%(:(&)$%)(+$$,C($;$'''%\
+95615_completion:53,84 #&*$&+'(%&)%F&),;&%%)&%(+,D&%(*$+&$&\
+95615_description:50,110,160 $$%(=&%%$$&(%)&-,C&$$:)>$(#(;+&'$'(,='#+%$)(%%-$%&@',>'$(%$:&-$H+(&+(&''(*<%$&&*%$&$#(\
+95621_completion:26 #.%$)%$,E/%)%%)*/*%%\
+95621_description:46,114,178 #(+$*#'%**%)%$(,A$)&&&+*&#'.$$&)%%&.*%+%(,/$&$($''')*$''-'-&%(.$%,='&&-$'$)(&%\
+95621_progress:76 !%+$*/(%('%)$(%'%:$&(-&)%,@$%%&%%&&%=%$&%\
+95642_description:8,24,46,55,67,104,164,192,204,216,240,271 #%,/'$&&,?'*&$$(,=,>)$,=)*&%&%%/$.,=$$%-%$'%('$?%#&$)#&-$'%,>(--&',C.,;&&,=&+%($*#%,..B%',D''%;$$%%%\
+95642_progress:0 &\
+95643_description:75,122,172,210,242 %$(**$$(>$&%'/%&)&*%*'$',B$&'</$-)$>,?$$(#&$$%&%''=$&&-,F$%%%(%')$%+),D%$(#*')$-,B)(&&#B%#<:%\
+95643_progress:29 !'(&C,B&&($-<%&$&'%$+'\
+95646_completion:22,51 $%%)&&,A&=+,J$%%(*%%%)+%'*E%*?$'(\
+95646_description:62,143,209,285 #(.C($*)%;),S%-<;*&D%)$=+('-,F%H()%%I-'A&%,:/&+/:((B%&(/*(,K'%&I&'%&>:*\
+95646_progress:0 #*./-=%$D(D'=\
+95647_completion:16,62 #$'$%',;*(%-)($&;'&,C&%%)%%&\
+95647_description:44,115,141,174,230,260,278 $&>/'$)(&-,@'-&(%(%)'-$'%)<*%*%-,?&&((-',@&;(((*,C&;)'/%-.-*&(,>'%%$'%%%$&&%,B''*&,/$&))$'%&\
+95663_completion:46 $W&$;,IG+\
+95663_description:33,122,184,224,281,295 $&>%%;,D()'--+($(->&)*&.'-%'$$,J).%?'A.'&<,F<++(*)%,C%>:($+$%-(&:,H(&,?(/&'\
+95664_completion:36 #%%$+*$&$.*$',/$'#*(/&$%%%\
+95664_description:39,71 #'-.(-'&$(,?&*$<%%)),<%'-(&-#'.'&*$%((%(\
+95664_progress:15 $+',<%$%$'%\
+95682_completion:43,69,99,122,180 !*)):()%$&,J%<'+,A&')&:,H&-&+,A%@&%+.-&%--&,GC%)%:'%&-C))'%?\
+95682_description:n17,59,143,178,254 #,N'(&$A?,I&/$%J?()*-%'($(.%'+,@$*(&>(-,>+'(:*('<C(%=%'%,J%%:**$'(:+$&F<&(+'&&*\
+95682_progress:41 $((%&&=*,N%&'C*\
+95697_completion:19,36,63 !&$%-%,<&$&)$,>&&%(%$&%'',;$%'(*&'&%&-$$:%\
+95697_description:34,91,116,153,169,198,265 %+'&$''/,C$&((;&'&'$-%'))+,B':%&',A&$&(%*'%)$%(,B'%,F+''$)($&+,+=*-&&%%*&$*)%%))$%:,@$'$\
+95697_progress:0 $<==@)=>\
+95737_completion:60,91 $+(%.&())*%%*%&&*(,>&+$%'(%-%&,:)+&*&%/'*%&(\
+95737_description:89,133,244 #((%=%;()%%P%:%*(-$*,C&(A&/-$'),?'-$$-'$%:(&)'&&:)$$<:?%&(('$%:$,G$%)'%+.$-\
+95748_completion:34,74 &?'%-%%,D$&'&);%'%&$&$(,;&&()'+$'*$'%%'(\
+95748_description:13,82,122,181,221,245 #(',<''$%)%$'%)%$)'&<&$%$&+-,F$&*%$$'%'(&$%)$',=@%%'$%('&$'*)*$$*'%,@$+%-+$$)(*$,B$'%)'),?(&(%-$($($&:'*%\
+95748_progress:17,43 %&%'$,>%&$-'%%%&,;%%.$&%(%'\
+95751_description:44,100,125,170 #$+%(&$(%**'**,<#'%*).-$)$$))/%%)$,:$%'$''$.#%','$-*$&'%&$&$)$)%%),<$&$%%'%)%%%$%&'&\
+95753_description:25,66,87 $%++'),<')$$+(+#&:+,<$($%(%$,?+-(%%&$&)&(=)$$.'(%);-\
+95766_description:37,113,156,211,290 #&+%=(.,E'?(+=%%)%%-/(&G',=@&(%'%:$+,C.%&&'$/=%$--,I)B'&+/'F%%)+%.%',G'')()$/E&&C(\
+95769_completion:14,36,68 #(&,=(*'%(,>($(((-(',>&(&-%'(-%)+\
+95769_description:36,70,91,124,143 %(&&%+%%)'(',:)$)$&*&-&(,=&%%''%,>&')'&%)$-),:'&&-,;'(%%&%&)$=%$&($'\
+95770_completion:n36,85,105,138,181,244,280 #.):$%+%$%,?+&(%&%*-&)%&+,E*'%%$),/-$%-+.*,:&($%-'&%%:$%+,@&*)&($*&.%:'$''&)&,D(+$%+%'&%,I'%((&;(.\
+95770_description:81,138,163,203,225 &(-%/$)'&%%#%(($%'-&*&$&'*%$',B%%))$&$)$$)'/%&&(%+(,>&+'%%$),=%%&%%%)(*#&+&%,B#&$&%''&,='$*(($$(*$*$$(&\
+95770_progress:13,35 #',A&&&%-,A&&%+$&+\
+95771_completion:20,63,98,120,163,188,217 $(($%$$&,:<')%-&(%,O%%))%%)$$-&&,;)%:$%,=+&&'($$($&%%.'%$,=:',K&&($&$%%(*$$,;)$($&)&(%\
+95772_completion:39 !'+)%+/%*,B%(%%(&%)<*'$\
+95772_description:60,128,188,219,266 #(***''(%-&'+)&$',E'%&)(D(*(((&&))&,K/%%;%%((+$'*$<&'%,>+*)'%*&,?)'$;'%$:<),C$(=(>:/&%&\
+95773_completion:17,63 !),H&%+)&(%%'&%'(,K-&-*$(%=''#*%%(%&%%+\
+95773_description:31,81,124,196,228 #?&-%,G%%'-&+%*>)&%&,@('$&-))&)+&%),/&&/.(/%%)C)*<%,H&*)#.*&%,@)%*&)%(&;''&&/&*$&\
+95773_progress:63 %%).$'((<@%)%(',F&&*&$&\
+95774_completion:52,93,126,171 $#&)'.'*E%&$(*,;&'&''%&)&&((&',=''$&)$;(%%#&,-(*)>(<%*,AC\
+95774_description:57,90,122,154,221 +&*&**&()>&&&)%,?%'&<%#&(+,;&%'(%?%',>'(*-&.,C+&=>('(>&(&-(',?#'*;&$G&&(#$\
+95774_progress:0 '$&).='%')%=(=&&)+\
+95775_completion:n31,82,135,161,256,306 !/.($$'%$,?A(*;&$$)=&%,>)(+'$%):'#'''&),C('$''#%'%,>;)&#%.-$&($$/&$)/&%'.'-'%'$)-&,;&>)-$;%%*&,G'*).'&+\
+95775_description:65,111,156,221 #&$$(%'+%&*(;$&)*+)%,C$&$&&'%)$%'&$$)&.%,@$&/':%&*$%)'%,?%)$(:)%%.&&>&%$)&&),A(%-&+*'&+&(;'+%\
+95775_progress:14,55 #,H&%-:%-'&($,C'-%'*%%*$%)$$)\
+95776_completion:26,56,68,99 (%&%&,N%'$%&&&+',B,C&'&&%&*(,G%&*:\
+95776_description:105,178,236,312 #'&(+&'%+)&%'@&%(%'&$&-%(?)'&+&.,@$&-%E%%)(:-&;$*$%),A$&+%;%%&%%';&%-*&,A')&'&'*'+%'<&=%%$*%&''%,B)(;%.-\
+95776_progress:74 &$'-$+(-%+&$?(%'+%:%,C&%%)-$'\
+95786_completion:33,55,80 $(+'%&$&',H$%('%*,<%'%$($',F;&$%%(%%$%%\
+95786_description:71,127,198,231,284 $E$&$)$%:<&$.*-((,A%'%&&+'''+*../,@&)&$-+%%*-'$%>.$,W$(($'$+%-,B.'&/%.(&&++%;,.''&%&&&&/&$'\
+95787_completion:n15,47,150,164,185,200 #(',?)$?+,I(*:&#(;%(*'$*:*/'<;=(+$$,A,J.'.&,+:,?%&%-($(\
+95787_description:n55,67,136,160,217 #<(-+$&*%++&$),A'%,>&(*%)&%)*)&:'+)&%*%,G%'<,D;%'.&.&&&&?<$%,/A$($%%+)'%G%$&(-$&-:*'*&)($+%%\
+95787_progress:59,80,99 '&(%&)$$:'$))$'*K,(/&,G%%'$),>%%'&%\
+95788_completion:69,120,159,174,311 &%%%;&($&'&.(%%%/'/,M(<&*-%'.&(*%,@&)'%*$)')%',C,I&&$&(&$$*?-?(-$(.%/$$;%&?:%'$+$(*$+&(),E(.;+\
+95788_description:105,218 #&=:)>(%'%.@($%''':%-=%$(&,B;$%+&+$$()(%.'*)&%+>%%-%)/%%(%)*&&,B$%(%*&%+(&=)*'*-&/$'&&%&'*\
+95788_progress:30,46 !''*%$++,A'%&,@<$%$)+&*$;@$''&\
+95789_completion:14,39 %,E&&%)((,A&>*()$%\
+95789_description:40,87,182,215,277 !):'&%%&)+%%,@);%&)(&$%)'.,A($$+#&$*((&>-:=&'&%#'$.=$&)&,>+:'*&'$&,>')'A'<?+.,I%&%$&&%+;('*%&'.\
+95789_progress:0 J\
+95790_completion:34,90,117,137,150,213,238,257,292 &%@%),M:&'$&)&%$%A$*)&(%,<D&$'),:)'%*&,:'%&'&,':.)%'=%*'+&))%%,C(-$*%,A%(($),;%'&'$$$)%&$'%&$*,.)?\
+95790_description:26,86,120 $&)'%%&'%,<%&($&'%$($%'&$')%$$&/:&,?'($$)$$**$%),<)%)%%($\
+95791_completion:18,56,81 %$'&&,>$&$%%(''%&($'-,>$&$((.%,=)&\
+95791_description:72,135,156,227,282 #&:+$&%)$')=&)&$%-/)%,A#&'**?%')'*$/%('$,C(*+,A%%&(&*.$*%%.-%&/%'*$%,F%(&%.+;%'..&&,C\
+95792_completion:23 #;),E&%')(($+%*%%'\
+95792_description:39,77,103,133,150,216 !$$''$'-&&&'(),='(()''+),G&*'($%%%$'$,-)')**+,=(-,>$'(%%%%&)$%*%)$/()%)+%$&,@'%:'$$&'-%$*)\
+95792_progress:49,59 %$'&-%-+'%%=,E&,>'\
+95793_completion:11 !',=-/*\
+95793_description:18,68,121,145,163,180 )($,A$&'+%<$=.%&''%,:&(&.'('%&(%@&(',=%$-$(&%,>%'%%&$,=(&)'%,.*%-)$(\
+95793_progress:0 #')&-('%(*%'(&\
+95795_completion:n16,44,67,180,239,258 ((,@&(%%$%)&,E%.'(',=)$&$%+';.(*$M%$((%%('*)&&,o'&(&A%('%%(%=&(&%,>''',E((/$(''A*:/@\
+95795_description:n33 $)(%+*&(,C+&:&:.+B&-$&+('<\
+95798_completion:11,56,81,122,149 $&,<&(%+%.+($%-%,B$$-$%%%%'$$,:$$'(%%%(.$&(&*,?'%%(&%%&',?#&':(&+\
+95798_description:57,91,177,193,238 #C$'%$'(.)%&**$,E$&(%&&.$$&&$(%',*&%*>.%*<%='%*&/&%:%%&,A'%-,<%*'&%#%:'&%''&*,>#&+))$:=%'&%)$('')\
+95799_completion:52,120,146 )*=+**$'&)%),A)(*&<).%@&/&:',>/%;,E&((%+A'/.&(/;&:*\
+95799_description:51,88,122 '$)('-&/$%;(,G+%#;%<,J&&(.%''.&,<$'&$*$'?$$.&\
+957_progress:32,87,113,118 #&:@%%,B+%'@$+-$-$$;,C&%'%+&),?,.<%'&\
+95803_completion:72,167,251,297 $%&(.>$.&&$(&(B)%,KI$+$''%)@('$$&+%.';%(%))'',;&&&$)&$+';&>.%&*$%++$%,S%+&/%(&*,X%&%\
+95803_description:51,100,131 #%%&(%%$$*?$&&$)$$%,D/-.%=%%&)=,;*+.&$$),?%$%%&$%%<$$+$$:#%\
+95803_progress:0 %(%&/?\
+95805_completion:0 #%'(&-&%?&(**/(%&'&)/&$*($\
+95805_description:107,169,263,308 #&*%$@/%@%('%%*&%C&&/('=@&,=''.%&.$%=&'''-%&/&,/$%&'&>'';/$'$%$)$%(%%B/$/($%,C'.&%%&&%))$.*,>)&%\
+95805_progress:0 !%*&$=.+$\
+95809_completion:n26,61,88,113,131 #:'*,F&%.'-($$$,F&(%/'%&,>&))$)(&,:'$&(%,<&%$$%)%#*%%\
+95809_description:n41,89,117,139,200 '$&$)'-(%(('),;%(&(&&.&++&(&'$,<(.%&$&%,D&$)&%(,>'%%&$*)&)%.%)&.')&,E(\
+95809_progress:0 &')'+*\
+95810_completion:47,73 )*(-'%*%&.%(%,=('$&$&&*,?:+&&'(%'%'&-%($-$+.&)\
+95810_description:46,120,168 $)'&$:)$%/,O&($:+)'*F%:<&/,C(&:*$&'B(,J>::$&=('%-*&*'%\
+95810_progress:0 #.)F\
+95816_description:26,130,210 #//,H.$'(&('FB%-*.$/;*%&;&*,C&@)&&%&+-*@-.:$),F*\
+95817_description:24,52,87,155,220,250 #$&%'+,D&$$-/&,E&$'))-'),B&('$%&$''*$*C(%-%&($($,@&.(&>;%$&%)&:&&),E#&*&'$%%'',@&%'$(%$%&''\
+95818_description:70,128,217,274,322 #'&'*-'&&$)&';/&&$=%,B(%)%(?*=(?+,=.&(('+$$(?&%&'-(')&+%('%((,D-%$.<%%-('+;&,?(**$+.')&&&%.,=./)\
+95819_completion:41 '-%''($&)*',C%$%*($'#'(=&$)F#&-&+-&:<%&%''(\
+95819_description:34,151,252 #C;,K:%'*&*'JB&/+.%:=.%'>%+,D&@.((%(*;.=@/D%:,H+\
+95819_progress:0 !I\
+95820_completion:35,94 #(')(%@&,@'#A&&%(&)&'$+&%'%%&%,?&&#'%*&&\
+95820_description:57,153,188,244 %%%()%)'<&$-%<%,F**+B%'&(E$;&*$**$+%().',;')*$%*%+,G#&&%%&('F#&+%)+,D&&;%(\
+95821_completion:38,58 #('%&A:,E(%&+(,.)%%&\
+95821_description:67,117,186,252 #$<&%-&&(%':%%:;&,G&%':&*(;%-+,C.'$)(#&-#'<&$%&#+'-.',?(?%*)$?&%'();%'#,B#&''%$:(&&(<(%'%&\
+95821_progress:0 #.>\
+95882_completion:29,54,105,127 $&?&*%,?-%*%%&(,<%.$)%-%-.*+%&,>)<,D%>%+)*+&-&%\
+95882_description:53,107,150,171,215,247,287,316 %%-.)%'($$.(/$,C&$'%$=%%(.(+?,C%+('&-*'&%&(,@'*%+,=()**@$''%%(,=&*-%)%*&,>(%''&(%%>&',@)'&%'&>$%,**-\
+95882_progress:0 C\
+95883_completion:44 $%*((&$)-$$+$%*,;%(%%*$-%\
+95883_description:54,86,120,142 !%;&$?<$.A#&,;)%$'%:*%&,=%'+$$(%*$%+,=%((%)*,.%&&%%\
+95883_progress:0 &&)(&.\
+95884_completion:40 #*-'**$(-$%,='$+%)+&%*$%\
+95884_description:24,68,97 $%'%'%*,@&$'*>%((:%$,A$)*$.$&$#,>(%%'&((\
+95885_completion:19,42,70,106 !&*)$(,/$(&**%$,.%'(%&$(%$&',:%()*%-'*%,@++%'$\
+95885_description:25,50 #%'(($%)%,<$'(*$),@$+($**'\
+95885_progress:0 !%))'+\
+95912_completion:56,106 %<&;)<'*'.(,@&'/&')'.%&*&*&,=)>\
+95912_description:74,120,192,268,317,358 #')'&'=-*&K*).&%,A%/<)'-(),H%'&$'%*%'?&&%-'(&$+%-',C''.&*:(E')(C&&&'',=&&+$%-+($%*:(,?).)';%:'),+-*\
+95912_progress:0 :\
+95913_completion:12,32,83 %$&,;'$.,C&''*%?&,e](%\
+95913_description:n31,67,131,182,204,263 $)(%.($&&,>$''B()(,@$%?''%#/B%')$&$*,I&*'%')?&$)'+%(,<&*%*),;#&'(%:$%%*-$$&(&)%%$'%&,=$&)&A$'*%-%%\
+95913_progress:0 *\
+95924_completion:18,86,118,150 $)(,A(&&//&'-'&%'&$%)$/%'&,B%&'+&(&$($,@<$&'#(&,G$)'$&'.&&/\
+95924_description:14,37,69,81,143,169,206,231 #',B<&+',<'&%.%#.'%,?'%+,)**&>'')'+&/*$$*,?+:,L'((%%-$)%&'',=?'%',?&'$''\
+95925_completion:16,41,71,93,101,140 #*(,?('$'$%,G$&%&%%&/,F'+&)),:,;)$&('%#;&%(,E%%%\
+95925_description:34,66,98,133,210 #?''$:%#,A%())%*%/&,.')'#'%&&/,?$'($(*&%%&&)',.&)&)%:-$.&%**+'$*-'%),B&'.&%%/$&)$C%.*$$-\
+95926_completion:16,39,94 &.,=&%%+,I$*;;'&%(>&%,K)((&&\
+95926_description:17,48,122,153,176,201,235 !(,J$%$)&($),I$&))%'+$$*)%+=&&-)%**,A%*$%('),I$&+&&,D$&&$-$',A&&$%;$&$-,D(&-:$&%'%*$'.:B&$%+&%&\
+95928_completion:16,47 $,J$&*&+$(',C/$)$&/&'+$%+$(>?);%\
+95928_description:31,113,201,268 '(%&'$&'(,C$&&.-%)%*')%'$/&$A'$%*:,B$&-#$(.<%$&()$*')>'$#*<-,D%%'&'#'(*&$-'-&/%$*+*,?$%')/('%$+$&\
+95934_completion:8,24,44 $,;%('&,<''-),/($($$('&)#'&\
+95934_description:48,73,93,156,215,245 #(.)()$&B)$',?*?%),/.'$,E-%*/&%'%&%'%$%%(%%)&%,I.$%%)%%*%)%$&%(*;&&$,?%&'$'+)$%%($,+$&(%'$&+$(-')%(#)\
+95934_progress:0 Z\
+95935_completion:57,107,132,152 #;&+%('('.%*(%$&,F:$()(+(%%&+&'&,@$:$%$%,D=),@)-)?\
+95935_description:77,140 #%.*&';;++/:*&$:,E.+'(&($&-.*.:&',?)&*>(+&&@&:$%*)&$&('+\
+95936_completion:35,74,110,167 +-(*+,H'*(+*'%*&&&%,/I&+*,D(&-A<%<%'%:,>*/'+(\
+95936_description:76,139 #&/(''//*%+%/+)'$.,F+)((%'%'*./+='&,?+&*?).%(;&:%/'%()(+\
+95943_completion:n46,62,84 %/*'%)%)%$+&(&,=()%,>'&&)%%%,:)$)I\
+95943_description:n11,41,58,85,138,171,200,248,277,296,325 %&,<+;=,C&*,C:-$*,B**';'.-/%'/,/'&(%-&)&'%,<:+%/&,?'$'%$'%'$'/%$**/%,.'%)-&)$',<&%(&,A$&+)&&'%,A(''()'\
+95951_completion:18 &.',=:)*\
+95951_description:37,68,158,181,203,228,243,275,288,333 #*<'(((&,C))(*&(&&,=''(%)**=&&&((%-)&)>*&&*$&,A&((%'&,?&'$$).,<(%&%)),?)',@'%$*($&)%(',:*(%,*'(*(.*+/',B+()\
+95951_description_pf:39,69,164,189,218,242,254,293,310,348 %*C'(''&,A'((*&&'%,?)&'%(*)<&&%*(%-*&&?-'(.%&,G&('%'&,C''%%.:,>*&&%)',?(',:'%&*(&&-&)(,?*)&,;'&+'*((-&,A*/(\
+95955_completion:24,55 ';+,A('$+$$(/$,='-&;%%($I\
+95955_description:39,66,82,101,128,153,192 #'%%>'&'(%%-,:':&(%,D.,B)&%$&',:+'*?,:)(.$)%,<&&'''&>'',D$&&'$>&&.\
+95955_progress:34,58 &'((?)%,@&&%&(&:,+\
+95957_completion:n27,63,76,94,113,122 #((%)$*$,A%'*%'%)#%/,B&&$,=**&,=A,?%,;%$%\
+95957_description:17,43,76,108 !'&(,@%((%+(&,=%&*)'+*,C%%*)&((),@%'&$$(\
+95957_progress:0 H\
+95961_completion:9,17,32,52,81,95,119,144,157,171,188,199,209 #((,&,=%(',=%)&%$%,?'&$'#(*&',?&)*,-%'-+,C'($*%&*,:(,B'%%,>('(,=&&',-,A$(')\
+95961_description:n30,48,77,109,127,166,198,220,263,279 !*)/%+,B$&&',C-+'$&(,A&**'%%'',E%'&&',=-%&%'.%&%%&$)%&,*%'%#('%$&%&'&,=(&)$%&(,/%&'%$.>%&$&&$&,>'%%(%%&,)&+&;&$\
+95975_completion:n14,31,56,94,120,136,151,159,162,196,208,228,245 %%&%,;('(&,;(*'$&%,D'&+$(''*&',C'%')%%',B''*,:*)),*',.,*%**-&*$%$,@'#,>'&&+,@'&'#,@''$(&&\
+95975_description:27,43,60,68,83,131,169,226,272,292 #'((%((),:%%&%'&,.+*,=),-&&%,@'$%'.#*(%+%*&$%$($,/&%%'+(%$)&%$*,@(&&)%)$'*>&()&&$',?$$&(%'>%%&'*%&%%,?%$&&$(,?$&%(%\
+95981_completion:79,127 &)(%-(**A'.+'>$*+$$,=(;*D*+%,E&*+&-&\
+95981_description:39,116,161,213 !+((:&)&+,A$%-**'*$--%*'B''+&$&,B)%++.&;-%,B'/'++--%-'),A$&&)';&'&$*$)>*%)>.$$+\
+95982_description:43,104,126,158,206,251,266 #))+'-*()$&&%,;$&')%$&''$&)%*'-&(&($*,<&%$'(%)#,;'('&'&'+$,>*)'%'*%'&&'(/%,@$&)'$/*(%)&(',A',E))%:%$>%>\
+95983_completion:n41,70,96 !;('-($-)$$,?&)*&%'$%(,='&%A,@&&&'$)(%&\
+95983_description:22,63,109,161 $%.%),?'+$&)*'*%(%,B&(($*.%&$*($)$,B$/$'%/%$*&(%+-$,C%&%$&-&+$$%%%($$**$&%$\
+95984_completion:12 $',>'%(%$(&#')''%+\
+95984_description:24,57,89,145,169,207,233,267,295 $(.$&$,A&$'$+(&;,B%)$$-=',?&')($/***$&+*&&,B?$&$,C$&&#)&)%'%#+,G%(&'%'%+,=%&'$$'*$&$$(,C)?&'$,A&%$/$'$\
+95984_progress:0 .\
+95986_completion:16,37,93,124,143 &''&,;%'.(,>'%'D('))&%'B,@&&%*%)(%&,@%()(&%,*%()&'-.'\
+95986_description:19,54,71,107,162,180 !%).,=)*&&%$&$%'&%.,.&$'(#,=&&+'%-'&/',.%%%%$&'$%&*%(.$'+&),C'*%&,='&$'()&&:\
+95988_completion:17,47 #*',A$)).(&,C('&($&(\
+95988_description:19,44,78,96,120,149,187,208,256 #(%*,B(%<&,C'&&($&(%+,F'%'&'#,:)*$((&,;&(%&%%''',A'%'&('&.$&)&,=&*#)+,;%&%)%.%$&%'&$*%''$,>&&$$(&*''&&-\
+95988_progress:0 .\
+95991_completion:12,33,80 #,C)&*$',>''$(&).';*),A)#+\
+95991_description:87,128,143,157,210,273,292 #(-(;-;$+)'$&;+-=%'*,A&&(%&%#'(*%&%$*,=&)%,>%&#+,-$')'+%%*&*'&<+,A$)(&-'$<'$&:'$'''%),@&>%*,'-\
+95991_progress:0 *\
+95992_completion:14 #,H($$*;$&*'\
+95992_description:28,107,120,169,217,258,285 $:-&,I';&%+*%'>%(%$--'.'&+,B:,/('&((':&''$(=,=)%-'/%>%)&&,B-)&/:''),@()(+@,)&\
+95998_completion:45 $)'%'($<&&%&$'$,B%&*'&$=&*$+)/<%('\
+95998_description:22,61,76,133,199,271,306 %*+),>%'''&%($%<),@)',A%*)(%&.<-@%,F)#'**%($((%(&/$$-%&,O&'$'<-&'%)$&'&%*&:$'&&&,A*%)&&<),D()(*\
+95998_progress:46 #)%-)$.%:',J&C'A;&%/+=$:(\
+95999_completion:19,59 #+),B/)%*$*$-%.,:&&>%%'+%-$\
+95999_description:13,55,88,108,139 #,F.=($&&.$),A-$%($$+$.,A*%/,?&%%<%.,C$*?&#%'&&*;%%)($C**%.\
+95999_progress:0 !%$&&/\
+96003_completion:12,33 #,E%'%*%%,<*'$%&$)%*&$&\
+96003_description:46,98,159,175,229,261 $%@%**&*?,A$)$$)*(?%&%#&%%&'%$,=(/$+*&'$&;$&&#&&('-,='&#(,=&$-%%#):$F$&&-,?&*)&*$'$&,A%%$$%(\
+96003_progress:13,26 #&(,<(!&,>%%%$'\
+96009_completion:26,57,74 +&+',E)&&())$($',;'*,B($((/'\
+96009_description:46,113,120,155,175,230,298 %&(&**%+(%%+$,D'&%-.*('&<&)'&)))'%,<,<&''((/'$'$,=((&&,B%%%((((&%($&/'''*%,@&(/%(&*$**&$-(%/%+&$,B()'($'+*\
+96010_completion:63,90,112,232 #&:%%$'(-'$'C&(($(%&,;$&*()&%,B(:,E''(&%%*+'%:(&*%)%:%%+E&$?&&A&*(,E$&)#<C&-%+&)%%%\
+96010_description:118,224,261 #+$&'%%-%+%(;%&+.+A%-&*$';.$&.),G$&)(&>&%&''$$)('/%&;'C&:>%%),D)'-#%($$:%&,?&?$%-%&)'-(%'&\
+96010_progress:0 P\
+96015_completion:65 '%&'%'$-%&-<&$))&)$'$',=$&&&'&<&(()%\
+96015_description:35,110,185,204,274 #)'&.'&)$,D'('*$&@$%/;&&*$%.-'%,B$&&%%)%$%A$$.>''('%&-%),@+&&),;&%**@%&$;$)&('';$)',?&$&*$(&.''\
+96016_completion:33,72,104 '.&%$/-,@$)*'.&($$),D&''*$(.',@'%&&')%'\
+96016_description:n39,86,121,136,178,227 !'&*&$''*+'',?)(=%).$*%(,G+:.%%),C(%',=%'$)'%;)&$&+,@(%.+>%$.%),I$&'&+.(&<%'%&&(%=-%'\
+96016_progress:37,63 !(+''L,>*(%&&&)',:&'(:&(((&\
+96018_completion:n53,116 $&'%&>-$J'$',?+/%%(%A&+.*$&:%,>%&--%<%)&;%&('$(/**%\
+96018_description:49,107,148,193,232 !%&%)%+-&*+-,H)&$(D+%+$%-$/%,D&)(*)%%E,@%&.)('&))))%,@(&(&*&+*'%,B%-;'&/'.-(*(&D%%'<&\
+96020_description:58,93,139 #$+%*($%/*$/*$$'&+$,>%(%'((((%%($,;&%'-$/$&;$($%(,=($&-&%&\
+96025_completion:29 #(-('$:,<*%+'\
+96025_description:21,51 $'$%%(,B%''$'(%*$%,?%%'%%$($&\
+96026_completion:24,57,115,143 %;+,C+(-(*'),<:+$)&.)</(&,G=)',I)<\
+96026_description:25,50,64,92,114,155 &<*,D+*/,A+,@*(&(*,F)&)&,D'():+-+,B)'+=&)*\
+96027_description:27,56,65,88,99,140,158,182,202 %-+&/,>*//),>,A&)+,E,D.=++.&,B)'(,@*+*&,@((*,B)*+\
+96028_description:15,28,39,65,82,95 #-,?&&&&,-(,>'')$'.,?%''&,<'&,?&(%''\
+96031_completion:36,122,176,213,242 #*&')(-'),A)))('&+)'%$%*%<%''$&&%.$&&$)&,B*&(?*+%<($,J''%$.)&)%&,C+.&'%$&$,@$%)<&&%$($&)$&(%$$:'&'$\
+96031_description:19,35,103 #(*$,A(&',?%'$&($%&%$#%)#'%%%%($&:%*%),H&$((%%:'+%$'&%&%&$))#%\
+96044_completion:48,121,167,197,223 $'&(.%&&)')'.,B('('&&)''%$%)%<%&&$'%%.#%&$(',.-&'>'(%+)$,D''%#()%($&,?*(&(%%&#,>$&)=%&&%(%%)$&(%#%.'&'$\
+96044_description:22,62,116 #*'*$,B*$**$$%$&%&*(,A$)$')%%&%-')%%%)&:,<*%$*%$&)&&%.$*$&/'&+&%)'\
+96044_progress:0 #@%((\
+96045_completion:38,114,165,196,223 $'&'+%%&)&)&(,:((&''%*''$$$)%:%'&%%'$-$&&%(%,?;%'B()%.)$,D(($%()%)$&,>)(''%%'$,?$%(>%&%$(%%)%&'%$$:(&)&\
+96045_description:70 #(%'*&?$&*&&%%($((%&*%'(#,=)%#*%%$$-%<(&')$&$:\
+96045_progress:0 #:%)*\
+96046_completion:43,127,170,200,227 %(&'+%%()'(&,E))'('&*(&$$%*$?%''%'&%.$%%%)%,C-&':')$-)#,C(($$((%($%,>))&'&$&$,A%'*?%'%$)%&*$'*)$%:*&)&\
+96046_description:64,107 $-'%'>&''**%$*-%&&,C$)#')$&'%%%($.%&,>-%$/&*%'%($)&''%('&*&(%&*>%&+&-(-\
+96046_progress:0 #G%(<\
+96047_completion:49,135,199,239,273 #)&).&&))'+&+%,>()'((&*)'%$%*%?'('$''%/$$'$)%,=?&*H)*&:-$,H**%%-*')%',@-;'('%'%,?%&-A&''%)%&-%&)%$%=)&)$\
+96047_description:26,71,120 %*'*&/,/-$A%/:&$,E%*$')%&'%$%*%*&'&&,>/%#:$$($='+&;+#':)**\
+96047_progress:0 )%(()&(*)/''\
+96050_completion:44,126,173,205,233 #*&(-&&')')&),<))((&&))&%$%)$=%(&%&'$=$&&$)%,;/&(>')%-($,E')$%')%($',>*(&(%$'$,A&&-?%''%)%&*&')-$&=-'*%\
+96050_description:66,116,173 $*(')<&)+%$.'+&$+%,B%)%'+%&'%%&*&)*%&,?&(&&+$&+$&$)%/$&),I$)<%%-A$&(&*;&+\
+96050_progress:0 )&')?&)*)A&&\
+96055_completion:39,105,142,167,189 $'$(*$%'(%(&+,?'''(&%)'%$$$($.$&%$&%$;$$$$($,:)$'.&'$-(#,A'&$$&'%'#%,='(%&$#&$,>$%';%&$$&$%($%'%#$/*%'%\
+96055_description:38,76,105,153 $'%'&&((.%,G*/''&@%,A&((<%,G$(%')%&'%$%)&..&%,/*.&$(;$*-&?$%<'%/:'+%*'/)(.\
+96056_completion:44,125,167,197,226 #)%)-%%'(%)&*,A''&(&&)''%$%)%>&'&$&'%.$%&%(&,E-%';'(&*)$,@(&%$'(&($&,?((''%%&%,D%&+?''&$)$&/&&)&$%;+'-%\
+96056_description:81,123,205 #*&&<+%.$*$*:%$$$(/-$.&,B$)$()$&'%$$)$('%%,=;'.%'(#*-%&(&&$')'*$'$+)&(,=$&$?%'-$(&$&(?&&+'$)%((&'+%%\
+96057_completion:41,116,164,195,222 !(%(-%%')%)%-,=)((''&)'&%$$(%;%'&$%'%.$%&%(&,:/%'@()%-)$,D'(%$))%(%&,<()''&%'$,?#&(;%&&$'$&)%%'$$$/'$'$\
+96057_description:61,127 #-%$=*/%+:'%''&%,B$(*&''%%$)%-)%%:/&%%)(,.>$/%$'&$.&&C&%?)&'$)(%)&\
+96058_completion:44,121,164,193,218 #)''+%%')&*&.,=)'')&&))'$$&)%=%&&$&&$/$%&$)&,/.%'=&(%*(#,D'&%#'*%)$&,=))&&%$'#,>$%)<%%&$(%%(%&($%%/(%'$\
+96058_description:64,108 %/&-''&')&+*&-')%,C&)$()%&&%%%($/'%&,.)-;&&'/B%&($'-*($$$:('+(\
+96058_progress:0 '%'))%')(.&&\
+96059_completion:47,127,179,212,240 #(&(:%&&*'*%:,>)('(&&*)'$$%)$<&'&$&&%>#%&$(%,:/&)@()&-)#,I(($$(*%*$',?))''%$'$,A$&-?&&&%)%&+%&)*%%;(%(%\
+96059_description:94 $(&')&)'(%E$)$&('%%*$;(%&<'''%,:()/%)=)&G%)(&A&)-&%(&*((%C&%&&'+.'\
+96059_progress:0 $H%**\
+96060_completion:11,34,128,196,302,348 #,BK,<?&)=%$;%*&'-+&)*%:)%&,S%*.(O&H>,F%$'>((%$*:%%'%/()/%*)$$&*&-/&&+,@'$-%)%(&-$/',C:().(='&+\
+96060_description:50,92,176,254,297 #'&%%)%))%'%//&,A':-&*&-)),?$&&('='<');=&+H,H)%'$')$B%&:$'%%***$'.(,E'-:%'+%*%,HG$&(%?>'%)'<*)%;\
+96063_completion:13,32 &,B*'),?+*&%*%)\
+96063_description:47,127,157,221 !%($$+'+).'?,=())%$+'$&$&.%&&&&*%&$(<&(%(%($$,-&)%&*(%),@$%&&(#(:$$(%*%;$&%%&&%$&,A$&&$($&(&$\
+96063_progress:0 /\
+96067_completion:28,69,109,136,158 #>%&$&((%,.'&'%$(:$%%'((%,<&'&%<)%%&*%&,=($'$'(&(,?-*+,>)%&*$'.\
+96067_description:42,114,143,166,197,216 #&%%(%...,L<($'+($.%&+&:)/$&;,=%))$&$&*,A(%&$''%%$,;$&)%$&%)&,F)%'('(,)%('$\
+96075_completion:13,38 #(,?')'&'&,B*%\
+96075_description:55,75,128 #'.$($&%(%(-+%-$-,>'&$+,A%&.%%%+&':#&'%)&,D+:)&*.$&&&$-:&.)'-/$$('$-/$$:'-()=$$:\
+96075_progress:0 $))%):\
+96076_completion:12,34 %(,<&)&''%,=*%\
+96076_description:78,99,150 $&+$($%&(&+;&%*)(%A&'&*,@&'%+,C%(($$&+';$&($*&,E+$/()*%<#&*.'(-&)/#%+.%%:-*''(-$%-\
+96077_completion:12,31,66,84,107,135,164,219 %&,>&&'),?$%)$/%$'%$(#%%,='-&,=%-%(&&%%,-&&%&'$*$'&%,:($>%%),@)%%(''&*&(%.%('*%&,>(($*'%\
+96077_description:n21,80,125,154,165,183,220 #>*,<-++=-$'%*$))%&,F*&%#&(%($%*')%%,C$(&#&+&%(',=,A%%&$-',-$*$%%&&%$)&%%),A%*(%/%('$\
+96078_description:47,112,161,211,248 #;&.''%$-('',D&(*'$($%'>**%).)&%,B))&$($%-/)*%*,@%&%$%-@%$&'%'%)$&,>$&-%)*$&(&'%,>#'&&%;$&$(%(.&$*\
+96081_completion:16 #(&,B&'$&&(%)&\
+96081_description:48,96,166,203,242 $$''&&%))+;),GC-'';'%;,@-%+&.%%B($(%;&$&''%(,=?%)%*)&(,>#&%%(*/%'-*,>#&%$(&')%%&+)\
+96082_completion:n11,30,71 !',=%&+%,@$'''(=%(-&*,/(*'%*%$'*:%+\
+96082_description:37,104,127,171 ($')%(&(&(,F$$>)')&'$&*:%(%*$%.%(,:#&%#(&-+,*'-($)=&+,I$*)*/&\
+96083_completion:30,59 '*)*-),<)%*%'-%,@())'/&/\
+96083_description:25,59,90 #$&(&%)&&,;$$&$%$+-&$$&%$,>%$%++*%(,@)+$)'$(:+.%%=(;\
+96084_completion:26 #*+,O*)(:)*%\
+96084_description:52,110,182,229 $$''%$+D&(+%;,=&)$'-'%$*&$$)&'';%',@')($))%%$+?%''($<''%$),?&))$)$=$%%)$$*$%,>+()(&'>&$%%*%'%<\
+96084_progress:0 M\
+96085_completion:22,40,62,89,156,175 $$.-,?&$&/,<'(''%,@'+'-&),=&&''&-J%%%*%%&$(%*%,C$(*&%,=(&&$%<+$:&&+%\
+96085_description:35,73,130,159,217,246 #%/$&*'.%,B''>&**,J%$&*$<%$%&%&$(+)$(,J''&/%#($,A(%*%('%$>%&$$&(&$;%,@$%%&;$'$&,?%%%&*%%'$\
+96085_progress:0 $$'$%&-$&<&&%%$')&%'%\
+96087_completion:12,33 $',>&)%%'%,=)$\
+96087_description:46,85,130 $$($::%%++#&),@():$**&),D-$&$')&*&%+',G+%<*&=.$%>)+(&*>$)/(%@&;?(+:(:%%-+$\
+96087_progress:0 $)*%*-\
+96088_completion:12,34 #',?&)%&(%,>*$\
+96088_description:79,115,148 %(/&=$(')%%;%&=%&$(*$%*,@&)$-$(**%(,=+&&%%%+',F/-'%%'$.#%)&A$'%-'++%.:%))(($%*\
+96088_progress:0 $*)&*-\
+96101_completion:70 #&&&&'%C&&&'$($:%%-$$*,F%%*'%'%)$)<-%&&\
+96101_description:18,48,61,103,148,206,234 !;,B$'%'%$&$$;',;'%,>&((&$&+:++$,?'%%'%-$$+%%:$&&$,=&'%')+%&$%-'%#($:$&&%%,<&%''$*%&,D&'&(\
+96101_progress:41 #(%*(%-&:%,F$=$;>'$'**%+&\
+96102_completion:40,106,156,188,214 #&&'+$&&(&(&+,?('&'&&)&&$$$($/%&%%%&%-$%%$(%,-<$(@'($-)$,H''$$)(%($&,C((&'%$&%,?$&(>&&%%'$&(%&'%$$:($'%\
+96102_description:66,127 #:%$>-/&/.%%(((%,A$'(%&($%%(%+)%&//%&%*(,*G$/&%(($/%&D%%@*&&$*&%*(\
+96102_progress:0 #'($&A%()&.%&\
+96103_completion:n44,70,91,120 $+('.(%/)%%,A'-*$'(,>(+%),>/+&$-,C:&'%*)%%\
+96103_description:21,63,105,156 !%-%*,?'.$&*+(+$)$,@'(($*(%&%(*$*%,:%;%&%*%$.&(%+/$,=%'&$&-%+%$&&%($$*$.%%%&\
+96103_progress:0 ?\
+96104_completion:23 #*/,E$)('$)%)(&&.\
+96104_description:25,84,124,146,189,219,254,287 $)/&'#,@&%'$-)'&=B*$$.,@$&+&%):%&&*,?=$(&,>%%'$*(*&)%$+,G&)&%%*%-,='''%$'*%'$%),?'%E''%,C*&%/%&+&\
+96104_progress:0 e\
+96105_completion:19,32,63 '')*,;*,?+-%$*),D&&(-%')\
+96105_description:27,76,128,152 #'.&<,@(+%(%%(%%)-%%.,A&&%(&((/*%+$%*',C%(((%(,?&(.&\
+96107_completion:28,51 %*')&+,B)*'+,>)-\
+96107_description:53,82,107,147 &$*)(+*$&/&&%-$%,??%)*',>%)*'&,D%*)$%-+&)+,?&*(('.$\
+96107_progress:0 S\
+96108_completion:57 $*&*+&($.&?$+%,F$(<$'*%&$(\
+96108_description:60,91,137,176,197,237 &*%*?&:%'*'+%''&,=($).+&',>))&/&$&'++&&%,?;&(%.&$%%-,?(+'%%,=%.%%*%%++$.,=&$&.&>%(&&-&&\
+96108_progress:0 *\
+96109_completion:40,68,100 &:?%%-&*',:&&)(%+(,=/(*$:%&,>&%(&(&$%\
+96109_description:35,92,131,186,231,259,274 &&:%$+-$&,?%)*))/'')')%%+%),=&('>&(/'%,>-;'$'(;&%+%%*%,B&'-?%&(%$+$%,B%-+$$($&,?%''$',-?*&(\
+96109_progress:0 `\
+96125_completion:30 $--(:,@B'*>))*'')\
+96125_description:62,116,184,218,228,253 $'$&)(%%<$%)-<#(+&$,?#.)'$(/$%&%%)$($$&(*,/+/<C'%/''+%$)#&(,=%+'(&&)'&,B(,;#(;&&&,>$'*%$'-&&('*&&%*\
+96126_description:62,108,177,228,256,298,347,379 (&()(&)%+(L+%,E&&/'+%$:&?,>*%E%):'%-$*;&:,BA%'+%*$&*&(,K%+*:,D(&(A)<&,C(/&%*&A;%,D(*&+'),G+(('(<&*'&%\
+96126_progress:0 :\
+96130_completion:89,138 #+&-%($.C%%)E&$(=%&.%&,B#'))%&-&'&%,Y(\
+96130_description:64,91,130,198,262,292 &)%--&'%*B'%'%;,D&&(%)&,H%'.%)%/)',B(-&.)$;=-'+*&(,F'(=&(&&?($')(-&&,AA&(&,F&'''.*'%@%*%&)%$\
+96130_progress:0 #''/&*\
+96131_completion:33,86,125,137,187,202 #/)'&)&(&,=%($($&(%#)%*(=(*,@'=%%&&&&&)%%,@',@%&%&%%$+$$(+)(&%'$$,A&',B'+&?%%(\
+96131_description:64,101,125,138,166,202,248,268 %(*(')(J()$%-+$,@'('&*%'+&(,A%(('%,D%&,A(:$&&%,E%'%%C&&$,G)%$%(+$&)&#*'+%,A-,J%($-%*'+%-\
+96135_completion:21,42,80,94 !&%($,G%*)#&,A$&(&%*-<''',*(*,;'$(%&\
+96135_description:70,138,186,211,257,287 %=*)*)::%*&%B+,=*).:&&.&&<**$;,D(&%-/&)%-*&%,E'.-(,?)('>.<(',@)).%%)&$,=%/'''+%%\
+96135_progress:32 %$'(%+$&),D&&;$\
+96136_completion:61 #%$(+$'&%%&(%*&-%%((%+',<'(;%%&%/(%&&\
+96136_description:62,140,210 $$%%&(:C&*&-&)%'$,C%%&&%(%*%)'&-E&('/$&$'($$,@$&(%&)&<&$&#%$&&'%%%$$&($'+,I&''\
+96137_completion:10,24,62,80 %,=%',C(&%(&)&%*+&,=&B%(,&(E#&(*($)\
+96137_description:87 #$*+-%%<:)&'%*-&-%+-&.,D'++).%*-&.;&%)&%)&.%)?+%\
+96137_progress:0 $*'&)\
+96138_completion:19,46,76,107 #))&,?&))'$(,D$%%)%)$&$&,F'$%)C,C*$&'&./%)(\
+96138_description:74,148 $$('%%*$*/*/&)-%($*'&.,=')+(+%/+'-+%%)%.'%($*,<(*)%)&&)-&\
+96138_progress:0 %?:)\
+96139_completion:32,53,63,91,113 #()*$%(%+,?&(&&$$($,/(,;'&&(%-'(,<%&%$*$%,?%&++'+$'$&>%%)$&$&&\
+96139_description:47,122,145,160,189,226,262 #%'(&-'*%*%+%&%&,;;&%'&+%$&%%+$(%%'):$&%(%)$),<%&'(%(,@&%*,;&*')%'&&,A&/-%%*')$$,?#&'$))&&A($,+)).$&\
+96139_progress:25 +&'*,D&')&(\
+96145_description:28,115,207,258 #E(,E)'<&;+>)+&+)'%/%&:,I**>'L%&':&E&&>'.+,/*&%/+.'-(',K$'&'''+<).-B)%.%\
+96204_completion:16,69,125,165 #'&(,=%;**&**&&*&&($',<&D((:()/'($&,A;)%'>&),C%$&(&$(&%\
+96204_description:64 #&$(<%&%%'*+:&-&$$,J&&$%+\
+96209_completion:24,35 #(%;),>$,A+\
+96209_description:44,57,89,181 #&.;--*+$,@''&,.&-'?&,E.'+'&'.%&))&'=&&%'++($$(&)$&%,@%&)+%%/$$<()(\
+96222_completion:117,193 !'**.%$(-(&$)$C%&')$-&+F)*-&$'+(%,;%+%-&&(%&)/%%'$&)%$)'+-%$',?$&'-$.&$''=$&).'&$'%\
+96222_description:65,143,206,266 !'(*(&>%:-*:$%($,D$(%%&'+%<%)*-#&&++$($-&$&,D)*/$/&@%$'%%%%#?,A(#((.&%+;'&#&+%*$-,<'%(%@%%&%$<'\
+96222_progress:21 %%)*,A&&'&*\
+96241_completion:43,75,93 ';'$')@$*),/''&'&-&%%&,?&%%)&,<$%'\
+96241_description:34,87,149,166,213 $-)&-&($,C&:%*&('+%+='(,=(''**&$'&&&(>%)&(%,D'&,F&%%%(<*)&)%+$,B&.'%%$&(\
+96241_progress:0 $';)'&\
+96243_completion:35 #%)-'$'&%,K<>%**)&%'&*%'%))(*$\
+96243_description:40,140,174 #(*)'(&/*,C&-**$'?(&&)%%<&*/()('I%',B(&*D%/,.*)&+H#B-'=<&\
+96246_completion:0 #$-%<&%;&*\
+96246_progress:69 $).'/).&%/$(/'*,L.;\
+96252_description:37,62,163,268,313 #C%('&-$,C&'&/,F')A'+*?%B(*/-(?'<&,A@A-=(<%):(.<;/+%&,I:/);;,K./)=(%'D*'-*-'%/*'(\
+96255_completion:n29,49,103,172,186,205,334,377 $>(-&,?)),G%('*=&&)+>&*',:B;$'='/C),O+,@,R'-(=+'=;'==+@&&=+==*%$'%,G'-%):(-<&(,*/H)))+*%&*%(-(\
+96255_description:0 %+.+(%'+%)()&&&%+(\
+96259_completion:39 #)'&(-%%+$(,D$&))'&&<*%&I&(+'.$.?($'/-(+\
+96259_description:79,133,235,298 #(&&/-//$%)*H)<%',A%*$&':&$A.*%,F*;'*)&(&$*&E%'+/%.'+.-%',F$&$&*/$&'*%E%'&(%&,C(C)/.):$')(\
+96259_progress:0 #'B&'E(&?B)\
+96260_completion:44,64,133,170 #&'-@%'&/%&,@>&,?$%&$)$)(.&#(%)&%))%/+%%,D$%+%$&(&+$&,E/*'.\
+96260_description:38,122,149,243,308 !%&(&*%+*$,J-V%&$*(+&$&(%C*(,J.D$'),)%$%.:%:-(?&*%$:E/-,L%-&$?%#&+*(-$'<'/,/'%($'D>&$&*\
+96260_progress:80 #'*::%(($'D-)&--,O%'(%:&'%\
+96261_completion:22,60,89,121,165,189 $D,@'=;&)+,B+&:,M&('-&%',H(-''&$<'&+,D)=,F-.).A$&-&@%*\
+96261_description:132,210,266,316 &&&(%('H)%'&&%+%E$-/B)*&%.-%$:-,H%()&-)/&(>('&*&%E&(,<&&'&E*%%<+%:,>'.&&-A&(.+,=+'%&*:\
+96261_progress:0 #''>&@\
+96262_completion:14,119,142,200,236 %,G+'+B(=&+D%+:'()((.($(,G)$#(+%,@(+&%-&'A'#&'%*%$,E@/:,I()(('(+\
+96262_description:n36,99,123,150,199,227,275 &'((-($&$,H%&'&)%?('=&*$'%,N.'%&;,/%((%',K()&@')%#*.&,D&*'$&%(&,A''%'&)&(':%-+,?))&(:(?)>('\
+96262_progress:0 Z\
+96264_completion:16,59,106,155 ',I%<--)&/:,/*)'+=))-&,A'.%(B((*&'(%&,.)(*.'-$);B'<'((%'(\
+96264_description:36,85,107,156,184,239,260,313,359 #(*$**->,/--&>%(+&%&*,A%)%'(%,?%%''-B&).'+',+))/(*,=')(&(&%'&&'')%&/(,A)/,D&-$&.?'(.&:,?((*'>'.'&&($,;(&:.(\
+96264_progress:18 $*),A''\
+96265_description:42 !%.*.&$*-&*,;%)&'%&\
+96266_description:58,111,174,264,290 $$%)'%-J$&&(&)-,@%%:(.'*@+%,E$%&-/%&A.&$-')*&,?&'+.+&&+?&(&$&)%(%&+'-%%-,F$&&%)=,<-&)$.'%$'*-&@&&)&%-\
+96294_completion:37,94,175,228,251,274 $A(:,M-(%/'=$-'=,K='>'):>(B('<%(,@$(<&'=&%@;&,;/&'',A)&*&),=&;%'=/%'--:&%+:(*/&&\
+96294_description:79,143,186 #%:&(-$&-(.'*$('+&-$-*,A$.%.(%*'%A:$/$,F&+$++%$%.%$'(,@+'/(+&$$.('\
+96294_progress:0 #*'\
+96296_description:63,119,187,222 #$)%&$*.%(&$>;$/*,A%(%''.'&)%%);%%($%',;))%&'$%(%&$$.:%&&*%%'(%,E)%$&&&%'$/(,?(%.&%+$&($(+($$&\
+96301_completion:76,214,273 #&+')%(:'<&%;*$'H%,?()-F&('')A*%)F+%.*'=*&+%C)&+,A&$)%<$$'&?'+%(-%,@%&&&''<?%)%.).\
+96301_description:87,168 $&%=;)%$-<%D*$&+-$&($,E*.&&+*$%F'+:(/;&*&,<)&*'%=%.%'(%-%A'*)/&'&G%%%+*'\
+96301_progress:0 :\
+96302_completion:32 &&+&=%,E%'')-@\
+96302_description:35,97,167,253 %&;(..,B(':@&**%+($%/,H*%@%%*E'%+'>&%+%,;'/*+%+%C&(>%.<$)'/(,/&&-+-%F-%+*A%&)&('*(.%F(&\
+96303_completion:0 $%('%(%/.$*$%AB&%.$%'\
+96303_description:52,90,165,217,238 #@&.*'$+&$&((%,@'(/'$:&$',D)+&*'$'+%)&$=)$$'%.'&($$,A&&-)%&($&A(&(&,A%&%($%,A*$&$($)$)&\
+96303_progress:0 N\
+96321_completion:50,78,103,132,172,186,198,213,231,251,288,308,337 #&)**$&-%*'+&($&,<'&?(%,@'&&+(#,C%:(-%,C'++:$&/',C;(,*,E%+,@'&,G&)(,D$':)'''%+,A'%)%',><''-,E:%'''.%\
+96321_description:n18,54,66,82,94,101,139,184 $$'%&(,:$&(%)$)$$)).,:%)%,.&((&',*'$%,;%,-&))((*$&%(+,;&(&'$%;)(%()%),:%$$***$$;&$*(.)&$\
+96322_completion:54,65,82,93,145,185,220,233,274,309,333 #%)'<$&*&)&/$&',E',@$((,?,E$)(&(&*$$)''%%.-,?&'&$)))(($(,E$))''$*,O,GB(*(&+$',B$'''$((&(&%),;):,K$-++&-\
+96322_description:n71,140,205,292,323 $);)%@';'./(;,D'./&.)='%*:/.*,:<*<++).(&'/,I)*)B%=+>*&).'-(?,>&+**(,H;'*&\
+96332_completion:0 '&((();\
+96332_description:48,85,112,160,212,232 %%+(&+&.&(%%%+,?%/%&+%+-,B):()&,?$&%)$(@$'%$'')&,@&(%;)&%;$%'(('(,>+((,?&*$'%*(:%%)+)*%'*)')%(\
+96334_completion:35,89,176 '$('&)&),K(&')%'+%'&=;,H)+(C&'''):%-(B(+=,@((;.$\
+96334_description:39,130,235 $)%%-&)()&,F%&%+(%$-B.#'+-)(&.=&$*$(',;)&(*(%B%-/(?(()(+%('-(+(,H)%'%:%($&(/\
+96335_completion:27,54,111,128 $%*'$&'.,;%'&*%(',B-%''&/$=%@$%($%,>)$/,;)#)\
+96335_description:9,26,56,105,182,216 #,>'&,E$&%'&&*'),?(%%/$%'%'&&$'%&%#(*%,;%&**%'+/%.'(&@''%+%(,E'&(&(.%'%%,>&)%&&%(''*$&\
+96335_progress:0 #&%'(''%A'-&)(%%\
+96337_completion:38,95,128,207,222 !%)$*(%/*$&,B%&%:%./.&&='%&*,-'$%+$&+'')$,/&&$'$$'(A$)-$%)$%$-:%$=))+,%*,D$'&&($.%&&%'(%)\
+96337_description:28,55,65,90,141 #$'%$&&$'%&&(,.$'&%(%&%$%*,-(,;$$&$'$(')&,.%%$&&+%$(&$&%'%'&$$(%'#%%,/&%%%.%@)$&\
+96337_progress:0 &\
+96339_completion:23,29,48,96,157,177,217,222,234 #(-&&%%&,.,:$%''%*&,*()#*%)$*$)%$%%-&%'%,)%(%'%&$(&&)-%+$%&#)(&&*,<'+%(,=$%'%)%&%$&*%$*&%',:,+&&&,//&&%*+\
+96344_completion:48,98,165,200 #&-()%*(+&'(,H?&;%$/(..,@%%%)$()-%($(&$&+*;%%)%,?&.$%&%$%):,@$%($(%'%&)$=$$%''%?&($&-\
+96351_completion:26 $$.$&*$%,@&%\
+96351_description:28,59,110,177 $$%$%/$'%*,<#%'$.$&)-$,;%''$)>%($(*'%)$,B&$'%*%#-$#-$(=$%&&-$)$%&$,>B$%&%(%($$%@%$&&&$&'#%*#&\
+96366_completion:0 %%*;#%%%%\
+96369_completion:28,86,146,220,246,281,313 %)+&),G$'*%;&*<&'-'(&,D&((&&&A&:%)C&&,;T&:-&(((@%'-&,@(&%'-%%,A'(/&&&')%,@(&$(&$''*,B(((*'%?(()<.%*\
+96369_description:45,91 #%'$@$$*-'($),>'.(%&&-%%)&'%*%%,.$&$)$*/$&%$&'%)$\
+96376_completion:55,81,123,161 $/'<%&(%%($-%+%,D<'%%',B?$-&%)-$',E()%)*%%:,G(*%#=&&@%'@*-+'&((\
+96376_progress:n93,127 #%+%.'%%:%%B.&'--%&%/'.&,F'&&&$'/'')%,:/\
+96377_completion:51,72,101,122 #/'-%&'%$*$.%-%,@'%&&%&%,?'%&&/$$*,>'+*&,=(&'%#+%:&=$%%&&%'&&'.$(&(#&)$\
+96377_progress:n63,95 $%*%%(*-*'%*$&$.&+&,E&&%%$&.&')%,:.\
+96379_completion:63,81,104,135,169,180,209,233 %(*%-:$&($$-$%.&%%-%,@:*,<(&(%&,C$/)('+),;%&&%$&$$/$&*',:&%&,.&%%%+$%%%$$'&,:'&$(%&',?&(&(%$*&&()+)%&\
+96379_progress:n70,135 %%)$&%$+$(%(-&')*$&$-&*%,D&&$&$%-'&(%+%'?%$&%($'&',;.\
+96381_completion:75 '$=%=*/(++*$%/%&&$&,C)**(%%)%%*&(&%*+++\
+96381_description:72,100,145,233,294 #(-$%'&*&%+*/)%&';%(,H%&('&'(,E&*>$:=+,@'*$(-%-'(*&$)%?)'&%)$-&('$',@'*-&'%%%DA*-,A)'&&+$&\
+96383_completion:21,35,89,139,157,175,198,211,234,242,263 ()%('%,:(%%,<''%/&)=+%-%$-,@)+&)=$**+%+,?'()',:'%:%',*&&$&%$;,.(&,>%#(&*$%$&,;%,.$(($&&$*,+$'+*)&'(?(\
+96390_completion:61,122 #)+*&%%A&&(@*',C&(')'&.%-%%)')&%-*#,</&%&%%%%%*<''\
+96390_description:38,108 #-).'<(,B&('$)&A%'%#*%%%'%$:*%%)%,=(-'.B&)%*'+&%(\
+96390_progress:12 #'$,=&&&$\
+96391_completion:75,117,138 #*&(:$+(&&+)$*&&$/&$**,D%)&+$$&.'&$.,@(&&)%,@$'=&'%'%'&%+&)%(\
+96391_description:94,195,266 #%'&&/(&&$/+%.-%@'&'$/$$)-.,=()&)%%+)$&%)$&)*'-$$*(C&%'($%+$(,D%&%)$=#)$(.&-$%'+'#-)*%,;-/(%'\
+96391_progress:0 '&+;\
+96392_completion:22,73,97 #('(),@)%:)+%*(%&%&&%%,D''&$*(,=*'$&%\
+96392_description:18,67,127,163 #-$',@&'%-=$&+')'',C%$&<$'&%(&$(;$&&$*&),@$&&$=$('%'$,A%'#&%:&'&%\
+96392_progress:0 !:&()$)'D'*'*'\
+96393_completion:41,91,126,200,236,271 $$-(G*%,E<&*%'%%*'-%%,L%)'&/%(%$'$$,=('&#%%*%=$$(*.%*%'*/%,I(&&(*'B,>(-%%*)$&,I/%$&&&':.+<'$&'&$+\
+96393_description:48,85,144,172,209 #*'/$'(&$/*(,G'$'%*)%(%$),C'+'%#'B&$%(%$A-,@*-&*$,D(&($+$&'),K/%&&('$&%(-(&\
+96393_progress:0 =''(>\
+96394_completion:27 )'/)*,;$)%$&*+%&%'%$&*%)%@'*(-\
+96394_description:70,126,160 #*&-$)'$$&$>%-+$&((&''$,B%*$$($(>$*$(%&&'$%-,>&('%&&$%&''',>%&$%'&>&%'\
+96394_progress:0 (\
+96395_completion:8,46,58 #,;==>;,<-,:%\
+96395_description:3,29,57,87,118 #,&B),E@&).,=+)/'-,>A;:,;:\
+96403_completion:39,79,138 %'%;'+$&&,J'$)%&=%'-'(,:/'%(#'$%G%/&/,E&'%'/R&F-%&&%%'($&+?&.%\
+96403_description:21,46,133,189,235,288 %(),G$'.&*,@&(GH%%+&$*%-(+*%%*%',E%'%%&%(.&(';G$,?$A?<:),=D;')*&/%+&,@%++(+&:'$C%*%&*)$\
+96403_progress:0 %*+'B&&+D%'+%\
+96404_completion:20,94,157 #$($&(,@$%(%+$'$$(>%$%'&.%%'%%(+)),>$%%-$$&@%$(%)$$&-)*+%,;+%&+#*(&$?$&)%%-$\
+96408_completion:16 #;,?)&\
+96408_description:54,101,144,171 #))%%%;+$=%$:%&,@#(&&**-;$=,B(/-'&&%%&*$(,?$'&.(),@%'(B*$''&\
+96414_completion:35,140,171,229 $$%&$%%$C&(,?&$$+%'$+%%$(%C$()&'%$&$<$'%*&*)'%)'%-,<)&&%$*%(,E$$?$%*%&%'%%>$&(&$'&,=&%%/*$\
+96422_completion:27,55,124,149,224,278 #%:)*%,A=$$+%&,@%$%&)$%+>$%%*&(&()*&%((,@)-&*,A&$%(-$&-'@$&/.%%(#&*'+,>$%%%$-%/?&&%&*%%,D*+&\
+96435_completion:33 $%$**/'&(,=+*%%\
+96435_description:n54,83,124,178,243,280,319,370 %--/$$.$))$%((,G)-)/,B+)'$($%/-%%,A=%&+&(*;((',G)''=--%'-&+$(+',E/.*@',A<-'(<@,)-&)'*'*-<,L(&-/*)<-\
+96435_progress:0 (\
+96438_completion:0 $$-C)(%-&*@&**\
+96438_description:24,92,150,176,205,239 #@$'(,<%$%**&+($-*.$$*(')$$-,?$&-(&((.()%'$$*($-,=+$%'&+,B%&$''$%&*$%,<&%%$*&A),>%(%')\
+96449_completion:37,85 #%(%**/)+,?$%''%-%(?&()*,<)\
+96449_description:48,98,121,178,213,242 !&$'%:%&'$#+)'$$'$,B)&'%#&')B%'&%$&(,>$&'((&+,-%%)$&%#&&()'%?''$-,D%';$'%$&)',A$%&('%,P%(>$%'%/$&\
+96476_completion:32 $&)+'%*+',:&%%'=$/&$&-$$\
+96476_description:49,102 #-**'>&'-('',<($)-$$))$%(((%&(,F&.((&$&'(%(\
+96494_completion:14,42 #(',=#%(+$&%$%$,A$+)&')(&+%%&\
+96494_description:52,106,131,146,216,249 !&$+>&*)%/'$'&%,@%&;;)$'*/+$%,F&')$)$&,?(%,C$.*'$%/)%(&@+$)$($&$),='$($-*;$',:&$%)%%;%\
+96529_completion:25,28,45,93,136,166 #-(',I,'/(,>;%(.&%(&*+&,E(;*%$)&%)%%(,@%*'%)'(,D(>'*$''(\
+96529_description:27,66,132,172 #&&%&&%%*,A'%-%)+.%,G?&%%'#%.+%?(/+&),=$&#'$*(%:%)$'%,='$$\
+96550_completion:31,70,107 #/('>,A%.$'--'$.,@(&&$%*/-%%,A*:%%+%)*%\
+96550_description:47,84,121 #(*.%/'+:%,C(+%<*&$*,@$-(#%(+%$=,>**)%+$&)&-$+:&(%)%'\
+96558_completion:40,104 #+/+/-%,D'-/)-+(/+<.,D&%..<%/$&)*+%)'\
+96558_description:71,108,133,182,210,249 #*&++$&:($(&)%;%$(&+%,C'(&)'.*(,D':''',>%)%=%+&()&%&&,E%%.$$&&(,B*#/$*'$)%%%,E'&&/%&'+*&$\
+96559_completion:0 $&)%%%'(&$+.+*.%+<%::\
+96559_description:68,107,161,203,271 %)-()('%&&-%$/.&)%%),@)&%'&%((%*.,?&%$?*)%%+%+'$&$'),:'%+)*'$)*,L$%&('(*%:(&*'%;$&*$%,H('%(&%\
+96561_completion:54,89,127 !&%%+%'$()$$&<%&%+*$&,.%((+:$*(,=;&'%$/)%),A)()($&*/$%)%\
+96561_description:n17,91,108,149,208,234 !&*%),.&&--=%.''$+$&.%+%&*&&%$,;&)),;'&'%-&%&*.+,>%*$:%($$+(&'&$'))-),:))$'(%%%&%%,'.)\
+96602_completion:30 $''%'+%%*,>)E'*\
+96602_progress:48,94 #&''-)&/*%/$%,A')$&)'(-&$/%$*,<)&&.\
+96603_completion:32,90 $(&&'-%%+,>).%((())-%*'*$',C(+%$++(''\
+96603_description:75,155,177,293 &.;%;+?#>$%+&./,?'-(*&&:'&&+<&/%.+))&&,:(//,:).'&<%&&'&/(%:/&%*-*?((//-%&,B(*(+%$**'&$'\
+96603_progress:48,161,217,275 #)>&+'&&=,K&=&&.>&'/-&&/<+&E.+;%,I((.*;&(&*(&>,A)')'&((&;&*$(=,B'(&.$(<(//(@&>$-($'/\
+96604_completion:58 #&'%('%>'($/%$-$$*,A&(*(&%%*%(--%%'\
+96604_description:14,45,58,100,144,198,225 #-,=$&%'%$&$%/),<(&,>%(('%&-/+*%,;(&$&%)$%(%$:$&'$,B&&$&*)%%#&*&$$&$/$&&%%,?&%'&%*%%,B&&%'\
+96605_completion:66 $'&%''%>&&&($&$:&$+$%),B%()(&%%)$)-+%'&\
+96605_description:18,51,66,110,160,223,252 $.,D$&%&&$'$$:(,?'&,B%)(&$&-:**%,B'&%&'+$$-$%<$''$,B'&&'+*%%$&-(%$'%.$&''&,A'$(%&*%&,E&'%)\
+96606_completion:60 #&&$'&%>&%%'$&%:%&*$%),>$()'%$%($*.*%&&\
+96606_description:17,46,59,98,135,187,214 $.,B$%&&$$&$$.',='%,@%)'&$&+***$,?&%$%$)$$($%.#&&$,<&&$&)(%&#&-'%$'$-$%&%%,;'$'%%*$',B&&$(\
+96607_completion:62 #%%&&&$A%&%&$&$.%%*$$*,E$&)'$%$'$(=-$%&\
+96607_description:14,46,59,100,143,203,233 !.,?#&%&%%&$$/),>'%,@$'''$%-;*+$,?&&%&%*$$*%$.$&'$,>&&%&)*%%$&-'%$&%=#'&%%,@&$(&%*$',G&&&(\
+96608_completion:74 #)(%('%@&&&($'$;'%-%$+,E%'('&&&*$)/.%&'\
+96608_description:20,56,71,121,166,229,263 #/,G%&'&&%&%$=(,?*&,@%*((%%/>+.%,@(&%'%+$$*$%:$&($,>''%').%&$&-'%$'$/$'&%%,B)$)&&+$',G'(')\
+96608_progress:44 #)&-)$-&/&,G%C$>;'$(**$/&\
+96609_completion:50,87 %$&%'&%*&(%&:)%+,?%'&&(%.&$:%,?%>*$(\
+96609_description:33,121,175,239 $$&.&=,H$'$--&%:-%%-%A&%%&''&-)'&,DF%%;($+%'($$:,>$%$;'&$)%%)%.@'(*$*,;#&/'&$(-&%%+'+&.$&/:'\
+96616_completion:28,51,106 A)'-,;'%-,I($&&)%=$&(%%*$%*'%,CC(+*($&&%'+$&?(('?&/(\
+96616_description:15,38,57,99,164,180,205,284 #&(,?/%+%,B$&-+,:-%)'%'.')$',A&&++%&'%%&*&++$(%))%%,B.,C$('$-$,C&&.+$-*$*(+<&&:%/$&,I--%)$'++$&(%\
+96616_progress:35,122,139 X&%&$,:'+(&%&$%&%.%'%:%$&$+$&(%%&'%#(,T--,;G%&:&<'\
+96622_completion:32,83,140,197 '&;%&%),D%''B&&%'#(+%&*,C%($%'$&&&'&A$%-&$+,C'+&')(&(&(%*%.%&,G:&%**&&/%'&'*&.:'&-/%(\
+96622_description:n40,83,112,167,216,243,270 '$'(&)*($'&),@%&)%-#&&%'%&/'$,</$%%;%&,@''+*($('$'&'&/&,I%&&B&*%(%&'-&,@&?),D+(%&%+%$,>'()&)%;(''%(*&'\
+96626_completion:44,106,153 #'/'%&%&%$(*%$$,F&(*$'%>%%'%&%)&(;*,?)&()$%&&%&$&$&&),I%')'$+%-&.&'/<#()$&\
+96626_description:33,48,110,140 %(&'$(().,='&',<%)*'/(%)$%*$/%)&$&$,E-''(+.,=*+%<()\
+96626_progress:0 %$(A$%=)'(\
+96627_completion:30,52,89 .%;%+&,<'/($,A:(&$'%$;,G(&%'%()\
+96627_description:44,78,107 #C%%*%/$#.',=($'%$&+%%$-,@&&#$&.&$'&,?&$%%(\
+96628_completion:31,51,66,101 %*('%&%,L.$)&,;)&,A:'&$&%$;,C%%%&%&(\
+96628_description:19,52,99 #;,C$&)'$-)%(&,=&.%+%/(($(*$,C'%)%*%\
+96628_progress:0 %%&)%**;$'\
+96629_completion:44,104,158 $'/)%&%&%$)*$$%,C''*$'%>&&'$&$)%(;+,:*&).$&''&&%($('*,E&&)'$*$-&/&&-;$&)%%\
+96629_description:35,55,120,154 #*%($('(:,B(&*,B&(-'/(%)$&*$-')%$'$,H.'('*.,B/-$D)+\
+96629_progress:0 %%)>%%<.)'\
+96630_completion:16,38,54,83 #%&&,@'&)&&$,@(),?+'%$&$$-,C$&$%$&'\
+96630_description:54,77 !%*($&(:-%(%/$'&'(,+&$-)+,<$'$%)\
+96630_progress:0 #%&($((+$%\
+96634_completion:42,97,136 %&-'%&$&%#)*%$%,C&'*%'%=%&'%&%(&(/*,)'&()$%%&%%%&$&'',<$&'&$*$*%-%&-*#&($&\
+96634_description:26,41,95,120 #$%%$&&(.,<&%(,?%(*&+'%($$($($&$$%%,J+&'&)*,;))%:%&\
+96638_completion:0 $(\
+96638_description:77,164 #($(:&/%'*-%?.%$-%+,E.''B$&&$+-%--(%)-=%%),E'(.%'%$&(&*((&%$'&\
+96646_completion:46,104,152 #&<'$'$'%#*-%$%,C&&*&'%?&$'%'$)%(/),<(&*+$%&'&&%'%&(),A%&*($.%-':&&/=$(+$'\
+96646_description:30,47,112,144 #&%&%('(/,<&&',C%()'/'%;$$*$.&)&%'#,F/'((+-,=))%=%'\
+96646_progress:0 '%)>%%>+/)\
+9664_progress:69 %(%:%)&C'(+''&.&,H);%')$)&;+&(+\
+96652_completion:18,36,47,75 )%'&,=%&)&&#,;(&,/-'%%&%$/,;&%%&$((\
+96652_description:58,84 !%+*%&(;.&($/%(''(,+%%+++,?$($&:\
+96652_progress:0 &%((%)).$&\
+96655_completion:54,120,182 #&?(&'%(%#.:%%$,G&(-%(%B&&(&&&-&)<+,))')A%%'(%'%)$((*,H&&+(%.%.&D)':D$(/%'\
+96655_description:28,43,93,118 #&%%$'''+,A&&&,>&&(&-%%&$$)$'$&&$&$,F*&'&(+,<()%<%'\
+96655_progress:0 %$(@$%A*()\
+96656_completion:41,87,126 %%&/%%*.$%(,E%'%/*'(%(*&$,H@&&%&$$:,I%%%&%('\
+96656_description:69,105,136 )C%&*-:$&+(%*.&,E'$'$%&.$&$.,B&%$$&.&$'%,B'%'%*\
+96658_completion:47,102,159 #';'%'%&%$).%$$,E&()$'%<%&&&&%(%(:+,-)'+.%%('&'%)%''*,D%&*(&.%-&;&':=$'+%'\
+96658_description:31,48,104,132 %%$%$'&'=,@&%',C%()'/(%($%($($'%$&$,G+''()+,='($:%&\
+96658_progress:0 $$'=$%;&'(\
+96659_completion:22,72,87,120 #):(,=%'%')$*&C%&)%(,A(&,A-'%%&$%.,E%%&&%'(\
+96659_description:24,62,139,198 #=,L%'.(%.*&),?'%$<&%(&+@&&*:*.$-,E&(-(%$%?&)%''*%.,B'&+':&\
+96659_progress:0 !%&&&('.$%\
+9665_progress:72 %&&&+%:&%&)'&/;((&%%%,G&&)';)&):$-&%&\
+96661_completion:46,99,150 #&>'$&%'$$**%$%,C%()%'%@%%'%'$)%'/),((%):%$&&%&%'$'(),E%%(&%.$+%/&&.?$'*$&\
+96661_description:31,51,101,140 #&%'$('(.,@'&),D%()'/'%($$($'$'$$&$,AB&('*+,F*)%<&&\
+96666_description:60,87,104 #=*('$(A%&$(*%&%,D*&)'&,G*&,D%*=$&%'&'&'&\
+96674_completion:10,20,36,52,87,106,118,133,148,166,182 #%,<,B%$&&$,>(%)&,/)-%':%$.,=+%%$',<&%&,;%%%&&,:&$((,:$$&&&,A%%(&,;&$&&$\
+96674_description:n25,41,70,103,123,145,185,205,249,266,284,298 #*&')$%,B)&%,=%(/%%$%*,@&&&'$&$-%&(,@%%''#,B@%,E;'&*=((,B=$%',;$$*#%(%.%%'%%#&'&,@&%'$',>%&($&%,/('&%',(&&'<%\
+96674_progress:0 V\
+96676_completion:40,54,106,164,211,233 #*)%/+.$(,A*',>#&&$'$&&&&':&)($%),C$-(&)&$%':DA,?%&%$%$&=&&%&)')&,@&&#'$%,F'/%)'$$\
+96676_description:33,74,122,187,198 #+C(',D'(-(%+$&))$,B)'--%'%&%*&%<$%,.(;$(.&-&%-:%A,D+,;'%\
+96769_description:14,43,87,99,141,180,187,222,235,242,260 #,H'$%'&+-%,>#(()%&(&%;<%,=%*%,--+'%'.('%*$&,:&(%%+*%;',D,:@/'%-',>,H,:&+,C>'%)&')'\
+96770_completion:35,119,164 $'%%&+%$)+,E])&,~I++%%)%&$*=*,A&+%''+\
+96770_description:44,91,147,178 #'+$)'-%(&%&$,G$&+&&+;%&&'%'%',=(%$=<$A)$%+%,E+:;$.,<&&'%P'&%%$*\
+96770_progress:0 B\
+96771_completion:15 !(',?(&'$)@%'%*$%:\
+96771_description:75,143,179,264 #%%**%%;&%G'%#**'<,I$/)$;F'')($&-$&:,>%&/$&&$)$&+',;%)*$&)+$$:&/%@'*<--$&,B'$''&%(+*'<.%&\
+96772_completion:45,70,90,147,171,209,244 $'%(%.(+#(+$,G$)''-,D-%&,C%&%%$-&*%*+%%%)%.$*,>(&'.&,>&*$.$-&))$%,?-#&*'%&&%$,F((\
+96772_description:94,173,212,245 #*(%%&-&*%/));?$'%&-$-%#:+),-$)%-&'$/&;&)&+#&&%(%(%#)%',F%)$&$-*%).,C$&&&%$''&%&%*,<%'%$*$%(**+)$*&&'\
+96773_completion:18 #&'(,@';-$'\
+96773_description:72,155,202 #'%$.$%'*&'%))%$--)-;,C%$(&&%%)%$$;&*&%A($*%-$&)+,C)'/;$-%>&%%+,)$+(&'.&)(;%%&&+'%.%'\
+96773_progress:0 T\
+96774_completion:14,33,66 #((,<'&.$&,/''&&':*%,?)*$%''.'%-\
+96774_description:55,105,158,245 $'*;%<)'%.%)',C+.)&(:(%)''',@%:&&$&$(%%$)=&;&,='+&)';&&#&%:&)$&))<%'/&%($,?($'+''%&($.%&&%%%$%'\
+96774_progress:19 #('*,?)'\
+96775_completion:25,57,82,107 '&&.',B*$(('))',@'/((,B%'*''(,>((+&(\
+96775_description:99,179,190,215 '(>(%*&(&%)=&'&&)&>(&&+%&''&',@/-&&(+%%:(%F(%%)%%+$,G),<);&'&',-+':%-$$*)&%((&*+&''$%*$&\
+96776_completion:28,46,96 #=&$&$'$%,>*+(,:(*%%$)'&&%'$($%+$%',?(&\
+96776_description:13,99,138,188,217 $$%&$,;&$$('$@(%')>&$$*'%+'<%)%(,B$%)&#&/%#+%:,<$%%*$%(:%'%$%.,P%*$&.%$*$,<;+-*&&>$'$(%$=&&(+$\
+96776_progress:0 v\
+96779_completion:45,98,116 #'-:.&&&(%,K))$%-+'($.)$.%',<'*,D$&((%'*\
+96779_description:53,85,150,212,261 $<A$*&$$()&($',C%(%((%,P(*&/$'*'%($%B$)%%&&*,=&(%<*$%/%.<%:,F$%'$&$+%C&%.%.,;&>&?&\
+96781_completion:38 $%)'&(/$.,F*\
+96781_description:71,131,183,252 #%&+$.;)-($*%>'&$(*,B'+*%?&$*(&*)%+,F&&&&/%+&>)&*&,B+'''&%-%($&;$%&-&>&'&,<#&%%)/%%'*'$+$\
+96782_completion:13,69,89 %,D$'()%=&;(%+&(%%&,='$/,C(\
+96782_description:44,93,154,209,242 $$*%(**&''+)(,;&&((/$$/-($*%,B%)%(>%;$%++$C%,B'$B$)(.$+(-'%,A(&-')%-,B').$*%@&$)$&%&%)(*)'%)&(&\
+96783_completion:0 %(&<&&)$$''$$\
+96783_description:37,86,187,235 $/(%%#%.*,F'$%='-;'(*%,B$&*'$$)()))*$$-)$-C%%(%-$&)%%()$,E%.%')-@(&$,F'$%'+&'%.*%@%:\
+96784_completion:32 $>)+&,G':$'('%\
+96784_description:67,109 #%+<;%(%'$.(($&$-%:,<%&-%&$%%'$($%-(,?*$$&'\
+96785_completion:26,56,65,84 #(=%%(,>;($(%+,A,@%'%'$,A&&%&.$'(&\
+96785_description:14,44,93 #$$%&(,-*%&(&($+,>%&)&*)&%/+)',G&&&(>&=%/%')%&$\
+96786_completion:41,66,133,170 #(/&'%%+&(&*,=''$'%;,?#&%+&&+$&C%&%;%&$$;,CB&'+%*,E&:'-&$&\
+96786_description:55,83,130,161,176 $>''+%&$/$%)($/,A$'&%&*,J'%>**-&'%$*,A$&&$))$%'&&&,<)&%,=(&%*(&\
+96796_completion:41,52,87 $&'((<$%#%),I%),/#(%%+('%%*,E'%&&\
+96796_description:46,92,117,216,258 #''&*%%*$%*/&(',=&*-''%'$%C,E&%%-$%(%%,/<-'$$(>&&$'/%%(*'&E*'#%+$'-,@(&)&(*$(&*%%(,=(')&'?&$&)'\
+96796_progress:0 %>'%%(%-\
+96797_completion:13,52,81 %,D&)$&%*.(&)%,A&*'*(*,?&&+#**+&'%&(?&\
+96797_description:60,95,137,165,203 $''&$&.)&'$%@%.&&(,?&('%*&&&#-),<$(&%/%%%%++#-,<$'(%)(%'%,=$%<'+*$&*%,?$&&$%&%+%%&*%%*&)(%\
+96798_completion:23,58 #@',A%('%&++$&*,?&*&'%<&$'&$$&$(*&&'&&%(('<%'#'$%\
+96798_description:61,130,168,208 #**&''$-$%*'*=&($-,<$#%)$%+*'%$/)/%)$%+)%*%,>)*'$&)?,F%&&/%*$=%-',.$()$'%'&$);%#%'$%$%%$:&%)%\
+96799_completion:40,75 )&'$-%)'%(&),=$&'-&)-&&$,?/&$(&)\
+96799_description:n35,71,107,143 $/)-$$&%$'%$,><*&'+*$,A$$()$%&'*&+%%,;$'*'%%+.%$%+,*$%)&$'$)$*&(A&''-%((%\
+96800_completion:38,42,81,135,217,276 +*'&%(($&$',D&,%:*?(''',?(%%-&&&-/$*&)&,H').&.%*'$-'/&()%/)'+&),>')%%&().%-%?%'%,G:\
+96800_description:18,45,134,219,270 #'*,B$&$($'&/,>$'&($%($+$&)/;%(@%*$.($%%*&,D+'$?$+&$'$-'%'%$%&-/)$(*$'.,;++$')$$%*;%:,E:&'&/$'$)\
+96800_progress:0 $K%''@@&\
+96811_completion:27 #)+;$$,?/')\
+96811_description:22 %')&),>(&*&'%\
+96812_completion:43,86,122,151 $$%/$('+)%'%&$),:%&%(%&<$)*''',>'$&($+%)%/#,?;&&%#+%&,<&&(%&&)#&\
+96812_description:32,60,116,163,220 $<;$&&$(,;&%:%(&%,A$&$+%#&/%&$*)%($/$&&$$,<.+$%;%'%(&%%%',@(%')%*%&++$(/&*&,B'*\
+96821_completion:59 $':&'*%-+&(@,L'&))%)#/&&&&&%\
+96821_description:40,109,156 '&&;*$)+&),=$+%'&;&+%$=&%:*&.'$,>$&+%:'%:(&$$.$%,.:&)''$.$()'\
+96822_completion:50 $+;-;&?,I((+*%\
+96822_description:54,123,185 #&+-+;%&+%')<,=(%%-&;%=%+*&/&-)',=($&*:%;'*%%-*)&.,<&):*%%.%\
+96822_progress:0 $)(*))\
+96825_completion:55 %)''%)+?&)&*',G:&$+-*&?\
+96825_description:68,116,167,211 '%-&+''+%*(&%*(&)(%%&$(,/&':+&:&<.,@&&'*$%)%%:&%*/'&,;&%&(;=&'%'#(,>%'-;&+%%/%%\
+96825_progress:0 !&).&\
+96830_completion:47,71,160,233 &%&(%'*/(+.%,A:&+%,?)-&(.+-%<&*.&)*;-&,O);.&+C*&;&$/+',B'(.'+&%\
+96830_description:44,81,120,150,203,274,302 #'&)')(&$'$)+',@#(%%&&(*$$)$$',@&('+(%'%'%'%',<''.&+*,A)+-/'%*%&%*&)%,@'(<&(%:H+%A),E*%-*$',@=;'\
+96833_completion:92,131,156 %%&%+%*&*%%(&'*%=%*%'$)%$-/$$*(&,<%(%($%&&%'%($&%,A%&%(%+/,-$%-%%*$$:)$$A&&*$'#&'('\
+96833_description:10,16,26,33,46,74,120,133,158,217,273,291,331,398,412 #,@,/,A,:,H-%(<,C%($'.%?A,D*,A('-'',>*'-&&<%$&>%%(+%%(,;$)&)&%('&&#&(',_,R%)'/<'*),?--%'DE&F&(,A+$$,=%'\
+96873_completion:11 #(,<$('%(=%%%+*:&*&\
+96873_description:49,153,237 #%+&$)&(''%%C,E'-*)-%')$&.@($%&*:%%&&(=*'*-,;@'>/'/&/')@&)(%,L&-@.(/)>$'.)\
+96873_progress:0 $%&$'%;\
+96874_completion:48 #-=%+&&>,M-&(&&&'*%&/)'(.%\
+96874_description:37,98,141,182 $&'(&+.&+,B$(*%-$&)&%-'+&(%$/,C-(&%(/(&'',F'($(+>'&((,<(&'$'C('..&-\
+96875_completion:22 %&'(+,>'-%%($)\
+96875_description:27,80,140,176 &/%':,?$%%+''%&$)$'%$%?''%,<%($$*$(+%*'&'-%%)*),A&%%$%:'%#'((,?'%%(%\
+96875_progress:0 %\
+96876_completion:12,62 $*,;'$*#&'%')?%'')'%,:'.%$\
+96876_description:0 #&+'&>;;.*'\
+96876_progress:0 %/-\
+96877_completion:25 <&$.,?'&%')\
+96877_description:0 #%+=)&($&B&&*\
+96877_progress:0 %\
+96895_completion:26 #(($'%$%),>'-$%$%+\
+96895_description:65,137,192,241,314 #''$&<'-<$&*)()(,I$()&+?'$(('**;@,F&&(K%'((&&(,M%%'*-(A+,O+$*&:>.*'/%%*$',P&-((*@/+-'&'+)\
+96896_completion:86,142 #%($(&&$)%'&&$&A&$&*%((+&*:',E&('(-%'<-'),O%'.''.)<\
+96896_description:71,150,220,287 #-(&()%:$%-$%@'<,O%)((*'/-%+(&((&M,L&((%&%)/&<&&)&*%$,X$%.%'&/$:)&((A&&,H''&)$%<(%*\
+96897_completion:21 #'%&'&,@$%$&&$%.)(;''#%;&(&%*\
+96897_description:47,103 !%.%#)%%=$&(+$%)$,/%)$;%'%'-($-.$%+,>$$&$$&<&%&%%$'\
+96898_completion:7,34 !(,+$&($($$+$',/$*%-$-&$)&*$#%)%;%*$&<$%&'\
+96898_description:72,124,202,227 #$('*%%+%;()&'=+$*$-%%,=&$-%&()((''$+$*$$,A($)%&-/**):%<%%-$+&&',>$+&$%$+$&,;&%*%<$+%*$\
+96898_progress:45 %&*%&''&&--&',B)+%=%+*$&+>%*\
+96899_completion:38,78,179,241,327 #(*&'%-&,P'*(')%%*,O$%$'(&%-'(I%:)%A)&(*+'=,I%%/$$I%($&)&,]&'&N%$%)%>$&C&)'/%%,K'(+%*D$-\
+96899_description:42,113,145,213 !%%$'&%$(#&((&=%%(,*$$%%*($%$)$:.$&+%$%'&&$%%$-&*,+'%)&'#%)$%)$%,/#&%#'&&%((%%:'$%-$<;$$-$,/$(%%&$%&#&\
+96912_completion:37,63 F@.&,<.&)&',A($%+%%&(/\
+96912_description:26,57,144 #*;)),;&'&%'(%%%(),<$'&;&$&%*(%>)'%'-:&&'',U((%-&\
+96912_progress:56 #(&&&&$&&='/$%'-,H'))\
+96913_completion:17 !(.%,;'&)%&(%$(\
+96913_description:27,44,64 #*E,A($%',A%'%(,D%&'%)%)-);'%&**\
+96914_completion:38,66 #*;$%%*,R$&#)'(%%(,@&$&$%/)$%((&\
+96914_description:30,69 D&(%.,;'()&)%&*%%),B&&%'\
+96915_completion:44 #&&B&'$&$<,F%''%%*+(\
+96915_description:47,102,131 #&'%%)#)%'$(&&')$$,C'*%&$$/%)-$$*%(%,L&&.%'$'',?&&&)%\
+96915_progress:0 E&%C%*<%\
+96916_completion:68,104 %X=?')+&,L&'''&((),K%'*$&'&%*.-*\
+96916_description:27 !+A*,>))<*\
+96916_progress:19,41,61 #($,J%%'%)),=&$/$%,?%'\
+96917_completion:42 #*&*A<,I&&)+%&\
+96917_description:23,66,84 #($),K'(&$%+.%$);,@'$'$%&,=*/&%$.\
+96917_progress:32 !%&&'))+,G&%)%(%&&'$$\
+96919_completion:15,56 %,I&'%%#%*%'%(%&&$&,@($%&%$'\
+96919_description:31\
+96930_description:53,83,114,160,187,251 $%'-)*%)$*%+:&,B%(-+&'%%,?'+$$+%&%'&,=$&(&&$+-$%+$'$((,>*%$(&&$$,C&&+%&*$%*&J'$%(%*,C&%%E%%&&&\
+96931_description:22,103,189,247,294,346 #;,K&&%++&(/%<%((&'&((<&/+,.D%%.&G.?&:$&/?,A*+('?&)&.-&,K(/'(($+%(<,F).%%&&>)%.%,K*&+-$''C&')\
+96939_description:84,165,228,262,290 '%.$%').'''+&%:*&<(>,I)&+-%A%%''-&()&&%+$'*($,C())(&>$&+*%)''-(,A;+%('/*,/('&+''(,;&))C*\
+96957_completion:53,110,132,194,232,289,332 $<):$&:%-%&),C%+%/%%)-&$'-()'%,D&('%&',=;.(?&*&*&(-$%*,@$&')-%%*$(%&',:(%+%&>'%((*&%&)',C$(=&&-(%(.,@)*('&\
+96957_description:21,94,153,238,310 %/,I'%''+$;@*&%'(()(%/,D&.):/&%>:'),D./'<&-/$&-&+'+.((,N(&&%((&*;-*/&&-)/',?%''&='.%(/'H'%*;''*(\
+96957_progress:0 =\
+96959_completion:57 #$)@&$)%%&(#'@'&,D&%$*'&&\
+96959_description:9,66,84,134,187,206,236,264 #,=%%&%($'$$:%'%=&)+(%,=%*$*,<'(+E)(%.%(%,=$%%$'%'$;&'$)-%'&%&$$,=*+&,?)$&#&.$''%(,-($&@%*$,:&:)%*\
+96964_description:n82,114,170,184,213,304 '%%--)&)-%($)&?$(+'%/+,?&%&/-*,D.;$%+'<&)-$&,I),A$('%++%',=()'&*&**'%?'%%%>')%&<--,B%-&&&#?'%+\
+96971_completion:9,27,48,87,156,187 #&,/%*&',>*%.%,?((>%)+,K&&%(#**%'B='('&*),C&;(%&&*,A&(+'\
+96971_description:64,108,164,188,205,261,306 #=&(&$+-%&>%&()&$,F&%'%':'%$/*%%,B&->&/'$'=&'),A;$(',B&(,FH)<&&(%(*&,HI(+'%'&%;,;((*&)&;'&%$%:%/-&&*%\
+96971_progress:0 y\
+96978_description:n153,198,216,266,274,342 ')*+;=:)&/+$%):-*%/C-%&=(/&-&=)%,G'.-:%@),C+*(,;*)+(&+.%&)&,J,<('&=$&)-%;&*%%+%&))&,/+*%&%'$%&)&('=\
+96979_completion:32,72,100,142 !%&*&)&$)$$,A/%.$(%)&(&,C(:$&-%,A$&%&%'%+-$%+&$&,<'%+&:$B$(''+&(%.>%&;\
+96979_description:61,142,183,254,292 %&%$+$&?-%*-&)%(),@%<&'%)&($=$&*.&('.&'-%,E*'/)=&%:,;'-%/'#.A'(/&%-*),A%&<('+$&-,?&&?*$&$$+&A&$&-)\
+96982_completion:24,58,100,141,181 $A,H$&'$*(%&&'$,B%&)%%'%+&'%$&),D$(*&%%'<*($',<$'&&('(%.((&,@'&;)'\
+96982_description:30,61,82,161,190,251,294 '/&&.',?%%($*&&&$&&,?%&'*$-,.%-%$)=&%)'=$$&%(;%(#'/,E=&&$.*%,+)$'*'*%*B(+)&*%,?)?-(%*&%&*,<'+%C%+&:&&&(&\
+96983_completion:33,67,112,132,167,194,208,232,266 !%($$$%.&($*,=%*&'%'%'%+',<%%'*$%#-;%%)&&,B%.&%%,>%$*-'%($%%(,?&$%-$%(%,B'$(,<*&&$$(,B&*%(.%&%&&,?\
+96983_description:27,75,92,119,144,183 #'.=,B)&&$*%&(;%&-',B%%%*,@;%%'-,>&$$'%$'$$*'(,(<%%'#&&&-%%&,>&((%(&&\
+96984_completion:47,78,124,138 )%D(;$*,K-/A(,=%%.++'()*,K,I+'<)\
+96984_description:48,98,120,129,173,213,250 #$%%%%(*$+&$'*&(($,?%$-:$)+&F&,C-&/),.,?&)''%&(&:%%'($,>%'.&$$$+:%'%,?'*($$)-%%&(%),*+%&<%*@%*;$%;$\
+96984_progress:46 %+)*&+/*(,G-);;'\
+96986_completion:16,48 %.,?'+&+%*'%,>&&*+\
+96986_description:49,79,130,216,231 #(&/$%)(&%)&$*'&,B$?$=,A&-')%B('%++,B&)&%%)$%**A%'+**%$((+%;+,>&&&%,='''&%*%($%*\
+96987_completion:47,83,132,145 &&*%(&&%+%&';,C'&+*+$&+,C<&$()%*&&&$%(%&$,D*,>)$')$')%&$+%&((%\
+96987_description:26,56,69,83,133,167,208,222,241,269 #(%#&$:,B*(+().,:-,>%*,=&%('&&?'$&(*%/,>&'&.-&**,<#%%'%$$%);$&&$&$),:(%+$,*'''&$%&,.%&-'#%'&,A%'&%\
+96987_progress:7,27 $,/*&&,D*(&-'$\
+96988_completion:12,21,31,54,92,118,157 &,B,>,B$''%%&$,B$'*%A*:,=-:%&%,@&+$-=%%$,L'\
+96988_description:87,122,167,210,243 #%%*$:(+&(&C($'-<%'*)$(,E+%(%@,K%)'&%'*%&/%/,C*()&&$%*=,G&%%*&'%>,B&&-$&&;'&%&\
+96988_progress:36,78 %&.$(:$&%&,A&F%&(&>%,?'\
+96989_completion:16,48,61,106,157 )(,@%&*$('%%%'#,B%)%$,.(%%&)))$%;($$&,A&'')&+()%'*%*%',B:&>('(\
+96989_description:16,53,104,164,240,277,369 (&,C+'$)('<',@()((%)&+&%%)+;,;*'K(>&.*;,?*(&-%:/&)-D&(%.),B/(&+%;)&,;*>&&&&<'*A%&-)*(-&*-%,D'%($+&.&(&'''\
+96989_progress:21,60,107,175,229 %'&'&,C%*%%)&*&%'$,H'$&()&-)%:%',E+(-.&%$%'.;&:%%)%,H(%($/%-)')%)&*,E(-;'%-(&($';%.\
+96991_completion:41,103,174,219 #A*&'%'(%,G%(&*&%%E%*)%'&&(&%&,A*)&=%(%)%+$*.)&-$%',D%/)($*&)-%%),>*%='(''&*&@/&\
+96991_description:41,76,106,189,236,287 #%+*-'>%',A('++)&*,C$('*/$/,<('*;%)%)$%?'*:)$.$/',F#')$'&/&&;.&,A&%C#&-&')%+&$',@(=&*)%.&-$%\
+96991_progress:0 .\
+96992_completion:19,54,87,92,103 !)+,B('%#%('&&+),>&$%''#%:,K,/-$','%&&&</%+%%+&'$%$(\
+96992_description:59,92,122 !%;%'')$%%*>%(('*,B'''A&(%,=@%'(%',@&$''%$-)$$**&$($/+$?$&$%$(($*$$%.$%\
+96994_completion:30,55,88,136,152,181 #;&&$<,A%(%%(',E$%(%'%'-'',?'''$->%%-%&''$,>)*&,:$)'$')#',F')&\
+96994_description:15,38,47,81,123,153,206,235,257,286 #:,<'%(&&(,?,?'$'+'&&$&'$&,@%%&'<&$$-/%,B*$&$)+&,C;)&%-'$+)%'+$',B%%(-%'$%%(,<$'/%%&,<'%;()($,<-$;&%'(\
+96994_progress:0 :\
+96996_completion:20,47,130,159 %-,G$&&$'&%$%'#,B$&&%$%%/)'$%;$$%%'$&$+$&%+$&+&&&&,@%&$%'&'%*&&$,:+(%\
+96996_description:53,93,143,195,227 #&%%%-&<$&&$(&%%'%%(,?'<%%(&&.&,F+&)$+@%%;&),@'$%-&*%'>%%%$+(%,>'/*'%&%%$(,<&*$<$*%&&$&&&\
+96997_completion:19,44,122,193,233,269,298 %/,D$''&&'$,C((-'+%?*/+'''&*'-),C)>''($%&'$%D%.$&&($&%,A(%&<%)'*&(,A'%-&)')&,G&(&*%',J+**&(\
+96997_description:17,58,96,146,183,235,280 !.,D%-$&(%%(&%'/,A$&%)'$.%&&%%',B&+=+%.*&&%&)%,<&?&%%:*%,@($(-*'*%*-(-',=);+*%/&%%/,;)/'-A%+%/&%&''\
+96997_description_t2:19,63,135,190,275 #.,H$'($%-$'%$((&%&,E#&#(&$/%$'%$(<%%&)$;%$-&&.,.A&.%%-&B&&+,?'%&$%+*$$>%&'&+&)*%'(('%;$+,?*.&-+&'%'%%(>$-%'%%&&'\
+96997_progress:0 ?\
+96998_completion:29,46,68,91,143,153 #-(&%:),:'%$)',;'$&(.,<'()%),?&((*?'*;''*,=',=/\
+96998_description:55,131,165 !%.'-$*=&$-*$#),B%%$%(.$%'%:)%(?&-%()%/,@&&$&$+.%$*',;-()&-$*$$*\
+96998_progress:0 #E'B\
+96999_completion:17,32,71,102,132,150,175,182,203 $((&,<''*,:&(+':%&(('%,;'+&(%'+,B&+((&.',<&*'(&,+&'&)&&&(,.(,+('*&',;+()'&/(&*\
+96999_description:25,73,119,158,175 #-)'(',='/&$)>-&((),</&'&)(;(-&+,/'&(&--('(',=(%(&,=)''$-:()&&-%\
+97000_completion:61,132 %(%)?'(&.'(&-%&$(,A(&)<(=%I%-%($%)#%,@%'#&%&'=$-'#)$>&%%)\
+97000_description:44,96,111,146,174,226,247 #(:)/$&$($&$%*,=&'(;&(;-'%'&%%,>$'$,C%)'&%&(-$&',?%'&)&*&,A&$($>$'&(&B*',?%&+$%,B')%'$&.*.%&&\
+97001_completion:21,63,137,146 #&&&%&,D.%&$)*/+$,F+$?%%)*$&'(#=%%$*)%%($$*,=,@(&;&&%%-&%%\
+97001_description:60,106,190,225,255 $+$?$)+($/:*+$,@'C%D((%,E$*&&&?%*)&*$()'><<%+,@)'$--'&$%,B.*%)'%,E%&%*-$\
+97003_completion:19,93,145 %:,D'&(&*%%)&?&(*)$&/$',Q)*&+$)<&$'+-#',<\
+97003_description:19,35,99,134,205,230,264,293,308,352 #(*,C%'),?'&.%$(&)&*'%#)&*<:$,<&/(%<+&,@'>*+%)%#+.&$(&)&&(',H((+&,E'&>&(&',D(&'*&*,D(&&,<&('H+$&&(,C*&=\
+97003_progress:96 $$'%-%*-/&-$$(D%%)-%)(&&)%%'$,C%*:-'&*%+E&+%%.%+'%?&%\
+97005_completion:56,103,113 #((&')+*%''&)$(.$%,?&(-%%$*&:/$%,D),:'&/\
+97005_description:96,189,253,304,344 $+.%$:>&)')%$-%%:%=$$.+'.,@%@)$F%&F$*%&'%(%(.%$&-'&,A(.'B(%>*&+&'%,F$%*$+%)%(<*-(,@+..&*%)&,F*%D%);(\
+97005_progress:0 [\
+97006_completion:30,67,135,169 $('(')%$,D*&.%&-%,N+%).($&%/*$'&*)-,O'(<(%%&.,<)%*-$('$$?$&-'%)'&;/&*&\
+97006_description:42,91,125,208 $&'$'%%+*&'#%+,A'$%)+.#%-.$+&#%,?%(&&%'$%'$*$',=%%%+$&$&'+*')-&)=$%'%*&$($+%%,<>'%%&&&%\
+97007_completion:19,89,137,165,225,280 #%'),C$(%$()<(-%$-)>$*'*,B(%&)'<%)'&$&+,C.&(%-,B%&*/'<%#&''+:'%%,E(%%=%B'&*%''%),>D(%**\
+97007_description:60,155 %&*%.+&.=&-&&,I.'&%($.$&+=''-%>($&=(=,I&&+&+%('$$D%?=%$)+;$&'C&%&%)%()-('('%';.\
+97007_progress:0 $\
+97009_completion:18,73,95,132,164,205 %$+,B(U==&),D'$)%)%,>#&(&*$+&%'%),?%%*'&'*(),;&&'%)%%&(&%'%(,C)/%&\
+97009_description:41,64,124,137,155,204,221,245,284 #()$H)%$'&,@#%&$'(%,C>#&(%@($).)(&(&,=&%&,<&*$,B)$-*$&/@%'),@&**,;%('%:(,:&%'-$+*&%.,@%''+$\
+97009_progress:0 !\
+97010_completion:13,45,58,86,110,144,183 %&,?&)%'F$,@%',>$&&-&#&*,B%&$%'*',>&+&'$++&$',;'%)*>*-',<&%-\
+97010_description:23,80,109,130,141,163,204 $%.)%,A(&&:(*(A()($*,?)$--&,E$&'$%(%,>&,@&&%$+%(&,-%&($?)%&(%(,?&')(%\
+97017_completion:51,94,136,175,205 )%)&$$(<%&((*,J(*%%&&&&''$'*$),>*%&%%('(+($(,C%')'')&-'&&,?(*&*',K'(&')&:\
+97017_description:65,113,148,209,246,300,353 .;($()((&>(&(++%,;+-$$(=&/'&%,C+/=$(,G=(&$)*+$(;;&),D?('$:+%,?)%(('/%)@*/,@)'+D.)'''&%+,;(&&E$-%(&&)*\
+97017_progress:17,38,96,119 !)-%,;'%'&*,=(+'&?&*&$-((($$,E---,>((*#'/\
+97018_description:15,94,176,259 !:,?$&(')+)$%:'-''.(&(%;&%',?-&*&&$(+'&&*%='''%%&.'-(&%,:(&+/'$$.&':'&+;&(&&&).&,>+%(%%%(=''&('$'))\
+97018_progress:74 %&'('%)$>)''%)'/&(+'&%,A)<-'+\
+97022_description:49 !*&%'$$*'$@%%(+,@?%%&&$$(%*$%&\
+97029_completion:30,71,131,174 %;'%&(,F()%')&=%&),@&*)?&$)'$-*%&'&(%,A&*&&&**$%$$.,G&?*&'%#&%-(-$')\
+97029_description:0 #+'*:=&-=%(()\
+97029_progress:0 ~R\
+97045_completion:25,67,103,140,171,196 %@,I%&&(&$<%&$)(%,A&)$%%%*$'%$&,H$&&&%%&.)($&,A%&%%&''%*%%$,=''#&&'&,C'%$\
+97045_description:14,41,98,135,196,238,270 $,H$&&%.%,F'*$/&'$:./&'((,B%('#'/:$&,B/%&%.$&')-&+$%;''%,?(:'%&(%-%(,D'(+(&&&'&,>'-%=%+$)'(&''\
+97045_progress:11,25,61 !%,?%%&%,>'+$%#%)&&#%),C$'&$%-\
+97046_completion:34,51,102,137 $;@+-,;%%%&),;%:'&'$$$:'-#%%).,:$%%'%%'$%'%%$$*,?&&$'&&$\
+97046_description:16,88,128,152,191,221 $,K$&(%$'':(%&-&;%%'-+$&',C'+&%%*.%&'-,<%'$%$+($,=&$%*%-$'*'),A'.)($%%$%),/&+#C$)$%$$%%&\
+97046_progress:17,70,88,115,180 $%%%&,?'<$$$*/$$&/%%-*$,<*+$,>&&'%.)%,>%&%=$&&%.;*$$$($%.%),B.')$(\
+97047_completion:n34,49,69 %$*$++(-,A'(,?''&),A(+)'\
+97047_description:5,12,24,79,148,174,184,230 #,+,;&%%',*$''&-%*.&$$.$'*%',B$'%&&(%%&*&%()&/%B%#''(&,:#&&.%%%$&&&$,(,B%*%(=#<&+(,@\
+97048_completion:24,64,97,145,172,195,250,282 '&)&&,E+(&'+$&..,@%%'$&*&&*,F(+>$'$E,M.,V%'&&$),D*%$':%%(((&&)%$*,G&$+%-&)#(%&,.$('%/$')%\
+97048_description:60,100,133 $>%(*&(/&&#(%+<,A&%'$&$$'(&%&$&&%),='('%%*&%&%,B'-)%-%'&\
+97049_completion:23,69,113,173,203,216,248,271 '&),K%)$&''%@*'%+,@%+%'%*(+.),F%-')*%*@%(%+),H$'&%-&/(,=&,C(%'>'&%',;$&>&,A-+($<-&&*$&+'%&\
+97049_description:43,99,166 #$(('.*$&(%+$,A&&-%/&&$%-%&./,G$)()&&&&%'C%&'&%'%(.',>$&'%((\
+97074_completion:16,52 #/,@&)$''/'+&,@&)&'%&\
+97074_description:12,70,147,218 #*,<$&'%%'*)$$/$$%'%%$'$/&%&%,.-&*%&$(+&%%*&:&'&&%&%-&-(%&,*&%(-$$$/%&.((*-%%&%%(-&,>(%%%$&(/&#&&''$())\
+97119_completion:29,45,65 #*'.(',C('&,?&''%),=%<$'+'.')((-&)'($(**$\
+97119_description:61,132,167,247,282,313 %$+%*&$:*$%*=%(&%,G%'/$+.'(*;&($($'(.,E'(%((&&#($*,A%/)%-$$/%%$*&)%&*-%-+*,F$(($(%$',U&'+$/$(,A(%&''\
+97119_progress:0 F\
+97130_completion:17,55 %&$&*,:-%$%')%($:',>%*&$&&$.$(%(-&*\
+97130_description:77,105,190 #+%$$%+$(-#%'(*%(/(%$)'%$($/,<'$&$;:,=&%*+%+%$'(')'+('(;(&$$+*%%(,?':*:$+%$(((\
+97130_progress:0 ~U\
+97168_completion:34,59,174 #(>&:,H%(''(,F$&&'%*&;-<&$'&&%+)+)'%F+%&%/$*&%(,@%%&$)/-%+?%&(.&):/%&.\
+97168_description:57,77,147,197,252,313 #A%.(<(?&,J&%(%),?'(%)$%:$@*$*D-(,E'+$+&&(;&$(%)&,B'&&C*E&'/,B*&'.A$<%'''$<,D&&-&%%'\
+97169_completion:41,101,173,206 #=%%-'@,G$-%A&-&-.))%-,?&&)<&((%>(&%''*%:%,J&%+$+%*&,D$(')%-%-)&%):'*.+&*)&&\
+97169_description:45,100,139,214,254,284 #)';+%%).$%,F%-%)&**$&&'<%%)&,A(%&$.&)*(',B(%<.$%*$$*;-%)*>-,D+&-$%)(/',BD('',A*&/&-%.)&%-\
+97170_description:13,91,171,259 #+,=$'(%%(++%%;&%%(%&&)$B&&($,A-&+%&%(+&%%*%;&(%%%%%.'.*$&,.'%)/&$$?&(;'&.>%&&&%)-(,A*%&&%%)='#&'(&%')+\
+97170_progress:58,86 '&&&%$'$/'&'$'%+%&*&'$,=(-*&*,@.%')&$&$%\
+97171_completion:24,68,106,143,176,203 %=,J$''''$;%&%+'&,B'*$&&$-%&%&%,E%&&'$%&)))$',B%'%%''(%(&%%,@'(#&&'',E(%&\
+97171_description:11,33,88,120,186,228,264 #,B%%%&+&,@'*$.%'%/./&%%),@$'&$%/-%&,A;%'$/%%%).%)%%.''%,J(*)$'('+%),H')*)&&('',@'-%=&+&+&%&'(\
+97173_completion:19 %*(,C&)%$$('%)%?%*-&\
+97173_description:48,119,184 #$--$$+-+%%+$(,?&#*('+%+*$)&&@.%$%%$(&(,:*$%:'%/<%-$$$/*-(,;'$'-$$.+&$+%$=&(<$'\
+97173_progress:0 R\
+97174_completion:23,85,171 &$$'%&&,D'')$/'(?$&'*%&$/%%,>%&((>$&$&'%#*E$.%(%$'#=&$+,?(%$(%$(('&C'&%&$%)$E&)%*$(*\
+97174_description:20,79,130,163,186 #%(&',B%%:-$$/%&+'%%&$($'&#,B'%)/>'$$/+$,H(%+'$/'$',=%&(%%%$&,A$(($&$A&&&'*&&L%*\
+97174_description_pf:19,73,120,158,183 #%'%',A&$--$$-$&*'%$&$(#'&$,A&%(->&%$.*$,G)%+($;&$',D%&'&$&$&,C%'(%&$B&%&()'$P&*\
+97175_completion:18 #*',D'&$()&(*%/&;'(-\
+97175_description:64,108,158,197,240 #&*+$+('H$&(*/(,?%'*')/:+%&,A&&'%%%&'@&<'%((,/)%?$(%$'(*,?*&'O$%'$$,@$%$$))$&&%%&%\
+97176_completion:19,66,102 $'',F%'#(/%%%%%''(%&*,B&&(&'$';%+,>%)%$&%%\
+97176_description:50,97,162,191,212 %#%'&'&$(($-$%)/%%,@&&%&&/%))&$**%,B&%')&$(.'%)$%$($$.%/(,E&%+%*',G(&&',C&%%&&)%=>%$&+%&\
+97177_completion:21,104,180,220 $:%&,@;$'$'.#&$($%$=(%%'$)%C%&)&',?'B&*&&$&*%+&-;(&(/&,A'<:$%*(&'',;$'$$$%(%)%*')(<%&$\
+97177_description:37,123,160 #&&:$&:*',B%))&&(');*-?%$)('(%&;&&,A&)&+)&/.,<':?&\
+97178_completion:32,71,123,194 $&+(%)&*%,?'*$(+&%/&&,C:%&&$*&.&%($$-&&,@)<()&&+'*&&%'<%&&'+&,>$($&*(%$'E%<&\
+97178_description:54,142,196,261 #$.*'$*=$$%(&%$-,D%-&%&+&''$&$%+:C%()%+&+&%+,?&%%*+%)'%%)((%%.$$,@%%%-&;:%%)$@%%:&&,@'&&%-%&'\
+97179_completion:18,65 !'&),@(/%(-$H$'%&,=:&&((+'\
+97179_description:138,210,261 #&:*)%$O%%>--%%?+.%%/?&:*-&$:,GB%*%+)&%@%&%-$-&'&$,B'%(B'$&&(%/',F'&$)%%<)&)$/*\
+97180_completion:21,58,100,171,240 #&%)-,>&'&'-%&(%%,G&&$&$+%%'&+$#'+,A%$)/$&%%$&$#'<%%)%*%&$$*$-,B&(*%%$(+%&*@%%')&*%.,@&'(&=\
+97180_description:n44,53,116,152,192,247 #()%(%&*&+$%),F&',*&)%*$$+%/&%)%&'&&%&+',B%'%%%)&$&(<&(,*&'-'%'%&$&&-%,>&&*&+%&%&(&)$%*&-$&,?B\
+97182_description:43,99,148,178,240 %#*+(+$($$+*,B$$)$'&$+''%*?%'$*,B';$($&A&&$&%,J&.$%%'$(&,B$'(A$'(%#&$*(%L,?)%)?%'%$*&$.:'\
+97183_completion:20,65,109,148,200 %%'$$,F&'&&'%'%+'')'#*,?&%);$&%(&*%(&,@*';$%&$**%,B'%+%*&&'$$')&)/,E*$%$%)D&((&&\
+97183_description:46,124,171,222 %$%)'#%&$%(*<$)',=&'$'&(&#(?%%$*.%$'$%:$%'*#&,C'&%(#'<&&%'')%$%,@$&'$'*$+&%@%$*%',A'(%*%-'$<\
+97184_completion:20,70,166,201 !:&&,A$$($$)+$<$%-*$(,B)($&/?.$.&$$&)-$%F(.&('%$,E&/%):,J(%'$%?$&%%)%(&%<%$=;\
+97184_description:45,114,178,225 !%%')$./%%$(%%),@%/)&&$<$$+'.%#&$&#*$)*%$),/%'/);$&QA&,B&/%/%%<%/$$,D'&&$&>%'%<')%(*$B%%\
+97185_description:48,127,186,227,259 #%'A$&(%'$&&&&,K&%/<$$&$$(-=%()+>&+,D&)$%+%$:-$&>)&&,I&$&-&=:&,F*&%)$(($%,E&$%(%>%D&&(%&A$%'%)$'\
+97186_completion:27,61 #(%%%-,I%'''&%/%',C&&'&((<:\
+97186_description:44,56,84,194,276 #&%))%&$%>-%$,C,D)$+$&&%&%',;#&*$<*%++=)+(<+<$':&$($($'(%&:,.&+)&$%I-%)+.>&$.+',@&'*%\
+97188_description:17,93,195,291 $;,?&%(+-%$:%&%(&%%-$L'$)%,<*(-''%);&%&)':&.)(')%;):.&',:*&*;&$%?('<*'-<''''%+.),?*$&&&')?-$(''*-\
+97188_progress:55,80 &%&&$$*#B&$&#%%)$%)&&$,='+)%*,?&$'($$&$%\
+97194_description:18,95,196,286 #?,>&%(-<%%:&$%(&%&)%%%>'%(&,B:&.&'%'-%%&*&?'<%&%(&;':*%',>'&)-&$%A''/((->&&&(%+/',?*%'%&')>(%'('++\
+97194_progress:61,89 %&&'%&($:'%'$(%+%&*%&$,A'.*&),C<$()*%&$&\
+97196_completion:18 $&&',B'.&*$$/<%*-&$-*'')$\
+97196_description:70,139,231 #'%$+$$)(%''*)$$*).)'&/,=%%''$&%*&%#:*&/%-%-$&-,@&(;&%'%'(&-*$%A%&%&%/%%(&)%:,@&(;*%$)%/%F%-('(%%@&%\
+97196_progress:0 T\
+97197_completion:25 $%(.,H$&($)-&\
+97197_description:190,241 #()%$&%#;$$+)$$*(/E%$-*-$%-)%&<+$*%-+&$($%:%+&&F--%($&),K%('%%)'-%.%%$+'$$&,<&%)$/A%-$+&\
+97197_progress:0 &\
+97198_completion:28 #'&%((.,B&'%$&('&*&:%&+($$'\
+97198_description:73,165,243 #%:;$$/::&'.)-&/,A%%'(&(*$%A%)-%&*(&-$'=&&)&;%,+-%%B)&/=%;%$%/-.(,>(%)>$%/;'%.%$>'+>$.&$/\
+97198_progress:82 $<.%/=(@&%+/&*$'%&/,;-%*%.%(&($*%-<&(%*'&>%)+)(\
+97200_completion:26,65,136 %/&'),C&)&'(/&.&,@(%<$-)=%/&)&+-.&,A.%$(.@(&&&)%\
+97200_description:20,99,195,306 %*.,@)('.*%%:&&&(-'')%&%>&%)&,./&.)'$);%%&*&<')$&''&=(/*(',*(%+;'$&A((=+(/I'*'''*/*,A(%&'(&-B($'))+-\
+97200_progress:65,134,167 *&&%)%(%;'%'$&%)&&.'&$,A(%(*':'+%=)(&$%*%%%',A):*%/,C<$'%+.&)$&\
+97203_completion:19,53,85 '&-,@&)%%(-')',?%'#&&'-&((,=$$'(&&%%&'*(%%&-($\
+97203_description:19,84,171,256 #/,E$''%%(*)$$:%%$(%%$'$->&%,.;%+%%$(*$%&)':/(%%%'%-'.(',B'%*.%$%=%&:&'+?%%&&&*.(,@)%'%%&)@&$''')-\
+97203_progress:75,109 %'')&%)%.=(&'%''.%'+%'%,@(/.'+,G?$)*-&(%'\
+97204_description:20,97,181,260 #=,C$'(&%(/*$%;&%%'&%&($A'$*%,?)&*&&%(-&'&)&=''$&&&%/'-)%%,='$(-%$$@%'/'&)?&$&%%(*',?)$'%%&)@&#'&&)*%*\
+97204_progress:74,104 %&&'&%($A(%&%'%.&&?('%,B(-+'*,C@%').%*$&\
+97205_completion:11,35,81,143 #,C%%&$=,?*$&($$&-()/&#*,>&%''&=%&(&(&%&'&(&'$$),?:%%'%%\
+97205_description:12,79,162,231 #(,>$%&%%&*-%%-$%$'$%%'#C'#&%,@$%*.&$':&&%(&/&'$&$&%:'+-%&,@%%(*%$%/&&+(%)>%$&%%')&,=($%%$&(:(#&'&()\
+97205_progress:76,106 +&%(%&($E(&'$(&-&'/&'%,B'--&-,C/$())$'$'\
+97220_completion:10,36 %%,:%&%%#(%%$),>)$-+$%=$'$'$'&\
+97220_description:38,71,106,148,192 '-+((%'),F)&(%+&'+,@('+%%/)$$,B))%/;*)$%*,;&/?&%(-%%,E%:''-+&'B&)&;B$*$%.\
+97220_progress:0 #%($&$-%&*'\
+97222_completion:6,76,101 #,/($(&))*).%%'%$')%))()&,@*&:.,;%)&:%)%$-\
+97222_description:71,122,173 #:''#($;$$(&$++$&$&*$%$($+,=-)'&$$-#&*A%%)(#,-($(*%-?'&'(%$*,>%%%&**&($-$%)$\
+97223_completion:23,81 #(.,I%&*%&('%-&?')&%&&,A&%'&**'&\
+97223_description:42,130,253 #%$%*&&*&('$&),D&&('&G&&$&/)%$<B$)>'',>&-*=%:F&>C$'*;'%@%%*':%)%&,?$&'*%B+&(:%%%'(%;(=*&\
+97223_progress:99,193,226 #&=&*&(=&L%))?&-((%,VI-/&(-%C&$')%-%A%&**,<&%&*(<%,C>$'%+%>'+&-%<'%\
+97225_completion:37,113 %&%&$)*''*,E*(@'+'&:%%%:$D%'%',C#&&&%;$(%$+&\
+97225_description:96,127,202,285 %&%')'&-$&'&@%')*/)&&&-%+%>&,>/%&-;%&,/&+%A)'.%%<$&*(/($:$&,/:$%-%&%'?$%%''$();%*$-$&.,?;(%(+'$%/$*%%\
+97225_progress:37 #&&)'.;,J%'*%.)\
+97234_completion:10,26,44,76 #&',.(&*&,*%+%',?%#$&&#%'%$&)'%(&,($+%?.%)#$&#/$%(*%$%&($%;-#&*$'&\
+97234_description:36,44,91,141,210 $$%'%-$**%%-,;,<+''&*/%%)&%%/&,/';&%&(.*%)%&(*,;$'$(%@&)'$;&$&$+'$)&-,A=(:%*$'('\
+97234_progress:0 !:(%(\
+97235_completion:40 %D$&(+',I%%&&;($&%$)(&)$%'\
+97235_description:32,65,108,145,191,217 $D$)$%(,?$&%%'('#&(&$(,>?$%+*$)'%+$,?#%&$%$$/$&$)&'$,>$$$.<$(+)$&&$%%&,<+('%+%,?+%$A%%:#$%)%&\
+97235_progress:32 %#&($)<%$%$,<%$%&\
+97236_completion:16,44 $:,=(&'&@,@(-'+')&\
+97236_description:43 &%*.&%)$&.&'$,@*.'/+%&)%>&&/$&\
+97237_completion:15,36,80,101,128,147 #*%,?'$&'(,@D%&'%$$&(<&&,:+';%,/($$(':,A%:($%,.%)$'\
+97237_description:49,82,134,222,242 #%($.$%#%+'(&.$),B%(/&$)%%$',@'$%-+$;%%(#%+:,D+%$-%($%+'(&+.$&=%&&)&*$$&(*,@&:&'&,-+'\
+97237_progress:45 #(+&&'$'%*&)(%:,.-'\
+97242_completion:41,141 #'(%-$;&((,E+'+*)=%-$&'%(()(%%)>()+*+(,A&&&&B%&%&%'&*+'$:\
+97242_description:32,64,120,162,226 #-)'&-+,@;+'%&+,A%'%%(*$+'&')&&&(&$(*,;-($&%$)$$;/,@*#'%.%:*(&$))($)%$)%,A&%%B%$%'%;&&*''+%%\
+97242_progress:0 #'-@$@&*&:%&E'/'%$'&\
+97243_description:51,99,141,176,214 $&'%%#%($C'$(%.,E%+%&'*('<$%($,E%(%;$%./%%)%,<$;%%'%:,I&'%&$%)%*#$/,B&($(''%%$'A($\
+97244_completion:49,106,146 !%;%&A%(%*)&,E%+&%$&&%)(--.%&($',>((&%&%()$*?,/'(.'B&*$&\
+97244_description:36,72,163,229,244,257 #&%'+<*,G$'&#*$&)%$.,D'')@%-%+&@%%*$'*%%(%&)=&,D%&(:.$%)$%-(='$$(#%(',>'$,C&%%,>%$$*@%%%)%%+&%$\
+97244_progress:29 !%'$$-%#-,C%)(*+&&A%)&:%$$\
+97245_completion:20 !%''%%,A$&'&+)%-%&*%\
+97245_description:67,135,148,196,243,310 #%:$%+C)$'+.=),E'(%)-$%:A$&)$$;&%C&,$$##'$$),)'')'%;'G',C(%-&D&''%*,C&+D**&&??&($',C'%)&?(++%\
+97245_progress:58 !%*%@&C%$&.)&%$,B&*%$(%(@$'(:%%:%'\
+97246_completion:13,105 %$,C*+&%%%.$&)$))'=&#&(*$'&&)$%)(%$&&,=@$)&$&**)$/%%)&%&&*%(&$\
+97246_description:67,151,194,254,303 #(AF-*&&)&&-&,H%(%%($%)%J&$(&.)C)&*+,A)(''*$(-%'&,E@(%/=&&%&'%+-,C&%*-)**-*%%'$%,<.'&'($@&%))'&)\
+97249_completion:16,32,34,63,75,102,169,198,209,229 $/,>$&&%%,>,'<'.*,@,D*')'',D$&&&*$&$%))&%(%$($&$-/%%*,A()&'/&,A&',:%'%**,:&('$&(:(?&'&'%+&)%)%*\
+97249_description:55,109,175,229,240 #%&$&&*(''&'*(':&&$,?&&%)%%&$'''.&(($(&&(&,+<*%-)%%*.((?&(($$,<&**%-*)(%$E$&$,='&%,-(((*&*$-\
+97249_progress:0 %&:&&)-\
+97250_completion:23,76,117,160,193,222 $)%)',D%:&(-$&*'&*)%',C$($&'%#(%()+('$,>A%$/$&'#($$+,?&('+)$&&%'$,<)%%.)$&&$,<&'<.)%$-%%>%$/*$&\
+97250_description:41,140,235,310 #?&%*%'(.,E%&'-&$')-&($+$&<%&+%-(>(&-,O+()&%+*'(%%=&%--<&;(&)'&,E$-'('$'*$'>%';)&-(',I.>A\
+97253_completion:14,29,84,128,154 %,E*&,@'*''+%%>;-$%($,?(B%&(''*&',C.$(&#-,>&%'\
+97253_description:20,88,142,243,330 %-($,@-=>&&%(%$**/'((,H)*$(.$:''&($/,E-*=)$;%$.%*$&.%/%'+$<&-*),C%')*;%)'%$)'/=&*'&%/$'*%&,@.\
+97253_progress:0 %&*)%$.'%;&-&\
+97257_completion:13,38,61,92,128,193 $%$,@%+(+&,A&+$&,G$%)$)%$&),F&')$*'#&-,G'=%($%.+)'&+)%:&%%,?.&%\
+97257_description:23,74,120,159,211 #&$&*$,F#&($:&&;&(*&+%,@%%)%?%&.%+%+,>$%'(&*?&+$,>)$()$B%($$%-%+,A%&%&B%%)$%D%'&-'$\
+97257_progress:44 <'%))&'',R':%?/\
+97263_completion:11,61,91,120,198,217,234,248,285 #,A&'(%%:&%))()&',E'((&*&',C)(&.'),?'&&&?.-F:/()%+,F%*(,B*&'(%,)<,;$<(&'.%$'&,=+%)-&'\
+97263_description:33,97 #*--%&&%$,C%&'%$%%($-();(>&+,E$$+\
+97264_completion:79 #&&(@'&--&&''$'=$&+&+,F(:%)='(%:\
+97264_description:32,83,125,152,201,218 #&-$+'*&,A%)%'*$%+$$+%%)')$&,?(.%+)((%*$$',>%*&.%,F%&*>%+&*&'.(,>'&%',=('+$\
+97265_completion:70,105,138,201,273,305 (%($%&'%'&-@%&'+/$'(%',='%%(=-&,D'&')%'$%*%+,/&)$&*%?%-*+/.%,E%'))%?%(':$&D&('&%$,CL%()&,.&'?(;&\
+97265_description:42,53,72,163,186,237,311,345,381,415 %*+$*'%.,O%,A&'$,H%+%@-(-&(-('?'/(+&=,C&'&%(,D;&)%'*(%=&$,J':'$)D.&;/=(),E?&*,R@.',S-*;%&,J;'F'*<\
+97267_completion:34,98,162,191,232 '.%&($$&*,E$%'/%$*%)%*/$*);$-,=&(&&-%&%%-*$<%-&&&,H''%'+&($,?$'*+&.$$'+,G(\
+97267_description:51,112,164 #%.$='/'.$+,E%%+%$%/$.;&':/'(,=#*'%+/$++)&$(,G%=-*+$%*&*&:$&\
+97267_progress:0 #%&&-(\
+97270_completion:14,55 #*,@*&:'($&@$%,<))/&%.()%)\
+97270_description:28 #((''%%)',;-&+?(/&+%+*&\
+97275_completion:19,75,124,137,193,234 #,R&'.&&+&<%-'&',K$'&*'')(%')*&&(,>*),.&&%$'%*'$'+%$)*%<-,=A&&&&%$'-$(,=$/%(%)%(&\
+97275_description:19,39,126,228,276 #+%$,E(*&,B&%*''%E@%*$%--%'&&:<,D(&>'$&.$)./&&/--%@':(/,F(''D(*&')-,>*B:)>&&-&+B&/=%&.*\
+97275_progress:23 %=+,>*?:\
+97277_completion:70,130,175,189 (D&&-$&&))&*$($%)%&+&,?)')')'&*).&%)((*,?*($&+&'-%))$&,A*,A(#()%#)$'B(+%)&(/$\
+97277_completion_f:65,114,160,180 &+%&+$&''*&*#'$$-$&*&,I(&(%''%)'-%%''&),=*(%&.%&)%*'$&,F*,L&#')%#)$%D&(%;%'-$\
+97277_description:71,105,122,161,194,215,258,313 )*'');)$(((%$&&(-;)',:**$$(''$(&$,?(+,@$)*&='.*,@%)&:&*'%,?$*($;,-<$('(&&&)&(,C('%*$$</&.;:,=-(+**%()\
+97277_progress:47,86,95 #++%(<&&<&,D-%*($($&.(),;,>+)%)&&'))')%\
+97277_progress_f:43,83,94 !))%'-%&;&,J'(*'$($&/((,?,B)'$'%$&''&($\
+97279_completion:42 $((&:(/,P%'&%)/:&%))%\
+97279_description:72,168,200,262,298 #'';&(:'F('*&)&-,B)@;&)(%*;%%&%&'*%+%+%&%+%&%%%',>+&:%&#/',/**%)*')%>.*.+,A'*/'&*%%,D'&.-%&&<)*&%%\
+97279_progress:19,50,75 #<,B:)&$'&/,>%&'%&'&&,>'''&*&*/$\
+97281_completion:28 #:&%%'$&&&,:()$+%$%&&''=)%$'\
+97281_description:34,71,138,167 #(($$-*$%$(,@&'%#).('%+&,='):$'$$$*)):%%&($)-)%%,:%$'$+'($$&,?*-&%-$&\
+97282_completion:14,48,82,125,140,159 !.(,.&%$*''%%*%$:,+(%($%%'%*%'',=%$&%'&'*&)&)%.,=&%&&,;'%'%%'$$,.'&%&\
+97282_description:54,102,171,205,249 $@'%;(;&&''&*,<++).(*$).&$)%,.)&((=$&&&(&$/&%%(&/$%%',<(%$(%)*%#*(%,:%&)&'$*+-$&&+%,;&*-%&&&)\
+97282_progress:67,81,102 %%''%$/&&$'');&)+*$)',?(',>*>$,;)-($(''%%)'$&\
+97284_completion:12,84 #(,>&%')''(%*:)$&&*)/(.*,=&&+&*(%)%''%(%$'\
+97284_description:78,101,223,257 %&*%)@&%-&*+'%:)$(*%&',@%&+&'&$,;$&-$&'#(@%*%#&=%&('*>$%%&%)&(+/'+;'),@&&(%)$(*%%,C'&)$&=%'('(&\
+97286_completion:32 #()'%%%%.,C%/%&%%$%\
+97286_completion_npc211022:38 #*+('&%%:,D%<&'('$&\
+97287_completion:25,98,152 #%&'.,F$%''&)>%$+)%)$&<'&*(%&,B''(%)%&(*$%)$(;&:,.&=&(&&$\
+97287_description:114,221,317,389,412,465 #(')-*=&*%E/&/%&/)&&'J,V&)%&-'&C('.(-(:'(&.:$&,b.<+-:$?%'-/&.:';'&,H&)*.-&&>/&(@:(',<*')(,A+.</=')&,H\
+97287_progress:0 %:&%\
+97288_completion:23,42,67,85 K,<%*$&',=%*)&%),?$:%$,?$'$%%&%\
+97288_description:28,87 !%$)*%''-,/%(%%$$&/);%$*':'&,D)#%-&&'''(\
+97288_progress:0 P(((\
+97289_completion:n57 !%(-%./%%-%*,V\
+97289_description:41,75,101,123,159,189,204,239,278,296 %%):'&$:%(%%,?$)%$*)$%-,D$;;,C/%'&&,=$)(%$)$/'$,F-&+%%($$&,=&$,D%&/$&$:,K')%(%&%%.)$%(,<')+,='\
+97289_progress:0 #&A:A+$)%=\
+97290_completion:21,34 $(A,;,F&-)$\
+97290_description:29,63 #C,Q-D*,H(\
+97291_completion:16 #(&&,?$'&%&.$)(-&%$.%&\
+97291_description:51,69,113,138,180,225,250,287,309 #&$'C%%'(%%)$$%(),>&(&&#,>&**'*'$%%)%%+&,?&*&'.,>)&#./%&+$$(,D*%&:&$)./&,B('%&'*(%,.%<#&'*(,N'&-)&,:''%-%\
+97291_progress:0 %$&&''+$(%+)+$%>'&\
+97292_completion:12,39,71,122 %,B(&&*)',A&&)&-&%(,C%&'-&%%(%:&&''&&%,@$&)-'.\
+97292_description:55,67,97,148,168 &$%/$-*&%')%(%)),E',?'$'$-)&(,@'%$%('&'($&**&(,N%(&$),>$(*$(\
+97292_progress:68 #&--($(;+&&&+/$%)$,I%)\
+97319_completion:0 #$A'&%*#)\
+97319_description:82,108,165 #%)$($/$'(&&&$&-)?%(%;%$&&%&,A%'&$:($,=$%&'*%$&&#$=$%%&$'%$('+,>\
+97326_completion:27,40,64,117 #&&%')%$',A(&,=(&&$)(),/%&%(&%%%''%&(&)$%/'%&(,+:\
+97326_description:10,31,78,132,180 #,?(&'$'&,=%&&:$%'&$&&+)$'&,@'))-(&'+(''%$%&%&,B&):/&&'()&+%,>((%@*&%%)&'++<*($'$%$&$\
+97326_progress:0 %))&(&).'$%\
+97327_completion:48 !&&(-$%%<-&*&,D(&%&?%+&/'&:%'\
+97327_description:73,143 %$)''&<&&+&.*.*'>,E$&(&&$'+H$&$)&&-)%+%,C+-&C(/%%.%(.')\
+97328_completion:77,120,174,208,252,259,272 $'&'%')&%/+$$&+'$&;%;)&%*%,/'&+&*%;*)),=(()$'&:'$'+)':,@$)&.$')&+,?&'%''*(%('&)$(,>,=),?()%;%&;+&\
+97328_description:100,160 !$%''$-&+&$++)-:%)+%$(*$+%%''%+$%%,B&$))$&($:*'$(+**+&,;+*-$(*%-+&&))$$\
+97329_completion:n19,89 ('*%,<---*$&$$:$%<*&*&(&&,C((%\
+97329_description:10,22,42,62,180,239,277,300 #,?/,:'(&%',?%*%(,@%*$-$)(%)'%%'-*&/@&%&)(($'$*G''('$%'$,:&+$=C%*$('#&(')%',-(%-&;+%($$,=-&&&$.,/$%*$'\
+97329_progress:0 H\
+97331_completion:16,37,62,148,223,274 %&',A%%%&&-,;(-&&%',?'&&$<(*$'-%%%&&/$%')++)$&%'$&,A%/))'$(%)&)$&'(*%$&)-$$&(,C'$<$&'#-)$$+'.-,/*(%*(\
+97331_description:26,83,121 %*+)(,@$'%'%'(%).)&''&%%%$-,?%(&/$*+$*),=)+&'%#($')$&(:&$'(('%((&&*&%#)\
+97332_completion:7,19,63,70,90,138,158,182,202,224,256 #,:%&&%,.-')$($$..)%$,@',+-*',=&&'$+*%(%*%'%#&%',A+%&:,:&%(-',?'$:,A;&&,D%&&'%.+),>&&&%&'$(%-;')$\
+97332_description:68,94,143,155,189,248 '%(&%'(%=&&%%/(%#'>%$&,@%+*&%%,B>$'*(:%$&&)%$(&,:%,A+&%$+%&')&,>'+'*(*$$*/%&('.&',<&($%*$$'%%+%.\
+97378_completion:22 !%$((,H$&&&'(@%%(%(*'&&&\
+97378_description:72,112,205,233,281 #E%'*&%%-%.?&$%.%',C%&(*%?&(((,?$)-'($*&$)$C$&).D&('.*'%,@$%)%'))&$,><%$-'&+.&/,B%;F(%.$%*$%C)%*%\
+97386_completion:79 $'''&)&%&)$&%-%A'$&%)%&&+%',B'%\
+97386_description:11,44,101,202,258 $,B'.&?',D%%../%%+%@%(%,F((-()&)D'(%$;&'#'%'%-'&)&*.-,>&$+-&%$+)%(&&&&.$',@+$)$.$'%+:&%&(-)'&&B>(\
+97386_progress:0 #%'.->\
+97403_completion:28,49,59,71,100,122,153,175 %;@,B$*'(,@,A,F%/)%+$,C$)'&',C/*#?&%,=$%(%+%,=%&%\
+97403_description:29,66,90,144,206,245,254,273 #+:%%-,?(<)*-*%,>%$'-(&,?(+$%&.;+&-($&(,?&;/;+..%.+%,D&(&))&'&+*$,?(,;'&+,A').;$%'*)+%&+\
+97404_completion:50,83,157 #)&&+'&';$+)+,A'%%'&))(%%,A%&)/*+.$:%'(#*'=%'%,D(+&;)()/*%'\
+97404_description:50,68,115,180,238 #'%&'D(()&(*,C)&%,D$&(%(*-&($*+%,D/$%%(%>&)&$;%'%'&*,E-$&%#(&)%%&+(*&'(-,B''$($/&A$'%&'?B$'\
+97404_progress:0 @\
+97405_completion:16,44,152,190 %&$,CB%(',C$&'(/&$)(')'%'*&$&$'%&%'('%,~**-$(+%-&C,$=-:)%)%\
+97405_description:68,154,228 %-'(%'+(''%$I&%'(&,D$&&*%%&/+-$)#&%>%()$'%()%(&%%)&,.+.%'-'$&%**C&'+&&('%,?*&&$&$%'$&%%()($\
+97411_completion:17,39,73 '),B'&%((%,?(.&'$$/(,A$(.$+&&(A&%'%+)$%($\
+97411_description:17,58,101,169,238 #/,B$%(%&.$(($('$&,A%&($>&)'$'%'(,=-$+)'<%&%)%(%%'''.&%,D&&'%%/+$;)&%/&?&-,B&&%%(%$'*=&&+%\
+97411_progress:0 #&&+()%B\
+97412_completion:28,67 $'--%,H&='$&%)$&+,C(%$&*-&#'+%))&-)\
+97412_description:39,109,139 !(*$&$)/;,D&&%%*%'&%&%A$&%)%%&*&*$&,D&;#&-')$,:%&)'&?#'&%'$%--%\
+97412_progress:0 !'(%+%\
+97413_completion:57,93,155 !>>&*)=&&$+,F':-*%%($,C'*%*$++?+)#'&/,E%)@&%&'&\
+97413_description:31,90,137,190,220,256 #;*&(#&,D$%)&.($''B&)%*%&(,?('%%'.:$%&'*',B-$.%&$&+$'((%)%*,A)$''&*&*,?/'A'($,C%A'$)%<&'-)'%\
+97413_progress:40 !&*%$&$(%%'(%'&,C&$'&$%-\
+97414_completion:30,76,95 $$'+(.,E&%%)&'&-'#((%&%,E*%&'$*,+'$*&%$)(%=%'%&.(+\
+97414_description:29,87,124 %%*.-,C&&&>%%./%%%&@$%*,;'()$%+%%+%%,B%%%?$)$%$'(%$':/$&*\
+97414_progress:0 $%%)%'$'.?%/&'(-:%\
+97420_description:33,50,63,109,157,225,252 %$%$(%'$/$%&,@&&'),;&%$,='$%(/+$'$&-))',<%&$(%$%(&*-%#($)(,?+%%*#%#/%#&'%$'%+%$%%)&(('%$%,<%%%&'$&)*,<$&&\
+97446_completion:28,69,119,171,213 &D,I%(*$+'&&'*&,E%%*&&(%/&)'&'.,C$(('%&(<-*%-,H%(&'*)*%-&%$,@'&<+'\
+97446_description:36,78,108,209,246,316,360 )/&&;*,C%')%-&)&(*),A'')-%=,<&=&$/<'&*+A%&&&-*&*$'=,P;''$=.&,>-%'+)-%*B(.+(-&,>)?-*&-'&%+,/+.&B%.%)'&'+)\
+97446_progress:0 H\
+97447_completion:12,30,85 $,C(*%(,;'($'%(.+%&)$%%)%&),?$&-$.'(%.$&%($'$$($$\
+97447_description:16,41,107,158,213,264 #((,?&*&'+,A$'$&.$&&((&&%(%(#&=%&((,B%%)%'$/&/&%.%$),A%'$$=%'&*/&.%%'$$%,?'%%/+$%(&$/%%))$,A%&(%)(&\
+97448_completion:39 #('(&$%@$&),A'*%&-%$&*:)&(&\
+97448_description:37,87,120 #&'&*%($+)&,C$)#-%'(%%$&'/%+&,@'%$*$&%.%%'&,<$+&'$&%%+&&*\
+97448_progress:0 #((&-%\
+97449_completion:60,93 $%(+%*('':%)$%.,P$'-+.,I<'&&+&'&&.$$%\
+97449_description:32,100,148,209,246,274 #;)&-$',A%%-(:)$))A&(%)$&),G%'&&):*$&&%<),=+$:%'%&+%')(&*$-,K(%')'*&-,G&(/((%,@$(%&*%?&'++&&\
+97449_progress:18,46 #'),D&&&(&'%&*,<')&%*%&\
+97450_completion:23,68 $%'%'&,E&%&&$&%>$&&(%&%+,:$&%&)&&'%+*$%$-%&$('%\
+97450_description:30,76,115 &)%-+,H%&&;$%-.)%%&,D')%%&%($&'+',D$%&=$)#&$'(%')\
+97450_progress:0 #%%'%&$'*-$-%&&*%($%'\
+97453_completion:70,154,216,273 ':$'&;&))&'%-*%)%%&,IH''()%$*&%'&@&$'&&((&&+&,?;%&(%*%))()()')()%,=&;%&+%''(/$&%*+'%,<'))%-%)%?((\
+97453_description:27,104,146,224,280 #?''),@&--%%'(%&$'*.$&'%&'#(*(-%,B&*%)<&$%%%/%,@C$*(&.%$(&.**'%&-$+*%,=%'*%&?%(%'&&(+$$*,?&%&%(&.%''&\
+97485_completion:27,81,135,206 #*))+,B&)'&*%)%-%%%;;,B%((%'+&').$:%($(),+')('%-$-<%'&'%/%:%&&$,?()@\
+97485_description:17,93,213,273 #.&+,+&/%$.%/+%$?&$&.'%/%+&,=%%'%+%-&/*&/)'@)(&+#%&:&;/%*'.$%&,A&%((;-&&)&%&(+'%*,A$'($/'=$%<\
+97485_progress:42,133,155,207 #(%)/$'(%)+%%,?%%')&.$)';)$:.$?&'%(.&%,K%$&%-(,?&&'%'&?%$).$<,A-'%*/*.&+(/%(-'/\
+97490_completion:25,56,91,125,141 $*)*,G;(($'%-,;(*&(')'&$&%%,;(*&$-$*%),?&('),-*\
+97490_description:65,87,99,141,200,238,294 !)/')$''(($')&%-'($*(,=$&%&:,A*,<%%')(*$+%*'/,/((+(%*&)')&)*.&*,<%%))*$-)%(,A&%%$@%(%&-)'*%%,J'.++\
+97530_completion:36,61,108 !)@&&&&%&&,@*'((%$,@)()')+''''*-,=:&#(*%%\
+97530_description:63,133,216,231 %$+:'$+)'%+$()&%<,B')''%%/$='*'.:%;%,A('(-(+''-+)%C*(&&&*%%(,@&((,/&%')%).+''*&?%'#(&\
+97530_progress:0 )\
+97534_completion:22,68 $.*,D&&%&%>'*$&'%%),A/&&.&&+$\
+97534_description:34,96,157,195,210 #S(',@()%&+$$'&(%&<(&()'$,D&(&'/'%%&&+%+&&%&'(#),>)*%')-&/,A&&&)#,-)*'%%+')&':$%B&'&%+%($$*$-'*%<)%%\
+97536_description:46,99,125,153,204,247 #&+?:E%(,:**&:)')%@'/,>&$$-$&)',;*&+=,B(=+($+%*$%('%&,?*&&&-&$+($&-+,/)()$>;&)%.%%)#(-'>&'\
+97536_progress:0 '&+%'*&&/%>'&(&$&%'&&&$$&&$$\
+97538_completion:23,129 )+'&,A$*'%%%&&-&%'%)&''*$-.&$'<%&'<$%&(*&%'$%,/)(&-'D&$'-%**E&%/&&\
+97538_description:17,42,123,210,256 !.,C%(%$&'$*$,<$%&'%$')%&=&#$('$&(*%%%(('$;.$%,/$%'$$*/')$*+<;/%&$*/%*(%,A%)#&>?($-+&,.)%*#'(&/&%&+&(&&\
+97538_progress:16,53,124 #%',D&%&%(%+()$/,<%)'&''*%%)%E'('&)$-'%,?&&%(($%$&C&(%.&'%?%).)$%B'.\
+97539_completion:24,88,110,123,150 $@.,<&&)+&=$'<%;+$',J:.&&,;*,=)%)%$*(,?&'$&&')$)(\
+97539_description:34,81,103,145,164,214,263 !-@&)'%,@&)+=A$%+&,B$'(&'*,<%;)&.%$)%&%,D%%)%$,A%'$&'K$'$)%)$',=':$%&&$+'.'+*,A>'%&%&*&('\
+97539_progress:40 #%+&/&&'*&('&,/--\
+97540_description:40 &')+-.*,G%''*&%/%%'*<&$\
+97558_completion:18,38 '*,D(%'.,<#&*%%%&%)\
+97558_description:50,90,121,157,199,263,323 %&&%-'$:%%+&%%,L%'%*$(-*,OG$,O(%$+C,K&((&$*&*&(,M&$-%D%'*&*)**),J((&-$(&(*%$K#:&,<&&'.$$O(&$.%)$$+&\
+97558_progress:26,46,117,197 !%$*$($-,A%*$(,@$&'%%&%+)%$'&&*A%.'*%,I@$/'/%:)%'->'+&,O$+%)'(H\
+97583_completion:29 #%-+&/,A$)$'%):'&$&;%'\
+97583_description:44,62,109,136 #$()'/%$-%(%*$%,;$)$&),<$(()'#&$*%+$*),E%(%$&)&)&,:)($%-*(&$'-\
+97583_progress:0 #&:+%+.'\
+97617_completion:22,85,186,241 %,V(%(&*%(%*&+**&(,V$(+''+'.<%&(%'/$&$;($;$%)')&,J&)&-&+$.&*''?,A*'=(&)%(%()'*'-')\
+97617_description:31,73,155,256 %(-&'&%-,=&-C&&&%=,>)&&&*%((*%$B&&())+.'-&,C;$&.%(&&%))*&>%'&-&&(*&/&(((,G%)*.*?+$*:/B%';:&)):\
+97663_completion:15,73,106,170,202 #',D%&%+%<(%+-((')%*,>+(&-<,C'%;$&-%<%'&&(&($)(%,C&$&)%**$',A.\
+97663_description:37,75,110,203,258 $%)#')&(/$$,C)+B%'%%&,C$'&**)%&&),?%/)&)$&A$)$&'@$(%&%'$&A$&%-,A/%%*&$&?%*'*<'$,.&'*$')&'$'?&(-$&+\
+976_progress:0 #%.%#('%+%.+$\
+97821_completion:60,68,84,143,171,222 !:($&(#&+-&(&)%+%$,I,=%%$(,='.)(&;%%(&*&+$&+,A($$;%&(,@'%:=(%$%%*($$*&,@&'%&$&($&A&+$(%$&$\
+97821_description:45,103,147 %'%-.%)'%&(&)$$,=$$%*$&*%.$%->-%%&&,='%%'#)+%($-&$(*,<*'%$-$&\
+97883_completion:21,40,58 $$(''&&,;%(-,?+%),?%$:&@%&%\
+97883_description:38,112,143 #(.%%)-$%',G&$&'&*$()%%*&<%%%'$$-&&/',@'&#(-'),F$&&&U&\
+97884_completion:18,82,107,137,170 $'&,F%''(#%$-$)%A-$'&'.%%,?''%-%$,C$$($(%$$*%&%,?+$&'$'*&,H#%%%$)%'%$'%&E%\
+97884_description:30,88,124,212 #&&&#-<,B%$)%)%*%A$$:('$$-,@'*&$*?,G-%+$%%+B$$&%&+$+-&-<(-,F$&.$$@&.$%&*$&*)\
+97884_description_t2:42,104,134,217 %%'%$</'(,K$%(%)%*%B$%/(($$-,G&*%%(E,.*%-$$$)@%$%&%+$+-&-;(+,F$&+$$>%+$%%*$%+(\
+97884_progress:0 U\
+97891_completion:18,51,108,131,173 )-,?$&%*&=+%,>&.)&'A'%-&'(%(&,?:''&',;&&&&/'%((+',C&;-?'$&/&E\
+97891_description:n7,74,150,195,211,231 #,:D$'%$&'*)%)*$*++#%,F$&$)+).&)%('<&).&)&%%)%,=-=/(*&?,=&&.,:.(($,=:'$*\
+97894_completion:23,44,82 '&-),A*+%&,?&&;&*'%**,?+(&')&%*B&%'%&)'*\
+97894_description:27,70,108,162,223,243,294,334 #.%(',H-A%'%&(<,B%'-*%#;'$(,@$'((&+C+$&$+*&,=<&/%&*@*C()),*>,B%*)''?.$&%**(,<.$*)$%-%&((*,+*&%@?-)\
+97899_completion:41,116,141,169,192 #'&'./%&+'*,<(('''&*(&$$%)$<%&&$%&%<$&&%(%,+'($+($,A'($$)$%+$%,<((&'$$'$,<'%%(%&'%%)#%(*'$\
+97899_description:35,57,92 $.&&%&$($+$$,?&%($$'%%,>$($%($&&$%$($)&%&,*+%$/&&$$+$<)%&)$'$/\
+97899_progress:0 #;#'(\
+97900_completion:55,137,183,214,244 %*&(.%&(*(+)/,C))''''*''$$%)%?&(&&&'%/$%%&)',/.&'>')$+)$,E''%#)'%)$&,@)/''%$'#,B$&)@%&&$)$&;%&'%$%;(&'%\
+97900_description:22,55,100 $.(($,=($()#%%$&&%)(,/%($'($%&&)&)%%%)#.,-(%$'&$&/&&%+&($&-&%+$%''\
+97901_completion:41,123,153,186,213 #(%'+%')')'.,;)('('&*(&%#%*$=&'&#&'%=%&&&(%,<()%+)$,G'(%$*%%-$(,?()&'%%'%,?($&($&(%%+$%**(%\
+97901_description:54,104 &;(+/$'*+%')$$%,>%)$'($&'%%%*$<(%%,A(&-%)<'&D$(%%+%&*&%(%*&)%A%$&%'.+(\
+97902_completion:43,122,165,195,219 #'&'.%$(*&*'.,:('&''&)''$$%)$<%'&$&&%/#&%%)&,B;$&>&($+)#,B&'$$((%($%,B('&&%$&$,?$&)@&'&$)$&+%''%$%<(%'%\
+97902_description:69,122 '=&/&(&((&--&-&(%,D&*%(+%')%&&*$.(%%,@'+<%&&&<&%($'-(&%$%:(&)&\
+97903_completion:45,120,170,202,225 $'&(+%%()&*()',<''((&&)('$$%)$=%(&$&&%/$%&%)%,-;%'B'(%+)$,F((%$()&($&,?((&'%%'%,/$&*>&'&%)$&+&&(&$%;(&)%\
+97903_description:22,60,105 $&')&+,/*%?%:-%$,>%)%'*%'&%$%(%*%'%&,/-$$/$$($>%(&.($%-&&(\
+97904_completion:44,130,155,197,229 #)&'+&%+'*&(,E&&&&)&%(&&%#)($:%&$('&'&>$%%*%'%,?%'$)'#-,>'%*%%*(&%+$&,H('%)&(&$,F'$&($&'&$%:+$%()&'\
+97904_description:51,86,135 %&&''-%&)$$/&*&$)$,;$'$&($%&$%$($''%%,-%(&&*$&*#&$(%+$%),E$)>%$+=%%'%)=%*\
+97904_progress:0 $%&)'%')'=&$\
+97905_completion:48,134,163,204,227 #)&'/&&.'*(-,@(''&)&&*'&%%'(%/&'%)''''.$&%*$(%,+')$.)$:,/'&?%$)('%+%%,;'(%)&&&$,.($&*%&(+$';*$&))(%\
+97905_description:31,62,85,126 ''%'%&''($,A)+(%&=%,/$%&;%,A%($')%%&$%%(&*)%%,.'+&$'.$)+$=#%;%%++%)$(&-('*\
+97906_completion:33,114,161,192,218 #(&(('*'*,?('((''+(&%$$)%@%'&%'&%/$%'%)%,--%'?()%-)#,F'&$$)(&(%&,@((&'%$'$,@$&+A&'&%(%'*%&)%%%<(&(%\
+97906_description:17,30,107 %(($,?&$&,;%($'(%&&%$%%*$&%%%%($'.&)%),U&%()&&;))$&(&&(%&%))$&\
+97907_completion:44,125,177,211,243 $(&'-%%(*'*&,E(('('&*('$$%)%>%''%''%.$%&&)',//&'@(*%.)$,G('%$))')$',B**'(&%&%,C$'+?&(%&(%&+$'(%$%:)'(%\
+97907_description:62,104 %-'$'=&'(+'%$(.%&%,B%($')%''%%%($/%&,;*%$*%)$(&($)&%($((&*$($%*=$&)%+'+\
+97908_completion:38,103,143,169,192 !'%'+%%&)%)&(,=(&&&&%*&&$$%($=$'&$%&%+$$%%(%,)+%&=&'$*'#,E'&$$&'%'#%,@&(&&%$&#,>$%(<%&&$'$&/%%'%$$/-%&%\
+97908_description:80,123,189 #)&&;+%*%(%+:&$$%'.)%<&,@%)%')%&'%$%*$(&&&,:/&+%&&$**%%'%&#'(&*$&$*'$',*&&$=%'(&'%$&'<$&)&$)%&&%'*$%\
+97908_progress:0 $$&&$?$%(\
+97914_completion:0 $.)%($*&')'/\
+97914_description:29,59,114,125,147,169,222,288 &-%$)<,=&$$&&')$$)#,B(+'%$+'&-+('/>,+,B*+($&,=$%&%'',A$')+$$%)%;)+%-&$,?%+('&)<%&&'%$/*.,K'&(\
+97914_progress:76 )&'*'+%.,~B<).'\
+97915_completion:44,124,167,200,227 #(&'*&%()&+&+,?'('(&%*('$$$)$:%'&%&'$?#&&$(&,@&$'=')%+)#,H'(%$()&($&,B))&'%%&%,?$&)?&&'$)$')%'(&$%=>&-%\
+97915_description:47,80,128 #;&)%($)%:%&,G'(('%+$',F%*$&*&&'%%%*$)(&',>*&$:)&$%-&=.'*.%'$;\
+97916_completion:42,108,146,172,196 #'%&-$&&(&('.,?''&&'%)&'$$$'%;%%&$&%$<$$%$'%,-.$&;&'$*($,@&&%#('%($%,<')%'$$'#,>$%(;&'%$'%%($&&%$$..%'$\
+97916_description:24,66,120 %/&*$,@)$(;$$%$&'%*(,B%($')&%'&(&*%%%+$/,>+$$)&#'<)($:%*$'/'&/%'-(\
+97917_completion:43,117,158,187,214 #&&(-%%'(&*&.,?('&'&%)'&$$%(%>%&&$&&$/$$&$'&,>-%&<&($+(#,C'&%$()%'$%,?))&'&$&$,@$%)@%&%$($%)%&(%$$:(%'$\
+97917_description:61,109 '<(+/&'+-%'+%%$,D$)$')&'(%%%*$:'&%,:)).%*;)'B%)'$+'(-&$('*'*$A&(&''+>)\
+97918_completion:50,132,176,210,235 #)')*%&((&*&:,F('&('&*(&%%%*%:%('%'&&:#&%$)',>-()=')$+($,?(($%()&($&,D((&'$$&%,?$'*=''$%($&)%'(%$%:''(%\
+97918_description:75,131 '=':')('*&.-'.((&,D&-$()&')&&&*$:(%&,@(:?')((I'&*$*:))%%$?+'-)\
+97919_completion:46,116,158,186,210 $(%'/&%')&*&+&,<(('('%)'&$$%($<%&%$&&$:$$&$'%,--%&<&)%*)#,D'&%$'(%'$%,>))%'%%%$,>#%)@$'%$($&)%&'&$$/)%&$\
+97919_description:24,68,121 $*'+%-,-:%B&:.&$,?%+$()%&(%%%+$+''%&,A>%$<$%*%=';(=.$&=+**\
+97920_completion:39,115,159,187,210 #(&(*%%()&)&(,;(('''&*(&$%$)%<%'&$&&$/$%%$)&,/-&';(*%.*#,?('$$()%)$&,/)(&'&$'$,:$&)<&'&#)%&*$&($$%:'%&%\
+97920_description:70,121,179 $'(&(?&(-%$;*.(%+&,?$*%'+&'(&%%*&))&&,=&(&'-&'+$&$)%.$&(,I$+B%%+@%(*'+A'+\
+97921_completion:55,142,188,220,252 $*'(-&&*)(.*:,>*'((''+*'%$%*$;&(&%''%=$&'%)%,>.%(:(($-+#,E'(%$))&*$&,=*/&)'%&%,@$&-?')'&*&'<&'*'%%>/&*&\
+97921_description:34,67,95,150 ''%%&''')$,D*-(&&C%,.$&(<%,F%*$&*&&'%%%)%+-&&,G*-&$&/$)+&>$%?%%.)&+$)&+)'-\
+97921_progress:0 $>%);\
+97922_completion:47,146,192,220,249 #()*:./(.,A*;(**'-*'&$%*%@&)(&(&%;$%&&*&,;.&)<')%/)#,@('%$((&($&,/()'(&%($,@&'*?(('%)%&+%'*'$%<*'*%\
+97922_description:25,44,155 %*-$,H('),B$)$'+&''&%%%+$/&'&'*$(;'.$*,u'#(('&-).%&'&%'%'%)*$&\
+97923_completion:46,127,168,197,221 %*&)*&%(*&*&,E())(&&+'(%$%($>&'&$&%%-$&&$*&,>%&'>'*%+)$,A''$$()%'$%,>('&'$$&$,?$%*=%&&$)$&)$&)%$$:'&'%\
+97923_description:76,127 $-(%(>'()+.&&.:%&&,H%+$(+&''&%%+$<&&,=/%%-(/%)&)%*())&*('+&*$'@?$'/&.':\
+97924_completion:45,121,165,195,220 $'%'-%%')'*&),C)'')&&)(&%#&)$<%'%%&'$.#%&$(&,='%'='($-($,I('$%((%($%,?('%'%$&$,A$%)>%''$'$&($'(&$%:'&&$\
+97924_description:89,136,225 $*'&/-$:%*%+:%%$$(:-$<&,G%)#((%&'&&$)$))%',?;(.%&(#)/&%(%&$(-'=%'$-)%(,@$&%?&'-&%%%((@&'+&$*$'.*(/%$\
+97925_completion:46,118,153,177,198 #(&&+%&')&)'-,C''((&%)'&%#%(%:%'%$%&%+$$&$(&,?*%&/'($*(#,>&&$$&(%'$%,.''%&$$%$,>$&(<%&&$(%%)$&(&$%:+%(%\
+97925_description:74,142 #;%$A-<%./'')()&,E$(*&'(%&&*$-)%&:.&&&*(,*G$:%%(($:&'F&%B;&(#)&$*'\
+97926_completion:16,41 $((,>:%'$&($,=&)/&:''&-%''-($%&%\
+97926_description:30,43,89,143,177 $$'$&('%+,B%(,@&$'%&&'%$;%&'&($,C.>$&%'';%&=%+,-&&+$%('(&&&,?).%))>%('$'&('\
+97926_progress:17 $'&,D()''\
+97927_completion:47,134,187,224,255 !(&'-%%()'*'),E)('((&+)&%%$*%C%''%''$=$&'&(&,-:&)@'*$.*#,K()%$**&($',D*+''&%'$,A$&)>%''$)%'+%'(&$%<:&'%\
+97927_description:45,75,121 $;'(%'&)%/&&,C'')%%-$',A$*&(*&&'%%%*$*'%&,/(%$*'%$%-%;)&')$&$.\
+97928_completion:47,126,166,198,226 #(&(-%&'*'((/,?('((&&*''$$$*$=%&&%'&%/$$&%(%,?(%(?&(%+)$,?''%$()&)$&,?))''%$'$,A$%)=%'&$)$&*%&(&$$/($'$\
+97928_description:23,60,106 $/'($,@)$(*$$&$&&%*',=%($'(%&&&'&*%$%)%-,-(%$'%$%)'&$-%($''&%*$&'&\
+97929_completion:49,143,188,218,244 #(&';%&'*&+'.,@);(('&+('$$%*$A&'&%&'%B$%'%)&,<-%&A'(%*)#,E(&%$()%($&,>(:&'&$'$,-$%)B%&&$)$&=%%)%$%;=&'%\
+97929_description:55,101 %:'*;%&**&&)&#%,C$)#'*%&(&$%)%/(%%,/''+%(=(%B%'%%*&'*&%'&+&(%>&$&''**'\
+97930_completion:43,105,144,174,199 $'$(*&$'(&)&-,A(&&&&%(''$$$($(%&%$%&%.$%&$(&,-*%&:'($*(#,C('$$')%($&,>''%'%$&%,B$&);&&%$($%)$&(%#&:'')%\
+97930_description:60,100 $.%:%'(')&**&)''$,B%'$')%&'&$%)$-&%&,+&-;&&'%?$&($'+)'%$$:(%)&\
+97931_completion:57,149,196,227,254 $('*.'&(*'.(-&,D**('(&+)(&$&*%=&('%*(%=%&&&)&,..%(?((%.)$,B('%$(+&($&,<*('((%($,/$'->'('%)%';&'*'%%=(')%\
+97931_description:21,60,106 $%&*%.,.+%:%:/%$,A%+$'(%&(%$%*$+'&%%,:.$$.#%)$;&*';*$&*%()\
+97932_completion:54,151,205,242,272 %-')*''(-*:*),:+)((''-)'%$&*%<')'%((%A%((&)%,;:'*A(+&.*$,D((%$)/')$',?+*'(&%(&,=&(.A(('&)%'*%'*&%&<)')&\
+97932_description:58,98,155 %&&'(.%'(%$.)*'$*%,@$($')%&(%%$*$(&&%,-&(&'.%&+#&%*%/$&(,G$*:%$*:%&(%-<'-\
+97933_completion:41,110,152,181,206 #&&'+%%'(&('+,>(''''%((&$$%($:&&&%'&$.$%&$(%,+-$(='(%-($,@&'$$))%($%,=(/%(&$&$,-$&)=&'%%($&*%&'%$%.:%'$\
+97933_description:37,71,96,143 %(%'&'((-%,D)-('%>%,>$&(;%,C$(%()&&(&$%)&+*%%,.(+%$&-%)+%=$%=%&+)&)%('-('+\
+97934_completion:36,138,204,242,282 #('()')(+,A+*)))'.)(&$%*&B&('&&'%?$%('*&,>I&)B)*&>+$,G(*%$++')%',A-<(((&(&,B$&*=&(&$)%&+%'(&$%;:'(&\
+97934_description:25,42,115 %(.$,J&&(,@%($((&&&%%$&*$*$&&&(%'=%)%),=&$')&&-'+%%(&%'%'$+*$&\
+97935_completion:48,130,178,208,236 $''(-%&(+(+&,G)*))'&+((%$%*$<%'($''$/$&&%(%,/.$(?(*$-)$,D&($$*)%($&,=++''&%'$,;$&*@&'&%(%&*$')&%$:(%'%\
+97935_description:63,104 $+'%(?%((*)$%(.%%&,B%($'(%&(%%%($:%%,.)%$*'*%'%'%*&'(%)'&+'($'-;$&+'/&.\
+97936_completion:44,127,174,203,231 #'&'/&%')'('),?)(((&&*('%$%)$@%(&%'($?$%'$)%,-/%'A&(%+)#,E'&%$((%'$&,?))&'&%&$,A$%)A&''$(&&*$&(%$$/<%($\
+97936_description:78,118,182 $(&&.+%+%)$*+&%$%'.*$/%,G$($'(%&(%$%($('%%,:.'*%&&#)*%$&&%$'(&)%&#*'%',)$&$?&'+%%%%&'?&&*&$*%('&(-$$\
+97937_completion:47,134,181,211,245 #&&';%%')'*&.,@''(&&&*)'%$%*%B%(&%&'$E$&'%*%,/.$'A'(%+)#,E&'%$()%($&,>)>'''&'$,A#&)B&&&%(%&=%&(%%$=@&)&\
+97937_description:60,118 !.%#=*.%--%'''(&,?%'*$&(%$%)$+(%&.-$%%)(,)>%/&$'($/'&C%&=*&'$*(&)&\
+97938_completion:38,106,147,174,198 #'%'*%%'*&(%(,='''&'%*&&%#%($<%&&%%&$/#%&$(%,+-%&=&'$+'#,D&'%$''%($%,=))%&%$&#,>$%)=&'&$'$%)$&(&#%/)%&$\
+97938_description:41,68,108 %/&)%&%)%+%',@''(%%*$%,@%(%(($&'%$$(%)&%%,.)$$.(%$%*%<.&&($&#/\
+97939_completion:37,98,141,169,195 #&%&*$%&'&('-,<'&&(%%('&$#%'$-%&&$%&$+$$%$'%,/+%&;&($/)#,E'&%#((%'$%,>('&&%$'%,A$&(>&&%$($&(%&(%#%:'%'&\
+97939_description:22,59,103 %+'($,@(%*)#%%$&%%)(,?$($''%%&$&&($$%)%-,;)$$($$&.$%%+%*#&'%%*%%'%\
+97940_completion:43,112,152,178,202 #'%'/%%'(&)&.,=(''''%)(&%$$(%;%&&$&&$.#%%%(%,-+%&<&($+(#,B&'%#'($'$%,>'(%'$%%$,>$%)=%'&$)%&*%&(%#%/)%($\
+97940_description:55,100 $;'*.%'**&&-$$$,C$($'(%&&%%%*%/(%%,:('+%(/'&@&'&%)%'*&$(&+'(%>%$%''*+'\
+97941_completion:44,107,146,172,196 #'&(+$%'(&)%-,E(''&&%)&&$$$&$/$'%$%&$.#%$$(%,++&(-&'%*(#,D'&$$&($'$%,>('&'$$&$,?$&+A&&%%'%%'%&'%$$:'%'$\
+97941_description:56,95 %-&+%&$&'&.*'*''%,A#($'(%%&%$$)$-'$&,-'-;&''&E%&($'.))%$$/)&)&\
+97942_completion:39,99,137,161,182 #&&&-%%&(&(&*&,/'&&'&%('%$$$'%/$&&$%%%-#%%#(%,++$%;&'%*'$,B%&$$('%&$%,:'(&&$$&$,/$%';$&%$'%%(%&'%#%/(%'$\
+97942_description:18,55,96 #$')&*,+(%=$<+%#,?$(%'(%&&%$%)$*&&%%,..%#/$$)$:&*&:*$&=&')\
+97943_completion:33,97,135,162,187 #&%&+$%&(%(&',.'&'&&&)'&$$$(%-&'%$%%%+$$%$'%,/+%&-''%*(#,D%&%$&(&'$&,>((&'%#&$,@$%)>%&%$'$%)%%(%$$:'%&%\
+97943_description:59,98,147 $&'%(/%&*$$-(+'$*%,D$($'(%&&&$&*%''%&,-%&%(*$&)#%&($*$%(,G$(+%$+<%&'&+;%*\
+97943_progress:0 $%&&&&&'')$$\
+97944_completion:43,119,158,188,214 #&&&-$%&)&)'.,A(''''%*''$$$)$:%'&$&'$.$%%%'&,A+%&.&($+(#,F'&%$'(&($&,?((&&%%&$,A$%)?$&&$'%&)$&(%$%:(&($\
+97944_description:28,58,81,122 $'$%%&(&*%,>)+&&&=&,-$&'/&,A$($&'%&'%$$)%+)$&,/'*%$'-%)-%=$%;%&-*&)%/(+))+\
+97944_progress:0 #@%'(\
+97946_completion:31,105,158,191,220 #)%')'(&),=(*''(%)(&%$$)$>%&&$&'$/$%&$(&,+;')B')%.)$,E(($%))&)$',>**'(%%'$,>$%)@&&&%)$&+%&($%$<)%'%\
+97946_description:16,30,94 #''$,?&%',>$($&(%%(%$$%*$'%%%%(%'/%*%),.&$((%%-&*%%'%%&%&$))$&\
+97948_completion:42,116,153,182,211 #)%(*&&')&)&,E('''&%)(&%$%)$:%(%$&&$.#%%$(%,A&%&<'(%+($,?''$$')%($&,=*)&'%$'$,B%&*A''%%)%&)%'(%$%:)''%\
+97948_description:60,100 %+&%&?%()*)$%(+%$%,@$($&($&(%$$)$.%%,>*%$('+%'&(%)&'($)'&*&($&*=$&+%+'-\
+97948_progress:0 #)(*)/\
+97949_completion:45,132,183,215,249 #+&'*&%()&*)*,<-()(&&)(($%%)&=)&&%&&$=%&'%)&,;+'*?)*&/*#,B((%$**(*$&,:+:''+''$,;#&*=%'&$(&&(%&(%$%<-&.%\
+97949_description:70,109,174 #(&$.*%*$(%))%%$$'.)%.&,A%'%'(%%'$$%)$(($&,/-&*$&'$*+$%'%&#'(&*$%#+)$',)&&$<&&+$&&$&(<%&)%$)%''&'*$%\
+97950_completion:50,130,177,210,241 %(&(+&%(((-(/,A(('('&)('$$%)%=&(&%&&%/$&'%)&,.-'(:')%.)$,F''%%*)&)$&,@()(('&'$,A$&*<''&&($'*%')'$%:(%($\
+97950_description:55,109 #-$$=(.%*+%&(&'&,<$(($&'%$%)$+'%%+*&%%*',(;%-$%('$-&&>%&<*%&%)&%(&\
+97951_completion:59,156,227,267,307 #/(*;&%(*(+'+,G+(())';)'%$%*%@&(&%''%B$&&%)%,>@+-M)-%:*$,J**%%+*'+%',@./()('(&,C%&-?'('%)%'=%')&$%;.&*%\
+97951_description:43,69,105 #=%'%'$)&+%%,E&%(%$($%,D$($&(%%'%$$)$(&$&,-'%#)$%$$*%:>&&($&$/\
+97952_completion:63,174,229,272,311 #*&);&')-'-*;,K+)**)(.*(%$&+%D'('%'(%A$''')&,G;%)/(*&:+$,M(+%%*-'-%',F-+()'&'&,H$'*@&('$($'+%'*($&=('+'\
+97952_description:25,64,116 #;')$,C($(*#%$$&%&)(,C$)#'(%&&&-%)$%%*%.,?'$$&%#&:%%$+%($&.%%)%%'&\
+97953_completion:65,189,242,282,317 #*().&'+/).(>,F--***(;+)&$&-$B')'%)(%C%((&-&,O-&)B(*&/-$,C)(%$**&+%',G*)'('%(&,G&):C(*('+&(.'(-(%'?<'-(\
+97953_description:48,96 #.&)/$%()$&($$$,F$($'(%&'$%%)%-'%%,E&'*$(/'&F$%&$*&&*%%&%)&($=&$&%&++&\
+97954_completion:55,151,203,241,272 !('(:%&(*'-':,G((()'&+)'%$%*%E%''%&($;$&&%)&,H:%(D&*&+*$,G()%%))&*$',D*)'(&%'$,D$'-A&'($*&&+%'*:$&<)&*%\
+97954_description:62,106 $+&-%'%&(%//&(&'%,J$)$&($&&%$%)#-&%&,@&+:%&&%D%%%$'*(&%$$/(%(&\
+97955_completion:41,107,147,173,195 #&%'+$%%'&*()%,?('''%&)&&$$$'$A%%%$%&$+$%$$(%,-.$&=&($+(#,@&&$$&'%($%,>))&%$$%$,:$%)=%%&$'$%(%&(%$$/(%'$\
+97955_description:22,67,120 #&')%+,;)$B&;+%$,I%)$'(&&'%$&)$)&'%&,L+$$+$%'$>&(&-*$%:&'(\
+97956_completion:42,123,169,201,227 #(&(-%%))&(&(,=*'&''%*(&%$%(%=%&'%&'$.$%%%'%,F-$'=')%-)#,G'(%$))%(%&,@)(&(%%&$,?$%)?%&%$(%&(%%)%#%:(&'%\
+97956_description:51,93,153 #$&%(.%&(%#.&+%%)$,A$)$&*%&'$%$)$''%%,>%'&'+$&)$%%($G$&),E$)?%#+@%%&&):&+\
+97957_completion:43,121,160,187,209 $'$&:$%&(&(&+,C('&'&&)('%$$)$A%&%$&&$=#%%$)%,?*$'<&($*'$,@'&$$''&($%,>('%'%$&%,:#%(:%&$$(%%(%&(%$$/*&&$\
+97957_description:27,57,83,120 #&$%%&'%($,A)*&%&;%,?#&&@%,B$($&)$&&$$$($+(%%,+&+%$&-$)*%=%%A$$.*&+$@&-)&+\
+97957_progress:0 #<$%'\
+97958_completion:34,112,154,184,211 #&%'-'*&),B)''('&)'&$$%($>%'%%&%%-$%&%(%,B+%'-&)$*)#,I&'%$''&&$&,C((%'$$&#,E$&*<%&&$($&/$&($$$:)$'$\
+97958_description:19,36,112 $&)#,F&&&,B$($'(&&&&$%&-$(%&&&)%'<%*%),C&#'&&%;'($%%%%&%%$()$%\
+97959_completion:47,135,184,219,252 #*&(/&%(*&*',F*(()''**&%#&*%@$'&%&'%/$%&%)&,A.%&>(*%-*$,H((%$*)&)$',A*)''%&(&,C$&)<&&&%(%')&')&$&<)&(&\
+97959_description:64,101 #*'$'C%'&*:%$'-$%$,G$($''%%'$%$)$-%%,.(%#<&($(%'%(&&'$)&':&($&)D$%+$*&-\
+97960_completion:42,131,175,204,233 #'&(+%%')&*'),=)((''&)(&%$$)%<&'&%%'$>$&'%(&,K-%&<')$-*#,D&'$$')%($&,?()'&&$'$,C$&+>&''$(%&)%'(&$$:*&($\
+97960_description:77,116,186 !(&$.)%)%($)>%$$$&.)$.&,L$)#')%%'%$$)#((%%,/.&*$&&$'<$%'%&$&(&)$&#*'%',?#%$;&&*%%&$&&@$'(&$(%'&&'*%#\
+97961_completion:45,124,184,226,255 #(&'.$%'(')'+,B('&(/&(''$$%(%;&&%$&&%.$%&$(&,@:')E'*$:*#,P)*%%)*&+$&,J*+'(&&'$,;$%(<&&&$'$&)%&'&$$/.%'$\
+97961_description:56,110 #-$$<).%*+%&&''%,A$&'%&'$$$($+'%%<+%%$)(,)/%*%$'&$-$&D%$:)&&$((%(%\
+97961_progress:0 #\
+97963_completion:49,128,191,226,252 #(%':%&'*(+&),D((&((%+(&%$%(%?%'&&&&$<$%&&(%,.?&'K()&.)$,M('%$*)&($',C+)''&$&%,:$&)?&'&$($%)%&(%$$:-%($\
+97963_description:45,73,113 #?&(%'&(%/%%,D''(%$)$&,B$($((&%'%%%)$(($&,-)%$.&%$$-&;=&')%&#/\
+97964_completion:47,123,168,199,230 #(&'+%&()&+'/,?*((''&))'%$$)$;%&'%''%/$%&$(%,-+&(;'*$-)#,E&'%#()&)%&,?*+'(&%'$,@$&)>&'&$($&)%&(%$%/-&)%\
+97964_description:23,69,118 #''*$,F)$(*$&&%''&-(,F%)$()%&&&(&*$&&*$-,.*%$(&$'?%&%/%)$&:&%+&&)&\
+97964_progress:0 %$((/$&&&\
+97965_completion:46,121,164,194,217 #'%(/%%')&+')&,?('''&&*'&%$$)%;%''$&'$;$%&$)%,.-%(<'(%-($,B'($$()&($&,<*(&(%%&$,/#&)>&'&%($&)&%(%$$;)%'%\
+97965_description:23,68,116 $%'*&-,;*$B&/.%$,G%)$(+%&'&%%)$*''&',/.%#/$%*%<&-(:+$&?***\
+97967_completion:37,105,151,180,207 $'%'+%$'''*&',:)(&(&&)'&$$%($;%&&$%&$-$$%$'%,/-&'=')%-($,C(($$()%($%,=((&'&%(#,?%&)=&&%&($&+%%'%$%/.&)&\
+97967_description:65,115,178 %&(&(:&'+%$.(+'%-$,F%)$'-&&'&&%*$()%',>&'&&/&&*#'$*%<%'(,N$)=%$)@%&('+A'+\
+97968_completion:41,112,158,188,213 #&%'-%%%(%(&.,@(''('%('&$$$($<%&&$&%%;$%&$(%,:-%';&(%.($,I&'%$((&($%,>(*&&$%&$,@#&(=%&%$'$&($&'%#$/)$'$\
+97968_description:32,66,94,140 !'%%''(&+%,C)/''%>%,<$&'>',E$)#'(%&(%&%)%++&&,-(.%$(/$*-&=$%B%%-;&+$;'++'+\
+97969_completion:34,105,150,179,209 $(&(*))'(,=((''&&(''$$$(%<$&&$&&$+$%$$($,?/%'=&)$+($,F'&%#((&($&,>(.&($$'%,A$%):%&%$'$&($''%$%/'%'%\
+97969_description:19,37,119 #&($,E'&(,B%)%'*%&'%%%'+$;%&&'+%'@%.%),/&$')&';'+&%&&%&&&$**$&\
+97970_completion:32,92,129,154,174 #&%'(%%&(&'%,>'&&&&&('%$$$($/%&&$%%$+$%%$'$,+*$'/''%+'#,?&'$$('$'$%,:'(%&$$&%,/$%(/%%%$'$&(%%($$%.'%'$\
+97970_description:65,106 #+'$'D&'&**$$(-%%&,F%)$'*%&'%%%($/%%,.(&$*%*%'%($;&')$)(&+&($&*C%%-%+&-\
+97971_completion:44,128,175,209,240 #(%(+$%')(+(*,>*('('&+)'%$%)%>'&'%&&%;%%'%)%,//''<()%.*$,B((%$*)&*%&,=)*')'&(&,<%&+?'('%)$'-&(*&$'<<'-&\
+97971_description:89,135,211 #('%:+%-%*$*?%%$%'/-%:&,M$)%'*%&'-%%*#)(%&,-;'+%&'#*;$%'&'$'(&+%&$*(&(,-$&$>&'-%&%$'&@%'+&%*&')''.%$\
+97972_completion:59,142,183,212,239 #('(.%')*(/*;,G*'(((&*)'%$%*%@%(%%&'%;$$&%)&,-)%'=&)$+($,B&($%'(&($&,>)(&($$&$,@$&*=&''$($&)%&)%#%:(%&$\
+97972_description:66,135 !.%$<*:%-;%'-((%,A$(-%''%%$*$-)%&?:&&%-(,(D$.%$''$-%&E%%</&&#)($)&\
+97973_completion:49,128,171,204,234 #'&(.&&(('+'.,A)'()'&**&%$%*$>%'%$'&%.$&&$(&,/+%'=')$+($,D'(%$))'($&,?*)'(%&'%,@$%)?&'&%(%&*%&)&$%:'%(%\
+97973_description:62,123 !/%$<*:%+/%'(((%,?%')%%(&%%)#+(%'<.%'$((,(?$/&$&($;%&J%%</'&$()&)'\
+97977_completion:35,102,160,198,254 (>&'*&$,F';()%%;((-$')%&&-,E)<(*(%@%)$&++,?%&*$('++'&,B&'($&(%'&):&%-$,N(*%(;\
+97977_description:47,69,97,152 #%>+'&'$(++&,B%(''$&,@(&.*%,D&'.$+$%@&:%'%($%*,*''%*'$-&$$<%$)$-%&*&\
+97977_progress:34 #'))'+*%',?$(%%%%&&$&'#&$&\
+97979_completion:27 #&'('%+,B'%<&'(.:\
+97979_description:103,219,333,376 #+&.M/%'J%<'?;**&(,@*.(=&A.&/'A%$'':<-&%-*<&,@'.>'%.'(:*@$&'.$:(C&'-&),J&<&&.$&+%,LA+:?'.&&\
+97985_completion:15,38,73,94,128,203 %,I$&**$,B*$%'(&;,I*,O%'&&(&&&*,F''&%$+*%%C&-&%%$:+$'($,D;''$%$-(\
+97985_description:27,79,127,148,215,243,264,294 %?&,I($&(($&&')$&+%=,F$%(/*<%%.&&%,C*:,A%&%%%*(&$.*)=%.&%*%&*,;%$'&&$'%'+,;$'&&,H-/$*$(,@:(+&'\
+97985_progress:30 '-'+'&,D:%%(&('(%$(*)%&\
+97985_progress_t2:31 '.'+&&,F>%%('-%*($&;&$(-+&'\
+97986_completion:27,41 $$%*((,H)'(,.(.%%$(*%%$:$&*\
+97986_completion_m:27,39 $%%+(&,G(&(,+'/%%%(*%%%:$%*\
+97986_description:42,70,114,146,184,210 $%$&***$-$&*%,A''%&&%(',B)%&?(-#%%+',@&%''%&-%%&$%',-$&)(-.%-,C$'%&'('&$,>&#&%%%$$'\
+97987_completion:14,28,65,111,197 #%',@,H(*&$/$$@,A:&)=)+$&*%,@%-%**&=%&+&'(%'&A$'.#')&*,;+&&\
+97987_description:45,89,126,155,181,223,301 $(%('(/%()/,B**:(%%(($'$,H&)(&.%+%(,C$(*$&&(%&,?$&+'&*,A$('$'.<?,B&F('-&:D$-(;%;,>&&&&+'&*#('\
+97988_completion:80 %%&%'$<F%''+&*&&$:-%&,H$%&$&+*%;$&(*+&.'')\
+97988_description:49,90,131,158,180,215,274 #)%)')@$()/,B)*:($&('%'$,C%>(&-%-$),A$'-#&%'%',=$&)&&(,=$''$'++=,?''*%-;$/:&:)%,?&&&&)%)&&%)\
+97_progress:0 %<\
+98013_description:52,99,131,154,212,234 #)*%%'$$)(+&&&&+'+,/+%)<''&:(&'(,.*/'.&&&,='(&-&&,;%'&$-/&%''*)%$+&&'&,>:$&%',>:$&$&\
+98013_progress:26 #()'**,=%%&.&?(\
+98021_completion:44,73,94 $%'*:%%'*%$(%#+,;**(%.$,@+%.,A&%$%'&%$\
+98021_description:104,127,198,298 %#'&$%+(&&%%=&++%$')+<$.%%;$%-(%+,<'/$%&%,?*.('-(%F&/%))'),C&+>&'&.$(/&(-+.%B%%''/&',H&'%;\
+98024_completion:n16,27,54,89,128,172 %-,?',?%&(%;(,?--.$$'&$%,B'($*-&+&&-,='(((:%>%(,C+%&'%+%)\
+98024_description:63,137,204,235,267 &(-'&%.=&-%)*&*,D(=%+$'+%)<%$')=''.',:$'&%&+(&(%&?*.%$)*'$%,?'$$-'(%%,F%)-)'($'&,=&&=\
+98025_completion:64,147,190 $%&'%''*%%*)<%%-$%%&')),-;%&*$$-$((%((@%$$('&%&(%+(,CA(%%&**,O%('+&(&+'\
+98025_description:8,58,119,167,199,247 %,:$+$&(%$'$&'>)(%,E<'%&&)$%(%(/$%)'$((,A/%&(($%E*&$(,<''$$&'(*&($%,:+*$&)&%(&-).$,?&*(\
+98025_progress:51 !.'<(&&/*&&,I)&%&&.'%-%\
+98027_completion:11,30,47,104,126 %$,>#&&&',@$&#%&,A$%*$%$%$(+$%$%@%')'$&$$),+(&%(&'%,;#%#'%%&?$$&)&&$($&#\
+98027_description:38,84,132 !%**$&**.$&*,-%)((((*&&(&*'&,='(%*')%#(==,@($)&-$\
+98027_description_t2:38,77,122 #&)*#&(+*$&-,/%)*'($/$(&,C()$+&)$$*>&'$,<)$*%)%\
+98028_completion:61,87,98,116,145,219,254 #:.M%:&'-',F-=%,C'%,<))&,?%'.%()%,A'<(&$&=(.+*%=''+,E*++'*&',D%%)-;%.';\
+98028_description:96,177,254 &&':$%:A%$+$')$&+>+'*.,O')$%+'$&?*&)B$%/+.''+,.+-(?&$/$'H/+&(,J-?(-&=$&)%';%&(A&($;%+\
+98042_completion:n32,71,108 $:'(+%(,A()%)$&:=,A$''$($;'%'*,>\
+98042_description:n60,72,86 $$%''%)(%$+;#/)(%+,C%&,=%&%,?%&)&%&\
+98042_progress:34 B&',R'%\
+98046_completion:28,55,60,80 #%)'&'+,B%'$%%&#:,C,-&(%($$,<*%$%%;\
+98046_description:n39,51,88,149,213,249 &)*.<-,D(*,+(%/')&%(@,+%&*)='))%$B-$&&',<;%$&<$%+$%+&%<'<&,</)-'--%,>%'):%'$&\
+98046_progress:0 $%&&&\
+98059_completion:22,64,107 !)-,G$%%&-&)%%(''+,B$%'*$&-&%%$(*%%,A'&&$+&+F'%<.\
+98059_description:41,106,198,270 !;+**&&;,B'++%($%$-+&%*'+'<(,='*+&%.H&).*.($/.)$:,D)'&)('$--$-?%)(-'$:,:-$(&%-%\
+98065_completion:n59,117,138,154,202,254,342,386 &;&()%&:A%%&(,I$%')(%.$J<&-,@/(,C%,L%%'.+&(+;(,F/')+'='&''/&,<''./&G%)'((:'.')&-%',C+*%(.'.((,E&*&(/\
+98065_description:30,64,81,112,154,187 #&&'&%:(,A$&-#%#':-&,;''',B$(*$'%.&,A%*%&&+$)$*(&,D%%%($+&-,I%&'&:)\
+98065_progress:26 #.+',G$'%*&<&%-&\
+98067_completion:16 %$'%%',/&%(*$%(@$$($%$*$/\
+98067_description:47,105,125,251,267 #-.:'.&'&'%,B%*+*');&*$$*&.%,B%&'&&),:)/)%F&%+**;)$%<%)$%+%:'&$$<*%$>$%(,=%+%*,+-%*$I)+\
+98069_completion:16 #(&,A&+%&&&(($'+\
+98069_description:18,69,122,186,202 #(*,A&+%).$$-$)-&.,B%&(-%%?%)'<&(),/%&'%$+($&%%(D%#&%+$$%*%%,;%%&(($,+%%%)'$%($%A&*$($$\
+98069_progress:0 #%$&&%*$-%+\
+98070_completion:19,63 #(%.,?#'((&%;%%-$&),@$-'&%()%):&'$*\
+98070_description:62,112,170,198 #%-+$'%#)'$+'%%./$*,C&&)$('*>%%%('%*',.%'$)'(.%%&&:%%'&$'%),@/&&'#&*$&%,-*$'&%'%&<%$%*&'%'\
+98070_progress:31 #&%'&)),K$(&%%)%&'%$:\
+98071_completion:22,90,135,182 #+%(*$,<)&%$(::'&*%'(($&$(%'*,B(%&&)'$+)'/&$',<>%'('-%$)&),E($)/&-\
+98071_description:35,72,138,220,257 #)#&%$)&%)+,C%%%(&)%*$%-)%,.-&&)*)$))/%&'&+$%*+$%,/'&(&-/'(*$%=&($%%&'.:$&)$',:$<(%(&$-*(&,*')$&-'%(*\
+98071_progress:0 #-:*%*\
+98072_completion:18,78,95,128 #($*+,+;$%&+$&$'%%-.''%&$&(,@'%&&%,>;%)'%((&,=%\
+98072_description:19,60,120,145,161,203,235 #()%,A$&($'('(#'$&*#&',>%:*%+/%'+)+$&)+&,;'&&')%$($,.)#%)$',(-&'&+&&:%+'$&,*((*'$'-($(,+)&;.=(&(\
+98093_completion:23,57,94,126 !'%%)&&,A%''.'$''%+,<(')&*%%%&('',<&%&$&%+%%'((%,*&%((-&%&%+)\
+98093_description:23,79,156,228 %'')'(,=%(&*'>&$('(/($+,>%$'($&:%+'$.*;&/+*'(,B/$'($;%&&%&(*'$&)$&$&%'(&%,B&%)*&&/%.-%\
+98093_progress:0 !%'%$*$'(+'-'\
+98094_completion:12,34 #,D%)($%),<;('%%'\
+98094_description:73,122,162,219 #'%&&)%%+.:&%+A*%)-&,;(&%E?+=*&,(('($&%*%&&($(&&,<%&-'.+($%**&(:,B&)%&.$(:<\
+98095_completion:12,31,47 !',@&+%,C<,>'+)&B\
+98095_description:47,86,104,222,323 $&'/-;.(),D'('%-&)'-,D((,F*&%'E%*-'?$=/.<%$:$$'#%@)%($,C%-&<&$'%++/%&;$%?+(%$:/<',?'&*(=$+&\
+98095_progress:87 $:=&-C+&-%+&$+%@'-,BI&\
+98096_completion:28,45,94,141 $+;$%$%,A$&%*,?%%.$+)-#%*.$%,F$&%&&$'&>%.'(&$%,<%)*&)%$\
+98096_description:40,71,98,134,160,173,195 &%(%/+&)+,D(.&$:(%,>&*&''%%(,=$&&.%&$(%&(),=&)-%%(,?%'$,>%+$+,B#&(&%(%'%>'&$$&&*$%\
+98109_completion:33,54,77,101 %;'&.$),A$(/',?(&>,?')(%-,>\
+98109_description:70,126,182,223 #*''$%&&%(%'=%%$%&&-'&&($%,B&(*+)/*$+)*$:,@'$$*&*%+.$$)$.%$'%,C%&%$'/#&(*'&,G&)$%$+%&-*#-\
+98155_completion:20,55 #*(,E+:%(;,G$)-$''%&'/&%'*.&)%&\
+98155_description:63,119,189 #&=:(.;'&>:,B%+)'$.(%(&(=&%',E$%&%'&&)%%+($C$$&%&&)/%$,@%'&(-E&$%'*/$$&)&$%:+$&\
+98155_progress:25,67 $&('$*%,@+')$%&*&*&%'&,?%(&+%'+\
+98156_completion:19,38,52,88,118,143 %&%(%,?%''&&%&,-$&%$),-/'('(&.)$,<(&$%'&%&'%),;(&%)%),@%$&%')%')/%%-%\
+98156_description:59,99,159,212,277 %E%%'(-%'%(('%&),B%%%(*'$''%*(%,C%(<$%&(:(+&&.%&,G$(:&%(*%..*%'),>=+'*%&<=(?&,F'*-'=%%\
+98166_description:12,34,83,116,164,200,232 #,C%%%%+%,B'*$+%&$---%%%(,@%'(#%/-%%,A*%%$+$%$&-$'$%/&&$,>'<%$&'%*$',@''*'%+''%,>)*$>$+$%%$%&&\
+98189_completion:36 %'*%'$)'+,G)&&)C$%*+*\
+98189_description:30,74,90,137 #'+C,C%*-%$*&%+*)-,;&%',A$($$$%(&&*:$-*&.,)&&&%%:%+%\
+98190_completion:41 #')'<&;,L&&;*'*+'&*\
+98190_description:39,152,171,259,308,335 %*(&(''=),?-'&%%))'++):F*=&%$-:%$.:-$,C))(),-&:':'>)&)-'E('*%'$&''&,=(+*%%($-$*;,H))&-:&,-+*(%':<\
+98190_progress:0 U\
+98191_completion:29,58,83,154,192,249,263 #&$;$'(%&,?'-:*&#,=&/'(&,@%.$<%.#%&+%%)'*')$'%($%,A%$)'&%.()#%-,<$&-$%+$'&$%/$*#'&&%(),='*,<((\
+98191_description:29,44,94,173,216,259,327 #*:''*,>$:,=/''/'-%*'&'/&,.(-%&'C*()%E')/(,J'$?).;,J&+&)(;%(,N$&&+*$$:%%(&/>$&+$%,G(%&*;>(\
+98191_progress:0 R\
+98192_description:16,60,117,157,171,215,230 %+,@'**-%)-%&.,@--(*&)-@')+',<*'*>('($,C&',@'&'-')-%=',A(*&,.':'(\
+98197_completion:18,64,81 ;,B$(='*$'+$&*),?)(,B)(&(*+&-':'-)\
+98197_description:59,96,115,162,234 #&+%((%'%*%$-)%&(-$,CD</,E((*,@)*$'(%'%$)/&)'),-:%%.$&-**A)%*%'&(%%,B)'$%-$)<&%.$$\
+98197_progress:0 #\
+98203_completion:16,32,82,109 #(&(,;%-,A:(D(%'&&&)%%,@(%(&'*,C=&-&&%(\
+98203_description:39,96,129,205,236,271 #%:'&%*&&%*),;**$-%'&)%$/''%'&&&,B%*%+#)'$,I&'+=&&&*H>&*+%'),?&%(&'(&%)&%,;.'%.%))&&,:&&?&((D(\
+98205_completion:16,58,93,144 !(%,D&)$&%'&%*%?,D'<'&%*-,@('(&)/'*)(%)-,?*)%(+*'%%$<&'\
+98205_description:56,81,105,142,169,233 #'.*%$#($&%%;&#'(%;,<%()&&*,A':$'%&,;%&'-*(&(-(,/)(+)),?=%'()*''$&'$&%%&#'-.,A/'%%\
+98208_completion:18,38,61 $%(,G((',C$/*,F$&%;%')&'*('%\
+98208_description:87,158,262,284 %%(&-*)?&%*)B%-$*&-+%&,@'-'%.+))(*:*&%*+),?(&-%&+)(>$&+$'E'%))$&(%(A&-,A/'%+,<%-%()$%;&$%:(-/\
+98209_completion:19,52,76,97,206 #&+,E%*?*&',A%*%'-,A$%%'%+%,/%%%)'$%(*$%'$>%%)%'(-=%$%.&$&:&@)&,C#(''.&%$;-$F%%$%%.\
+98209_description:47,89,126 $&'+*)')+/&,C&(''&&&''&),M%<$%C&-,;$+.&%+>()'.*&&).%.'.\
+98209_progress:27 &%)%(:,?'&%%'&$&$&\
+98215_completion:10,37,84,116 )&,*&&$('&%,H&&$(%*%$%*$%&)&&$,E(;$&&%$&%%,@:&)$\
+98215_description:83,100,159,182,246,286 &(('$*$*-@&'((&(&(/+&'),@*,F%%*'.&@%%)&&%*%'',@)$''/,=$&($%&):%$($:%&'(*&&-%,;&&&&%'%&$&)$),G<%**%\
+98216_completion:54,86,113 $(B&%)()$(&&%,M$')(&&(,L('''('',=&(&')$$($&+'-\
+98216_description:14,37,85,119,175,212,235,275 %),>(*&'(',/'(%$&'$%)&+%%/&(,?-'+%''-%&,<($''%'#%&'&)*.%(($%,E&''*-$$*%&%,@&&.(+%,-'%&&/%'%.+,@&.)*\
+98216_progress:0 #(&>-\
+98219_completion:21,52 );%,@)$$:+'%(%,.'%)\
+98219_description:33,54,105,149,170,200 #(%($*$.*,@$&%(&%),:(#($$''%%-$(%/%#$-,@&(&#'$:$'$'-%$&&$,<%(&%%&,A#&))&(%&(%,:&%#)%&&$&&%*:$$%*&\
+98221_completion:17,47,109 '/%,;./&&-,@'&)%>%%:($'(&*':$$,=)'$?D$''&\
+98221_description:78,97,155,212,298,366 &%&+:&=)%)&&)C:&),E)+,E%'-&&'B'%(<)$%,C;'%&%*%;$&A;$,?+:(<&'.'-&/*A&;*,D-(+B)(((.D%<,;&&%)(&(/\
+98221_progress:39 $.&A:,H'&')%-\
+98223_completion:31,95,137,180 '+*&<,C-%=(($%.%-:'&$(-,>&*(')%@%&,F%)-.C+,D())%'=(\
+98223_description:78,176,294,334 $)''(/L'%@&/'$%;,B%)+&=%*&::.%'&%%-/&%)&&&.%,F%&)';$'&+='.&-;;&/A%-:&/&:,;:.)/%.,C:>$=@()')*\
+98223_progress:52 (%(=('.%&=(,B'<-'%*&\
+98230_completion:30 &%)'%)$((,>:*(%)'(\
+98230_description:116,138,211,235,288,327,366 ()%)$%)-').?%''%>&?*=/$-/$),B%&%<,A<=<'<:-'$=&)%,A%+*-,?.>&%$&+?&.&,A+&B+:%,?/%*B)&,D%(-'$\
+98231_completion:18,47,69,86,103,122,170,213 !/'),/<#&'%.&,;&*))$,>().,-(.%,;(+,D(&&$%*&$'&$-*%'+,?.#'($($(&;&),>''<$'$))'*(%+$&):&%&+C$&\
+98231_description:36,55,80,103,172,235,271,298 $()'+()&(,A%&(+,=$'&&%)%%,@<$&$,C&'(&*'-'.'(&@%%')$'&,>%$&):&=$*):*))(,A&&(%+&'&'*,@'%$%&)'$&%,?*%'$\
+98233_completion:30,76,87,113,151,184 #(%/(:,A$'(+'$%'$&'-(%$&,@%,>'&($*&&+%,*:)'%(&).,A'.%-&+,E?'%+('%'\
+98233_description:88,131,182,219,269 )%&'$+&'/&$%-$&(($&*%$'$(%$$'-A,;-&$%%%)%&-(''&,=(%&%*$(('*%)('&,G$'#&$(('-:%-,)&''*$%)&(>*%(*%,:>$&'%&-%%%'\
+98233_progress:0 ~g\
+98240_completion:18 %*%,C('&*%\
+98240_description:35,53,95,147,177,213 #*%<($)-,>&*&$*,-(*&&&(%*'&(%%$%,>$/%:(/(+<%,B&&$)++,G'%+&*%&(&$(%',.'**&%(%&.#'*-=/$(\
+98245_completion:29 $/'$.'',<;\
+98245_description:n53,71,90,109,168,262 #$&&&$':$))*$:$%(%,@+,G&'''),.%%'%',A')*&+(:$&.%&$'$&&(',;%:+%$*'%%=%/($%=%'($&+?(''$,=&%$*#%\
+98245_progress:0 -\
+98246_completion:34,68,102 #(&&'@$(,A*%&'&%$)/),:&&%&*%&($(*,=/(%$($'($'+%$\
+98246_description:33,89,119,176,227 &'&''$&)#((,>:'$)%'='$$*$*$$'%#*,:'&$%=*%,@(&&%:E)%((%($$*,?&&)%%+'%%/%;(%%,@''%$((=(%'\
+98247_completion:25,58,97,165,234,265 #&%.$%),A$%)%'%)&$$&,D(:%:&&:$&%,/&'&$%$%-&*%A$/&%$-&)#&,A&%'.%%%;&+)%&'%%*'%.'(,=%.*#'&$&%,B/%&*$&%(&(\
+98247_description:43,86,112,178,206 %$(*(&$)$%($$'(),<&$+.$).+#&+',/+$%++,@')(*%/*$%(('$%'+-%*,C*&$:$&'%,;*$(%$))'$&(&$:\
+98248_completion:38,69,117,165,220,242 #&&$&<$&)%%&,E$&'%($%$%&,I&-:#&<$'%*%'$,A%&&$&$%)$'&.+%&&%,C)'&&$+=&$'%$)($-&,?*#%$&%),=%%($'$(&('\
+98248_description:49,105,200,241 $$)*(%%)#%'$%()+,F&$-/$+A-$&<),;+)+$((%$.+$?(G&/.&($%/$$,=&'$=%$%.&%&,F*%/%#*)($&.'%:\
+98248_progress:15 #&(,?&&%\
+98251_completion:7,26,35 #,/-(',>,?()'&*'\
+98251_description:8,24,48,60,69,83,126,174,224,251,272 #,=%(,B&&-&'%,A(&,/%,>%,E%($%*#;%)')$&,B%&(%&*%&(&&&$('),D&%&;&*'.$E,C&''%.,G&&*)'%,+%D()\
+98251_progress:0 &)%'%$'=')\
+98252_completion:n45,60,70,143,153,184 !%&$($=-%(%:,B&$(,@%,>')&*&$-)->($*;'$.,E'%,/(''*&(,H&%%<+%\
+98252_description:49,82,119,161,207,237,250 $('%%.%&%$&+&&$&.,>'%*$&*'$&$(,?&)A&$'(&,C$')%;%&)'((),<$'''%*/.$&:,C%&(%+'),C(,B(%)(%*<$+%'$&(\
+98282_completion:17,38,59,103 %*,D&%/&$,=($**%,<=%%)%$'(%$%(#&)%,=))%\
+98282_description:58,81,106,138,163,189,202,243,294 $+.-+/*.-*.,<$'&('%(,<''/&',@$'$').)$&&,;%++$''&,;('%*'%(,=&%&,;&&$()%%-%*'$%(,>%%'$&B%'')&)&(%%&,/\
+98283_completion:39,87 #;*'(:&(,A-$&')*&$-A&,B&*?&&((&':\
+98283_description:41,97,164,230,305,336,371 !&<*$)/&,K(%*'%=;)%*),M').&*$)?/+%&>%+,;%*%*&'+<&'.&%'(%*,J$&-$$:-$%;+)-=%%,T*(<$'),@A',]*<'\
+98283_progress:66 !%=)*&'.&)J**,B($<%-\
+98284_completion:51,138,189,224,254 #'&)*&%)*'/)<,<))()(&+((%$&+%;%'&%'($;$&'%*&,:@%(.(*%.)$,H'(%%)*&*%',@()&(%%(%,A$&*=%'&%($'+&&)&$%=)&*$\
+98284_description:61,110 $='*=&'*/%&*%%$,D%*%(-%&'&&&)%.'&&,-''.%*=)'F$&&%+&'-&%(&A')$A%%(&(+/'\
+98285_completion:54,150,211,247,284 $)&(:&%(*'/'<,@+*()'&+))%$%+%=&'&%'&%/$%&$)%,M>))B)*&:+$,H(($$)+'*%',@++'(+')$,C%&+>&''$)%&*&&)&$%<(&)$\
+98285_description:73,117 $&.$C$$&%#%+.(*'$%&$%&*',A(')$;)$(+,K?&<&'&&&($(%%;$%.$$&&%%$'*\
+98286_completion:43,127,173,206,232 #(%('%&')&+&;,;()()(&+('%%$*$=%'&$'&%:%%&%*&,;(%(:(*%.*$,G()%%)+&)$',<)(''%$($,;$&+>&'&$(%&+%&(&$$;(&'%\
+98286_description:62,109 $<'-;&%*-&&*&$$,J$)$'*&%(&&%*%/(%&,+('-%*<)&D%''%-%'-&%'&)'($G%&&'&+=(\
+98287_description:47,85 #+%-%'%&)$)(%(%&$,=%'$&($&'%%%(#+&$%,-&+:&&&%;$%&$%*'%&$$-($'%\
+98291_completion:27 #(()'*),;'-(\
+98291_description:56,78,100,116,152,179,205,267,316 &%)(&'&)/%*$%%?,D%%'($'$,>''$%'(,?%&%,C$'-)%$*.&,AA&&%(,?$/()$&,@*(%%)%;>'&'.*&,H%(&()'-+$'&*%+,>()(*$'*%+\
+98293_description:32,72 $%:$=%($,>$&$($)'$(*'*%',<+/%..'(%-$\
+98297_completion:24,56,144,211 %%'(&),A>$(&&%%'&,=:*%$'*'+&&$+$%*.('%):&(%+'),:'%$%**$'(P&'';'*,;.<\
+98297_description:28,72,129,143,153,171,196,234,255 &$&$'(('%(,;%&($&'&&%(%.('#,A%''+&$'%)$&-$$+$.#&,F;,/',=&&('%,;&*'*'&,<(%-)$'>&((,.(&%$$&,C&$&&*$$'#%\
+98297_progress:0 %%'%)*$&>\
+98298_completion:51,72,123,183,222 #%+$&%))-@,S*)&$,@*+-C&-'%%*',>(/%%&(%:%%('(&'&&-,?A&)&+&((,@%)%*&#/$&-(\
+98298_description:36,83,98,106,132,179,219,237,264,304,351 %:'&*&=,@+)&&)&.&('&*%,?.,A,;)*'$)#',?'.($&)%;'),K&/-*()$+,B$'(,D'%%.(%&,A&-($%-%%.,I*&+D%(-/),/&D%'-\
+98298_progress:0 A\
+98299_completion:51,74,124 #%)%:&&)*%--(&,@'%/%,D$*'%.'+%%+)%)%&,?&'.$C%%/:&\
+98299_description:95,120,174,253,316 #$&&&'%&<%$*+%;%+*L$&&=%,I&&')$&%,C(%-#&$(%@%(:$%-,>$+&/-*C&#*'$=%*&$+,I'%%+%'('<)%%$*$+.(,C&(&%'>\
+98299_description_t2:82,118,152,216,318 #%'(')&&@%$(/$C&..,R'$'&A%,M&&)<&'%,H)%.$'%)%D')<$&/,?%.'?+*A($I&$*(%>&<%&.,@'%$;%'(&E*&&$/%+>'\
+98300_completion:16,32,104,162,220 %$%,F*$&%,;%&&'%=&%-%++%%=+)%$+$,=%%&(-&;%%&*&+)$&*,B(-&$.)=%&')$$/,F&'*$)%;$$A$&+$-*%=&''\
+98300_description:26,84,105,123,176,259,280 $&''%'(',>&$'''($&(+((<'.$*$,;&-),@=,A(/&&(&')-&.''%'%,/?$&%.*&&E&'$)A)%'(&',C'+'&%,;&'*&((-$)&-.%&'\
+98300_progress:26 $-';,B%%(-C*$(\
+98310_completion:n31,53,88,129,158,189,212 #).;(,D)$:%&',-(%*+%$(*&#,A&)++$%+$$+-,=B*)%*,/-%<(*,?-(.%,>('$''/*&%).'\
+98310_description:43,149,208,261,297,355 #((;./')$,C(()C-&(>-;%G&--%'+>),=&%)%(%$&(+%%%/'-($%(,?'*.$%>*%'/)(,@-%&?(.%&,/././E*';,B:.?<&(\
+98310_progress:26 #+:',E%:(=''*%%A\
+98313_completion:16,37,57,73,119,148 %(&,@'$%'%',A+;,=*,F)'%&)%(&%*-%*,B''*)%#&&%%,;(=<*%*$&=\
+98313_description:50,76,116,173 $.&$&.B++),A(*+&'',<'$$/+$$'$:&,B))'$$%.<%()%:$%,G('$;'%'$)$)-&$%'(')%'@$(((*\
+98313_progress:56 'N(D:,M&%'\
+98319_completion:18,40 &:%,='%%%.,A&%&%\
+98319_description:70,131,164,211,248,271,297 #('(*#*E$%:%+($(',N&*'$'(C$')''/&,K'&(%-))%,@$%&-?%'%$)&*,F%-%#'%-%*%&,CC%,B&%:)%%&&,-%)A%(%&$@'*%\
+98321_completion:19 #(*&(,:&)>(&&+)%%:%'\
+98321_description:28,73,128,201,235,313 *,](&'%.)'*%&'+,B%'+'<&*%#**%/$&,A&)=*)'''.'@&)&*'&,D&.&&*-%',?@&'&(&'(%+'%%<%&$%&''%%+,D$')%$()$\
+98321_progress:33 %@&:,H'+.&%A)$&$&-;)'\
+98322_completion:30,53 '+:):,;$%%A,>&(<%\
+98322_description:42,84,137,206,274 $?).%=,G)+'$&:%&%&&,H-'$$&*K>/,<&'$':%'('$.)&&&<'$*(&,@$')'$'&$@(&%''%&.*(($,C<)>%&\
+98323_completion:n26,48,80 #A,L(&$&,I:+)$%-,A+++*&%)%\
+98323_description:37,57,109,160,192 #+&%'#((#$+&$%%,=((/,<%&%=)&'$/&%$*%$),?.$&&&:%%%*)*&&%',=';')&$*,A%%(%'&$(\
+98323_progress:28,53 )-)(*%,<+%>,B''&(($\
+98325_completion:27 $;<,E((*\
+98325_description:48,69,133,186,224,247,269 &)*&.'**)+,F+*&,B(%-<&;$/&.((,O'+.%)()&%&/&%+,A%);+&'''&,B'%.&,C'+,K%((-'.&\
+98326_completion:25,74 #($(:,D&(&&'%%%$)(($%&$'(%$$,=)'%&*$*\
+98326_description:32,94,124,162,188,223,246 !%%%&($$&($$-,?%'*:&%%#$&$$';%'*&%*(%&(,&>&'%$'$'(,/($;+*%$&%&%,>&&&)%(%&),-%&+/)*%&',;&&$)$%$-,:+($(*&$$*'$%\
+98326_progress:0 +\
+98340_completion:n40,72,103,126,169 &''%E.,I+&%).+$%&',*$.(%/)&,<.=,A%%+$%$'$(;%;%,=$''&$%*&;)+%-C&''%>%%*&(-'=&:\
+98340_description:51,113,197 %$&(%&%(&$')$&?*,C/;&(%;&+%&%&&&%<',:&&++%)'&*%(%&E%%'%'&*<$&,C$&*&(@$&'%;&-\
+98341_completion:20,89,172,225 !.(,C$&&$%)$'&$'&+%*$+$%:&:+%,>$&%%'%*$%))*&B&$&%&<$'%*&-,C)+$%''$&='%$&:(,@(&\
+98341_description:58,145,214,268 %%+$&-'../%&'%$)&',:(:)=&'&<&+-%&%&'&-'$%<%,A&+/''<&%'&-&$*)(&%;,;$&+%'%/.<%&&%+&,=%'&)%$+(%C-%%)\
+98342_description:49,146,214,270,323,352 !&+('=%'()&$',G(=%/(=&(.%&%/=?%$&&&<,H$&-+*(%=&)+%)+&&,K'&+(/;;%&)'',F$-#&/'(%(:/%&*,</**&,G&(;$&&*&))\
+98362_completion:28,90,162,213,286 #-;,L%&)%&'%%)(=%'=/$,G&:))$.)'%='%:-',M%%)%&<&&*$+%$)(,C%%&*+&%&-%$%?'$'(&.%/*,=$')A:%&&'&*%%\
+98362_description:87,145,164,218,236 %%'&''$&(+';*+%%;$&-(&'((&'%%,;$&''A=B&(#-+$,.%)%(%$,;'&=$%'(%&&)'$(()%'%,/&&%'%,=&$(%.%&&\
+98372_completion:44,82,107,134 #$-'+()%%($'+%,=&'%&$$&)%&&%(,G%'$%)%$((#%,-%')$($$%',?%%%($%*&+$*%)''&\
+98386_completion:13,29,78 #$($&,-)'&$,<%&:<&)&((**%%,<'$$&\
+98386_description:23,66,112,173,221 %/.,B;'#%%%'&%(&('%,@&%'()$B%@%%),.#&%%%#%':&%'&%(&%&-'($&*,<)$%&&)%-%$()')%(,<-$#&'&;%$&%$$($%\
+98387_completion:25 &+=,B&':''%%'+$$*?$%&%'$-%*&)(\
+98387_description:28,96,161 #&(($)*,B&%.&&-(&?&.)%')*,J'.)/<($&@&*&*%,B(()&&%$('%*(*%\
+98387_progress:0 ]\
+98389_completion:41,106,158 #&'':(%&()&%(,='&$&)+%'$(%>+%%%(%'-,@%'&$(&$%)$-$%()+%&,D*%&\
+98389_description:15,36,58,119,195,269,293 !/,>;&%$,@&((&($,=&%(&)%$)&&B&.%%)'$',>B''*&')=&/$()&%(,R&=%;&.%H'$%'(%)&,L/%'&(,@+%)')$%D$'%++-)%$-\
+98389_description_t2:58,121,194,265,290,351 $$'+('=(:''(&(%,D'&'%)'&J&.&$)(%',D=)()&')-&:$()&%',T&=&<&-%H%&%''%)%,H'&(&(,D+%(')$%/&&%+**)%$-,?;%&&%\
+98389_progress:0 #'&'%=/*)$&\
+98391_completion:27 %$$)&+',C%/:)\
+98391_description:21,77,171,216,252 #.%(,A&-%'&)%$*$;.'<%,?(%);)$)$&>'$+<%'-%.%?(%,E)%&<%($%+$%.(,>%'-)&$$(%),D*+)%-$\
+98392_completion:n29,64,96,165 '/=&,C$''%)*.($,A($.('.$,C$%()+&?'+$$($&=)%()-,*$&-&<$:(\
+98392_description:31,57,101,148 #(-&*$$(,C$%&%)'&$,D%%$.$%%>%$&'()$%,/*(%&%*-$$*%'$&,G$&.(%(-%&;&&&\
+98392_progress:0 #&%*&<&$/\
+98393_completion:n41,78,105,129,177 %(($H.,I.'%*.)$&$(,;#+($*)',=+<,E%&*&%%)%(;&>%,?#''&$%*&;(+%-<'('%=%%'&'-'/&:\
+98393_description:49,110,202 $$'*&'$*%%))$'+),@:<'''+%+%&%''%%=',-('+)%)(%-%)&&F'%(&'&-@$&,D%&/')=$'(%.'/\
+98394_completion:58,69 )&(&'(&+&.)(,X,C&%($&&(&*)\
+98394_description:86,158,223 %$&*(%B$$+.%<.$+&:(%(%)(,:&&%')<&*&(%%*$*%+%+%&$-,>&*.(%<%#&+$&$($#;&-&,=(&&$))@$'%$&(\
+98396_completion:14,107 %,F&&)'<%)+$%:&&'&.&--%;)%((,D$()'+%&-)\
+98396_description:47,150,214,267,321,346 !%)'(<%&('%%),G'F%;(=').&$&;?@%$&'&=,@%&+-*(%;&++%'*&(,E&&-(/.-%')'&,G%/$&+'(&':;%&),>/)*%,A%(($%&)&()\
+98397_completion:20,78,144,196,282 $+),C$'(%&'%%*):%&=/&,?(.')$-)''>(%/-&,B&%-&'-%'*&.$&(*,?$%(..%%(.%%%A-$((&:%;.,>$().(&(%(%:%%\
+98397_description:81,134,154,210,227 $%(%&&%%'*'=*+$&/$&+'&&%(&&&%,:#&(&@/=&($++$,/$*%(%$,=)&=$%'(%&%(&%'(.%(%,/%'$'&,;&$($-%%'\
+98398_completion:55 %&'/%-?%.)',J%&.&?/''($./'&\
+98398_description:49,123,171,202 $$%.&%&%.)%'(#*,F%'$&%&$)&%*$&%G&$&$&-&*-'&%,+$&+&*(&*+$'$&,H%+%&#)&$(,E%'('\
+98403_completion:42,87,161,193,262 $#&%&%%(%%'$-#',I$%%*$%-'$($%$$C+,*%&$&%D$$%'<%%(&/%%$%*',K*$%$&&'$/%),-@%$'$&&)$$?%-&'*%,S$($%%$\
+98403_description:47,74,128,183,230 #'-%'&C$%$$*$,E&$&)$)%,F$($%)%-%&.?)&(%%(,.%%(+'#%<$%($%+$&&$$,G&?%'=$-$&$*#%*,*+%B%&&(%&'$($$)(\
+98403_progress:n20 #/)%,?&+&(\
+98404_completion:11,101 $,A%&'%.%()$$<%''&*%<:%:-%)&,C$'&&)$&+(\
+98404_description:44,127,173,220,266 #$(%(''<$&'&+$,@&<$-&($()%%&+.@%$&'%@,E$%*)*'$:&))%',A%&*'./-&&)&&,>$-$&+&(%&:*$&),;-()%:%*$:-$(\
+98404_progress:21 &-%%,C%'&&%'$)&\
+98405_description:92,166,225 %$&*'%B$$+-$>.$+%*)&<%)),A&&%'(<'*&)%$*%-$+%.$'$-,>').'&/%$%+%&%($$;&'%,-'($%((?%(%$&(\
+98407_completion:16,71 #&&(%,;%&('$*%+$%'+(%+%*%,?'+\
+98407_description:69,95,145,214,239 #$%)$*':%$'%''(%=)&)%&)',/&%%@,E$)$+;%&&%-+(',B$%&'$($)''$$%@$%)%.%$&%$$&%$,@&%%$$%;&$%,-&&%<'$$@&'\
+98407_progress:0 P\
+98417_completion:36,100 $%=(&(%%&&,B.'%&&'$%>(('%$*:'+,?%&%-&%\
+98417_description:55,132,152,194,211,246 $%%+&)(&)@-'($,E-.%<&-)++<$&-%+(,G-&/&,.%+$*%)%%;&$&,B'*,C$'%>;)',<>*%$&)$&\
+98417_progress:0 #&%&<($-%%\
+98418_completion:13,37,105,185,241,258 #%$$)&,))(-%*,;%&-&((&%*('(&-)%>%'%,A$)%$&=&*$%/%%)@&+%+-*%&,;+(%&)%%)(&.(%&%-,D(',C'%$*$%A).+%#\
+98418_description:45,92,183,220,334 #-@+$$''%,P'#%)&+$*)$$,W)$%H)&*=&($$)A%.).$&*,C&*>'$*,K$&%)%%'%'%&D*)$(B%%*%$&*H&%&&%'.,H;$;\
+98418_progress:30,87 #*@&*,A'+$/.%';$%),U''):$$\
+98423_completion:115,189,252 '%='-=&$+;'&@*%()(($BB&*',C'*%-$-%.%C%)$*'$<&$,B%%':%>%>+.$%+)&,>'%&-/%*$%<\
+98423_description:76,156 %-$$(&'$@.%)%#)()$;&/*,;$)%''');'&#$($$(=%%(*$*($*,C%'&.&&&&-$'\
+98423_progress:0 !&$%(%$A\
+98424_completion:n41,66,87 (:)(-<,E&)'((,C-(&%,A'@)/C*\
+98424_description:77,159 $*=-/%*D.&?-+,B&)&:/=%&())%*>&'?$$,A$&&.%&'<*:&-\
+98424_progress:0 #)&%&*.\
+98427_completion:43 ''&=-&%)*(,@(&)--+''\
+98427_description:66,126,201,281 !&:%%$..>()(;$(,G&(;$:%%.%%+&.((,D<N%&).:&T',=&'(+(&+&'<%;-'(%-)('),=I&-'&&+B))'&.%&E%/%+(&-*\
+98427_progress:0 #*&/*@\
+98430_description:20,64,167,262,390 #@,A'*')(($-&;,B$')+(+.+B&$)'';%>'%@&'-,E%*%(-).%C%)(-'$H&/.&&,B(')-'&B)((I''/%(&=='%<%&&()',M&'&&%\
+98435_completion:55,80,170,217 (-'+'&*-*($/%,B&&'$+-,>&*.(''+'=&%&;&.%(?>&,D((*/:'*-,GA.)-%&\
+98435_description:64,118,168 $)+%**('%$/%&)=*$),>C(&'(-*?$*,?%'('$')F$()-%%,-&'(%*%&%*%%@)*%/&*\
+98447_description:52,103,153,213,243,277 #*&('%)+/$+%+%(,>$%$(;%+$&'('.++,/&&=%)&'.&(*$%),=-.(&+$&<%')&&-&',?&(*$&')&,?-%*-&&&%&,?()&*(+\
+98459_description:35,70,96,159,238,283,298 #*<$.;$',:+%$+>%(,@'(*$'%$'%,:)'=)%)&'')$+%'%+$%(,@%&'(+$.+'$%A''&+&%&/''',>*$)&(&&&''%%:&%,<'$&*,/%%($\
+98461_completion:23,41,55,89,135,147,164,200,263 !.+%,D<%,>-,A(-('$&%$)(,=')(?&&$(($&$,H'&,</,B%&%('%')%&%,H$)''%&&>'%'*(+)&)*,=)+&\
+98461_description:n29,70,106,170,206,230,239,252,297,315,343 %#&&%$+$&%%,@%&()%$'/&,S'$%'&=$&(,F%'+%'M&B%(&($,E+?&&)+,BB%&,A,@$),>#&&%%B%&')),H%)&&,?).&.,C)%=*\
+98462_completion:35,68 $.(%;++(,.$&%%'%$)'&%,D'('/'\
+98462_description:18,31 #)'.,.%%%,>(%'--'%;&.$(%%/%'%$-.(%%.%%%&#%*'(\
+98463_completion:26,81 )'''&(,@*=*'$(*(''/%'#&,>+$&-+\
+98463_description:54,70,102,141,160,183,215,257 %=%($&%$&/&*-&&(%,;'*,?*&$%-**$*,/;&?C),:(&&),>$/('',=;/&'+(#,:&%)#%$%&$&'&(:&&,;.)%%%)*('\
+98471_description:11,46,96,124 $.,*%%$-'&&%$&-,C'&$$$-(=/$$*'%,@$%&$$%).%*,/&+%''\
+98476_completion:31 #(-%'>,B&&'*+\
+98476_progress:59,137 #(&(;*$;+&:$&,K&*%/-(%'B%&-()*);',B@''=\
+98477_completion:29,88 !'&&&*$&*,A)/$'))((-%*'*#',G'*%&)'&')\
+98477_description:126,174,195,276 $'=;%+$*&-;''%%&$&(&C$;&&)$'*)$&(.$,I%&'$:%/%&%(.%,G'&+,E$%$&&+(%.+&)%$&*C''-+%&,B'&':%%&(*\
+984_progress:0 #)+)<\
+98512_completion:17,48 $''%&$,/'(%.''*),;'%%'-&)%.$%:&$)$\
+98512_description:17,36,50,118,149,180 #(*,?':%',;$%&),-$&%-%%.%(%&%$)&-+'%)'%$&&%%,-$%%&%%(.%$(%,;$$%$$+/&$'$&&,+&'&$'%\
+98517_completion:45 $%*&%%%+&%$&-*,E'%\
+98517_description:23,77,114,167 !:(,G%-'+%:%'%&%%(&($)$,??$('%%%&)'$',.>%&($&/?('-,@%''-&(%\
+98529_completion:38 $'(=($)%.,@\
+98529_progress:106,185,268 #&+&%(&/<&$'+(+/+%))(((-'&%&/,F'&;$&'&*(C&*%%&%%+)-(%,C%%)%+%)'+$(%%)%(#(+%+($+%+(,C.*\
+98545_completion:24,48,64,71,100,145 !'&-',D;%'&(,>$((%,;,<&%&$&'$%)%,B%$.&&$%.&&(()&',<)$)&(&)G%$.$$'$<&))&\
+98545_description:n62,163,232,268 %&&%>%'&$+%)%&((%($&,G&+L'$'$-.-&%)=%$%&)&$.*)'$,F&%*&%-(-I$%++-$',C''&%(%:%%&,D.'&$'+$$'%$\
+98545_progress:14,36 #+,?&'&-(,=&.)&&+'--:&))'$%\
+98574_description:54,86,115 #'%&*(*'='(%%&*&%,>&'(%(%%%%$,E&-$'&%)*,='#+&)$('%-;&&$\
+98574_progress:0 U\
+98575_completion:34,115,138,179,198 #(&')%+&%%,D'-&-(&$-$$(&%?&(/$)%%+%&,D*'.,C'.)&)'&&%',H)&&%&,<$&(*$*&-*\
+98575_description:46,107,154 )-)%&)%-)'+,A&+))&-%#&'+'$'%(($&%',?&&%@$(%'=<,=()A.(<*-\
+98575_progress:27,37,108,141,196 )-&*&,B,A(&&$'%+*%$*$$.%'%)%&:$*$%,A))&(%'%&$)%&,.)&*C&%'&(*%)$+,?'&%%-++\
+98576_description:36,54,95 ))'%%&$-(&',<($&%',>'%&>%*'%+*,=&&')&*&(\
+98581_description:43,68,140 #'$%)')'(&($%%)%%,;'&'&&$%%%$,<*$%/+$(D&+&&&%++),H'$+&(%''%..%&$\
+98581_progress:0 -\
+985_progress:39,112 !%()')'&('+,B%'&/&+&)%-$%.);&$((%',C()%&*%$-'*'$<$&($&$&%)%+)%&\
+98601_completion:31,93,118 #&+%')$+,C$'(+$-&&'&$''&%>'&$,G+%)#&(,@(*%$D&$&-&%-&&&)$%.\
+98601_description:58,120,144,179 #'%'&*%&/A(/.',>&)%$:'%:($';&$/&,G'$**&,@)L*&',=<&')\
+98601_progress:0 #).)\
+98685_description:23,41,101,137,181,270,320 #(*%)&,?#(*,A$'&*)+$/'@)/&,E('%&%'&-%),D#&*+'&='$*',A$%-$:)E.-J%%+.$'%*,D'*)&%%+++',R%+A$&$(\
+98731_completion:n51,99,170,229 %-'):-$(&)($&,D.(%*('.$%.&',C$(&)%/$%((+%&&;&%&%$&%((,A$('$&'&'-&<%+)%*',B=%%&%*&;$*%()$%.%((%\
+98731_description:49,75,103 %(&$&-(?/&,J%'-(,I&''%'*,G&&.+*&%'.+))$'J*\
+98738_completion:n46,91,158,214 $+().+$&&)%%%,D+'%*(&-$%.'',?%)%)$/$%()&%&':%%'&$'%((,=$('$'(&&/%;&-(%)(,:&&&'%)':%*%')$$:&)(&\
+98738_description:36,55,92,131,157 #&%%%*%;*%,C$%-&,@=$&(($(%%$,D%''&&$(&$+(,J%**$+',=&%++(<'**(($&@$&/(&\
+98739_description:43,66,89 $(%%%.&<-%,G%&-',E%('%&),?&%-+)&$'/+(($'+*\
+98815_completion:86,104 #-&&$$)/.((;)&&@;'&%(+,@'),C(+(%)$')'\
+98815_description:61,116,166,193 $%+%'&*%':+''.%%;,='$-%%'%*&:%;*%'*,;&'%'%*$''&/:%%'$,?$''$&:$&&,:'%%*('%$(A&&$*)%$%$&$)\
+98815_progress:17 #+(,>+'+&%&\
+98823_completion:48,104,152,182,266 )-(-*&%*%%+,E&*-%%-&&=.&/%,B(++'%&*%&/',I)(/&($),<'-((;---')%+%+&&&(&.%,G&*%-:\
+98823_description:27,73,163,213 #<'%$:,<$(/$('&%#):&,G'&(%&=$-&;&*'%%%(&(+%&*/%.,B('(?$)-%(&%-$%&,.%&*:'(*$&)'<$%:>$/\
+98823_progress:11 !,D:'\
+98824_completion:19,27,42,95,129,162,209,251 !+'(,?,<'$(,?%('$.'.')''()&(,?%*#%.$))&,C(($($*+)&,<%)')*%(:$%+-,@)&)$-%<$',J-$.)@\
+98824_description:115,197,232,257,369 +)E?()%(D*)+>)%B&'*+'+,<'(&*&(&-%'=(&$&@+>>,=@&?,I+&(-*,:)..'-+%(&?+$&'/(+');<'&+$&$,G(\
+98824_progress:0 #($(&'>(B*)'G+*%'(%.%%\
+98830_description:50,79,144,169,207 #&&))$-$%'&$)%)%(,C-*)&'-,=%(%$*)$*%%=($.%%(+(%,@%%&*.$,@$$:+(&%+*%,>%.*'&%($%&*\
+98887_completion:59,79 %&+$%=*$<&%(%%+(,B*+,E&&\
+98887_description:87,114 $&/>)$B%.%(B'+&.$%:,?:(%&($%,>(&&*$&*$&(B$&&&)\
+98887_progress:0 #*.&%>>\
+98888_completion:15 #((,>'($((-$;\
+98888_progress:44,101 #'*%<*%B,E>&&/$-*$%/@,A+:*(%\
+98889_completion:54,76 %&.%$<)&*&%'$%+(,?-<,@'&\
+98889_description:86,113 %&/=+%@%.%(=&+&.$$<,A<'&&&$%,?'%&*#'-$&(>%$&%)\
+98889_progress:0 #(*&&=D\
+98890_completion:17 $(),A('%((.%;\
+98890_progress:43,94 %&(%:)D,H).)&'&*(%.?,@:/*'&\
+98891_description:82,109 %&/>)%<$.%'>%+&/$$;,?:''&($%,>(&%-$(-$'(;$%&&(\
+98892_completion:17 #((,B&&&*$+#%&$$.\
+98892_progress:45,115 %&)%=+.-,H(E')&)+%<&%:A,@-=)(%\
+98893_completion:56,75 %&-$%=+%+&%($%+',A):,?'&\
+98893_description:81,108 #&:>*%:%.%'>%+&-$%:,@;'&%($%,?)&&+#'+%&'@%%&&(\
+98893_progress:0 $'+&%?I\
+98894_completion:16 #(),?&%&*$-$%'$$=\
+98894_progress:47,98 %&*&<./.,G)E((&)+&<&&&(,%%&''%\
+98895_completion:74,111 $+<-/%*$%;:%)(&'),F(&()+&>,B.%(-$:%%).(%\
+98895_description:35,82,128 #&+*%:+%+,.:./%<)&%)',;%$')&$)($$-%-'&',<(')$'B$$)C%&&$>&$.$%\
+98895_progress:0 #**'=%%@A\
+98896_completion:21,91 &.),A'()+)%/<'+&*/'+,E'%\
+98896_progress:45,76 !'+$%<*G,C)'-%(%.,?);:(%\
+98897_completion:71,101 $+=.:%+#%=+$'(&&*,B(&'(+&),A.&'-%=%&'-'%\
+98897_description:38,86,134 #%+*%<.%-,:-.<%;*&&((,=$$(+%#*)$%/&/'&&,.*)+%'D$%(F$'&%;&$/$%\
+98897_progress:0 !)*';$$>A\
+98898_completion:22,86 %/*,C''**(%:>&(%)-%*,B&$\
+98898_progress:54 #&+$%>*J,O)'/&)%/\
+98899_description:37,82,135 #%**$</%-,:-/'%<(&&*',=&%'+%$))$%?&-'(',;(&)$'@%$);$%&%/&$+$%\
+98900_completion:23,87 %-*,G'(*))%:;')&**%+,A&%\
+98900_progress:52,93 !(-%$?-G,I=*-&)%:,C+;>)%\
+98901_completion:72,104 !);-:%*$%;?%')'&),B'%((+%;,@.%(-$/%&(+'%\
+98901_description:37,88,141 #&**%:/%-,///:%=*&&*',>$%'-%$+)$%?&/''',.*(*$'E%$)H%('&:%%.%%\
+98901_progress:0 !++(?%%F[\
+98902_completion:20,78 &-),?(((*)$:.%)%(*%(,C&%\
+98902_progress:50,88 !(+$%<*H,K*)/%*%;,A+;)($\
+98903_completion:71 #&-;(&-%%:&*$&*$%.*,D%$\
+98903_description:77 #)+%.':?*&<&>>,C-<&)&(*'*$%\
+98904_description:60 #')%+%.=)$)%:<,@*+&('')&*$%\
+98905_description:58 #')$*%-<($)$/<,A*+%''')%'$$\
+98906_completion:48 %'&*+%>%$%:,F'*%*%%%:\
+98906_description:41,75,115 #%)$$/*%'%#?,>'&*.%$-),?(%&'$)$$:%()%,=%)'(&($&+\
+98906_progress:47 ]%&%)/,@*$.<%'&+((&%>\
+98907_description:44,78,121 $&*$%;*%(%#:,B'&-)$%:+,<(%'&&)#%<&(*%,=&*&*&(&'-\
+98908_description:47,80,125 #%*$&<+&)$$C,=&'+(%%:*,;(&&'&*$%=%)+%,=%*'-')+).\
+98917_description:92,156 #(*%)$=/$&?A&('(&((=($),=:&>=%*&*'<(-,A);'*&<)>C%&@D\
+98918_description:36,58,121 $('(%*()%*,@&+'$,D>%;)%**&&-$*.,G&%\
+98919_completion:20,33,71 #&%:,?*,@B%*%%/*,?-;%&%$.*%).\
+98919_description:26,73,105,140 $$&%'%%)$,C%'$?&%(%&$.(&,C)$.(%'%%,E&$$-&+%&(,F(%?&(&*%$+\
+98969_completion:39,74 #/@%.+,D%&&&:&+#&&,A+=\
+98969_description:64,86,115,192,281,342 #'('$*%F($%.$'%($&-,A&&/%,@)'/'&%)&,.'%&.%/B%*&+%$%*C+,F(?(%+$$C&*%+$&*G))$%)$,?'X%%&-(--&$,CB$(:&/&\
+98969_progress:0 #)&B&$A\
+98970_completion:44,86 !:D&/.,F&&()=&*$&(,C..\
+98970_description:72,94,134,203,289,329 #-((%)&E)%&/$($*$'.,B&'/%,@.(@(&&*&,@(%$+$.?&(%*$$%)A*,D'>'%+$%F&(%*%%)C(*$$)$,A'/$%&+()*%%,@=$%*%-&\
+98970_progress:0 #(%+%$>\
+98974_completion:47,89 #/A%A.,G('()='+#'&,B*=\
+98974_description:54,72,100,173,267,313 #&''#'%@&$%*%'$(%$-,>%%-$,?(';&$$(%,<)%%+$-A$*$+%$%)C*,G&=(&+$%E%*%-&%*F*<%$+%,<'B$%&*(-*&$,A<$'/%/&\
+98974_progress:0 #(%?$%<\
+98979_description:57,104,153,203 #%&'*%+%(%*$='.)%,?%($'$.(+%&%%')),>'%(:&+$'&(+$',G#%(/-(?&>,D&%%*$%(D;%&(A$&+$'':;%%;\
+98981_description:68,123,172,224 #''(+%*&(%+%?(-*',G%)%&%A)-&&%&'*(,@'&(:%-$'')*%',E$%(/.)=%B,C(%$+$%)C=$%)D%%.%&'>>%&<\
+99004_description:64,111,164,214 #&'(*%.%(%+%A'--%,@$)%&$/(-%&%$&)(,?'%(;&*$&&)+%',M$%):.(?':,C(&$*$&(E=$$)B$&-$&&);$&<\
+99008_completion:65,114,129,177,201,287,303 #&'=($(%*($)('/'&*,D&(%&)*)(((%(*,F'&',>)&/$&*%-**%&,B&(--,A:&&.'-)$%?''&:'%&=%&,L%.,?.(&)*;(\
+99008_progress:80 $$.>+&/*%*%C=$$)%,I&-;$)&+)$%=&$:&+&/\
+99010_completion:62,121,136,182,208,292,311 !&'?'%($(($((&/&&*,D&/%&***(:*&'+,G&'',=)&/$%*%-*)$(,A''-.,A/'&/&.($%?''&.'%&:$',P%/,C.'&''-&\
+99010_progress:83 $%/=.&:(%)$E=$%+&,J%*;$(%+($%?'$/&)&-\
+99015_completion:71,134,151,195,220,298,314 !')@'%)%*)$))':'&+,G&:&&+**)>)&&-,I(((,<'&/$%*%**($',C%(+.,B/&&-&*'$%A''&-&%%/$&,L&.,>.(%'(-&\
+99015_progress:82 $%.@.&/)%)$D;$%)&,J%-;%)&+)$$A(&:'A'-\
+99019_completion:44,88 &&.&%.*&):,A%*)$(&%?).,?*$+<\
+99019_progress:0 #&&'&';\
+99020_completion:41,81 '&:%%-(&'-,@$**%'&$=(-,>($*.\
+99020_progress:0 #&&)'*>\
+99025_completion:44,86 &&:%%/(&)-,C%+*%('$<(-,>)%+-\
+99025_progress:0 #&&)&(<\
+99027_completion:48,163 !:%''*N,J(;%+-$&)F(')':;=*)%<'(.$,I&A)%*\
+99027_progress:47,112 '$(('--&/+%,C%''%-&'$)&):'$%&(&+%'&,=))\
+99030_completion:44,155 #-%'&+J,H'-&*+$&(E'&<'//:)($=))-$,H&B*%(\
+99030_description:59,176,218,315 $%%.%+**'($%)%%;,J'/'/*%%*%%..$%H:&:=%&-+(/,G%-':$&&-'',D)+&$)@&&&''&-&''+%B((%.%',J-$*$/&$'<%/*)'\
+99030_progress:44,104 &%'(&++'-*%,B&''$-&&#)$).&$%''&*$'&,>'<\
+99033_completion:41,148 #-%'&*F,G&-&*+$&(C(&<'--;*($;&(.%,G&A(%(\
+99033_description:52,171,223,320 #$&-$**)%'$%)$%:,D'/&.($&-$&++$%K.%;>%%--)<,N%;*<$%&/'(,L+*&&)@&&&'''-&''-%A('&.#',I-%+%B(%'H&<-('\
+99033_progress:47,108 '%()'.+&/*%,B&(($-&'$)%)+&$&%'%+$'&,>'*\
+99036_completion:24,63 '%<),>%&%(+$''+($$,D&D%(&(%%'\
+99036_progress:29 !-'$&$.,E;&;$%@&>$%<$*:>\
+99039_completion:27,67 +&B',<&&%)*$''*'$$,F&@%(&(&&(\
+99039_progress:28 !.&%&$+,D/&;$&?%=$&>%-/>\
+99042_completion:24,64 (%;),?&'%(-%'')'$%,C'<&(&(&&'\
+99042_progress:31 !-(%&$/,E;%<%%C%=$%>%+/>\
+99046_completion:14 #+,?#(';\
+99046_description:63,124,171,226,279,331 #%.$&=&%))%/%&*)'',C%().%&A%$*'&%*(%/,:%+)'%)-)'(',H'.;+%@%$');,?*&-&**)%((%%=%)%,)%&&'.==&&$)%,F**\
+99047_completion:45,73,87 #&*%(+$%).)$(%,?&'%$&'-+%,.&',@%'%('%+%%\
+99047_description:n23,34,47,66,101,124,132 #&+'$%,B*,;),A$=,A.+%*/'$,@%%&&=&&,+,=B%\
+99048_completion:34,59 #-(*)'%)$%,<+'&)'%%,<&%%*$%-\
+99048_description:74,106,157,175 $$)$&*=%(%*+>&*;(&$,C&.+**,F$(%+%$(+&%.*(/%%,/'$%'),:-%/%(\
+99049_completion:31,57,87 #(*%))+$%,=&'&'&&)%&,/&+&&/%-,<%)&'?&&'(&+\
+99049_description:40,72,99 #%-*$-'*)$$,C-**(&$&,C(-)+$%,?)&+&$('*'%%\
+99049_progress:0 !%(*\
+99050_completion:14,49,66 %'%$&,/**&%'%%*$%)%,:-%&%,:$(''$\
+99050_description:65,108,137,196,230 #$&%%&-$.$&%(%+&%&)$&$&&%),@>%'&$(;$%*$%($,+&(.&)*,?&'%'').'$:$/'$&'%%,C$;&&&(+%&),.($%'%%<%*\
+99050_progress:19 #%%%%,F$(+&%%\
+99051_completion:32 !.&)'+&%%,?&&&+'%&%''=&*\
+99051_description:33,71,105,129 $%(%%(('+-,;&'$%(%(-$(:,<)&&+%)$*%+,:'%'(-&,;&'&';%(*'\
+99051_progress:0 !+()<('&\
+99052_completion:10,32 %,=$&%&)(&,<&*#')?''&(%+%(&$(\
+99052_description:47,95,153,166 %$$&*&-$(*)(*',?''#%'%=%/&(:%&,:($*+&$&*&&'%'%#<$%%(&,>$'&,:&%-&(&'&(&\
+99052_progress:0 #&)<&\
+99053_completion:56,89,114 $+(%'*$(.*%*)%%,H*%$&?&#-,>@&'$,B&%'&(%)$/\
+99053_description:24,59,144,203,239 %(-%',C$&-%%%)''),A$'(&&(+)%.$+%&<+*(%($=-(,;)+&*$&(($'%(@)%&*,<$''(:&&+',@'%''()%%\
+99073_completion:39 #/*-)$%&&)%,?%&&-%%$+\
+99073_description:12,30,52,89,117 #%(%,/&$$-,=$%'%$$&+(,+&&-;%(%*%%,=$-&*+&&,<$%$('%\
+99073_progress:26 %-%)/,>'$+.+/\
+99079_completion:39 #&&)'*&'(,O**&;%%+\
+99079_description:43,121,140,225,280,317,348 !%@%&-(.,L''/*&%'.D)*%?(*,I)'*),/<*&;(%.&'>$''-*.)(,J&'D&%&)&.',U%)-$..,J(H&*-,*&''(&'C'-GB%%\
+99080_completion:27,47,83,144,160,244 #''+&.,?.(,E%%$*-'*)&,C%&'%+&+;%(/>*&,B.,C-*$*.'&C&%)$<&+*())(,?&&).?*\
+99080_description:56,119,133,178 !'&)>$''*$*'%(&%,H(%')@-&&;&&$)&'&%,C-),.-'*%$*&*'%(,I$')%)$(+*E'&&(%&#')$$)&>&))$&:\
+99080_progress:0 &'&-\
+99081_completion:31 !/%)+*,E&*-*(\
+99081_description:64,124,161 #%''&+$&$&-*$$-&)$*(%%',@&%$)%D:%)**&'&'',<&:&$+$&>,@*/&'%'%*C&\
+99082_completion:37,80,137,164 !%*-)';$,F%&**%(<&-&,A-'&*&$%)&*)'&'(,N++')&($,/'%(&($&-&&&/-A%%)/$'\
+99082_description:42,142,209,271 #(-/'+/,I+&+*&%F(++(++&*$%-:&**&',C$&(&&$*%%&.*$+(-$)%*'&,?%'>%%-&/%&(%/'%/$,?'((%)&)&*A(+%&.\
+99101_completion:n37,57 !++%='+,E'(',D('&:$%/\
+99101_description:28,56,81,111,123 #*=*&,?%'($&/(,?(':),A&&('$&)%,F+,;'&')&\
+99101_progress:0 #*&%'*+\
+99108_completion:25,49 !'(%%%.,@*%%-&&,<''%&$&:&'&*'&#&(\
+99108_description:19,84,102,158,207,246,291 #<',?&%$'#;%$*($&/&&&&$&&+%&,B*%*%,;'.%*&&%)/$)%+.&,?'&<)&'&*&*$-,C''('>&($*&,=&&)&$'@'(&*,E%''\
+99108_progress:0 <\
+99123_completion:30,57,68 '(+%)$((',.+%&$(&('&,/&%$(,)'$+-''%&'&$(&#\
+99123_description:37,89 %$-$%$%%*$%($',B=&*&$$$(($%&((',G$$%&%<$%/\
+99127_completion:19,63 %&$)$&,=(%&)-$*%.$%%*,>%&'$$'')(\
+99127_description:49,67,97,154 #%)('+<$(*(*$&,<'&((,=$'&%*($$$*(,/'(&$&*A((%%$&%'&'),>$&)*:(&%(\
+99127_progress:0 %(=&-\
+99128_completion:35 %$%%&-&+'#$&,B&&&'%A#%&'$&%$&)\
+99128_description:40,84,130 #&&&&$($'.$$''$$,?&;(/%$+)%(&,@$%&'<%'%&'%)%*$&,=$%&(&&#:$&('$\
+99128_progress:0 %$)\
+99129_completion:28,40,71 %&&)%)'%,@&',<$&#(*%%$&&$(,?&&&&(%$'&%\
+99129_description:24,57,96 #)*+%&,>%('&(%')$&&$,;$&&&*$%%&&&&''$%,=&&&&%$''&:%&$)*$&(\
+99130_completion:17,72 $'%($,=((*:-$&%*&')($'%,>'(-&%('&\
+99130_description:29,57,129,183,213 $%%$&+$%$&%,B%%$(('&'#$,?)#)()$*$&()@%$(/%+%+$(,;%%('.'%%;+&%''*$',:%(*%&)($$,@*$@*#\
+99130_progress:0 $C\
+99131_completion:14,46 $-,=%&$%'&'&&(&&,<&(((%&&\
+99131_description:31,59,87 #&*$&&'$%((,>%&%$.$%*,A+&$&$'$'),=&&%'.$&\
+99134_completion:38,65,105 #''/&-+'%&,?=)%)(,<&)%'.$-&)%*,>+%&%&:\
+99134_description:50,126 $:%'&*%$<%+%%%/,.&$.%<(%A&&#&$'(%&;(=%,>.H&G&'%&(%%*%*+\
+99141_completion:53,87,128 &%&&))%%&$?%++&,D'&('*&-+,=%'.-%*/$),C+'%('\
+99141_description:65,106,139,170,213,256,297 &+'>;))/'-:%&,A%%@$&((%''',A-(*$&/&,B+%.(-(',./';%&&%'$$)),?%'*/.')%(&$,B-/&:$%=$&,<**$&>B&-;*<\
+99141_progress:0 $)(&'*$?%&%%'\
+99142_completion:n30,60,97,125,164 $/<,K+/-+%,@<$%'$%$+#%',D>:',B$(''*%#)$&-',A&&&\
+99142_description:53,123,216,270,309,339 #$&*(*&-@$'(&''&,/((%'&'%*(:%')'*A'),C%%/)+$+(+:D&-&%';&-&+,D%(%);$$(%%+%(?,C((&$$&-$&)'&,C).;%&,C\
+99142_progress:17,38 $),F/',F&'(%.%+\
+99143_completion:19,36,61 &%:,?('(',/*'$'((,@#''*($&&*&\
+99143_description:41,74 :))&'')+*,=(**&:(',>%&)(&#')$*$%&)&('$%&':'+\
+99143_progress:24 .'&',C/\
+99144_completion:26,90,121,203 #+'%'',F&($()'-$$$&:%'&'.)%,G*)&%#)$%,G'&&'%*%&A&/:()$$+.$%+,I&/%&'.$$\
+99144_description:n38,117,169,211,239,287 D(($&+,G$&$&%&A'$*$:%*-%/&'A+,<&($(&$+$&)%')'$'*,D$')%%-A&%(%,?*;),H$&''''$&:&%(%%/$,>$%%%$$*&-#%%)\
+99144_description_t2:n32,103,151,175,202,216 >)&%&),B$&$&&&A&$*#*%+;%+%'<+,-%)%'%$)$&('')'%&),?$()%%),A*/),G%)&,=$$&'%$.&>#&%*\
+99145_completion:30 #$:))%'&$,='%)#*'('(%(\
+99152_completion:35 $'O,I%((%%$%$'.%&#'%&#%-%%\
+99152_description:99,139,182,235 #%%-%.$%/%-$=%((%)'%'%)&$/+-$/,@$&$%'+$'(%'&,L+<%&%*%%%$&#*,A+*>%*&$&((%$%(&,B$'&&'*%$$*:G-\
+99152_progress:30 #()'%.,H%'&%)%(@$')$$-$+%%>'#(&*%'\
+99153_completion:22 #'>-,.(&%*\
+99153_description:12,36,84,126,152,187,234 &+,.())'%,@$&&%&%%$$;'%*$%(&,E*+$$%:&'%$'$%+,<(%(&'(%,A(&%'%'**,H'')-$(&=&$('(,<('*(&&&$\
+99153_progress:0 !%%($*\
+99156_completion:69 #&$$-%$(%/&&.I%*(%',A.)'%'%%<%\
+99156_description:13,43,119,134,166,198,275,309 !(',<$%+'%&$&%,G&$&%+$%)E/+:=(/,F)%,A<'''&%.,='')$%-.,C';($*&')C%&)+$%'$%'%&(,D''=$%&%*,D'%&'%)$%\
+99156_progress:0 #&%'%%'\
+99158_completion:7,23 &,-+',@&%$+&$&<$&<&%$(()%%.&%.&%\
+99158_description:61,115,182,222,257 #*$=&$%.&*$%=''*,D'$*'&%/%+%;(:(,=-+.(-%('(&)%)+)&($,@))&$&*%)%$&*&,>%'$-$++&$&$',;&%'%%%$&'&\
+99158_progress:0 #'&$.)%'\
+99159_completion:13,59 %*,<'&@&$&'&&'*$%&$,?;$':$&'+$&%'\
+99159_description:55,74 #')&(%*(*)%'&%%%'%$',@&)&',>%$*$&*&?($&(?*(\
+99159_progress:0 $:(&$'\
+99160_completion:33 %()&%/.:,(D#&*&B$%$&;%.\
+99160_description:26,76,143 #%&%*%.,?%)$('''%$+)#&((%)',<(+-%+.%&)*$;+%*+,@&$)&&-K($%+%'<'-($+\
+99161_completion:16 #((&,<'(&&''-+.&+<\
+99161_description:65,131 %$=&%*.&-'%:'-&',E%&&$&>$%'$*$:*<&**,A'(*)A%'''&&-$)%>%(+\
+99161_progress:0 !-&-\
+99162_description:66,115,205,247 %':':&$'&')''/'%+%',?-)&'(*&&$&)++,A(#>%*'$*()%=%I)%%*%+*$&,A&&%+))&)&/),=%&&'&'+?&(&'B$&-'*\
+99162_progress:0 @)&'\
+99187_completion:16,67,140,171 $&&,D$&(%-&+'%';;,C'%$($;%'%%&'%$+%(&-?%*&$,@(''<,K%+#&%)&%)<&&=%()\
+99187_description:44,89,145,172,217,266 #&'&%$'$=+*&%#,A/$-&?$&&&*$',=%+$(@$$%.$)$&&.$%,@<(-.,:/'''$'>&-&,B+%:%*&%;*'%,G(''&(%A%&-&(&&'\
+99191_progress:48,123,176 #&)(&/.<&(,F$/&-*%)*&&))<%&*(&):,<-*$)&)$$$-(%$(((&,@$%&%))$((%&%$($)<&&%&&&%\
+99192_progress:59,119,177,244 $-%+').&(%+&*),J$%%***%;&%'&'%)%)&%+%,/&-+(&*'/-&-'',D$&'&++%)+$'%%($+B''%'''$,$$$\
+99193_completion:18 $,P()'%)/?\
+99193_progress:71,139,186 %&+%&;+%:$&<)&%')'%,F$%%*#/&*)%+=$&%$+-*&%,;)='+&)&%)*&,B$&'%-+&/+$(%%(%-=''&'&&&\
+99194_completion:44,68,93,163 #H%&''/%*,@(%($&,H'+&)*,@&%$.&/$'-:(:..&'%&$$,/)&'$(%&/&&/''%''-)*\
+99194_progress:50,115,160,197,243 #C(%%%-=%%),C$&'(#'$%%))&=;$&?(,C&;(%$&%&$'&$%'#$,F$%%:(&$&-$&,C'+*$)/%=%&&&%,:@\
+99195_completion:51 %I&-+-'&),BC\
+99195_progress:28,101,196,255 #::,I&(&;&A%$&*%-@$&$*%)&,=($<+%+C$''*'(%;&(:-%%-,H;'%*&.%&*%F&+,?*\
+99196_progress:44,112 #%<%-.;&(,C#/&*)$')&'&(<%$=%&,G$&&%**$'*$*&$(%-?'&%'&&%\
+99197_completion:14 #,H'('&'.B\
+99197_progress:43,109,172 #%<.(.$'%',D$&%)**%/&%&%'%)%(&%+%,J$**'%*&-*')%-)$,Q$%&%+*$(*$'%%'%*<'&$'&&&\
+99198_completion:13 #,F((&$(-A\
+99198_progress:52,104,145,210 #$+&%/%+.$)*$%,H$%%($-%)*$-)#&%(,J(;&)%('%/%,@$%%%**%+*$%$%'$).%&$'%%%,E--\
+99199_completion:42,63,85,158 #I&&''.%),<'&(%&,C&+%(),;%%$/'=#&*.'+:.%'%'$$,C)&'$(%&:%&:&(%'')()\
+99199_progress:52,111,153,196,242 $H(%%%+<%$,L%%'&$'$&$'&>:%%;',E':'%%%%&%'%$&&#%,B$%%:*)%(:%&,A(+*$(.$=$%&%&,<+\
+99200_completion:52 %;$='&%',a&&\
+99200_progress:27,106,179,217 #*-,O&('>&G%%'+&.=$&$*$(&,>&%-($)A#&&'%%$:$%-<%$,E)%$&%'$$($?&),/*\
+99201_completion:26 &.%&.,A&(%&&'/)&&:&$+*\
+99201_description:27,147 &=+(,@.'.*&%++<&%'*;*&='(.('(&:(<+,=*&%&&&)B)$').'*+\
+99202_completion:18,62,98 #+(,A&)%&'/&)(#'*&,?&(%*'%'-*,A:'$('\
+99202_description:27,83,188,238 #:(/,B&)&'&&)%*%%%/H*,.)&)%&$(?&'&+')&;''%&$&&-'.)%&>)%,/'&&F')%)%&(),A$')'\
+99203_completion:54 #')%%(%.&/('$@%,?$'%%'/&&%'$$)=&\
+99203_description:19,32,65,168,206 '-',@(,A$%(%)&)'),C%?$%'%(*#'+'/$&+%&%(:%'%&%'$/(.)%&,;$'&/&($&&$&(,A#&&%(+(\
+99204_completion:17,32,64,111,150 #=,=&$',B'%&.$$''$&,@'&/%$%'%'$.$'%$%)$%,;$('(<&+&(,@.&%'+\
+99204_description:19,30,60,208 #)',F,B(-&&((,F;&/(&%)>&%':'+(%+&;(;&&&(&=(;=&'@',H)%&&%(*B)%(<*\
+99205_completion:19,42 #.*,?'-%(,C''&&-*\
+99205_description:17,28,68,150,226 !(/,>(,<'(%'%'$).'),B.&*%&$(-%%%)&*()%&%'%.'.)%&,<&%'.%$$:''/&'*:&%'&$).',>)%&%%%);%$&('&$)(+\
+99206_completion:25,46 %*'-,E&''*',;'%&'(\
+99206_description:32,100,132,252 %&*&&'')%,A$&)&%:$(;%&*$*(&'*($%,E()&'&%.,D+&+%&$*=&&&-&-($&+&<')$&%&%/(.)&&/)%,;*%-&%(*=&$&(*'$(;;-\
+99207_completion:45 #')$&.%$$&)B,C?%%**%\
+99207_description:82,193,236 &$'(&()()%+$&$($&:.A/,J(&.%&%(.%%&-'*'&)'-&'%&$'%<(/'%&-.&,;((':&)%&&%'(,A$&'&)+%>\
+99208_completion:72 #+&(+*.&)$H))&)*&,@*%%('&&>%.-/*&\
+99208_description:13,22,82,197 #'%,=,@((%$$'%+%)%$)I.,E/%*%%$)<%%&/&*)#'*&<'(%&%'%?'./',D(%%%%&(>%$&'%(+\
+99209_completion:19,32,55 #.*%,<'',=')$(%'(,:?('&\
+99209_description:14,32,67,171 !*,B;,A&'('$*=+,=+'&&$'#*(-&%%*&)'$&*%='/'$%%-'-)&&,>+)'%%&'=%''''$'(*)\
+99210_completion:49,94,134,166,187 +.)%%%(:$&$&(,E'+'%'%'%(%$()($',<+'%&%(%(**#',A$&'&'(%.&%%,;'($(',?$(&&(&(-\
+99210_description:20,70,124,139,171,214,250 &)),D-(.((%(($&$&*/,:$''%&&;(%*&.%.*,>+&)$,*>&&$.)%,='%(('+$(+'*,C&%<+(%'&%$),.*(&*+%+%-&(*+\
+99210_progress:65,89 #*-&'B%)'%-)')$%,I/-.,<((+#(-\
+99211_completion:20,55,110,185,210 %=,A$%%%%&$.%$%%*%,@/%&&$%&+<$&%&%+%(&,;($$:%'&'$':'+&'&%$$&(*(&$,I$(&($&,F'&%.$%)\
+99211_description:25,73,103,133,206,273 #>,L$(*&&&'%&+.*(,D(.&()$,F$($'(&%(&(,;&&&)>>'=&*&/$)-,H))*'(&*'D)*%)&*,C(-')*E%+%'%%%''\
+99212_completion:42,62,125,156 $<A/.,D$%&%*,B%:%$(*$%+;'+$%%)-,E$%%&%%%%$($&$$(,;&(#'&&#\
+99212_description:15,99,136,182 #,J$&'$%''<)%&-$/$%(+;%%*%),M'*%%$)*%$&+,A$+(%%$'+.%($$&(,?&+&+C$)$%$$%&%\
+99213_completion:19,55,98,134,166,188 %.,D$&%&&$?%%$)&%,;%($%%$)%'$$%/%.,@$&&&$%%/)(#&,@%&$&&&($+'%$,>&'#'&&&,?'$$\
+99213_description:27,57,105,136,204,239 #E,K$&(*$&&*&,>#&'%%(:&(%.%-,E$''#'--%%,@-%&%.$&&(?%(%%<()$,F''':&&%)'%%,;($+&(B$+$-&'&&'\
+99213_progress:14,33,74 #(,A&&&',D'+$&$'+'&$&*,D%'($':\
+99214_completion:22,55,110,150,183 %:,H$''$)&&%&($,E$&'+%%'$-%(%%'.-,F$''&&%&)-*$',B$'$&''(%'(%%,?%%((&%)&+\
+99214_description:16,37,98,160,195,223,267 !.,B$%*$&%,@*%&);'-&)%';(.,C'.%%;;>%-*%&-,@%()#'+%:,C%(&%%/)%,<)$')'-$).&*,C)*&(;%*$&%%&'(\
+99215_completion:32,55,87 &:&&$<,C%'%$(%,D'&($%&($((&,=)%<\
+99215_description:21,40,137,194,245,274 #>,E%$&$&%,@$&;&$&-($&$&&%&=$&$%)/%<&)'.%-,B(#(()*'%$''%&.$%(&%),?&$?.$*%D'&,C&%((())%,>-%=%&&&\
+99216_completion:25,53,130,162 %?,I$&&$(&%%%&$,A$&&%$%%-('$%<$$%%&$&#*$&%*$$+&%(&,<%&$&&'(%*)&$,/+(&\
+99216_description:27,53,126,193,256 !-<,I$''&%%&&,C*$$(%&$&*;.%$%''%&;;%*,@&=&$&-&*$(:%%%$<*%,E($'-%(#&)<&$&$($&(*;,=/-&(<%*$)%%%'&\
+99217_completion:29,64,123,161,202 %A,P$''$)&&%'&$,H%%'(%%'%)&&%%&/&-,Q%&'&%%%.*($&,A%'%&(')%*&%%,J'&;*(&\
+99217_description:36,105,145,193,250 +.&'.&,J$&(%*%(%%&(=&%&)&:%.,E@%%(%*$(&(,@''?&&(.%.&&),<($%*&)$'*'&@'*(&*$,*'-&(>&*%+&%%&&\
+99217_progress:19,69,97 !&%'',C(.&*';*%*%,K'%$<$),B$&&($'.%*(&%\
+99218_completion:17,48,62,108,151 (+,?%%*$(%&%&'$,A%(&$,:'$$&))($&/'%$',G%'&'%*'($&(%'$&,A.%:'&&\
+99218_description:20,50,94,147,179,195,229,307 (.,C+%$('&-%,?$('%($'%)$%-&+,C'&%%)$<&%%:%)'*,A&(&%((%)*,>'),B.&%+%.)&,=&:$&&%:%(>%&*))&*')-%,B;&($/%<(-&'((\
+99233_completion:12,47 #(,?(%+''$&=$%,<'(.'$/'(%(\
+99233_description:29 $'&'(%%*',>-&*;(/%)%+)&\
+99234_completion:10,51 #%,<-(>&(%$<$%,<')+&%/')$)\
+99234_description:23 !%%%&%%(&,=)%';&-%)$'(&\
+99257_completion:21,40,108,148,206 #$&<%,=&&#'&,B%$-%(%&+%;'*&+%?%&,F)C+&$/,E$'''A+&C&=%,B%')&)&)\
+99257_description:76,130,217,314 !'$*%+$&*'%+)%'+<'-&:&,@&:)'@$&<&&-,B&%'+&+(&F'$*''<'(&+<-,=%'&)M'&$$&))-:-$&)%@%+'+,?'+)\
+99257_progress:0 ~S\
+99258_completion:11,21,47,74,128,203,227,272,280 #&,>%,>%*%)*,D$%'*'$(,D&'+=%)&+)'&%)&,A'&*;%+':$;&)*%'(+-',>#&+*',B$&&)+%/&)&.(,=(,/\
+99258_description:122,201,231,282,316 $)-%-/&+%>%$.D%):%('%***.%E&*,;'(<&&;(%).)&'$+=(*$,E&?&-%,C-*);*%$/?,A$'<'&$)#',A((-%(>$%.:%&(\
+99258_progress:31 #$'*$$-$',G#&(%+-$'A.()B%%(&$&(:'\
+99260_completion:21,57,113,193,241 !&%%)*,>''%'%&*$($%&$-,+*&/'-')'($('+%%+,;&+'$$%/%--$)%*%<%'(('.'&,>&-'&.=';&%&%%,-'&)*&'\
+99260_description:64,111,182,227 $$&)$--+$%(%.*%&)+,F'*%*$%)&*)*=',.)')%&$%D%*%*%/(&%+'&,A%(%)'$&:%%%&'%($'$,-%(%--#')%*<%$*%'%%\
+99267_completion:45,79,107,132,160 #$+&+()&%($'+%,A('%&$$%)%&&%(,<%)$%)'$$(($$,.%'%%($*),/%')%($%%(,?%&%)$&)'-$(%)((%\
+99326_completion:26,61,95,136,176,208 'B,F$&&&&$/%%$('%,>&)$$%%)$&$%$,G%(/%%$&))($',D&'%&'((%-(&%,A()$)'(',H)%%\
+99326_description:10,32,85,115,168,199,227 $,?$%&%*%,C&)$.&'$./-%&%),B$&&$&+-$%,@*%%%/$&%'+%'%$+'%$,C&*&$%(%*$(,>%')(%'%'$,=')%-%)%'%%%&&\
+99366_completion:17,56,99,134,167,195 %-,A%'&&&$?$&$('%,>&'$$%$)%%$$%/'.,A$'&%$%%/('#%,C%&%%'')$)&%$,?''$%'((,C)$%\
+99366_description:19,42,81,112,161,192 !=,B$$&&%%%)&,;$%&%$(.%&%+%*,?%'(#%.+$%,?*%$%-$%%%/$'$$+'&$,A&&'-%%$''$%,<&%*$'@$)#%%$$&&\
+99367_completion:26,73,122,163,197,226 %=,O$*))(%;%%&-)',:(*$&&$*&&$%%*'/,D&''&$&&/-)%(,>%'%&(')%*)&$,.'($&&(&,G($%\
+99367_description:21,50,102,143,208,247 $<,F%&'(%&&-&,<$&'&&(=%*':%.,A%)($(<<%&,C.&&%<$&%'<%)$%/''$,D-((:&%%*($&,<&%+&(:%-$%&%%''\
+99411_completion:28,69 !A.,E)()$($&'$'*%,G(&&%\
+99411_description:18,48,93,115,148,177,209,253,289 #/,C(-**&(,@$'&)()-?*&,@&'(&&',>&'-%&*(%',='(&%''&),B'-+&*.,=)-?$&&)*$,G)'-&'&.'$,?&''*&=&%(=%'%;&)$\
+99411_progress:0 !&'-\
+99435_completion:32,68,98,173,220,282 !;*'-,G&*(-(',N%<&'&,K/;(*&D%&*%:%&)((,G)>%&('/&*,H%&+&'(+&;'*-&',P+&;&*K'*&(\
+99435_description:57,85,108,186,232,305 #/&+'%%-)/%;/,@')-$',G%+&)%(,<'%)*&-&?*$=*%%+$%=,G+%;(%.$.%&,G&/-%)%+'-'&<%%*+$(,J)=&-%*&\
+99435_progress:27,41 ',`,G$*\
+995_progress:0 %A\
+99670_description:24,81,98 #+%+$%,B$'&&&&$)%'%=&(($%(%%,C$&&$'%,;:)\
+996_progress:52,92 #&%(%+/+$&)$%#<,D$*&'%$+)*%,J&/('&$:%$%$%)'%\
+crystallized_note_to_whom_it_may_concern_if_page1:78,106,128 !%&%'E$%%(&*%$%%$%&?'$%);%,@++$($$(,A(*,K$&$*'#%%+&&=&%$%*$&-$\
+crystallized_note_to_whom_it_may_concern_if_page2:37,96,139 #'*$'$$**%(%,B%&(?$%&$%/&)'%(-$&,@'%)&&&#&:#$&&&)'+,'B.\
+crystallized_note_what_was_i_thinking_perhaps_a_page1:21,90,123,158,199,216,225 %*&%,F($'*%;%$%(($'&%)+)$)%$,H('/%$%%-(,=@&&%#)%&,G$&$($@%)*%),@%%)$%%,:,?(&$\
+crystallized_note_what_was_i_thinking_perhaps_a_page2:86 $&&(%-)('+$'&+D&$%'%%)+%+('(,*/\
+dark_keeper_nameplate_bethek_stormbrow_betheks_wanderings_take_him_page1:44,63 #+/+/'&'(,F$.$$*),''%-(\
+dark_keeper_nameplate_pelver_deepstomp_dark_keeper_pelver_is_page1:43,82,120 !*=)(+%%'),B%%'%'&(&/%$&(&,;&%%)$&;%%+%$,A&;&A%$')%%*%(>($.)\
+dark_keeper_nameplate_uggel_hammerhand_uggel_is_a_skilled_page1:0 %'<*%$-%*B%&'+%$)+%)+(*%$'$\
+dark_keeper_nameplate_vorfalk_irongourd_vorfalk_works_the_store_page1:69 $-./(%('#$(;$%.$$(*),A%%*(\
+dark_keeper_nameplate_zimrel_darktooth_when_the_madness_of_page1:70,104 %*=%%+#$('(($=&$*$$*&(,>%%<$&&%$)'%,?'$(-)%($%\
+decoded_twilight_text_for_immediate_dissemination_to_all_twilight_page1:37,147,195 !%->''-),>(%)($+%C&:%&-;%%$)&'*%&('.)-),I&+)$/$&&.&$:,C/'\
+decoded_twilight_text_for_immediate_dissemination_to_all_twilights_page1:38,87,133,202,261 !&-<&&/*,?$*%$..%/%#'=,C%+&+&.$$-$-$,E-.'%%?%%+-#)/)&&,I&;'%%/:%->&%),@/-\
+decoded_twilight_text_for_immediate_dissemination_to_all_twilights_page2:78,150,235 $/>&$/&$-%.-&-A%-,A*&*($)+':(+%*;%.,I'';/+''/B&$++&-%-,L%:$$-.;)%(*(\
+decoded_twilight_text_for_immediate_dissemination_to_all_twilights_page3:75,127 $.+'/%.$$/$/&*%.-%&*,=;$-%&$&'%%:%'%'.,<*$$.++%.<&*?&=&$;$-&$/(&-\
+decoded_twilight_text_for_immediate_dissemination_to_all_twilights_page4:99,174 #%'-$*/&.)$+%-)E'+@*-%(,B&'?%&&+*$$/*(%.=%$',D':*(#()%&-&%*'+$%\
+decoded_twilight_text_how_do_we_know_they_love_page1:21,55,71,102,149,171 #&%%(&(,;'&)&&&)$&+&(,-%%'(,;$&&))%-*,=%(*()%;)($',H&$#)(%&,>(*$&&%\
+decoded_twilight_text_how_do_we_know_they_love_page2:9,53,89,136 $,=)%%;&(%(&;/,:'''$($%.;,?(&(%%&((<&&)*,?(')\
+decoded_twilight_text_state_of_the_cult_volume_127_page1:50,84,158 %'#%/*I%$)#(,B$$%+$>$$',F+$$-$%/)%)%($$B%%+%%%(%,D\
+decoded_twilight_text_state_of_the_cult_volume_127_page2:42,105,121,136 #$)$%(&$$%*'-%#,E%))%-@$&*&*$$)$$'+,C)%%&,=)$&,?)$%+\
+decoded_twilight_text_state_of_the_cult_volume_233_page1:56,111,145,157,182,215,239 $'$$-*;B)&*%)%,>$:/%)($)='***,/$&%%($'+'*,B%((,*%&*$+%$&,=%(&$.-/,>).&),B(\
+decoded_twilight_text_the_state_of_the_cult_volume_page1:85,123,144,256 #$)$$+)?%$&$*(&%)&&-&$(%%)&'%',D&%/%%+)'*%,?&.-$,=$))&%*%A&(%.*)%->&-%.=B%;,A:&*$<)$+%$.'.%%\
+etched_note_mighty_warriors_defend_our_home_our_page1:25,64,95,149,217,247,268 '(*+%,@%*(%+%'%%:,B%%*'$*$-,C$%%%$%<$%('(+$&*%(%,@%%&%+$'$&D$%)%%$&%?(%,F$$&)%*$%+$,@'&%%',C);(\
+etched_note_this_anvil_is_the_property_of_page1:35 !(*%$*$*-$)&(,&!\
+item_a_bloodstained_envelope_page1:82,174,281,323,360,388,435 %&<#&'(.%'*$&;>.&$)(%*,A%'&)+%'C&#&&'$)(%%+%)+>#%()$',@%&$*)$'%;$'$=(&%)<$(<$%&(%%(&%%'$&-,F#$&$%&&#%*$&&(<%,?%&&%&'&#%+$/$,@($)&&'),A&$%)$&*)>$&$%&&&,>\
+item_a_bloodstained_journal_page_page1:1,2,22,55,114,165,205,206 !,!,!+/$,B)&(&&(%%,I%:/%-%)')&*%(&&,I#)*+'&&)$%+&&-,E$+#(+-%;%%*$%,),!\
+item_a_careworn_note_page1:48,81,156,205,222,270,299,337,405,445,491,519 !+++$&''%&)$%%&%,E:$+%%%,M%*'%&%*$$(='($%(&%($$=&(%$',<%&:))+%&$%)(&+,>$&$,H.*:%%*$)*%*,C$&)%&+%,G.%&''$&&)',G&')$&%(&&&=$)$&+'%.$&,J$-)''(#-('',>$&%&&&&%%%<$%*%,H(&+&'$',B\
+item_a_clue_to_sanders_treasure_page1:16,39,67,107 !&',D'&&$(',A'%$.'$$,H&%$'*+&%'$$,L&''$')%&)\
+item_a_crumpled_missive_page1:46,92,145,192,228,340 !>$/(-*&*%$,@$<.'%;$&;,C&-)'$(+=(+$'(,A''$('%)+&;%&,H'-*$'$&)%,F)-&=&$&-$(H'%%)):&$(+>)-&)'(,?\
+item_a_dusty_unsent_letter_page1:84,159,225 $%$.:=&(E$'%'%%%''%&.%'($,@)($'.%)$(&*$+'-*$)%%-,J&+&%$'/&$%-%'%.)$%)($,G$:)$/&'-$%+\
+item_a_dusty_unsent_letter_page2:65,142,208 !('$&'$&)%'+-$)+%%+,O%)'''%%)(+%$'#/%;%*%#)&,Q';%B%'.&%%$*$%&&&%,L*:=\
+item_a_faded_journal_page_page1:1,2,31,56,113,209,210,211 !,!,%*.%=,C'%$($&$&,C'-+&$*:+&-)%$(,C&#&'%';$($+:$&'>$*$($&#)%%(<$&#&-'%,*,!,!\
+item_a_letter_to_grelin_whitebeard_page1:83,182 !.&($*&(*)$'?%%'%&=$$*&&&%$,B.$&(&&&(.%(%%*$++&(@'($&&&%)$;,E(\
+item_a_mysterious_message_page1:27,48,89,108,145,162,200,213 #=%'-,?%&&+&%,>)<(.<(,B&(,J#+%'(.'',I'(%%,?''-:%$+&,E&'%,;\
+item_a_ragged_page_page1:57,114,177,214,314,414 #:$&)%'/*'/'(),E&&&)&$*$(($.$%):,K&*%.&$:&(.$&;&%*,F%%'':$$*,L('%&(('&%)%&+(+C)*%&&&)$''&'%(%,J%$''*&&=()%(*%).-$&*<+%*(&-,E('&=%(&%)\
+item_a_short_note_page1:41,76,100 #@$%&*+%*,F$''$*($%-&,C*-$$&,C'+/*\
+item_a_smudged_document_page1:64,102,120,168,185,270,306 %&=+$&$)$@%$'%%$%(($&%,@%)$=%'%+%',A$('),<%(/%'%%&$=&(),C%&&,E'%;$'*)-%((:*%*$*'+%)(&%%$,>#%'#%$'-$#&&)$,B\
+item_a_torn_journal_page_page1:1,2,44,86,125,153,193,211,297 !,!,!:$()#&;$&$$*&,@*'(-;(<,A%''%%*&<*%,B&%%$*$.,C:$)&*&)&(,G&$,K&($%-$+$'(=&&/**';)$%&',M$'$()'\
+item_a_torn_letter_page1:91,186,272,319,341,381,412,491,542,561,593 $+$'&*)$&((%$)(-:+%$--*$/,K%/%/%/<$&<%$%&+&.$C(>,H%(&-$$*?$'%..'&)%&='&%#*$%,B'%)(>($*$.%,E'&%)',A)*$**%$'+%%,C%%&+%%%+&,A&($(*%&+%F%-)':%)$&&$&,G$+)&C+(%($*&,@(*%,C$&'*(&%+,C&;\
+item_a_treatise_on_military_ranks_page1:96,189 %$;$-@'*$%*)$%?.''<%$($%*$$,B(%.%'@%:%&%A%$*$(-$:''*%,H(&%\
+item_a_treatise_on_military_ranks_page2:0 '.-%&<+(++:.---\
+item_a_treatise_on_military_ranks_page3:0 &-+$'+)<C@?\
+item_a_treatise_on_military_ranks_page4:0 %;+$'++<+/-/\
+item_a_treatise_on_military_ranks_page5:0 #-+$$+.&(/-?.*\
+item_a_treatise_on_military_ranks_page6:0 %-*$%/((=;(-)\
+item_a_treatise_on_military_ranks_page7:0 &=/$%:*/+;-*\
+item_admiral_barean_westwind_page1:0 %*->*+$%+)>$E)%$-)$\
+item_admiral_proudmoores_orders_page1:72,109,145 %+(%$&*/-)>'&$()&%($,F*-&$)%*$&,E&+&**(&$)&,>%$$%('%;'(()<+*&&%)($'%\
+item_admiral_proudmoores_orders_page2:62,114,161,187,246,285 %/#$)..%$=*($.$,H&+%$*%;%&(%-$;,A$$;&-++&+'',@%%((+%,D%&&/*.%A--%+$,@%%)('*'%:%,B*\
+item_advisor_emersons_instructions_page1:70 !=%$($$:%%%)'%*+--,O(+'(%$*$'&(%&))&%\
+item_advisor_emersons_instructions_page2:73,145,188,287 #&(*&'<&&$*($>+($%/,I%%'%+%$($$--&%D($%/$$,I%)&.&-$%(%/,C&%=.$(%-()C&(*<%)+$%(*,R.-$$)#%A%$&'%'\
+item_advisor_emersons_instructions_page3:59,106,161,206,277,332 !%($<&%(($;%%(%),P%).*$$&$%)/,N%+'&&;%($*$$(($,N'$).%%/*$$(&,G(:+%%()$%.>%'$'(%/,G&*-#+<%&'&&%),O->$)&-A%(:$\
+item_advisor_emersons_instructions_page4:81 %&'(-%%')$%;';%/%%*'%('$$,F$&%&+$'+\
+item_advisor_nazgrels_instructions_page1:63 &)$$'$%<%*%&&(%*)+),D&%'$&%%)%\
+item_advisor_nazgrels_instructions_page2:43,139,173 %(&(+$%(-$$/,B%.*%/($&<%+)%(&$&%:)%(%%)($$.$&,@&%$=$$&'%&,C$&&%A*'%\
+item_advisor_nazgrels_instructions_page3:58,152,186,242 $<&)%%)'%.%(&(+%(,A*$%*$$+)$>%$$%&)%'+$%(($''-%++$,H$')$*%%)&),@($%(.#%(%?$'#*)&(,A(%%($$*:(&$%'/')$%*($%\
+item_advisor_nazgrels_instructions_page4:58,104,169,204,245,279,342 &&:*%&'$$((%$;*#%),C((%)$$+&'/$&&$,D%(A($)'$()<%&'*$+,@(%+%)$$*'$%,A')$);$%*$$(%,B)&'&*%%*$,E)%.%(#(&$($$?%'%)($$*,B'$=$&&$.-$+\
+item_aegwynn_and_the_dragon_hunt_page1:92,164 %$%.%/%$))/-%@$)%:(&.*-,E%%&.&$*&)&&($+)$=%&),N$$%).$'(/+%#)+)%\
+item_aegwynn_and_the_dragon_hunt_page2:62 #-$*))(%:$%+$%($)%,K-:'%()%:-*%)?%&)+%-$%>-%\
+item_aegwynn_and_the_dragon_hunt_page3:114 #&*%&.*$&)'&.%%-%()$&-%&;(%&$:&%$.),M/'*.%=&*%(+*%&*&E%%$--*-&-$+\
+item_aegwynn_and_the_dragon_hunt_page4:104,151 $$'.&%+)$;;-)+$$(&-.'+'*+.%,E-%$++*)%+&%,H*%(%%)%+$$%)/D&-%++#()\
+item_aegwynn_and_the_dragon_hunt_page5:95,152 #$).%&)&'=(%)D(+'***$)-%$,C-/$A$&(%%(/<,A:%$*)&+&$)<$)--+$\
+item_aegwynn_and_the_dragon_hunt_page6:42,115 #$/***$%*),F>%+'%($$*<)-)%+&*,I&-$'.%%(%:&($'$&:$%$)&)*)&-$%\
+item_aegwynn_and_the_dragon_hunt_page7:82,156 #$*-*-$&$)%$-=+&**?,M&A.+*$:%&<%/%*%-,B*&<+%+.*-%**$')*%$&*+$C%%'.%$(%%(&$(%:\
+item_aegwynn_and_the_dragon_hunt_page8:46,150 %+&'(&%%(-%/&,B%'?+$($$**%:$$($&/=%:%-(++,L/%$'>:&)*($+:$&*&''\
+item_aftermath_of_the_second_war_page1:73,192 $%:)))'(?&%-$<$$'%)$,E$<)&$%(?*A&')&'&$/*$(?%%*'$:*/$,A$;.'.%/&())%/(%.%+\
+item_aftermath_of_the_second_war_page2:124,198 %$*(&&&)=)$?%)):'&'*&%*($+-&')%((%)+,C$*)&&*)$(/*%$<%'&&:)$,D+)+&(--%-;$()%%\
+item_aftermath_of_the_second_war_page3:95,159 %$$/:.%$?+$*)%$>%)%+/$$*#$),B-$-+&$#.*%)))/+%,C&.+-%-=%'(+%&'%)$-%(\
+item_aftermath_of_the_second_war_page4:89 $<-(*?'$-/;%)&;+&#*,G&%'-$';%@/.*%&%/+-$$?&-\
+item_aftermath_of_the_second_war_page5:82,165 $%$(($%*+'@$&'%$(-.&)))$),B-%$-($-'&$-)%<%'$--*%%(*,A($$&$$.=%)+$$(-+$%&$$;-)$$)\
+item_aftermath_of_the_second_war_page6:67 &-$)(%$(#&?&(/'(%'$%,F.%)+%-$/&%*)&*)%)')'%\
+item_alexstons_reply_page1:45,100,146,177,235,303,316,328 %$%%&'&'.$$&*)'',?($-$%*(;.$*''(,B#&&(&&%%$&%&+#&'$&,F%(%*&$)(,C%&%$%*$&'@%$&+*&.%,B&&;#&&$/%'-&$(-'$)$&(,E(,B'&$&,*:--)>\
+item_alliance_military_ranks_page1:0 $:.-:(+-*>+++H>H-C*-*/+-\
+item_altar_of_reverence_page1:0 $$*$+%+%%?%*(%'%%+%\
+item_altar_of_zanza_page1:28,54,93,111,119,146 #%''&-%,F)'&&%%)),/('$')%$?,K(&$')%,-&%,)&%$)%)(%,A&%$(&'&*$(\
+item_an_exotic_cookbook_page1:10,29,49,64,82 &,>'&$&),<')+,@&'),<&'%),=&\
+item_an_undelivered_letter_page1:103,188,233 !)+.($''&$)%&-&*%%'%@'$(%.:$$-+,D&%%<(%*$%=#'(%-'*&<$$-,Q(+&;&(%)%',J/+$%.&($)%%:%\
+item_an_undelivered_letter_page2:74 %#'*%&%%<%%()B%$)$+%+',D)//:$\
+item_ancient_inscription_page1:0 #$*$@&$(%**'')?%/$)$$:%$'&*\
+item_ancient_tablet_page1:104,163 &%*$B%*$*$C&(**%%)$=%)%++&$(,G/%('%*)$%*(%$))$,N(%+*$&)&+%&>$:%'$+$\
+item_annals_of_darrowshire_page1:90,166,194 #&)%:>)&$/(%%>$#*)&%).%,O'&-';A.)$$.$//(%),B.%()',D%+&\
+item_annals_of_darrowshire_page2:89 #%)$D%(%.'($$'$%).'-./*,J:&(&&$($-?%%(&+&$*%/#:$/$%)<%#+(%*<(&-*\
+item_annals_of_darrowshire_page3:40,100,194 #$;)-%;%,F*)%/:%=)%.$$)$&,C%$+%'-&%-?%/%=)'%))%<#*),D-?-$$((?-'%$=&*%/.\
+item_annals_of_darrowshire_page4:58,93,172,208 #$//&%+&?:$$),G'+).&#+$,D$(%+%$*%%)#&+@%*%%.%(&%+$,E'*/($*&&%,B%')'*%)-A&%*#**$+)(-$)\
+item_annals_of_darrowshire_page5:48,113 !%(:%-/&&-,L%$&%'+%%;''.%%(-.$,I$$(#%)-(%%A$&)+&().;*%&&)*$$)\
+item_annals_of_darrowshire_page6:82,132 !$++.()&()($-$@%*'-%+,F&(*%$'$<&-&%'$',D$--*(%%-*$*@'($-*$<%)'A($$*%(%$*\
+item_another_clue_to_sanders_treasure_page1:36,107 $'''(<((,B*%$(:'%+&%&%):'%$(/$%',D$&'(&:''))%')\
+item_arathor_and_the_troll_wars_page1:107 $%$))(%'*)$--?%..+$@)$;&&*,L$+%(;*''/&(*&.@%\
+item_arathor_and_the_troll_wars_page10:76 #$*)/%#-&)<)'%)$$-%'$)(,D&-.-$)&<'.%('*-&%:\
+item_arathor_and_the_troll_wars_page11:81,160,272 $%%*))$+%/;)'&)&.'+$$',L$+&')*%&A%-(('$+-'%*,J)%/&)&G'*'#)%-%.%$)%A%$%.%&?,J.'('--:(+%\
+item_arathor_and_the_troll_wars_page2:65 #*%:($%>&%%*%*&(#)%,G%-'$'&$%+&&*%%&%*&-)*%)\
+item_arathor_and_the_troll_wars_page3:68,153 &%%'%(/%*-E&/%+,H('<%+(-%.$$+A)&'$-$(%%,H/%+*&%*(.>%$($'()\
+item_arathor_and_the_troll_wars_page4:120,180 #:%%&''&)$(/%'$/)%(<$+;-%.$)+*$$)+%,F$?):)$.$$+<,L%+;+'&&$*:*+%$.%+%\
+item_arathor_and_the_troll_wars_page5:60,178,234 #-'&<%)-+$:;,G=%'%.)%$=)$%.&'.+%%>%+$)$+$%+$-$.,F(*+%*$&.+.*(%%,A$%&'+:&>+-&--((%)*)\
+item_arathor_and_the_troll_wars_page6:103 %').?%$+(&=$&&%)&-A%&*%%)%,Q%/*&*)$/:-*&+*+-%*=%.%&()$\
+item_arathor_and_the_troll_wars_page7:53 %;:%&-*&%&)&$,G*>*..%/$(&-#'%-$%(%\
+item_arathor_and_the_troll_wars_page8:85,174 !&)'')*&+/$&+%;'+$/+-',F&*(%'%'/$%(+F&'%)<:%.$,F.%')-&&''%$@&)*-$++/%*)%)\
+item_arathor_and_the_troll_wars_page9:72,160 !%/&%***)'<*;$$'#&+,F%)+%'A%&:(%-)-%'$&%)(%+,N&*+(&$(&&%*%)#'*'%\
+item_archbishop_alonsus_faol_page1:44,112,212 %.:*:+%$(%,>&%)&'(%<@.)&#('$$(%,E$$)*($):%(%-$-%?$**+%.:),P'.-''$$-$$(<&&#-.'%*)-%\
+item_archimondes_return_and_the_flight_to_kalimdor_page1:58,135,190 &(<&(=*'%/*%,G)$)')%-/%?'&$%*<''%,K&'+---&*$.*,J('%-$$*+&*.-'+->%(=&&&)%+%\
+item_archimondes_return_and_the_flight_to_kalimdor_page10:83,127 !'+%&$%:?='%*)*$&%%)%.,K-&+'&&)%<+'&,*&-&'%&$>%-)%)&&\
+item_archimondes_return_and_the_flight_to_kalimdor_page11:50,137 #$())-%($**'(,J%*&'*$&+$$'%?)%($+$$*($*%'$$(&,D%')+%$'&B$*&-)$(\
+item_archimondes_return_and_the_flight_to_kalimdor_page2:77,109 %'&+*%*=?%&*/&*&$(%,G'-&&'(,J((':C-%%-*%)/%=(%/A$+\
+item_archimondes_return_and_the_flight_to_kalimdor_page3:63,159 ##$($&:$.<**%($*-,E&+($%''&>%)@>.&$;$+.%-,G*'%+%$-$$*&;'(&%'\
+item_archimondes_return_and_the_flight_to_kalimdor_page4:52,136 %-&<%<(($+&&'$,=+&'%(&'*@'-%+$)%)%)$%.'$,G()$;(-%.@$$\
+item_archimondes_return_and_the_flight_to_kalimdor_page5:59,153 !'-'&.($*$.%%*)/,C%%/(/%&)+@)'(%-$%-/&%(%%,M--:)?(*%)&(-&$&*\
+item_archimondes_return_and_the_flight_to_kalimdor_page6:87,176 $&:%&(-.+&$*%D&)&$+-),I*%((%+$&.A%.:(*%)<%'(,G'/%')+&<)%>+%):$*&*\
+item_archimondes_return_and_the_flight_to_kalimdor_page7:97 %//+%('))*@%)*&**'(%&.$)$,E&::');&*(&%\
+item_archimondes_return_and_the_flight_to_kalimdor_page8:89,198 #&.($+&($-$%(%%A&(*(%+$''-,I-?&-(-$$)'C*/%'%.&+(/$.%,N*.%&)(&&(&%-$(&=&'<\
+item_archimondes_return_and_the_flight_to_kalimdor_page9:92 #*(&*/=G..%=%/%+$*,G&;-*/($&-%.%&-\
+item_archivists_of_the_monastery_page1:92 #+.=*+-$-*)%*&-+:.($),@'*$;#%*<&+%#:$%'%(+%\
+item_archmage_khadgar_of_the_kirin_tor_page1:49,107,126,175,193,203 %:>$$--+.$,?+-$%-/&*''&/%,K+,K((&':+&$))$*$,D%&&)),-+*,$+:'.%\
+item_arellas_fireleaf_page1:0 $+.()$$+--$>*%**%$G\
+item_assassination_note_page1:0 %'*%&)**%$*.$''/(%:&$/:\
+item_baelogs_journal_page1:35,62,114,153,192,225 %$$'$)%'$*$,I'$.$*&%,B)%(+$%*(%'*$*%)$,B'$+%$*&$+$,L&$)$$''%(%($%)$,A''<$%)%%,D\
+item_bathrahs_parchment_page1:55,70 #*%&'&'%)%&*&)%(,P(.&','-$\
+item_bathrahs_parchment_page2:63 &<&&$)&$:$*&$-*$:,C&*&$/&($)+$=$&\
+item_bathrahs_parchment_page3:73 %;>$-%$:.%<;%$(,H%<%$<%>$&@$%+&*&)+&&\
+item_bathrahs_parchment_page4:85,145 $)$'@(*$)&$-$%(*$&/.$%*,O*/+%--&$A')&%'%&,.&%-&*%&-'\
+item_beginnings_of_the_undead_threat_page1:83 !%+-(/&'*+%$.%)C+'*',G%+%):%;&*'$+)&=$*%$)$'*.%$+\
+item_beginnings_of_the_undead_threat_page10:20,132,208,276 $'#-,D'&)%)*'&**%(/%%)$$+$A&%-%+#)-'&+,L'&&%.&'%B%()(%)$)&=$,I+(((%-'/+*'*$;$,M&-*&($\
+item_beginnings_of_the_undead_threat_page11:63,144,214 #$()-%&(=+&#)+$+,K)&&&=G%&$+*$$*(%;%+,J&-%'*%.:%))>**),F=-$*;&&'*%;=$)%+%'$%(&$(\
+item_beginnings_of_the_undead_threat_page12:26,89,157 $$)&*)$,A<&-=$-.%+&:%$(,@<)+%(&'-&.$>%)$($$,B$)*/%+(&&&<$'$&*%&%E%)$%($$\
+item_beginnings_of_the_undead_threat_page13:67,121 %.'+.%&+$)%)'$*@$,D%'%$H$($*%(%*$,I&(-$$*%/$&\
+item_beginnings_of_the_undead_threat_page14:60,138 $'$)%()%('%)$+&+,T%?/$(*)(=%%)).').$$,C'(*($%B%%'+&%+/&&$\
+item_beginnings_of_the_undead_threat_page2:61,102,141 #'($<$-&&.(+&-%,J&%.;-$*%,H$&%(-%%--(',>@#+$()'%=($.')='%&$(()$-%**%($\
+item_beginnings_of_the_undead_threat_page3:52,140 #;&%$)$$=$+.-,B%+:--)$/$%&$)%%:&&-%*%%*,K'**'''/&'$')\
+item_beginnings_of_the_undead_threat_page4:84 %%(+/-$'$$-$%($$)=$'&-(%-,G%/)'/)%$/&>A%%''.&\
+item_beginnings_of_the_undead_threat_page5:55,105,156,200 $$%:%%;$%*%:+$,K%)$*$.((*(&)&',B&;:-*%=$$,K(*(+*:.,I%$/%*(&&<''&('.$\
+item_beginnings_of_the_undead_threat_page6:96,157,223,255 #&&;%-;'%*&@;*$=$*&+'-,F:--$-%/++.$$,K(/)$<:.-%'+(&),C<)'*'',@:(&&+++)#%(%'$%+\
+item_beginnings_of_the_undead_threat_page7:54,97 $;)-+(#(&'+&$-,@&$%)''($/(''(,?%)$&=$%:%'/;%%/*%.\
+item_beginnings_of_the_undead_threat_page8:94,147 #<)$&(&'='&.'$*#%-$=:&))'%,C.&)>$'*&$*)(%,B&'/+*%(%./)\
+item_beginnings_of_the_undead_threat_page9:96 #)<&&)$(<%(&(+%'&%=&.%%'(*&,J$.-'&-<(%&<%*$$)-%$-:$#--\
+item_belamoores_research_journal_page1:91,198 !*:)$$)(%+%(&%$($-&&>.%).)&,A&)&%-%*&&))*'&A%&'(-$(%((%&;-%(,G+&$$/)'/$.$-'-$$**\
+item_belamoores_research_journal_page10:103 $%(%&+&$:-%+))$'%A%%-%-)-)%,T$(%)$-($E$%(*$%*/&$+)$'\
+item_belamoores_research_journal_page11:139,187,242,269,282 %'()&''/+&&+:%$&&+$%'&'>$*($%.'&&F.%$$/,P$(*%&&'+%(/,N.$/('&//%.&*,B'<),F'$*,.'$-\
+item_belamoores_research_journal_page12:26,40,45,57,65,149,174 %&%:&$,C%%''(,(,.$'$',-(,-$)/%$'$'-:%'&&*&(*%-&%)&&,J($$+%'',A%&%\
+item_belamoores_research_journal_page13:46,102,163 #+:)'$'+(&&,H'*$&&<:/&*$&,K)*&+*G%$&$')$',L$)&'($:%$&';%('<$'*&(:+$\
+item_belamoores_research_journal_page14:49,183 #$*%-'&//-)$,C:-.$;%)&$?&)$(%:%*(+%->&(/'&--*',I&&'.$'*''/%:\
+item_belamoores_research_journal_page15:122 !%&((:(-$<'%-$$?%&(&%/.)**$D&%-%$,G($($;*%$*%;&/:$&%*.%%&*&)\
+item_belamoores_research_journal_page16:48,127 #%$)$$-$'/#(%(+$,C($;(&%%%&'D%''%'&%%'%&%'%&,I$%&&)*$&)($($%%/$C&$$'%)'(%\
+item_belamoores_research_journal_page17:71,128 !%*%('%)&&/:&()%%;)&,F%()('%&)/&&%$'*%,N&*.%*'%/%%(%&(\
+item_belamoores_research_journal_page18:87,146 !&')$'+&-?%))+%:$)$%:()&,D'+&**%$+$$:+&)',I&%++&)*$%*(&.;&&%'F$'$+&)':\
+item_belamoores_research_journal_page19:87 #$%')-%B$&&(&%%.$%>$%+/%.,E$&'&&&\
+item_belamoores_research_journal_page2:20,186 #$&%$+,@$'($'-$'$$)%:%'*(&-/%%%&(%&-)()'>'(%+&%?;$%'+)+$$(+$$,C'.(%+()>%)%/&%$+*)(\
+item_belamoores_research_journal_page3:85,144,246,270,294 !'$'+*$%*%/-&*$%';%)/$)($%',B&%%+&&)'?%%:%'%$,J;)'&'%'-$')&$-*&(*)%?%$%*/''+,A&$($*(,A$**+,A'&-%\
+item_belamoores_research_journal_page4:0 !(&-$/%+%)$<&-%&+(&;+;$(=%)$;$&G%;$-+%$*%:\
+item_belamoores_research_journal_page5:154 !&)&$-%&-%&($+'*+C%%&+$.&&&%+$)$D$'$%*(&:(&)'&(%%-,=$&&*\
+item_belamoores_research_journal_page6:63,184 %$*&+%$-%/&#(%<&-&,D%$*$+$:%.&-&*(C'+&*$+&)%>&&/*%+',C&$.-$&<&&)$&;%'/\
+item_belamoores_research_journal_page7:56,94,122,200 $%/%))%/&+/%,P%%*&$%+&;*&,;'$%.&,L-&&>$+&+$+&%+'&:%+#&#),C&-%\
+item_belamoores_research_journal_page8:54,106,143,220 #&$&&.(%)&:$&*$,O$$)&'*%)%'.&(*',D&#%($%'$-&#.&,@%*+*#++((&=*%--+((,C%$('(*-<$&$'&A%'.$$\
+item_belamoores_research_journal_page9:39,98 #$(%&+%:),J(#&'')*$$@$&'$&(%*%%,A&%$%*%'&;$-$:\
+item_beldugurs_note_page1:111 #%+$/&*%;/%A%$))'%&.-%+&&&$-$-&&,E-('.-$*&/$&+B*%*%*&&\
+item_beldugurs_note_page2:71,122,173,192 !%'%@.%$)$$'B+&.%.,B&*$%%*&#+(<:%&,?'%=)'.<&)$%$.,.+&'%$&$,.#'&\
+item_beldugurs_note_page3:61,132 $%**&-(&&&.$+(('$,J*&&;%&'$%=%+;%(()&,G$;$$=<(*%=#%+$\
+item_beldugurs_note_page4:57 $'%)*$+%($$)&#&%&$(#%+,A%\
+item_berards_journal_page1:77,96,114 $'*$+/+$%*&%)*%*+)'$*$(,C&),H%'&,F%$'%=($%--(&(?$+@*$(\
+item_berards_journal_page2:75,143,198 #&%)%)%.#%(&*$+$$+%(%*$*(%',B$*/&'-&)/&*'*$%)%&,I&$$*&)%%%/(;%'$$,L'.'$%()$%;$%&&.\
+item_berards_journal_page3:52,107,154,219,287 #'(%((.$'($($#),O%)(*$/&&'+&#/(%,F%')(%-:*$,R&$)#++:$+#+++.%%,I%%)$*$*$)<$))-$$*#&,Q=#&'&'*+&\
+item_beyond_the_dark_portal_page1:80,148 %'#&*'.C%*$$).@$($$&*%,C%+%+%%+$%(+B+)'.&,B-%)$'%*.%%+.=&((%'$&+$:%%(%%*&*&)\
+item_beyond_the_dark_portal_page2:99,167 %*&-%)$%-(%?'-#?&&*(*&$&)-'$),>&%<%+A$*+)%&(*%(,F&&%&$%(*<$)?$$*)<.%)%*.'(%+%&\
+item_beyond_the_dark_portal_page3:65,154 $$.*-($%+-/(%)$*(,C/)'&%'*>)$*&%$$/%.'/%)$-%,D-$%%%($%*=.%$/;+%*$)/%&+%%%)%+*\
+item_beyond_the_dark_portal_page4:0 #%%-%)%/%+%-%*+.%'$'&*$()$+*$%\
+item_blackthorne_intelligence_page1:39,72,117,162 $''?'-+%,C%'$)%(%'&(,B%%$+&(%.$).&%,B')(&<&%&%-%*(,:/<\
+item_bloodsail_orders_page1:73,115,166,225 #/*&+%'')<'=%$&(&'%),B&)&+*$$)$'$%'$%,@%*(&(*&$).&-$,I);$(;$$&%()$()&%*,B&':&=&$%'$\
+item_bloodsail_orders_page2:43,72,106,137,167 $#'*.$&$+$&(%$,E&&%'%&&%$)$,>''(<%'$'%,A$%$'(($.%,D&$&$$'$%(&'$,?&-$/%.)%&%%&&$'+%.$$\
+item_bloodsail_orders_page3:31,79,154,240 #%%&'&-$'%,B&**&&&/(&+%)%,B'$+'&-%=&&%.$-$<%*-%,B&-$%'&'%/&%(%$=%'($%%($')%%(*%&,A=\
+item_bloodstained_journal_page1:35,73,122,162,189,210,261,300 #'.$$+%+'$,A/'.$(*&+$,>$%>%%)<-%$/,C&+);+%$,L%)'+),F$'*(,A'*A%+$)(%&%&,J)$%--''$&&,G#'):*&%*%\
+item_bloodstained_journal_page2:141,193 %.(D((*.(*/%%$$'-+$&&:&:(#*.*%$*%%(.&$,M%-$$$;.*$.<,F$-$/'-.*\
+item_bloodstained_journal_page3:87,138,158,179,209,273 %*'.%:(*%.&'*?)'$**&%'$$,B'%'%-%$+@()$'$$,A%&),G($&%,H&;($+,G)&%%%%$(%:(%&+&%)*%&+,A($&$**/$\
+item_bloodstained_journal_page4:36,82 %>(;)),@#$%%/$&-*'%$$*$&,B$+$*((&$*+(%($&.\
+item_bloodstained_journal_page5:47,101,159,199,230 $-'=)+$/%&,D%($)$%$);($-()$,L&-&(%%+$%(.&&-+,H$&$(&'*+%($-,A.%'&#*%'%,?+#(+%%+$%(\
+item_bloodstained_letter_page1:46,176,216,296,353,455 #$*>'+&&%-'',A&('(%$&&&$)'(&(:%*%&%'%#(+&#)?'+.$&)%*&)%-',F()$(%%+%)$)&,B$%*%&&-$'=%$%(%&-&+&%/%&%),D(%&)%'C%&)*%'&$&,E(*&%*&%*&'()>%)$&%'=%()$%.%&&$-,G%'%%?&&&$\
+item_bloody_map_page1:0 #:'()&(')'*(\
+item_bloody_note_page1:24,65,103,124,149 $%)&$%,I('&$<&-'#(%$,>&&-$%$*'%$*%),<%'(#(&,>$%%)%)%%&,=%&'(%)$)%\
+item_bloody_note_page2:59,97,159 %$&$$*:&))+(%:%$'$%,@%-&'%;&('$,B&(&(&$'#&&$%&.%(=%$$'),A)\
+item_bloody_note_page3:33,78,109,182,237 %$)'(.%%&$',<%%'$&(#%(%$*&(%),E)&$$*('%$,C%%%'()&%%($&%&$C%#%%%$&)&$&%%',A#%%(&$.-:*)%$-'&,>''.%%*%#&'#$%*$$\
+item_blue_punch_card_page1:0 $%%&%;''(\
+item_bolvars_decree_page1:63,114,212 $<%-#&-$&**-%$)*%,G%&&$%)($$':-%$/,E&'(%;'*'*''%$%@$'($&(&&%+-*(&&,E=+-\
+item_bonegrips_note_page1:41,123 %$)$+:%+(%,G%%$-(%*&*$&.?%$*&>+%,P&$&-%>(')$)%.'.\
+item_bonegrips_note_page2:115,138,221,255,284 %&)$.)+(&*$--$:%&&'&>&.%&-'-$($%&,L%)&$&,G-($$((&&/-$%@&$)%/;%:,B)-)%&$/',@$%&)+''$,A)(%$$.+%+&\
+item_bonegrips_note_page3:51,113,142 !%***%/%$*;%,K%%/$+:'%)')%(&(*%,E&&**$$+$,@*&$%?%('%+\
+item_bonegrips_note_page4:64 $&%()+$+%)$%**/.&$,H\
+item_book_from_svens_farm_page1:86 %$)$')%*%)&%$&>+$&%%))&%'*$&)%,E%$&.%$$%'*$&&)\
+item_book_from_svens_farm_page2:41,85 %$)%$*$&-*%+,A(%.%)$&('%*$+,@%%'$'$*#%))&&($($$:&)*'%:*)($)$*\
+item_book_from_svens_farm_page3:89,120,149 &'$(&<%(%%(>+&(($%-%))%'*+,B(%)&$')*,C$(+.($,A$$($(%'$%()%(%=&&'+()%+$\
+item_book_from_svens_farm_page4:28,81,101,137,167,209,270 %$$'(&%*&,A$$'&;('&(&+%(&%,I%*&%&,@()$$&&(&+&),=$+$%%+$(%%,@$'%$(>%$($'&*,?&%$(%&&$)%@(*$**%$',D(\
+item_book_from_svens_farm_page5:60,127,177,233,259 &&-$(&+;$%($+'%$((,C$&$%(#$:%')*&%&$(&&)(&+$%,C%%%%'%%*;$&')&(*,?%$'%%.$;%%%(&/&)$'%,>))&&($$,@%$*\
+item_book_from_svens_farm_page6:0 %$&$$'%\
+item_brazier_of_invocation_users_manual_page1:141,253,294 $:&B).&%)-+F-('/$%:$$-%--%+-$$(;+,C'%'-*'*:$:$&%':&;+$'(''+'-(+$'+,C)&$/*%';,H<%/&''$)*'D(%.--&%+%)\
+item_brazier_of_invocation_users_manual_page10:21,85,207,265,358 #<,F+'$($%.-*/$$=)%,K=%)*.%-&+'@%&#-*%/.%-(&--%=&%%&,B'%*A.+$$;$*%,K$.;)*%$-&&@%('()%'$%&@.,H'*(<>%#%+;&%-&$=\
+item_brazier_of_invocation_users_manual_page11:111,200,285,340,422 &*///&*+%.?(*D%&(?#..$+,@%$-%$.#%*%)B%;'(%%%$'#*$%-*%,G&&-&$-?&$)<-G%)>,F%'($%(%+&$(%%?%$)(,A'(=$%&;%(*$.@%*(<%&,F(&$)(\
+item_brazier_of_invocation_users_manual_page12:28,132,174,244,328 &+A,E$&&+$$+$=-*(D&C$&-&'%)$$)$$(,I%($%+%$)$%$*'&&',=)*(;%)%@-'%+*'',I&-%*%%&)%$/&*-'$*-%+$.($,I$(($$)%'+++$(*$;?%''%.(%%\
+item_brazier_of_invocation_users_manual_page13:27,112,174,214,266,322 %->,E+&+'C%)%%(()$<$<'($.,I%$'%(*&&*&*$($%+-,R)&$$'%%$.%&%%,I&'%$/;(&-%&%(&&,A%*-((-''@$'%&*),.$&&:&((:/'&)$..%.=%+$$+\
+item_brazier_of_invocation_users_manual_page2:24,68,136,238,303 &>,H%-..)%$-%-,@(*$*)&&%%)*B%$&+$-$$,B%#)/($'%'&:%>%)%<&&(%*-$%-%.,L%&%)-$&+$*&(''$'#:%',H)%'%+*\
+item_brazier_of_invocation_users_manual_page3:143,231,292 %.)*.$$*&/-$'&)$%;&&(%%-$)$/%).%/:))<&(',F/(*$-$(<$:%$*(%(&%&'%'(%),M%%-'-*'%&.%+:%*,E$&$*%%&(#')%+\
+item_brazier_of_invocation_users_manual_page4:15,114,146,255 &/,;@&(%&.?:(*$@%%+(*%>%%,K'%<(%),E*&%%$)*/).%*>%&(+'':)*.#*$&-$&,E&.*(*/&$$(*\
+item_brazier_of_invocation_users_manual_page5:85,134,205,250,313 #).+-%(%*(/''$/$*/($),N%$:&$&$($(%';(,G$&(&>%&'.&#:'$%-:%,M%)&.-&<%'$,G='%:*+(%-'%+%$&,G%&)%((%$%/%$)*%$\
+item_brazier_of_invocation_users_manual_page6:26,69,131,216 #*>,F+%-&*&*-%,H%&$$&'*)%''>$$)+&$*$,E&)-%$%(+&(*>$'$=;*&%)$,H&&'%'&+$):C'+--%$*\
+item_brazier_of_invocation_users_manual_page7:85,176,235 #/&-/&**$%+--$.%&$$'/)'%,B&'*%/&D$%'&''$+#(-%*$$*;(',D$--'-+%%.%:$$+,G&%):$++%='$%-%$'*%$@%$$/%(*(+$%\
+item_brazier_of_invocation_users_manual_page8:24,84,159,206,279,345 !-%/,E&$($&'-*$*&$+$)%'%'%,E%/*%(&$+$+)%@)%+&--,B(%%)-&.**%*,D+&&'$=%%'<&.%%%'%(&*$,I&&%&+*/;(%)($%*$$'$&,D)%&&*$'+=%%.--$+.%\
+item_brazier_of_invocation_users_manual_page9:54,111,171,270,315,399 #=;(C'&&'),E%%$;)$$->%*%$%&',G%&(&&&$+$)%$.%(('-%+,=%(-=$*$%&%$$*:&''(=%%%*%%$$%-.,K%&&(%($%-**$%',D%&):$'#(@&&&'>?$&%*('%),@'$-\
+item_brocks_list_page1:0 #)$%&$-&)$+()%)($*$A(&$*+<*<+='/(;-\
+item_call_to_arms_announcement_page1:68,114,163,183 $'&:'%>$)%+$%%&)%-%(',@%)(%''($&$)('%*,B($%(%)%+$'(*$$),G-%',C($%)%)\
+item_calors_note_page1:143,248 #*>%($''&(+%%:$$<-%+%+%-'($*%A%(%(%.+$')%,O#&*.%&&'-$$+*@&:&$$B&$'-%+%%*$%,B).\
+item_captains_documents_page1:33,65,110,145,179,212 #$)?.)+,-?<+*,<A;-/-(,?;.)/-,=;:*),G?:-,F?\
+item_captains_documents_page2:29,73,142,179,205,254,290 #/%''.$',:C-%'*$)-,D&%('-%$+$$I?&(($,H$*%('*&':,@'&)($+$,>/+%)%.%-%%-,F*.&(%)&',E\
+item_certificate_of_thievery_page1:0 #%-%&>%.%$.%-'&)(:&)\
+item_charge_of_the_dragonflights_page1:68,164 %-%%*)$'.$$&'&=%*)%(,E*(%>&)$**$$+&$)$)&D('(&*&*,G$(*%$(\
+item_charge_of_the_dragonflights_page2:35,80,134 $%%%)*%&-%%,C$$((-&$-)%*$),A%**$%-)$)$&)(%$%),E(..$*:*($%';$%*\
+item_charge_of_the_dragonflights_page3:81,152 %;%/$$?+#*#%+)'$**@,J$.->%))<$)%./%(%,C$-+>))%$/\
+item_charge_of_the_dragonflights_page4:68,138 %@%**%%/&$)#%)$%&=,I'):%$($$F$%%'%.&'+($,B&%%+*&*.&%'@<&($;%'*&&\
+item_charge_of_the_dragonflights_page5:78,126 %/)):*.&((.=%$)%*,J+'&$-/)$%*(%,F'$$:%%(&$)*$$+%%-+%*\
+item_charge_of_the_dragonflights_page6:76 %@%*(*$E*$'+:$)$%+,A%(--%$'$$=$+%+%(\
+item_charge_of_the_dragonflights_page7:78,152 %;$**&*$$/+&$%(+&%*):,F$/=(-$$C%'-&%'$%(+$$,B%+$)#%)%)$<*\
+item_charge_of_the_dragonflights_page8:51,111 #(;$()&*%$(+$$+,C%#+*%-&@$**--,D?$%&$'%()/($$+(\
+item_civil_war_in_the_plaguelands_page1:35,97,169 &.$((&%%(&,A-(%+?$-'/&'&)%+,?$))&+-&)%*@+%''&(%),C*%'<%(%-)*%%:%'+)\
+item_civil_war_in_the_plaguelands_page2:67,143 $&%*%*$%&(C)$&.%#(($,H($$-)-'%$+/?*$'%/%%*,C+(%$&/%)$&$+#%)$%@E%$)/*$\
+item_civil_war_in_the_plaguelands_page3:74 &=.%%(.'$$@($)*(#/$',>-%&+)$(;%-'$)%+%)<%%)%%\
+item_civil_war_in_the_plaguelands_page4:76 $<$-$'%<*(:%%(+-$(()%,='$%.)()+-$'%-*%(%*\
+item_cliffwatcher_longhorn_report_page1:34,101,144,192,261 %@&%'%-,C$+.$('&G?';$$(,A=%%'#%&)$.+,C%(*$)$$+-)'$%,K$&%$(%'-$$=(&-$(*&=&$',>:\
+item_cloth_request_page1:23,52,77,123,152 $%$<',A$(*$$(-%,?$%*'$$*,B%$$'$));%%+%&%,D(&%*($'#%&,>&/$$%%(*)+:*\
+item_compendium_of_the_fallen_page1:83 !'?-%?%(('%)<%&**),Q*&*.'$(%.:)+A;*=%/$.%;'%&$')+>\
+item_compendium_of_the_fallen_page2:113,141,188 !$:+&$(@&'(%)>)%**&)&=;%*%*,P%'))*,H'%;)-&?*,G*%%B&.%:%+-%.$%()*\
+item_compendium_of_the_fallen_page3:67,104,152 #$<'=&'%*%%(+$'*),L'.$$-%<),A$$*-($(*-*$%,J=''%()-;$($%/-&($&('$($A+/%%($$\
+item_consecrated_letter_page1:25,121,212,251,287 %$&&('&),<%&'&(<(&(&+'->&*&%&&&$'*%.,O(-)%-%%(*$&%))(&'$+%:$(/(%,N$%&(.%&*$%),E&$%)(%&+-,E(//\
+item_consecrated_rune_page1:30,64,92,112,152,203,241,284,315 $(*%+&%,F)(%'%$(+,I'+%)%,I))%&,?(%'+&$&(&&%,L%'':$&'$'*/&&%,I%(((%-%'$%.,>#&%&(%&)-%%),M'%/<($,@/..\
+item_consecrated_scroll_page1:15,78,129,205,253 %)',<$+&&(&(&&(&).$$;&&'+,<%&%$%'$&-&&*%''(),E$&'%$*('%'*&$$;%&(%>+$($+,>(%%%<$$%&%&$+%%%(,E(?-\
+item_control_console_operating_manual_page1:77,133,172,213,268 !$:--%&&&;.$($..-%-,E&+>$'.%''))%),G)*$--:&'%;,%(()%+-.$,H$+/&':;%%*%&$%&,C&&\
+item_control_console_operating_manual_page2:74,165,197,258 !)$-.$')#&'-%$&=+$%/$*,C:=%(**&&%>%%'-+$&):%',Q'.&%(%&',F$-%%(-+&%%(#%($$*-,K?%)+*%$(%$)-'\
+item_control_console_operating_manual_page4:6,42,93 &,*)..%+$(,D'%;.&%>+,P;.--%/-$%*$\
+item_covert_ops_plans_alpha_beta_page1:43,63,85,108,216,238 &-&&'(;.%=,+%*%',A*%%$*,B(%%/,C$&&/$%$(<*.*&$($$+%&$%$(+(%>$&(&(:,E-'%#,F((&$.)$-&'%'%&;()&+\
+item_covert_ops_plans_alpha_beta_page2:19,59,114,153,208 !%*%&&$,:(I-&)%%,B%-&$%)%)+&&'%*%,O%)&&&+&($$/,B$&'(#+-%'::&&',G%&$*=:$(&$(>'@%$)$%C)$:-$((\
+item_covert_ops_plans_alpha_beta_page3:66,159,195,225 !)$&'&%-(&<&%-&%'(%,N/)%):'#+&$&$%).&%.%&A%(.,M$+%/)%*$$(,?$)%>&%$&$$,;'%:'-%&&\
+item_covert_ops_plans_alpha_beta_page4:25,104,126,159,199 #&&*&%,H&+$**&+*%)+%$<.)($+$%,G'&&%&,E'%+#%-,P%(/'.$&'%$&,D%'$($*/'%&%)&$+'\
+item_covert_ops_plans_alpha_beta_page5:80,133,185 #)*.?$&%:'()$<)$$+,S$&%&%#&()$+:@,I'%&$)$$'$$>&&-%&%,H$$+'((%(%$<%-(%*(($'$'\
+item_covert_ops_plans_alpha_beta_page6:8,26,54,75,143,198 !$+,'+%*$,:$(%'*%$),A&.%,E(.()(.A&%+&+&&+&,A:(#&&&$%%&&)-<&',B(%$(\
+item_crate_of_horseshoes_page1:23,64,78,114,185,197,216 $$'%*%$,A$=)('$'+$&(,@%%$(%,-(&%-*$&*,I$$$+%$&$&++&')>$%)'%)$$*,B(',;(*&$,?:\
+item_crumpled_note_page1:74,119 %(%$-$%(*(*#%A%$&$((%$%#'+,B$&&-&(&$)&(%%*&,@%%$(')#&(%$&'&\
+item_crystal_pylon_users_manual_page1:0 !-:*/%*%-'($)/&.A--&+?*<'+>*:%-\
+item_crystal_pylon_users_manual_page10:0 #:.*\
+item_crystal_pylon_users_manual_page2:77 #./%*K%).-+(%),M%..$'*&%%/(*/%$))$\
+item_crystal_pylon_users_manual_page3:81,127,155,194 #*+@&$'+@%%&*?&%%'*,H.@/)$*,M&&+$),M+..*%*,G&&*%$$-\
+item_crystal_pylon_users_manual_page4:0 $::*\
+item_crystal_pylon_users_manual_page5:71 #*>&*@%*--**$),I%-.$&*%&%;((.%$(($\
+item_crystal_pylon_users_manual_page6:87,135,164,202 $+*C%$'*>&-*%>%%%+#.,H.?.)%*,S&&)%%%*%,C+;.)$+,E&&*$*%'+%\
+item_crystal_pylon_users_manual_page7:0 '/:*\
+item_crystal_pylon_users_manual_page8:90 :*=%.I$-/./+&(,P%./$%*&%&:(':$%(($\
+item_crystal_pylon_users_manual_page9:103,141,166,206 $.+B&$'+D%&.&.'@&$&-$),O->:(%),B&&)%%$*',//?:)%',C*&(''%$.\
+item_damp_diary_page_day_4_page1:67,114,181,237 #+&(+$$'-$&)(%'-()%',I.$(D%'#)+%(,?&%$&**%.+%%.@%&*&$,E$%&$&+%$%'$%+%)%-%))&,?$*'$'$&$($*%&)/&$&(&#/%;%\
+item_damp_diary_page_day_512_page1:67,121,163,206,274 #+%(=%.%++%%%$&(#(('&,B$%*&/:$&-%/%$,J&)$'($$(>%$&,G$)+$'$%((%+$,I&$)(#(*+%+%)A$'%%&,P)&/'+&'\
+item_damp_diary_page_day_87_page1:56,68,79,84,91,156,174,195,239,272,323 #')%'%(%>%*(&&-$,G,E,A,.,;%*$'/''*(-$)')(%+,I%'&&,A$.&(,@+($'*)%%'),M$$)%%'%.(*,<$%)'%.%%-&)+&',H&:&$%'\
+item_danath_trollbane_page1:109,128,159,221 #).+?%B:%*D(/$$*:')&&%/%,A-,H%'&).$&,I&%*%%/@$*%.&((*%%'%,+=-E*$\
+item_dark_iron_script_page1:28,86,178,239,288 $*+&&($,B'*&&*($''(%+&'%&%,M.%&&($-%%-'>'&)'$'*)$'?$'%,I'%**:'($'%.%(%&',N'%/)$+&*%)*,I.&)\
+item_dark_keeper_nameplate_page1:58,100 $+>(.()+-**%,A%+$%(/'(&$&,J%('&%'&''%=%&%.%-(\
+item_deathstalker_report_page1:0 #<)-/(/(<).-=*<(+@$.(*%.%\
+item_deathstalker_report_page2:42,85,132,202,252 #*/.)/*,F.*--%+&,M++%)$$+-/$(,B'*$$*$'>&&/%)$.-++,B$%'%&>(.*&(($,C%%+&)$.$<%\
+item_deathstalker_report_page3:43,104 !.%.&)&+'+,E.&$&*%%.&+$%.$(&,O&)&@%(:%*(=%..?<+\
+item_deathstalker_report_page4:105,177 $#.-%**/&?%'*()%)E*:$<,M*%'+'+%#->(.%'&%);,C(*$$-%'\
+item_deathstalker_report_page5:121,221 %#&%*(%'**&;$''$-%%>&)$%)&)%<%.&+%$:$&,F&+%;$/&+;&/&+:(=?%&/$$,D=)/*\
+item_decoded_tablet_transcription_page1:27,62,118,148,206 !*+&/&,=&*)/&%$-,A$%'&'-$;$'%$%$<,P&$$-'%/$',=+%&*'&*$*'%&)=%,G*%&.$*\
+item_decoded_tablet_transcription_page2:52,126,177,250 #')%;$$()&&$+%),I&%%.(%&.%'.&%(*$&&/++,E%(%%-*(%)&/(%,H&+%&**:%=+$';$-%,N+%$-$:)<%(\
+item_decoded_tablet_transcription_page3:37,77,129,181,244 %'@%:&*,@'%$**%)%/%#),@$%&*&(&&%)+$+$'%$,G-$'($-/%-*+,I%/$%$(%)$<%$(/'$''&,G%*$%%')'\
+item_decorated_gravestone_page1:31 #'($)$%+),@%'$/%'\
+item_decorated_headstone_page1:0 %$(*%)\
+item_decrypted_letter_page1:39,124,165 %+/(%$%'$)&,C&)+%-%*$&<)%&%$(+).&$(($%%%%,B%#%*&+&$$%).,F$(%)%&\
+item_decrypted_letter_page2:64,118,142 %%)*($<%&%+%$&$-$'-%,F%*&&$*%-$%*%&(((,H$%$%'$)',@#*$&\
+item_decrypted_letter_page3:85,133,197 %)%+)()$'@$&&&)/$%+-.$%+,B&()$%.&(%+&*(,C%<$&'$+&%%%($;$$-+,J%'%#/)%=+%$*$A%&('&*.%'&('(\
+item_decrypted_letter_page4:34,95 #%%'$)$&(%%'%,A&#)$&&%#($+$'>%%&)$'$%(,B:%))&*%*&)(%%-'\
+item_decrypted_letter_page5:74,108 %$*&*%)&'#&*<+$%/$%&%+$,G%#$($'$%'$&*&,D%//A+\
+item_deepfurys_orders_page1:20,62,90,141,158,195,246,284 $.,H%+(%(-$$/,K%&%&?*,>%&&*$('&(%--$%%,I-%,D%'%*$'+%(,I%&$-)%:$+?'(&$,;*%/$&*'*,H-\
+item_defias_docket_page1:26,142,167 %%((%*,D'&/$)$)*%%((&;%'$'-)%&$%+$@%)&%%(%%')$%),@%&(%',J('%&&$-$&&&()%(%&&%\
+item_defias_docket_page2:48,105 $'(%&%=%&+'*%%,C%'$$-$-&(&(%%;%%.,D$%%&*+%:%-%%&&\
+item_defias_docket_page3:36,69,134,153 %)%($)#&*%%,G''&?&$'$,B%%'&&%($'$)%$?%$'&&&&&+,E:#',?%%*%$<%$&%$&%((/%'&)$'\
+item_defias_script_page1:22,147,226,253 #$(%)%,C&):.%*.>%%)*$&'$'=&&&D%%&':&$&'-,N&)%&%-%$/%+$E$')$*-)&%,E%-&'(,G$(&\
+item_diary_of_weavil_page1:81,96,112,176,187,207 !(++';+<-$*%'*+%&&)$%,H(,F%$*,?$$&'&$)$/&<)&)&&#&-($%(,/,B'($',C%%'\
+item_diary_of_weavil_page2:52,71,122,151 $)C$(&-%$.'&*,?''&,F$+%:&-/$(*(,G$'#))%*%,B&$(\
+item_diary_of_weavil_page3:28,65,75,97,103,127,143,165 !(:+&',@%*$%&+'%*'#',?,A$&'$*,D&$,(+%'),E+%,@&':$,B%(\
+item_diary_of_weavil_page4:39,56,75,91,108,113,129,204,228,266,283 !).%&&#'$&%$'%$&,?$(),A'&)&$&,.'),@$:,B,*%(',?$&-)%&-$*$(*&%%%+$%:.%,L'%%$*&,C$&%&:=&&%,E(&%,C)>\
+item_diary_of_weavil_page5:22,69,149,212,224,242 !(.$%%+,+;))%$%(%'+%&,I.$%'(%$'$-/%.(%+'$-''$+%,H$'$&**%)+'$(-/-)%,D&#,?'),E%'%&\
+item_diary_of_weavil_page6:26,76,171,182,204,250,277,304 !(-)%&,B&$%++%*&-$)-,K$&#+)%$;$-$&$)-($-.%-%)&)'$*,N#&,>)#)+,A&&$)<%#-%'%%*,D&(*%$-,C.)(&',B-))&:\
+item_diary_of_weavil_page7:9,94,102,189 #&%&,($%)$'-''&'$'&'&+%'$$++%-$*('#(',=,?'%%$$.%('$'/;%'(;<'%%&%&.,E+\
+item_diary_of_weavil_page8:31,67,85,154,175,217,229 !%&($($)%,K#%))'+$'),F$('(',.I($$.*)*+$'*&&;($,:<*$-%,&>$&&&(&/$.,>,E&&('\
+item_diary_of_weavil_page9:80,165,175 !$%()#'(&$'%))*$(&>%&)#&'&',L$((+%%+$(($%+<%)&%%=%(((/,B,A'%\
+item_dillingers_report_page1:72,128,206,246,307,420 &*%.%(('$.&$)B'+)%%,E&'$+%%:%(%:%*&,M%*$&-=$*.%-*$*%:%''(,G%$&$)%%%'&@&,C&&(:%'*$%-+)%'-$%,G$%'&>&&*&?%/&&<-#&?$.%='%(.%,E/\
+item_divined_scroll_page1:0 #%)).)&)$-(&>%-%($':&:&(?)%&-'<'()'%&\
+item_dorgar_stoenbrow_page1:0 $+/:$$+.)$$(.))$%+$\
+item_ebonlockes_response_to_solomon_page1:67,115,183,208,226 %&=$(%*%$%&'%)$'%(%/$',H($%*%:%(++*$&,@%'&%&)%).$%($$*%&%+/%.,B($/%'&,A#&$&$&,@*'\
+item_elizas_tombstone_page1:0 %**+%%'&&\
+item_empires_fall_page1:80,185 %(&&.:$%(%%)''$+*'&/#%&%,O+$++%'%'.&>%('(%$++&/.*<,U+)/'*.&%>E%(''(+(&'**');+$'-+$%\
+item_empires_fall_page2:52,109,204 #%)(=:$*/$+,E$.)%)'(;/*&&,M&(+(%('(%*%<$%-+$-%).-+%,R%;%/:;)&$')\
+item_empires_fall_page3:55,106,144 #/$)(%*%&+*&%($,M&-%%*&)$-**%$,J%+-&$%(',Q&&%'-&+%$++'*G%$*%+&))%($%\
+item_empires_fall_page4:68,110 $$&%$(+.(($$($&*)&($.,K%-:-$*:$,F%*$$.&/*%=)&$*(&+*\
+item_empires_fall_page5:94,185,247 #+(-%&&+%//(*$$)'*%;%I,J';-%@(?%)-%)(?$?,N()A/&$)/$$;)&%,C%.-*'-@%&(%:&$&)\
+item_encrypted_letter_page1:46,89,193,229,270 !'&')$$($$(&%%$&(',E%&&:.%+&&&',B'(/%%%(:'E((#(&-&%&:+'))%,V$&&'%$&('%'$',C%%&;(&%%$-$&$&,?*/)\
+item_encrypted_memorandum_page1:47,95,127,170,191,219 $%$-&$$$+&%&)$<&,?)%&&%#&$%%%'+(%'$&%%%(,/&&)*$<&',<%')$*E%%#$+,?$&+&'$,<$%%$-*%$$,C-=)\
+item_encrypted_parchment_page1:20,61,117,207,232,262 &$'+,A$%(%(%%&$%+%$($'%,=(%%*)%+%'%->&$',E(&%('(%'((?&'('::($%($'%';,C&#%$&$'#%;,-(%'($)$$($,@=)\
+item_encrypted_rune_page1:33,88,171,189 %-%'&((&,F$)$'$)$&$&&&+;(.,F#'&/%%&%(?%$&(%+(&+''-%&%*,C&%%%%%$,>(:(\
+item_encrypted_scroll_page1:29,88,146,220,245,257 %&(&$)&),A)$%(&:$-*&C'%',F*'$/$))+#'<%-$%,G%%'%)&*>&&$($*&%?%'&%%'%,A'&%$&'%,D&(',+*.(\
+item_encrypted_sigil_page1:13,38,60,136,200,240,260 #/',+$''*(&,?$&&%'%&,B$(%%;$%('&A%$(%%)&$&'&+%$&(',-$(:-#(&+&)*%+*(*&%,@'(&&%&$+;&$,D)&&$,C/E*\
+item_encrypted_tablet_page1:15,77,130,202,236,251 $*,@%)*(%/%'%'$)$.)$)&,I'$$(%+%<%$%'%$&'*,G$$&)%+%(#&>$$&*&%%%%$($(%%(,G$%%;&(%'*$,@%$($$,<E-\
+item_etched_parchment_page1:21,84,109,153 $%&$&(&,>)&&$'$''($':$&%&&'-$%%'$,@'&%%&($,C-'&*$&%&&-''$'),/+(\
+item_etched_rune_page1:71,116,148,192,208,243,255 $*%>+B*E%%%$-$&,C%')-)&$$$:$$'&$,A$($$)&$)/&&,;$&&&$*$$&$%'$'$(*,D$&&%,?'$+;.+,B&$,>*=(\
+item_etched_sigil_page1:26,95,128,161,215,256,275 $)&&<,B$)-$%-&%)$%-((#&*%&'.%,D&&$$&.&&+&,>$&&%$)%))%%&,?'*%*%%-%&(&+($%*,D&'$$%(@$&+%%',;).&,=+;)\
+item_etched_tablet_page1:50,68,117,160,187,201,241 %$%'$&&$%++%($&)%(%,B*(($,:&%%'%%%&*&($'%;(&,?&-.%&%$$&-%(,D&'-$%($,C%&%,@%'%%$)$+-''&,C+(\
+item_evenshades_journal_page1:0 &<\
+item_evenshades_journal_page2:0 w~~~~L~$~U\
+item_evenshades_journal_page3:0 P~~~E~~~Q~~A\
+item_evenshades_journal_page4:0 ~)~g~<~~~~F\
+item_evenshades_journal_page5:0 E~V~~~`~]\
+item_evenshades_journal_page6:0 ~~~'~~F~~~O~~u\
+item_evenshades_journal_page8:0 l@~u~t\
+item_exile_of_the_high_elves_page1:90,182 $$%+.%'(&/(=$;*$)=%&($+,H($$-%.%&.($'='$=%?:%+$%,K&%+:@%('+%)&>*%=&$\
+item_exile_of_the_high_elves_page2:45,109,171 #>(#&-+.(,E(**'&(*%$;%'&$($&-,J%%+%(%-$$'%A%.$&+,H;%=<)$$B)%'%->)'/&.%)&;&%&&+'\
+item_exile_of_the_high_elves_page3:79 #;%$/.<-%)$=&(%%*%%.',=&%/':)%-%-%+';:%%/.$---(\
+item_exile_of_the_high_elves_page4:84,185 !%+&&&-$'&($&(%>%%-%*%*.&&,H:$&<*$%'$&:-$=+#)%+-+%()'%,M(&$%''+%)$+$%+B%&'%-'&@&&&+&-+'\
+item_exile_of_the_high_elves_page5:92,169 !%;$=&/%'&%)?%.&*&$*+&&),K%($&&&-+<%.%'):$'-%/,C.:%%*%-%$*'$%(\
+item_extended_annals_of_darrowshire_page1:84,162,185 #%*%/<(%$/(%%?$$**&%).%,G(%*(/@.)$$.$:=)$),B*&()&,>%+%\
+item_extended_annals_of_darrowshire_page10:60,122,190 #%)%+F+-'*'$($,G%*&:%('<$&-**(%,F%--&&;%..&+-&.,I'+)+&$)$%)C%-.%))%%)$'\
+item_extended_annals_of_darrowshire_page11:71,102,183,221 $%(%+/*%*+A.*($($,E%)++%&&,D*'%-+#'*+(-/('*%+'*,M')%%+%'%$$)(,C+$&?+($*#&*-%)($)$.*$\
+item_extended_annals_of_darrowshire_page2:86 #$)$=%'$:')$$&$%*>&+-/*,I.%('%%'$-@%$(&.'#+$?#:%/$%*;%#+($).'(+-\
+item_extended_annals_of_darrowshire_page3:38,108,200 !%/)+$;&,E*)$.;%:*%/$$*$'),N%$-)$.B%.%C)&%(*%+$*(,O+<+$$)(;+(%%=%-&.:\
+item_extended_annals_of_darrowshire_page4:56,97,180,220 !%./%&*'<:$%),H&-*.%$*$,N$(%-%$+&%)$%+A%*%$.&'(&*$,I&*-'$)$'%,M%'(&*$*-/&%)#+*&+((-%)\
+item_extended_annals_of_darrowshire_page5:43,100 #$):%*.'&+,C%$&$&-%$+%'-&$))+$,I$$&$$--(%%@%&).%(+.<+%&$(+$%(\
+item_extended_annals_of_darrowshire_page6:84,133 !%.*.')'(*'%-$@%*'-%+,H%()$$($:&.'&($&,C$.--'%$.+$*D''%-)$;%('D(%$)%*$%*\
+item_extended_annals_of_darrowshire_page7:61,93,182,241 #%)%:%/+%.*$$(%,P%'(+'&&),C$:--+&)&$.%E+%&&%(+'$*&,D(*%)$.&+$-%+')(,F;(&*'-\
+item_extended_annals_of_darrowshire_page8:80,136,217 #$(%>%'.+$*/*(($*&&+;,@)+'=%(%)%#*'+,M#*.+$)%&/<+*$'%+$)$($%,L.+(&&'%.*($*'%?&*%):\
+item_extended_annals_of_darrowshire_page9:78,132 !%'$);*;*$$($;&&-.%++$,>&*&/:%-&-.,J$'-$$(($%*:-A(&'>($*%-\
+item_fel_tracker_owners_manual_page1:66,126,179,282 &$.$$.%+$.:%)&$-.,E=$--(''*%%*%')%),B$-+)'&*%%*/,O$+++&'&$?=::-=?D+,G(*\
+item_fel_tracker_owners_manual_page2:58,126,147,231 #%/$$..;'-&/,I%'%'(.*&-<D$(*%%&,?-$--&,(&$.*-$>%&+%$=&(&&+$%-&-,B'%%&&%*$A%&'&'*&%&&&)\
+item_fel_tracker_owners_manual_page3:50,99 #$.$$+(((%)&*%%($%,=($'.%)(&&.%(%$,F()$)$$.:*)%\
+item_fellari_swiftarrow_page1:0 #-:-/$$+:.$I)%$-&\
+item_ferren_marcus_page1:0 %/*')$%-/.%=+.$+.$$)/\
+item_field_guide_page1:72 &);>.=-*-*%)$*,@(('*>#%/'%*&$+'\
+item_field_guide_page2:96 $)*:;A'%%(?(-*&;)%%)%',C%$$?$*%'&-\
+item_field_guide_page3:64,102 $)+<;>-$-)$$+,D$))%&'#'$*$&&$,A:$=%$'.$*)#%)\
+item_field_marshals_log_page1:83,115 %);&$+%;$&)@$&&.%&&&%.&',@;))$$*',@-&%**\
+item_field_marshals_log_page2:53,91,146,178,197 #(:#*&%+$B%+$,F&&>>(%&,A&(*-&''.''))&',E))&'&*,I$&$%'),<&&%&%+$%$'*%/%\
+item_final_clue_to_sanders_treasure_page1:40,72,95 %&%&&%&).'($%,A'''%%)$'&%$,C%$%$%*&,A(()%%%&'&')\
+item_fishing_tournament_page1:24,53,128,194,257 %<),C*+%/%,D)*&%'$;(%(>$'%$*%:$%('$,B&&&(()$$:$$%$)*)($%*:,C$&)$')@%'%&..$((&$,D&#$#$%&($&(?$$(&%#&*#%$*&$$($.%&**\
+item_fizzle_brassbolts_letter_page1:32,74,96,127,158,186,200 $&:%$$)%%&&,?%'&$$)#;$%'(,I(%&%(,D(&)$&$'),G$%'**(,J%%&-$-&,@&(,?%$'*%&\
+item_fizzle_brassbolts_letter_page2:0 !(%$-H<C-/<-<HA%F.D..(A:$)/A(+$*$$'%**E+-*+*A.+(=(\
+item_folded_parchment_page1:64,110,150,179 &+<&%-(+<+%'$$*,E%+$-%&$)(%)'%%),>'&%#$*)#%'(($*,A$%+%('$%-,<*?+\
+item_fools_stout_report_page1:46,104,133,154,223 $(>%)$&%.%$),F&'$$'-)#))%<$($%$.,D%&&$%(#&),D%%*%&,A%$'$$%%*>$$'#;$&-$$&);%&,?\
+item_for_the_light_page1:32,63 %'())%;,@&-(%)%*,A%)(&(&+'%'$(%)&&\
+item_for_the_light_page2:59 #&'&((&%'%=(%$.&'&,G-%(%(&/%'&(%&%(&\
+item_for_the_light_page3:50,79 #$*)$'(*(&)&%&-,C&(*$$'%&,F+)''*%\
+item_foreboding_plans_page1:52 ')%&).-*$.$$,N)%$(%:*%$/+*G%'*.%*/)*'/)*&;:';*)+()>(+;.*+/:)..+@%/-)<)(\
+item_forestlord_and_the_first_druids_page1:50,136 #%.%-@(%$+$&),A$)$'%*%%=$(+)%(*$$>*%;+$$,D'.*)&)%(-&$)'*%%'$$*%$(\
+item_forestlord_and_the_first_druids_page2:59 #;</$B%)%&$%*,C%+$&''&%=%+$'&)$%+$<$%*-$'(\
+item_forestlord_and_the_first_druids_page3:44,100 #.)$)$%'%)%$*$,E%.*/$)))$+%)$)%,C%(<$/*&=%'%**%%-&++\
+item_forors_compendium_of_dragon_slaying_page1:44 $);$+-$$)(&$,C:%')$%=%'&(%\
+item_fossilized_egg_page1:73,112,168 %)$$-)$%->&:'*#-%+,K)'*&(%%%%$*),?'*)+:>&)+)$,E&*%')--'*$$\
+item_from_the_desk_of_lord_victor_nefarius_page1:36,117 #%'%&<'$'()%%,-$&&*%$%%('>%&.(-%*B+%-,=>$<&-'%+$$*$'\
+item_from_the_desk_of_lord_victor_nefarius_page2:74,185 $%&&(%.%%$?**%:.&($'.,@&%%+&%%(&&'$)&:<%$&')(%'&.)%.'('%*&,K%-)--$&&$($&+\
+item_from_the_desk_of_lord_victor_nefarius_page3:57,115 $)$:%=.&%&)$'),H*%&$&%)$')*%('$&'&*&,E:()?\
+item_furens_instructions_page1:64,74 $/$*<''$($$;:%'@,;%',--\
+item_furens_instructions_page2:101 %/+<%A&&%($$+'%.$.<%/$.&),D%)$&+:%*%$*/%)$'*\
+item_furens_instructions_page3:127 #+/'&%.+?%)*$$.%.$$);%$=.%C*$<,H++&+?%)//$+\
+item_furens_instructions_page4:91 #;;%':*.$%.#%*'%($&@%&%''$,E$&$*%%(-;$$*\
+item_furens_instructions_page5:59,106,175 #*$>%'*$-''&*%/(,@%*$*(%<$(&$+%,D&'(*$':%$-;>%$'&%&%)$,>.-($.+%%*\
+item_furlbrows_deed_page1:46,141 #&%$)%%-&*(%($,K%-%+*&+*%$=:$&%(*.&&/')%,N$.$)-/E*\
+item_furlbrows_deed_page2:70,116,143 !$)*&-.$$'$$?%)%:%'',I'$&%*$%(%)%#(%&&,J$:'&%,H)$()%%%&&&#@)%$*\
+item_general_turalyon_page1:40,63,122,138,184,222,248 !*:)-%**,C(%$*,H(+$%/:&*''':%,L.,B-->!')$(&,L'%%()%.%-',A''%%*%%/,-/+)%:$(%%*\
+item_geru_strider_page1:0 #%+#%:=$+$'%-%*\
+item_glowing_recall_crystal_page1:55,122,205,251,273 !%('%%)&=$%&(*$&,O%(+&(:)%'&%)-*&.%,I&%)$$'$=%*&>%*'%)$%.%*%-$',B('&%+;$$**$$),A%%('*%,;-D*\
+item_glyphic_letter_page1:34,50,66,112,136,186,241,260 #&$''%<)%,C)%,C*$,E(*%-$%*)%'&(%,D()$&',F')&'&-#&($-&$)%$,C#&)&$)%;&&'%$)$*&$$'$,@%$(%%,B*/)\
+item_glyphic_memorandum_page1:125,240 #=&+$%-*&$*$)%%*&$));)'((%%$((&%&)$;;%$&,G:(D)*&**=%#+.;$%'$<+&($<$%(,D-*&*$-&$+%)\
+item_glyphic_scroll_page1:74,101,125,213,260 #%/('&*()%&A%)*$$('),K$$%)=,E%%%&%-%,?;')$&'@'+%%'%';%%%&*-$'/,E'%&$%>$&*&?%'$&,+>:(\
+item_glyphic_tablet_page1:20,83,105,161,199,232 #:$(.,(/-$-.')'-$%%('$(&,D%'*%&$,A&&%'(-%(+%%%+(()*,>+&()*%()%,C&)%((*&%,F*&'&*'*(%%.'%''\
+item_goblin_rumors_page1:63,96,153,219 !$+*=%*$($$+-?',F%)$&=%,M$)%(*++$(%+)&%(($,C&&*$*-&%+?%%'+$%+,J$%*&'%)&%&%(''%'&(=+$*%&\
+item_goodsteel_ledger_page1:27,104,229 #/%A,@%-;')$))$%.%)%'$-'$'**,E*$&(.$$/&*$((B%)&))'%+'(&;%*&$'=&%(,M$)%-$%+\
+item_goodsteel_ledger_page2:76,150,178 $++(-+$;.%*-$'$$:;,B'*%&*%&:'%$*/%&%%;:,J$&&#'$&$),G%-)(+(:&$&:%$:/$.\
+item_goodsteel_ledger_page3:67,85,162,184,240,283 #%+++%*+%$'%#/+$'$$*&,G#%.,A%&%%*'%&%*&(&--'%%%++%''%,I)%''+,=%'-)%'-(($$*%:,I$(*('%($+'$-,DD()(%'(&%\
+item_goodsteel_ledger_page4:63,128,166,183,236 !<+=%-$'$$'*(%;$,E'.%%/)&%+'&$'&#'.%',J(%&+%#-',O)&,D$(&$$+'$($$*%/%$'$)$,A%.&-;&&(($))$(+$\
+item_goodsteel_ledger_page5:0 #'%(+$+%;%'+'%&=&$&+\
+item_gordos_report_page1:12 %*(,*&'+\
+item_gramma_stonefields_note_page1:92,115,172 #=J'&)&&;%&)&$%*$:$%&/,O$('$)$%,@%D&;)&&'%'$'),H*)%)%A&@($)$&(%\
+item_gramma_stonefields_note_page2:170,259,272,308,336 #%'%()$H%$E(+);&;/B%%(&'.'))%)$()(%:>'/&%,L/&@%'%'%'/%+#.%;&%''($&'&&,D'&,?'*%%%%''&.),=%%$'*&$,J\
+item_grand_admiral_daelin_proudmoore_page1:0 #+$%/))$\
+item_grape_manifest_page1:46,120,183,222 #+]&)%,AC&*$'?*%=/%*%)%$',A)%-)')$.)&.*%(,O%&%$)(%')$&,M'%'..-\
+item_gravestone_page1:0 #(-*;$(+$+&'-(\
+item_green_hills_of_stranglethorn_chapter_i_page1:48,114,155,221 %&('($'&&&+)($,J'$&('=&*$/<%.#(,L$/&+*&$;*,B*%('.-H&(&/-,E%%$.@''&('\
+item_green_hills_of_stranglethorn_chapter_i_page2:82,133,160,194 #$'=#&/+.%)%+='%&++-,E%(/*+*$(+$+$$,F*%+&',G%**%($$($,H%+&#*&%*$&'**(''\
+item_green_hills_of_stranglethorn_chapter_i_page3:44,92 #*$+<(&*,P&.*;'+$',S$%%(&**.*:%$=-(%:$=&%))\
+item_green_hills_of_stranglethorn_chapter_i_page4:92,152,174,223 $$%(':'/+$<-(<'*'$'$%*)$,L%%)'&+$+&%+/&&&&$$($,C'$,S%*$&.%&&&%#./$$,E($%)%&>+'*$$()$\
+item_green_hills_of_stranglethorn_chapter_i_page5:20,49,88,134,171 #&)%%,D*(%)$),E%.*-&*,N%()%%*%&'%'%($,N#'%*'*'%$),F'*)*%.%)&.&'&%&$$(+%%(\
+item_green_hills_of_stranglethorn_chapter_i_page6:114,145 #(%$&'&/-($-$$)*D&(&%;(%+%+$.'/(,F%$&&-&*%-,:%'-*=);$*+=+$%:&+).+)&(-\
+item_green_hills_of_stranglethorn_chapter_i_page7:45,104,135,161,249 #$(&($*($(/$$+,C+&*-/&*((.%(%,H%)+%;,G(%+$%+''#,-&%B%/&)./&(-%%--$$.-,H*&/*'%>)-.%*+%*\
+item_green_hills_of_stranglethorn_chapter_i_page8:55,132,188 #*&(C;'#(+%-,B)&%'#->*$&&)*+$;.%&,M/.-+&&')#.+,H+'&%&(-+'('$+%*)\
+item_green_hills_of_stranglethorn_chapter_ii_page1:31,81,121,165 %$(&#);,F(#&'%./(%-&*&$,B$(($.%'$))$$(,@$*%#*(&;%%(&&,C$)+%$'*+'+($(&#)\
+item_green_hills_of_stranglethorn_chapter_ii_page2:36,63,87,152 $%'''%+((%,F+)'&%%,C&$:%,H$%%+%)&.&%'/$&%)%*&#.,C$%$)$%&(+((\
+item_green_hills_of_stranglethorn_chapter_ii_page3:76,124,167 %$$(-/.%$);$%&&$-&%($%&(',C#&&$(&*(%%=%$''$,C%-&*&)(%%<%,A$($/$**'%\
+item_green_hills_of_stranglethorn_chapter_ii_page4:72 %$%)$/$$&'%&()>%&)%%&++,D$&')%')'()%$%::-%@%'&)':$%)$%\
+item_green_hills_of_stranglethorn_chapter_ii_page5:55,91 $+%';&(%(%$'.&$+,B$%$&-&&)()%',=*('+'%&%<*\
+item_green_hills_of_stranglethorn_chapter_ii_page6:44,82,140 %$&(%)$%-*&'*,C(%($-*%$.(,B$%&'%$'$)-+$&/%$'%.,B'($%*%%(*%%*$;?'%$)&$*;$$?#%&&.%)&&$(*-$./\
+item_green_hills_of_stranglethorn_chapter_ii_page7:39,83,131,148,184,206,243,282 %(/*'%*$%,H%):*#%.%;$%,A$*%+%$*($-'%*,I(&$,C&))$*&'$)%,C+)(%,A&'$&&-#%&%),G++$'&)$&%%+,D&(&$%$\
+item_green_hills_of_stranglethorn_chapter_ii_page8:76,103,159 $)-%'/(B+)#%+.$$($$+,D$+)(*(,>#))$>(''.;$%'$',@&$'$$<%'+;%$*(*(#+-'*&&$\
+item_green_hills_of_stranglethorn_chapter_iii_page1:48,87,128,160,201 !%-('*$$-%$''%&#%',@%*$'+(%*.,D-'%%(>&$&&(,>&'&$$/&/$,?.)#*;($*,F-%&.%%+.#%*\
+item_green_hills_of_stranglethorn_chapter_iii_page2:33,75,110,171,219,247 !&)*(:$(,@%+-/%($*+,D*%*&+*$'%,@%+&(')/($'.)&&#.,H#)%*-&$$--%',J$*%.*%&,?&*('%$./(/$%*=+%\
+item_green_hills_of_stranglethorn_chapter_iii_page3:49,102,174 #%$*+%.%*%*+',E$-$%'$&:%)&*&$&;,A$<':%$*+'&/.%+&)%,J-%'&.&#-**&(<'(*)&*\
+item_green_hills_of_stranglethorn_chapter_iii_page4:43,97,159,198 !%(&$(-**)$*,C-*-%%'.*$$<,L$+-%%:%&-&.&*)%,K+$*+%&.$$,H&*&$*=$-&%=&()*&/%'&<$%:\
+item_green_hills_of_stranglethorn_chapter_iii_page5:78,135,184,262 %%')$-;$%@&'$$)./&&,S$-*$/)$-%#;$$)%',D%)%.**-(%-,J$*.$&?($).-$*$B'&$,K%%-$'(+%-%)\
+item_green_hills_of_stranglethorn_chapter_iii_page6:33,84,150,207,252 !%('&'$:%,E$'%&+%)%%:&#((),H*:(&%*?$-))&&(,M$-&'*&(%&<(%*$<,@.(&*$%.%-$+,C$*$$**%%=&:)(\
+item_green_hills_of_stranglethorn_chapter_iii_page7:36,111,133,223 !%$&'+$$($$*%,F%&%('&)$A+:/-$*(((,D+<%,>>(:%:)$(%;)%+'.%*$/,Q%%%)$()$\
+item_green_hills_of_stranglethorn_chapter_iii_page8:39,77,140 #%.')&($(.,B.+''$($-$,F%-&'$.$)$;///&(,B$-&'$\
+item_green_hills_of_stranglethorn_chapter_iv_page1:52,100,113,131 %$%%((%.(%+&**%%,C%%*$$+&(:%#<',E$*%,.%*',B%*'($$(.&*&$&*\
+item_green_hills_of_stranglethorn_chapter_iv_page2:29,56,74,123,140 %$))+(,D$$&'))%%,B#&)-,<+*%/;(%%/,I%'-,=$$%%)$$%&'%$&*()&#&&(\
+item_green_hills_of_stranglethorn_chapter_iv_page3:59,91,115,136 &(%'.(&;+%$(/%(%%,>*'%$-*$'',?$.&*(,=%)*%,B$%*%((%%'%&$\
+item_green_hills_of_stranglethorn_chapter_iv_page4:25,73,117,174,194 $$'*/,B&%$&(%&$-%.)$%'(,B)%:%**$+%$,K%(%$((-$%+**&%*%%$$,C&*'$%,A&&)$%+'$%(%\
+item_green_hills_of_stranglethorn_chapter_iv_page5:36,106,130,153,196 $%*%%%'%'+(,C'&(%(-'$?)%(%'*%$+)$,G&%$)$$'',@%(&(%+,;&&%%$'.&)+*(,A&*$(('(%&''%(*$\
+item_green_hills_of_stranglethorn_page1:0 #$()%=&.\
+item_green_hills_of_stranglethorn_page_10_page1:36,62,86,149 %$(''$*('%,G-(''%%,B&$/%,H$$&*%)&-&$(.%%&'%)&#-,D$%&*$$'')')\
+item_green_hills_of_stranglethorn_page_11_page1:76,126,168 $%#)/<.$%)*#&'%%-&&)#&&(&,C#%&$)&*(%&<%$('%,D%+&+&))%$/%,C$(%-%(-&$\
+item_green_hills_of_stranglethorn_page_14_page1:51,93,160 $%''&*%%=+'(*,F)&($.-&#/(,B$&&(%%'$+/.$&*&%&&:,L'($%*%%**&%-&=@(%$*'$*A$$@#&&%;%+%'$)+/$/;\
+item_green_hills_of_stranglethorn_page_16_page1:70,95,152 %&+%'/)<))$%*/#%'$$*,C$)('*(,>#))$=(('/:$%($(,@&$'$$.%(*<$$)())#++)*&&%\
+item_green_hills_of_stranglethorn_page_18_page1:30,66,99,157,198,223 %%'((-$',@%)*/$&%)*,@+%)&))$'%,@%:&&'(-($'.(&%#-,C$'%+*$$$--%&,D$(&*'%%,?%(&&%#/)(+$$).*%\
+item_green_hills_of_stranglethorn_page_1_page1:58,115,159,219 #$))%=%((($&&$&-('%,@($&(&<&)$/:%.$(,>%.&-*&$;(,G+&''-*:'(%.-,L%$$-C&(&(&\
+item_green_hills_of_stranglethorn_page_20_page1:49,99,165,204 !%(&$**))+$.,L+).%%(-*$%;,E$.+&$<&&-&/'+<$,F*%)-&'.$$,G$-'#*>$+&%<%(*+&&&&&/$%;\
+item_green_hills_of_stranglethorn_page_21_page1:68,120,166,233 %$'($+/#%A%'$%*).&%,H%+($-($-$$.$%($&,E%'%.))=&&+,C%)+%'.($(>+$)$>&%%,A$%+$''*%*%(\
+item_green_hills_of_stranglethorn_page_24_page1:40,81,147 $%/'*&(%':,@/+'&%)%*%,I&-&&$:$(%;.:/&',F%)%%%\
+item_green_hills_of_stranglethorn_page_25_page1:51,110,126,144 $$&%)($+)%.%++&$,?%%>$%-'(/%$<),K$+%,@%(&,D&.'($#(<$+(#'+\
+item_green_hills_of_stranglethorn_page_26_page1:32,59,76,125,142 %$)*>',B$%'&)*$&,@$%(+,=-)$/='%&:,F&'-,<%#&$)$$%&'&$&+((&#&%(\
+item_green_hills_of_stranglethorn_page_27_page1:58,92,115,137 %($'/'&?+%$(+$)%$,@)'%$-+$'',@$.&*(,<'(+%,B$%+&(/%%'%&%\
+item_green_hills_of_stranglethorn_page_4_page1:92,156,172,224 #%$'%.(.+$=@(;'*($'$%+($,J%&('&)%-%&*-&''%$%'%,K&%,F%+$&*%&'&%#/-$$,M&%%)%&?+()$$)+%\
+item_green_hills_of_stranglethorn_page_6_page1:107,141 #(%$%($:-'$-%$(*D&)%&+'&*&-$*(+),A%$%'.&)&+,@%'-)+(<$+(:+%%=%.*.+(&(.\
+item_green_hills_of_stranglethorn_page_8_page1:50,118,167 #)%'B-($(*%.,?(&%%$*<)$&%)(*$/-%%,I.:-)%%'($**,A*&$&%'*)&''$-%+)\
+item_grelin_whitebeards_journal_page1:42,75,115,162,194 #-*%:%$&*%-(,:%(($*&+,H%&(#&-(&$(&(%*%*,%'))(>)'&&&,J#&&&.+$#&,D%((+%%$)?&$$:\
+item_grelin_whitebeards_journal_page2:59,85,95,117,180 #*$&$($%(=%&'*$+($(,D&'%&$%$)%#,@'(,**#&),E')%'')&%'-=$$'%)&$$,I<&()&$-%&*%$-*&($&\
+item_grelin_whitebeards_journal_page3:58,84,145,176,247 #(*&$((&$/&%)%%$+$&#&,C%+-%),C$<&&$$+%*$$($$$($$),U$+$%&)$*$,D%*$'*%+B%%%':%&%'('$$,F)(*$&%'$\
+item_grelin_whitebeards_journal_page4:31,54,65,71,83,161,213 #&&$)%'%*#),?).),B,B,/(,?)?)-&+*/'(+&(%<&$(%,@(<%+%+'$($*$&-,@%&\
+item_grelin_whitebeards_journal_page5:34 $*&%&)'&,L#+($*&%''-$*%%('\
+item_grelins_report_page1:176,229 %$)#$($$-+$%*(%+(-%)A)+*%%'&$%)+%+#%-*$$-*=$$;%'*')(%*-$&,@>%%#'&%$?&(+*%%,?'%+%;*-\
+item_grelins_report_page2:95 %*-%@(&*')%%+($$E$$/$%)%$)%),?'(%'-%$-'$&&(\
+item_gryshkas_letter_page1:33,66,83,135,177,182,219,228,257,278 #(>&)&'&,>&/+*%($(,>&&&%',;&%$&;$&&$%%$)$%('&*&,@#&&&&$$&;**(%,@,-&*&#%$%&;%(#,B&,:*$&'&%'&#',?(((%&,?\
+item_hallowed_letter_page1:59,101,159,213,268 !'-$$<%$-$<%-$&-$$,@+$/&(%$('%%$*,?=%+='+(%+:&*,=$%(%.%'<%%(&-%+%&,;&$%&(;)$$$.&%*($%$'%,>+;(\
+item_hallowed_memorandum_page1:77,129,178,213,253,275,299 #&$&%#<%&&&;%$G%('))(%,H&(&+'.$&($($+$%,K%+'$*&$+(%+%&*,B$&&%%%%)%.$,G'%#*:&$%%',N)%&&&$,B%$$$($;($$,(+:.+\
+item_hallowed_rune_page1:77,146,213,237,260 $%$((*%*%&/'('.($.($&%%/,B%/)(/'($&)%;)'((,N%&%%'(%-''$$)($>''&(&%,D(&%&%$,H%%$$&%;($$,'../)\
+item_hallowed_scroll_page1:42,90,127,172,199,239 %(+%%)$&*$%=,?'&&(&$-$&&%(%&'*,B%'%&**&(*$%,A%&'&/%*$%&$&(.,A$*%&%&%',C#%%%&%$*/''%&$%)%,+/+)>+\
+item_hallowed_sigil_page1:34,77,148,208,254 '%'&*(&),G%.'%#&.%$'(,M$'(%)&:%-$)(%$%($':%&.,B&&%$*$$(&/&&(%%&&&'')&,B&%%-((.B$%),=/(\
+item_hallowed_tablet_page1:37,102,151,177,225,252,278 ''('+%.%&(,=(&(+(#('&$*%('<)&',J$&$%*%+&+$'.&,L%&')''',?%A'&(<'*&&,D&*%+'',A$%'(&%&%(,>;*\
+item_harthal_truesight_page1:0 #.<(:#%-.-%.>)$%);-**%.)%\
+item_hatred_of_the_centaur_page1:92,154,213 %$%*%*/%&&%*?%<=(&'''$-$$,L$;-%.$%-%+($$;%%(,A%%<+%*'$)%%+$$))%$,E%).&$)$$--%$(+'\
+item_hatred_of_the_centaur_page2:66,124,174 !'$*#%(*&%';$+**&+,N%$$)*#%-'$*$.+'%,Q/%/%-''%/&$,I&$+%-(%%/+$'@$+&&%\
+item_hatred_of_the_centaur_page3:85 #$:')%'':-A%)&*-%/.,I$%('&'(&*.$%++%$:&($'*&%+'$%\
+item_here_lies_king_terenas_menethil_ii_page1:56,105,138 %&)'@/)-*'($,E)%&)+)%&'//&%,@%$)'.%%($%,A%%**(*$\
+item_highborne_astrolabe_page1:93,162 #-&&--$C':<&-%%-)*((+',@&.+%.&+%@-$*$/,K'++/.&'-((*$;\
+item_hildelves_journal_page1:65,100,129,170 #-/'*$>&&'%/&$%'*,E$&.%)%(%,M&/%),N%$''$:&&*$&(,E+A-.)\
+item_hildelves_journal_page2:32,83,128,183,191 %')');&),/%*$:%'*$$*$)&%$,J($%(&&($*+&$&'$;,->&$*&*$&$/*'$,L%(#,):%&#\
+item_hildelves_journal_page3:79,101,121 #))'./)%?%*&&=:%%&&),>$&'#(+,?$%%(,H%(&''%\
+item_hildelves_journal_page4:30,116,187,226 #)-&-$(,@%'%)%=%$((%'#'($$-*&;%$&(()%&&,A%%&&($(';*%(*?$&()&*,B%%%&&%-&%)),G$'%$&)&(\
+item_hildelves_journal_page5:34,80,131,179,213,257 !(<%**&',?%)&%B-%+$%',D$%%*%*&$*&*%%*%*,E%'$&-(&)(*('%,I$'%('%$)%(%,D&$(;&(*&$'&(*,;\
+item_hildelves_journal_page6:57,81,107,140,158,191,211,224 #(:$')'.<#&%($$&,H%$&((&,C$&'(%%%,H$-*&)$&#*&,<''*,@(.$'&''$&',?&&$&&,A%'(,/''%+&\
+item_hillsbrad_town_registry_page1:136 #/(<($)$:'.*%($-$%=.%$(=(+;%;%(*)%,L*)$(-&-$-&(($$:$$)+B$'$+$$*$($&'&-%&<%$%).\
+item_hillsbrad_town_registry_page2:43,82,116,142,169,195,221,261,278 #:-A'),K<(C&),D*+;%),J.+&(,C.*%),F))&(,G.)*,G+$<--$($,E*)),:@%%\
+item_hillsbrad_town_registry_page3:31,73,98,121,151,187,216,254,284 #.+-,M-&;**$($,I+-&),B+/%),=*+-,M*(('+(&(,D+**,M*(('-('(,F)/*,M))((+('(\
+item_hillsbrad_town_registry_page4:35,75,102,140,170,192,217 &./-,O*)('-)(),C(:(,J+(('+(&*,F/:&*,C-*&),;*+(,H+'((+('+\
+item_holia_sunshield_page1:0 %-;/$$-/:'*$-\
+item_hollees_note_page1:84,119,162 #)&=&#'''%$''*)$'+*(-*$(+,F$'&%%'/$%(,G$+>&$$%($%(&,F-$''(\
+item_horatio_montgomery_md_page1:34,54,112,165 %$)$%'+;$<,(/:,=(:<.A$)%&$$($,C$%%)%-;%'%'$=$)(%$%,);A=C=:>-F:%%\
+item_horde_catapult_page1:0 !&-%%)--%#.=%'';)%)(&;/\
+item_horde_military_ranks_page1:0 %(-(>(../.*-A.(:);=(:*:+)\
+item_icecrown_and_the_frozen_throne_page1:48,155 !:+>(/&&$($,A%+.+)$(*%-'$;*/%F*.()&.,K%*-+%.&%-?)%+$;$:.-**)\
+item_icecrown_and_the_frozen_throne_page2:98,207 #&$:$%-=/)$)&&+B%(%)%:*,Q%()%+%(%)/>.'.%)B%%)().'&),L&--($'*A%'&&%*#-(%&**.-\
+item_icecrown_and_the_frozen_throne_page3:108 &%$((-&(;'$:/@%.$**.$%*$$-,V$$<.-%)&-$&=\
+item_icecrown_and_the_frozen_throne_page4:88,141,230 $<*$+%-(&&;&'(%+@'&&),N/$*&&(;%(%+'$*,B)(/*%$.&=&)<%'-)&+%;,G/&*&/.%+%$&%(\
+item_icecrown_and_the_frozen_throne_page5:87 !$+;$&-*-%)''B%$'+-%&:,F%(#%-(&-$--&(&%.&$\
+item_icecrown_and_the_frozen_throne_page6:87 $'$)<..$:&&)%-(?)*.%,E%('%**+&(%%(&&()%\
+item_important_blackrock_documents_page1:108,139,178,194 $G$%&(.('&+C%)+%&(+)&)<($*%,E&'+(-&,E%(%B+%)&,A&'),>\
+item_in_loving_memory_page1:0 &*(*K-\
+item_invar_onearm_page1:0 %--%((-$$+-+$?<'#%)%\
+item_ironbands_progress_report_page1:83,135 #..&C$+<;&%%+%%-.$&),@#%.%%$((&%&$'*%&-',A'.&(.&%&-+/'#&+A*/%#%'+%-*=%'\
+item_ironbands_progress_report_page2:27,120,172 #&%)&,O%</-):$'/$)&.$%(<'$&#*$%+$$,A&%*%$)B%'*$(-',='+%*&&:.)<&$)+$%&')$#(($+%$\
+item_ironbands_progress_report_page3:34,83,136,164 #.%&.&*%,D&+$&:&-+%*$&,H#&&$:$;%:&$%&&-,D'((*$%,FB;;\
+item_ironforge_the_awakening_of_the_dwarves_page1:106 %$&):($+/A';($&=.&(&*$(/$$,L&)%+=%$+$%>?&+'&(%*)$'\
+item_ironforge_the_awakening_of_the_dwarves_page2:59,152,238 #%$(%*&$(%:?&)&),I*&$)$%'?%)*&$'=%).(%).&%%*,F>/A(%%)$&*+?&%+*((%,F.')$>&)+&)$)'+\
+item_ironforge_the_awakening_of_the_dwarves_page3:74,124,190 !&%$*'+:%+)**.*%'=,G()'%&%+>(&,Q&**&.%)*?$'-&)%'%,C%%*)\
+item_ironforge_the_awakening_of_the_dwarves_page4:74 #).:%)$%*($)%?&*&&%*,H*)&%-%+$$(E&+$*+&%+*$$\
+item_ironforge_the_awakening_of_the_dwarves_page5:65,137 %%(&+*?$+$+%($$+.,E/%($'+=$.-#*+($'$%,L)%(&()$+&%->)\
+item_ironforge_the_awakening_of_the_dwarves_page6:87 #$.&*:&+.&.(%%($..&+%*,K-&&+&%?%.+/%%*$&?\
+item_jitters_completed_journal_page1:98,177,226,245 %&*$*$')&)%(&&#&='%*%%*)&'-#'*'$+%,A)%%$%%+&*%#*A%)%'$&++$-&$,C$(#*((+&$*$$(%%$(,E%#&(,C&&-$&+%%'\
+item_jitters_completed_journal_page10:75,133,152,186 %%(-$$)$*$&.''&)%%(&(%($'*,C(*)%;%$%*$%$''()&*,B%%$$(,D$$$('*&-%$,D$&'&$&&'$-$&%$&=%))%/%$*)'+%$&%%\
+item_jitters_completed_journal_page11:99,167 $<%&#&$$%&($('*?&(*&A%'%(+%-,M&-$&*&'+$*(-*$($*&-,D$&(/'(%''.&)%+%*-$%&$+='&'*%=%%%)'%\
+item_jitters_completed_journal_page12:73,123,199,249,273 $%($-$$%++$$)'+&=%%-$%'&,D$$)()*%&>$%*$$,H**%&$&&+'%%))$+$C&&)$&%(,A$&$%'+'$'%%)%-)),C$'&%'*,B%%*&')*\
+item_jitters_completed_journal_page13:76,93,177,246,266 #$''$'%*;$$%&')=$&;%*%%*$,B%$'$',=%$$'()$$(&=&'%$&$+<'%$($($*&%',E$.%%%&$%<&%%&%+))%$+$*($$,?$$&+%,A$'$%\
+item_jitters_completed_journal_page14:34,49,66,123,149,167,228,236 %&>%($$(,F%($,A&&,G%&$%*%--$$%%*%(%(%#%%(,?%%%'$&&'$,B%**,=%'(&&$*-&%(*)-%?,B&',*%$<%:%#%&$)((('\
+item_jitters_completed_journal_page15:35,51,93,128,158,198,263,280 $%$'%=$%)&(,=%'',B$'%=%((%$(&%,E$$:$&&$*'%%,C%%$:%$*%%,A%#&:%&%**%),D($%&&#*#%/$)+%))$&'(&+,B;$,?%%\
+item_jitters_completed_journal_page16:38,77,110,142,194,250,285 #&+=$%%&*&,D*%((+%$*$*,C%'%%)#*)%((,;$&+%$+(*,B$((&%)($/)*'$)',B%)&$*A%#&%;(%)%,F%$('+$(%*&%,@%$\
+item_jitters_completed_journal_page17:43,88,136,195,241 &((((%#;$'&(,C%'%)'&%($>'),E&#&+$&-%()-)%%%,A%)%'$;&')$$;%#+(-',<(*=%.$#(%&*&,B%&&'%\
+item_jitters_completed_journal_page18:55,118 %':$*+)<%$%)(&&,@$(#&(+)%':()'%<%(&,B(\
+item_jitters_completed_journal_page19:26,93,122,159,192,242 %$(+%),B$%'$&<%'%*((&$)%)$'(*+,B#%''&)*&,B%(('*$'++,A((%%%%$%)%&,C%'((%$$&(/$(%%)($$,B$%$&&'%>%%'%*''(\
+item_jitters_completed_journal_page2:55,78,121,169 %$+%%)$'-;$$(%(.,C<&%$($,;(*%-+&(%%-$,C(&:&*$&((%*$-,A%'($(%*#%;*$&($($%;%)+'$;+(($(&*\
+item_jitters_completed_journal_page20:58,100,170,227,261 %%'$&&((&($=(-&(#%,G$$'#%-(%)-&*,D$)')(''()<%$&%*/'-%$,C$$($.%$&%'%:&%$(&$&$%$&,C':$&$%*%$'%,?&&\
+item_jitters_completed_journal_page3:61,84,110,194,221 %$$$($&:#&$&&&&'$'&-&=,@&(,Q$'&%$$+#',?$&&&%$%'%)$$$+&%&%)$>*%)%($&/*&,A%'+%%.,A#&+$$\
+item_jitters_completed_journal_page4:44,99,192,236,273 &'$(&=$-*($,C(&&*-<$$)%%+')$,E-$(+)&$-*)&:$-%*))#&-(-&$($$,A.<%$%%%'%)$&,H$'%$:$&*)$&$,@%\
+item_jitters_completed_journal_page5:66,96,128,202 '%'$$&>)&((%$(%)($'**,B'$)'$')(,B%.*:(%,A%$)$'&'$%*(&(%='%'.')%*%,D%&$*$$%'*%)&\
+item_jitters_completed_journal_page6:26,77,105,139,166,206,263 #$$&'&$*',A#%'&<('%'&*%(&%,G%-:&&&,@%(#%'&'&*'),<$'#'$)$'%$,B$'%$)<$$($(%),?%%$($&&%)%=%($)+&#(,E(\
+item_jitters_completed_journal_page7:39,108,140,202 $$/$%($(%)$(&,C)$%&'%+$%-(&'=+%'*%',F$&)%&-&%%,E%$)$%%''%(%+*%)&*)%(),@&%$')$$>&$($$$\
+item_jitters_completed_journal_page8:59,130,179,229,257,273 &'-$(%+>#&'$+&%$'(,B$'#%($$;%'*)%*&$('&*(%+&$,A%%%$'&&(=#&'(&'*,@%%(%%/$&%%$(&-&($'%,>*('&($$,B&%),@%$)%\
+item_jitters_completed_journal_page9:51,109,123,158,177,229,256 %$%)($*#%;*'&(%,I$(&*%*$%;%)$+(&+%,C%(,A%%$)'%'%*,J$&&*,B%$&%(%$(%/$'(&($-$$,B%'(*&(%,@$'$;$$&')&\
+item_jordans_weapon_notes_page1:60,125,140,179,235 #:($&%=&$'%)')'&&%(',<&(&($%:&$&)'&$&-*$$(,N&*-%,&$%%%=)$&%'$&%,A'$%'$('&$*%$$'$)$()',L$%%%'$'$((+%J'&($*&\
+item_jordans_weapon_notes_page2:148,189,237 #('/&))$%*:$*)/$/&$.$$>('$$$:%'$&&/:%+($$;%(%,G%&(()''('/,D%$((&$*)'$'($%+$&,B&'$%)$$;&%+;&&\
+item_jordans_weapon_notes_page3:83,131,200,224 #<%'&$$-%E$*&%)'%'=(+,I%'$'/)&%'&%+%&,I%.$.$%*%-&$%&A&$&'$')&,A((%($$,C%$&&*$(;$&#)&'($'&\
+item_jordans_weapon_notes_page4:92,199 #+()'%($$)%*@$'$$('<'($++%,O%.'(%+%%(*%$'&$($*$*&'(*.%A-&+&=,>%&(&$(%+%&$'';<%('%%(*\
+item_jordans_weapon_notes_page5:38,134,184,229,268 $))%+)')*,C$+%$&>%'*(%$)&@%%%)/$&$&*$&)%%,K(&&)<&#)%%%#*&%,H$&&-A&$&)'&,F$'%$%-$$(:$$,F($-(%)&*C&%+$%(%)\
+item_jordans_weapon_notes_page6:98,161,215 #$)'$&%*&&:$)&'&(+@$()%&C*&&,H$)(%'-+/&&%)'$&$+$&,H$*%$$.)-%''$&),Q&'%-.&'/#)((B$.+&)$*+$*$%(&\
+item_journal_page_page1:52,134,170,297 #$'+%)%')+%&%%()$(,@'(%+&@&*$%.)%)-%'$*$$+,M%%&'*$$*)&,G'@<=%B%'+($+%/@&&.;+%&+*%-+$,?/+&$\
+item_journal_page_page2:35,81,174 $.(((),L('%(%%$(%$%-$%+,H%$-#'&'$%-'(&(&<&$'('%$;#+))$,N%%$'&.&&&%%;-%\
+item_kearnens_journal_page1:44,90,139,176,222 #%)$'+&$%<*%&,B%#%)%+$$:$-)&$,E$%&&)-$&%$*)'%$,N%(%)%%*$%:$,B%/&)$)&$%)%)$(%,A>B%($*(&)'($$\
+item_kearnens_journal_page2:50,111,173 #%%:%&A%+&*&%,C&*))(&$($%*$&)%$*%%),H$$''%-%.)%$))%&%&$'%*&,A?&$)$'&&A%+(+$$%/\
+item_kearnens_journal_page3:83,163 #$&)&.%&&+&)($%=$+*='$/$%,@%+$%'($&*?%.(.<%*.%$,J+(=.*-D\
+item_kelthuzad_and_the_forming_of_the_scourge_page1:75,165 !%$$-%-=+*$:&(%()*+&,G'+$&&&-$DB%&%$+*$$*(/),J$%&-#+&+&%%>%-%-(%\
+item_kelthuzad_and_the_forming_of_the_scourge_page10:91,194 %$$*/?(+)<%&')*%<;-%,I$%<(%<%)%<<%-%/($%()'+%/),M$%($$+(%)%@>'&%)%-&%/%\
+item_kelthuzad_and_the_forming_of_the_scourge_page11:86 #&>/$>$(('$*>%&**+,V-&?'#(%.:.H@(>%-%-%A%%&%)++=\
+item_kelthuzad_and_the_forming_of_the_scourge_page12:0 #%;.&$)>&('&L*$-.')&><&+%*\
+item_kelthuzad_and_the_forming_of_the_scourge_page13:30,77 #%(*+*,E($;*.%>*,F(%%>%.%/%**%.$%())\
+item_kelthuzad_and_the_forming_of_the_scourge_page14:58,102,153 !%.&<''%)%%))$&*),C&.$$/%B(,I$%)+($(+-*$$,Q<('$(*-((($%?%'#&)&$(%;&*;&$($$\
+item_kelthuzad_and_the_forming_of_the_scourge_page2:103,186 #)$(&%($$-*%%+@$%/&%%($&*;&@,Q')$+*&A&.*&$&;*%-%$:,G-%$+)&&-&(%)$++$%+?$+*%(&$)&%/-(\
+item_kelthuzad_and_the_forming_of_the_scourge_page3:89,161 #)*&.$/-==-$($$*:%(.,I+&%()/)%&<%(&*/%((&,C++&(*$((&=%+)%+*%\
+item_kelthuzad_and_the_forming_of_the_scourge_page4:97,144 $.&++%)&/%$)?&;)($.;+&,N=':%)%:%/,?%'%.&++&$:()&%'.%/\
+item_kelthuzad_and_the_forming_of_the_scourge_page5:79 #((*%+($-*E=+(%(-%,B%+.:*-%&*&&*:/&&=%'$&\
+item_kelthuzad_and_the_forming_of_the_scourge_page6:58 #=/('$))%(%''$$)$$,D-$%**'&$>%:+)$++%(&*%$)($$\
+item_kelthuzad_and_the_forming_of_the_scourge_page7:35,98 #$((&*%%+,I%+>>$()%-%&+&,M*%)*%=<.&)(;%'&%($*%'$&.$&+%('%$\
+item_kelthuzad_and_the_forming_of_the_scourge_page8:63,187 #$'%/+&A?(</,@&*((;*%)'(&)$;%@&(%>A*$:&$(&*&,L=&%&&A$''%$')$'-(%+%#'.%''\
+item_kelthuzad_and_the_forming_of_the_scourge_page9:108 #=*%:$E$&$($(+&&&.%.$)#=:$;'%,?$.%%'%'$$<+&/+.%-)%?%.$'+$/%\
+item_khazgorms_journal_page1:84,130,199,238 !&=%(:%-.)'%&/)'+-$',O%*');&.)%%,G%.%&')+&%)%*)%)%($),Q%.%$+.&&--,.($%'.&=&$):%.\
+item_khazgorms_journal_page2:26,151,224 !%-$(*,D(()%%?&%..$=&+>%*$*.=-%*+&$'),N$(&%+$A&&)%%(*/%%*$$),J$;&*%%)$(%-&$')$%(%$$\
+item_khazgorms_journal_page3:71,214,235,265 !%'&&%(%+)+&'(%$*$''+%$*,H'&&&;.+?$'(%'-%%%/%(?'&$;+$%:/$;$)/$'*,C.$%,F&$'($%'*$,D$&)&'(+%&*\
+item_kiljaeden_and_the_shadow_pact_page1:75 %($'$+(&=/%.(%*(%.'%*,@%(=)'$%+?&)$)+)-%\
+item_kiljaeden_and_the_shadow_pact_page2:31,100 %&+$%&*&,E+.$%)$&)$*->'%)'''%%,B$$)-'$%&'%=&($-&#':%%%&(%(&'/&$*'-\
+item_kiljaeden_and_the_shadow_pact_page3:71 %$%$&'&-+$')%@+-($(),E'%$;>($%*I*&$-$$+\
+item_kiljaeden_and_the_shadow_pact_page4:94 #%*%-)%(-%)%;&$-<*)*'%**)%,B/(%*-&(.%(%).$%$%:\
+item_kiljaeden_and_the_shadow_pact_page5:58,139 %$$&::&%$-'&&:%%(,D%+%*&+?$'$(&&:)'.&%+%(,D&%(*$%=%)())%-*&&\
+item_kiljaeden_and_the_shadow_pact_page6:44,119 %()%-'%:&#;,A-''.$&)%&$)<$%-'-%$*$($,A%&&:)&%)%%*%*@*+$*\
+item_kiljaeden_and_the_shadow_pact_page7:70,133 %/%+;/+%+)$%)&)&%*,C$):+'$(-%)(-+.,E/).**%-$%'\
+item_kiljaeden_and_the_shadow_pact_page8:67,126 #%''($(*%*=$+%$'-**%,B$(&('%-(&+%-&*/,F-&#&'$)%%>#*&*&)%\
+item_kiljaeden_and_the_shadow_pact_page9:119,192,266 %A(%)$)%'/):'$)>%++&;$-%(&%$++*,E$&$(&(%*+@%*(%+%+'%*&,B&;%*+&'%((%;);((**,A%)+&*'%\
+item_king_llane_i_of_the_house_of_wrynn_page1:0 #('##%)%)*($;.%\
+item_klaven_mortwakes_journal_page1:0 $%(*$&)%%*(($&*>$($/%\
+item_klaven_mortwakes_journal_page2:39 #%$%/#%%.%;,C+%\
+item_klaven_mortwakes_journal_page3:15,73 $$#(,@)%)$'%$$%'*>$'#%$('#',C%%(&&*)@$)$-$$&')$\
+item_klaven_mortwakes_journal_page4:31,51,70 #-'%'%(&&',<%+-,?:+,>\
+item_klaven_mortwakes_journal_page5:14,27,44,60 %,F'&,=%%$'&,?$$*,@$&%%&%$%%%\
+item_knights_of_the_brotherhood_page1:0 #(&(%-*.&'&)(%&&)&%E%($%;*B&/;')\
+item_kodo_skin_scroll_page1:41,82,146,199 #$(/%&*%%$'$%*,B%$%*+%.%&$)*,@'-$&'%+$$+>$'(*%%+,D&$+$$(%/%$(&)'&)%%,C$(%;-&\
+item_kravels_parts_order_page1:0 $('K&&*+-/.(%?-.CC))/)>((-(-'):\
+item_kravels_scheme_page1:64,136 %'B$($')'%$-$(*&%)%$,B$$)$'&$&($$-)*%<)))%$*$',D$-'%.*%:)%(()+%$&%%*$;&&)$%\
+item_kravels_scheme_page2:53,95,144,179 %$((&&%(%*<$*+,H%$&+&')$)%$(%&,D&+-'%+$(*$=%,B$#%'&$&%)%#'%',B>%&%$)$($($$$$')?&%')%($(($(*&\
+item_kravels_scheme_page3:49,86,137,194 %$%%+''%$'.$''$.,C$&%%+$%%*%+&',>(&('=%'&(%&%'$'(,?%/*&)$)&(%)&%'$'$)$,C(\
+item_kristofs_report_page1:70,138,188,238 $.C$$&*%%+%'*:$%&%$/,?$%)%*$$+%(.%&(:$#&&#-'$(,A/$)$$'(+&'+'($,E$%+$&$&<%&%$&(&.$%,>\
+item_kurdran_wildhammer_page1:30,53,118,135,163,195,220,237 %+/+*,?*+$&(,?-$$)(/*%%*.&)&&'.$,A/,D$&&/)&$,A%%&')*(%,G((&%/,?%($%/(,$.//)(%(\
+item_lady_mara_fordragon_page1:74,96 $'*:'-$/+#%A$(%:'%',A$%$'($%,B&%($$\
+item_lairds_response_page1:26,65,140,181,218,248 &.$$&$&%,@$*%*%-%'&&,I(%$)&$&)&%A$*$;&'&)$'%)',B%&%'#&=%#$$(%*%,?&%')'&%'($&$,D$&$/&&)&$,A*$@\
+item_legacy_of_the_aspects_page1:68,137 $$$%$&&%+&&-$&*C&$&*'$$,D%%)*%$+'&>%%(.+&-$(%,B%)%*%<%'-$($%%.$%=#&%%$'&%%($':\
+item_legacy_of_the_aspects_page10:81,163,225 #@<($:'&=&&*%-%*&&$$(,D%(:%;$%+$$:$$&/$$=*-($),B&(%.&*#>$$%*.$)%)%,B$&%)%&(''#)$$((\
+item_legacy_of_the_aspects_page11:59,94,176,225 $%&++#*A%$&*:%),C%)=$)%(&,B&(%:#'%%*%%(<$%*%(*$;$($$<,A.$$.$+&.%%((%,E%%-%)'%:%+&$-$%&\
+item_legacy_of_the_aspects_page2:41,77,116,192 $&$$)#')$&%&+($',>)$-#%.*$%(,@$%&%'*%$&%(+&$,B$$(%%A$$&$-%&-%&'*)$%.%$&(,@:%(&*(&*&'%%&%\
+item_legacy_of_the_aspects_page3:47 #$/$'$%-$&&&&&+$$,B$&#&)=&$'%'+%%$')(&%*$()\
+item_legacy_of_the_aspects_page4:77,123,168 &EA%)%-'$$=&'%<%%,F$&'$%-%%-%)$-&%,A%$&%%)%'&&)+&$(%,C$'>($&)A&)(&&\
+item_legacy_of_the_aspects_page5:0 %)&%'&*;%$+/%)B$%$&&%(%'$(.$$*\
+item_legacy_of_the_aspects_page6:40,64,162 &()%+/*,L%/%),C&%/=%>$*%+$%)@*$%:+$(+%$'%,E+%$#%&-%+.&*&'(\
+item_legacy_of_the_aspects_page7:48,99 %C+$'%$*$*$%,G&(($''$$*;%%$&$&(%%,A))'%($$(<$%*)$$(%$;?%'#*/%%%;$++$\
+item_legacy_of_the_aspects_page8:55,104,204 %H<$&$&*$*$$,L&$%:%+%+$-()%&,B;-%'&+$+.$$<$$)(%%(($$*?$'%(+,D&+($+%.&%'%$:)(%/)$(\
+item_legacy_of_the_aspects_page9:65,137 %*$$B$(;'-**')$,G$)%$)$(+%@'+%;&'%$)((,B;'(+$)$(*$%(;&+&*\
+item_legends_of_the_gurubashi_volume_3_page1:221 %*$%B*(*$$-$%'&--@;E&)/*&$(%(:%//&$$&()$&@$<#&)-$/-&(&#(;$%+,F%$%(&\
+item_legends_of_the_gurubashi_volume_3_page10:33,194 $@$/&),A&&($(#%=$/)'$=+%/?$%%$H$$)/%)$$)%$&(($>%(&%:;$%(,A/-&($$+)'$(%B%(-%<%$*'%(\
+item_legends_of_the_gurubashi_volume_3_page11:16,87 %,K%$*.&C%))%$<%$/)&%,C)%+$$($%*%*&($?&$&'*%%)#'(&(&'B%%'\
+item_legends_of_the_gurubashi_volume_3_page2:87,195,257 %*$&:%**$%<$%')$;$$*/%):$%,A%(:%/*%-&'*&$=&$(%'<')&(?$%+#&,E&$)&&%)$+$*)#&*=%)+,?$&+%=\
+item_legends_of_the_gurubashi_volume_3_page3:36,113,250 $)$=)$%+,E#&$(&&).'%<%%*%*-$-$))$),@&)+$%.'$)%(%=(-$B))$%B%&)$$(+(%D('&)$$),A(&:%/\
+item_legends_of_the_gurubashi_volume_3_page4:121,231 %$*%)(&%.;%$+#'.%(%:($&'#/&&)+%<&$%$$)$&*,?%%%)+&($:%&.$%.(*%//%%*#%/%%(:-&,H%)$%+(:)\
+item_legends_of_the_gurubashi_volume_3_page5:67,148,221 %$$)*$;)&(/$%/'%%)$$,H--$(+%%'+%'$'*)$%)%%.%&):,B$)%%'$$*(%)%+)%%'<:/$$,D($$*)'%$$'$$<#%-%&\
+item_legends_of_the_gurubashi_volume_3_page6:63,147 $)$)=$%($$E$+/$%,E)%(&$)%&%/>%'&%'$$/$(-%$)$)$&,B$A%%*$%.?$($$*'$'$$/$;(/*#%)-&(&#;$$\
+item_legends_of_the_gurubashi_volume_3_page7:108,165,218,271 %%(A$$'%%()%($$+'$$;>$&(%$)/-'%(%,L%''#;'+((*(/+%,C-%$;%*'$%+$.'%,F%%(%<%)+$%(&&&+',A$&)\
+item_legends_of_the_gurubashi_volume_3_page8:88,151,209 %)?*).%J%+%'+*$%)(%&$,G%*(%A$%(#%<%&%-.%%,@(*($)+':&*$%)$$-,C&+(*$/:%/&$$($)%;)%*?(\
+item_legends_of_the_gurubashi_volume_3_page9:18,130,202,238,282 %&',E%.%/'$:=*%+).$A$:$($*%;+%$*$&,A&$$')-%.)&@*$)%')%)'&,@%.%)$)%$-&$,?%.)%$%%($$.('%#,B%$\
+item_lethargy_of_the_orcs_page1:57,125 %)<$((*&*%%*(%.,B%$)'%;$+&($+&*$%.($%*,C%*/$*%('%<'/)$&)$$+\
+item_lethargy_of_the_orcs_page2:69 #&/&%--.'*>+<,J%(%%+/%&*$)*.$'*+&+%%)\
+item_lethargy_of_the_orcs_page3:71,137 &)$-:'$$'-)$+%.*&%'(,E&')%)&$(%''(>&)-$.&,@&&%*/)%\
+item_lethargy_of_the_orcs_page4:83 %%#%)$;&'(%)$$&+)&($++%-(%'&,C%*-.%+-%*$&%)$$+-\
+item_lethargy_of_the_orcs_page5:63,101 $':%'*.;&'.''%+,C&+.$.(#(,H/%($%($)>-)%&&%%%%+*$+*%\
+item_lethargy_of_the_orcs_page6:61 $%;%'&%&-$'/&(&)-%,C<*&)&*:%%)$($&+;+=:$\
+item_lethargy_of_the_orcs_page7:0 %.-%&'*.%&)$<&#.$)/%$../%%&&-/\
+item_lethargy_of_the_orcs_page8:59,142 $&$+&<-%)$'$*%')),C':'#%(=$&$$&++-(%)$'%&(%$%.,A'%)&'/?:>%%%)*&$$%#:\
+item_letter_from_dragha_page1:56,107,174,205,234,286,315,335,349,371,387 #A&.&'%*%*'$-),B%++(%+$&'.%$*%%%,@&&&/$<%$*.$%/-*$$-,B:&$-;,@$&(%%&#(&,E&$%*%(+))%(&&*&&,B:$$'%)$,G%&',H&',A$*%'&&,>%&%(,>\
+item_letter_to_delgren_page1:29,66,125,155,200,290 $*?%%#&,A&)&$)$/&*,E#(%($%)%(.(%:-'$+,A%'-%)#%(,E$(*'(+'%>%$),='(%*$&$$-&:&+($$*):$$%('(%.$,K\
+item_letter_to_delgren_page2:61,154 #%(')%&?&$'%*'$&&)%(,B&$&$&'$%;$$)%@%*$')%+&(($-$/%#(%&%,<%<-\
+item_letter_to_ello_page1:45 !%)$'''%*%+(&,K%%.$()(\
+item_letter_to_jinzil_page1:60,99,150,179,194 %>$%%$(%#'$$&$&%%)#%/$&,G'($-%(-$*$%,C#&*#%%$')#'&$.'%*&$,C#%%%%&$'$&(,C&'%,@;\
+item_letter_to_jorgen_page1:57,94,131,177,233,249,264 #.&(%'.%%&)$)$((,M'&$&%&&&/%',E)($($((%(%%,G%%+$&''%)$;$&,H%$&&'*%%--%+&$%+%$(,A(%'&,;#%*%%&,*'-\
+item_lewis_note_page1:105,208 %=('(%&%)$&%%$<'(+))*';+''')&)$&,?%&+&$&$$(%*-$%%%'$%(%#&($$%*>%$(('%$)&'&&&&,?(?+\
+item_libram_of_constitution_page1:80,112,159,186,213 %$+*+*$*%:#%-$.#%.*%.*,D&&)'(*$(,B'$&$&$*(#%*)'/',A'$+%%$)$,B'$*$$-%,C*.\
+item_libram_of_focus_page1:85,119,169,194,219 #$---*$*&<$$/%-$$/-%*-,E'$*'(*%(,F'$'%&%*($$**'<&,@'$)%%$($,B'$)$$*$,C-+\
+item_libram_of_focus_page2:0 !$*.+)%'\
+item_libram_of_protection_page1:96,133,185,211,242 !%---*$+&<$$;%.$%:-%?-,J(%+')+$',K(%'%'%*)$%*)(:&,@'%)'%$)$,@(%(%$*%,L+-\
+item_libram_of_protection_page2:30 !%(/&+)$,?%%%)%$(%*\
+item_libram_of_rapidity_page1:85,120,168,192,218 !$+-++%+%<$$.$-$$/+%;+,D'%+'(*%',H&$&%&%*)$$*(':&,B%%(%%$'$,@&%)%$+$,D+-\
+item_libram_of_rapidity_page2:0 !%'$.*'.$(\
+item_libram_of_resilience_page1:77,106,152,182,208 $%))(+%*%:#$-%-$$<+$*),D%%)'')$',A&$&%%$)'$$))(;&,A&%/%%$)$,E&$'%%*&,C*-\
+item_libram_of_rumination_page1:81,110,156,188,214 $%*+**%*%:$$-$/#%:+%+*,D%%)''*%&,A%$&$'%*'$$*)':&,A&#<%%$)%,F'$)%$*$,D++\
+item_libram_of_tenacity_page1:76,107,155,182,207 $%*(**$*%/$$-%-$$.+%)+,D&&)''+$',A&$&$&%*'$$*((<',A&%)$%%(%,D%%($%*%,C+.\
+item_libram_of_voracity_page1:94,128,181,209,241 !$+-++%*&=$$:&-$%:-%+*,S(%+')*%',C($&%&%*($$+)(=',E'%-&%$*$,@&%*%%-&,K+.\
+item_lonebrows_journal_page1:51,93,155,197,277 #++&)(/*(%$,O::%(:$)(,C%+$+)'%(.*$%$)-$%*,E:%+$+$($$),K'&.&<=%&'$')%+(-$(+%,J&=)%%*%(%'\
+item_lonebrows_journal_page10:40,63,103,215,240 #*;;/,K''(((,A$)'+>%%*',A%$&$*')($:=*&%)%::%;&+;&+/$$(,G%)(&',F%)'%*)$)$-')&$\
+item_lonebrows_journal_page11:27,57,104,167,209 #(-(*%,B&))(&$,K%$'%(($+%((-,L%'&%$%&)&+)$&'#**$()(,H%)$%+&%$(((%&),?&*$+%*)''\
+item_lonebrows_journal_page12:81,120,185 #('%%+$%'*-=$&(%.$$*$$/+$,F)$%($+(';,E&+%%*%-$*$&<&)'*(,L$/$%.)$'\
+item_lonebrows_journal_page2:49,117,159,188,213,246 !(<%+$$-&+%,O%(%&*&+%&+)$+%%;)-',E&)-%*'(&$),I&$$.%('*,?).)($,>$*)%&$)-,D&&%)-&'\
+item_lonebrows_journal_page3:36,103,136,170 #'.&*&-,I)-)$'($*:+-$&'$%&$:,C&-+(*),B'($$)&+')#,A&$%(*$$>$$'$*'$%-%$%$-'\
+item_lonebrows_journal_page4:76,162,175,198 #$(+#&;(;%<#+$+('(<,D%&)'*$&$/%&%.%%+(%B($'-:=,+%,C$'.*%,=)&(++(#'#&(\
+item_lonebrows_journal_page5:20,34,68,114 $)(,F'(,>+&(($$/,H+%%*$%$)(+$%*,H-&-$'/%).*$$*@)$*\
+item_lonebrows_journal_page6:62,129,181 %**-$$?)/-);,D)/&+.;%':'&$+),J&:$%'%&?')%&*,F*)\
+item_lonebrows_journal_page7:43,139,168 #'-'''(')&),F$(&%(%?%$(%()*/*&(/$*-+'-,K$+%&%%,O&%;$'$&&%'*$\
+item_lonebrows_journal_page8:33,104,231,279 #(($&&%)$$),C%%#=(A'$')&+%*$$+(,K$#**$'%$&-$(*+%%$)%$'():**$*D(;))($)$&,K&+++$=%%**'&,<-/%+)&&)\
+item_lonebrows_journal_page9:46,80,130 #-$&)'%+$)%/$',B.&)$%$))&(,;&&*-$.+)%)%$+,B*#&(&&A;+'-*'\
+item_longwalker_malahs_report_page1:50,142 %/)+':;$&$,K&*.%'-&$'$*/)&-''.:%%'.,M$%%&-&#.(%)>'%+&&;)$+%.)&$\
+item_longwalker_malahs_report_page2:82,187 #(*%'%.=.*%$)%%;)%((%*$$,C$&%'):&.+$+%/)>&%:)'%('(-.),D#&'*$;/&'-$)\
+item_longwalker_malahs_report_page3:36,90,119,165,208 !(+.&.,L%(*&*)&*-'-'(+,;%'/*&)',<$&&&&;&$&%*%&,M%$'-$'$%&''&+,I$(&(\
+item_lorgalis_manuscript_page1:26,55,99,129,164,197 $'+)%,G+%.'',E+*-*;$)&',C)%+-&$,F%*%(*&)$&,E%+'$(+#(',B'&+%+)-&$(&\
+item_lorgalis_manuscript_page2:25,65,105,186,275,297 !%&-$$&%%,A$(*(*$-$%',H%*$$=%$($&,L&&).&'/%<%)*-$*$''*$,S%+'.%(%*)&+%#--=%'*'&)$(*,B%*&%,G%.&%\
+item_lorgalis_manuscript_page3:46,116,135 #$%$)+$$+$&*')&,E&$$(-%+&-))&(/).)(',@'%($,C%'&&&*&(&=$%+$&&>%-;(&='&&'\
+item_lorgalis_manuscript_page4:47,101,154,219,239,258 &@+%$.*&',K%*%<.+&+&&),K(%%)('C:%$)$,G&'&#*$&%)+%B%&*$)),K$''$,G$&%-%,<\
+item_maggrans_reserve_letter_page1:34,93,113 $*&)%')%&&,C!%)#-+*%'')'$('%%'%&,C+''%,A-\
+item_magical_ledger_page1:40,50,81,109,123,186 #%%&%-.)%'+%',:',<&'&#&$()&,G$(%$%%)+&,=?,.%%%%(%$&&*'&-/&%&&(.$$%,<$&&(&&&$(\
+item_manual_of_engineering_disciplines_page1:126,228 %%.=&$&/&)(-%)$.%<&$'-$%'+$$&/$&$*;$-$$,C&-%.%#+)%&'(..$&&.$+&$?%$((&+),D*$'&.&$%/\
+item_manual_of_engineering_disciplines_page2:82,181,229 $+D$)%$)'%*#%*&)-$:$+%)),>&%+$+/$:$<(/-)'.&(*&$&*+%&,E$%$+$/;&.(),E';*$((\
+item_manual_of_engineering_disciplines_page3:86,161,251 $*/%$(%(*%+%*&@-%)(*%(+&,A&*%+:%A%*$%*-$=/%,D)/&-$**%-;&.(&%$($'=%*)&,A%$)%$%'$\
+item_manual_of_engineering_disciplines_page4:94,185 %***$.)&(&%'%'=%%$':&*(($/,M&*.$+E'$)$&-;&%(%($--$%',G$#**%+(:%?&&)$*.'&$&-$\
+item_manual_of_engineering_disciplines_page5:88,157 #-@$**:$.)&$'-.%&&;$%'%,F$*%)''$%&:*&%+-.&%%+&,?''.%%+$%)?%*$/&*%-('+&*>&-%('&\
+item_manual_of_engineering_disciplines_page6:30,85,104,116,179 %-$&#&'),E')$$%(%*-($+$&$'$(,G%$&&&',='*,.+(:'/%%%&&$<%$&%$.%&,<<*>*\
+item_manual_of_engineering_disciplines_page7:16,104,110,185 %),C'&(%'$%():%'%$$$(&&.%*$'%<$&+)%,@),':-F)*+%?.$').$($,/-*C'\
+item_marshal_mcbrides_documents_page1:63,117,175,194 #-C&-%.&-$$.$-,E&+)$&)$(&((+%+,K#%+<.&'))%&%$)%%$,I&.,B&#'-%\
+item_marshal_mcbrides_documents_page2:65,101,157 #;*'+%$B$)($+&*$%,F&(';$'+#,G&(%=%'$-(*')&&*,B%&<$$'<*?'$&%%-\
+item_marshal_mcbrides_documents_page3:54,96,160 #B+&%'$+%-(+$,F)-%)$%(%+(',D($+)(*>%(($&&)'+&,D%(/%'\
+item_marshal_mcbrides_documents_page4:108 #E%/$'@$$%.--&$;:().'.$,Q$%.%&'&.+%)A<-+=;-\
+item_masons_note_page1:0 )/K\
+item_maybells_love_letter_page1:61,142,227,280,320 #+(D&(*<&)*%',ED%(%)%&'%*+%%(%&A%(%%'()%,/*S%&(#')E&'&&'%'%'%,N%%->&&;%)?&,@%$$&($?$%&'%,H'.\
+item_memories_of_valor_page1:85,154,215 $*$($+$$)-$&*%)<%$%*)%$$%)-%$(,A')%$(%'$*&('$?$%+$$*(&$),?#&&($&$):+$+$&.*-%,A&&+%#)=%%)%%%&\
+item_memories_of_valor_page2:54,120,186,237 $)-*%;-%%*)#%),C$%*$.'%$<%(%&%)$$+'$*&(,?%$$%'=(#&<%)&#'$.($($%,C$%#'';%&(%#$'*.$,G%**%$&$)/+$$&'++($$\
+item_memories_of_valor_page3:69,134,174,216,268,328 %*:)&+)(&(%#))%$'%%'%($,C#%&%($&%($)%&?$$;$&+$'$%,@<*/=$(,@)&%%$(%'$'+$$+,D$%'*%%$&$$*%'-&&%%'%,C%'(($'%)=$%')%:&)$,C$*&&\
+item_memories_of_valor_page4:81,135,199,260,303 %(/):'()'/%&#'*$)($-%$+,D&-%%$(>$%$)$()$%&$),>&$)%*$$.+$($''%).(%$),B*%%($%/%'*%#+-(%%%%'$%,?%$%;$&$:&.*,A%''($'$$*)$*.$'%)(%$-\
+item_memories_of_valor_page5:75,128,171,206,255,303 %((.)$$)*'-%%'$-%%/$-,J$*;%*(''%-$*'%,E%+($'&%/$$$($(&,@%$%')$'%%-$(,A%++%-$<$&%+)%,@$&$'#+(%$=)$*(%,@%%*(%*$%@%$$$+*%'$(%%%'#%\
+item_memories_of_valor_page6:64,131,160 %(+.('%(&'$''?%&$&%%,C$*)+$$+>)'$*$%*-&&%,A$+%$(-&,C$$$*%*;%$$'&(%(%%%\
+item_merrins_letter_page1:70,122 %&))+*%*&&&;&/%)$&$*&,?$&'%)/=/.+,E%%&$.'(?>*\
+item_merrins_letter_page2:49,88,113,134,155 %'*&%(%'&%()%)%,I$-$(&.-(,H&/%&,H*+,F('%$,H$+%%&'+=($%':#%)$*$/$:\
+item_merrins_letter_page3:46,88,134,154,190,219 $%&&+$$+=-%$),A$&%))'$)%%&%)%$,B+$&$-;&#*%$(',C&%&:,>)'.%)$*)&,>&%%%).&'&(,*\
+item_metzens_letters_and_notes_page1:43,95,136,194,231 %$*%-A''$(',>%%&&'&>%<(%$$''%,B'%';$$$(*'$$$&,@&($&($@%&($&$$))$%%$.,=.%&%*$%)(%,D%\
+item_metzens_letters_and_notes_page2:41,109,155,213,221 %#%%$*';$&$'%$,E%*+&'*%)$=%$&&*$(&%'($,C'%(%-)#%$(&)')$,B&(%)%+&)$/)$''+%$#'*,/,>%+\
+item_metzens_letters_and_notes_page3:76,150,186,255 $&('&''&%(#&/'$)?&$)%&$+*,A$%&%'(.$$&%.(!;($$)(.&$&%,E'$*$$(%-*'$,@($&$+%)$:&%')$#/*(-)),AA\
+item_metzens_letters_and_notes_page4:103,138,165 $'(&)&+&=$$/&:&'%%=*:*+/+$,E(-$:(*%,C$$&$%<%$&$$,/+'*(*(+\
+item_military_ranks_of_the_horde_alliance_page1:31,87,141 $+*$$($+,C#'*$%&(+$$**#%:$$),F&&$%/%%.&&)%-%-,G%$+%+$)$$.%$))(\
+item_military_ranks_of_the_horde_alliance_page2:0 %-($&'*;(/=--+\
+item_military_ranks_of_the_horde_alliance_page3:0 %))$%))&=/'**\
+item_military_ranks_of_the_horde_alliance_page4:0 #(-.(/*+-(\
+item_military_ranks_of_the_horde_alliance_page5:0 %**$%:+=**<+;-:\
+item_military_ranks_of_the_horde_alliance_page6:0 $*)$%G):C<H\
+item_military_ranks_of_the_horde_alliance_page7:0 &:/:-:+A+:\
+item_missing_corporal_keeshan_page1:98,198 #+-=*)($()$/@*+&-$%&)(':,B%$)&+-$')%#*%($$.;($>(*#%)*$$),M&-$//*&($$-$+-'%-&*\
+item_mists_of_dawn_page1:50,102 $(%&$+%(--%%*)%,A&$')&&=&&)+$*'%,C&$%($%)'%(+&(%\
+item_mists_of_dawn_page2:46,90,149,208 %$/'()&%)$&*&,E%)&-&='*$($$,A$*-.%+'(%.%%*+$%,C)%$)$$)%%+/&-&&&*$$,C)%')(''(&$')$$\
+item_mists_of_dawn_page3:73,124,173 #&$(&((&%*<$/***&)%*,H)%)$&(:$***&$(,B%:%<)$&*$)$&',F)#&)($)&*#%((.%%)%'&(%.'%+.$$\
+item_monument_of_remembrance_page1:84,105,128,141 %$.$$+(.)?$&$%:)$*#&/&-&,B&%*&$,A&%*)%,D$%%($,+/+\
+item_monument_to_grom_hellscream_page1:81,111,170,195,216 %((+B-#%-)$'=%'$&)+&&&,B%&&-*$%),@%&&'$:$$(((%)-(%&%)%$,>:+',D%$.(,B..$%\
+item_morzuls_instructions_page1:67,120,154,203,245,293 !$)$D%&')(.+%+%*,M(&.(#-%:%'$;(,C-$<(.%,B$++'-(&$&+&%,K$&&&<%&&+$%*,D'+%;$%/%:&$,F+;/\
+item_morzuls_instructions_page2:139,179,195 &/$$-)%('@%'&$++D.+$(;/+'*@&%&&-%#,I%%+&'$&+*%$',F'$,D($(-$%-''+'(\
+item_morzuls_instructions_page3:66,117,221 $*$).$)$*+&%-%$(&+$,L&$&$*'%$*%B*(+,?%@'%.#)$(.F%%$%.$&+%%'*$-%*%,L'&&$%/+&+%$&\
+item_morzuls_instructions_page4:82,103,171,241 #$*%)$$.'-.%&'(%:$)%$-%$+%,G'%%)#%,B&'%<%=/-+.&%(%,M%&-&'.%&)/$.&)'--,I%&)+'*)$&./&&-($&')%\
+item_morzuls_instructions_page5:72,131,186,250 #$-$.%-#%;$-*$-').$(,F$'%D'+./$$*&*%,@%'$%(.'=+)%$*&,G%:-'>+.*&+%'%,J($(/%%(-$)&$(-+)%\
+item_morzuls_instructions_page6:83 %%')&)&$(@%%-$()$-$'<-),E'(&.#+)%$;%$&((&%C&$'$%$)($&)$*\
+item_morzuls_instructions_page7:58,134,203,238 #/$-%&(&.&$*-'$)%$,B'(*)'%)%?$$&)++&%)-,L&'%')%;;%'$-&.$'$:(,B*$A$+&,E-$-%$%%A$$&%/&$+%%\
+item_mount_hyjal_and_illidans_gift_page1:93,169 !%')(&-$+<).%*'/%*'&'$'(:&,E/&$(%=B;%;&.%(,N%*+)%'&)?%-$''%&\
+item_mount_hyjal_and_illidans_gift_page2:87 #$&+%.'+%*$'>$/%&.&)%;%),G'=%&+%&(%$*&$*B<%%B%(%+%+*$\
+item_mount_hyjal_and_illidans_gift_page3:44,92 $%%(/&'-$=,E&'&&%$*$$'*(%%'),G)=;%.H$&;%&&)&).)%*\
+item_mount_hyjal_and_illidans_gift_page4:92,182,264 #$%)(%))+&$)%$&=&(%$(.:&.$,S*%-$&(%;<%$)')$*%A%)&:,M%&.&$*-**$..A&'$./,I$()'(&$)+&(-&\
+item_mount_hyjal_and_illidans_gift_page5:79 #+(+%.$/&(..((?%$),K%&(($/$*%*$$<+%(&@&+$+-%%($B'$-\
+item_mount_hyjal_and_illidans_gift_page6:59,141,229 #$)+/*>%:'#')%,E&//-%%&)%$($)B&)&<)&,I;-%%)&*&+B%&''&;(%:/%,A.*-%/%-\
+item_mount_hyjal_and_illidans_gift_page7:94,195 #)(((---%//=-%'&&<-'%(,F&=:=*+)#+/+-'$%*+%:(%%%,J%*&)?</%'=+@%'-.\
+item_mount_hyjal_and_illidans_gift_page8:80,134 !.&.%'*'&(%')F%*).%'%,D+<+%%&(-%($+,I'=/+&)$*(.(%;&&*'$*%.;&.'-.$%)%)\
+item_muddy_journal_pages_page1:1,2,32,57,91,116 !,!,%')%%(%')%%,>&&($($'',;%%/&'(%&+,A-))+,=$%(%$&+-$*\
+item_muddy_journal_pages_page2:1,3,38,54,129,146,205,220,229,254,278,279 !,!,')%/$($'$&',D'),B$$%.*#$($;+*(%&$;)($-,G&$-',<'&*%/*)@&&&&)',C&#(&,=,?$&'&)(&,?$$%$%(+%%%,/,!\
+item_muddy_note_page1:187,238,264,285,297,329 &)(/%:+&);%:/:)@%/***;&@.')'/(+$'&&;'*&+'.&$,A&)>)%%'&&$$('$),F%*$&$(%%,B%$*$',B&-,+$%&%%%%)$&+,C)$\
+item_muddy_note_page2:37,89,156,210,241 $'?-%'/,@)$)%)$'(%.<'%),A$*%)'%/$&%&*'$'&$(&)%+,G%-$%%;%$+%$.%&$-,E&+$@%$%,B&$-*$&$$+)&+\
+item_muddy_note_page3:52,95,128,162,189,209,246 #(;&$$=-(%)&*,C$%#+%(.$%&)%'(,A%%(%(#.),G#'%*%-$(*'$,=/+),G%&$&($,?*$*&'%-$'%&,B%$+$$\
+item_muddy_note_page4:38,63,130,178 %$&&+%&;$%&',A$%$%'%$&,E$%&$%$+$'$C%$%)%/%$%&$%%%%$,B$&-$*-((%%:$%+,=*D\
+item_musty_letter_page1:39,93,109,156,168 #&&*$%%$&<'&%$,?%*-(*)%;$&+&$(%,@%$&#&,?%$&$''$<&(&$$(*%,B#&',;(/*\
+item_musty_missive_page1:47,70,113,147,182,211 #&%&)((-$)&-%&&,?&*$'&,E%&$%&<-$())$$,A('&+%'&$'$&,@$%&$%$%%&'**%,@&'%&$$**$,A*:)\
+item_musty_note_page1:70,123,173,206 #$&%)&;%&+$*$=$%*%&$'$($$,B(&'$'%(&'$%(&#>&&$$%%,=&$%&&'($%'%*;'#&&$%%&$,+%&)'#&(/%,C=+\
+item_musty_parchment_page1:35,77,146,166,187,227,304 #&&$*(%'%',I&'%$+)$)%-%,K%)&++.$$+%$&$+&:%:,J&%,O$*'&,C/$%&<%')',F&$&')%B%#&'%&%-).'$((%%,K-+@/\
+item_musty_scroll_page1:65,108,172 &)#&''$<%(&(%)%($($&'%,H($)%<%&*%'*%,A%$%'%%$&%$'$/&*.')&$$'.,@D/\
+item_mysterious_orders_page1:40,71,124,164,209,255,278,305 #':%%'%'&'%%,I&':%'$,I&&*&/'%+%$*&&(&(,B('*+&(#'+,G*$:/(&-&%,J%('&($/%&-%%%&,E$(%+%$,B'&%&$(&,F\
+item_mythology_of_the_titans_page1:31,143 %%$'-%%-,C'.%#;+.'&*+*%&$-$%().*%&%&'/%+$+,G')%%<%%<&+%#*%$:<\
+item_mythology_of_the_titans_page2:127,207 $&%)+$$.+*B$%'%$(&-**$(($%+>%*$'*%$(%&($%,G$/;>*%$()$$?(*%&%($$)%,D&'$($%)$*(-%*%-\
+item_mythology_of_the_titans_page3:82,142 $&).%+.'((&($'>:*$+(%$,D&'-*-%'$&+$+$.$%.,B%<(&$))'$$A)'%#))**(%'):($*(%\
+item_mythology_of_the_titans_page4:97 #%-;)%+&-;&&-($($)%%-?.$%*,@%/$--$-+%*%)*$%*>&($$*($.+>%(&%+)%*&-$$)\
+item_nat_pagles_guide_to_extreme_anglin_page1:47 !%$&&%&'$-(%$+.,G&$-$&&($%*&$\
+item_neekas_report_page1:77,108,224,235 #Q&/%:('(%/&(%.$%,E$%%+:%*$,@&)/+B.:%+'&+=%&($.%('&--%*&,K',='\
+item_neekas_report_page2:98,127,143,162,245 %$%+%-:$%+%.%K+*+&)*&)(*%,@$<*&-,?'*$,?&'-,@%()-'';'>&(**&$(<&-,H&?=+\
+item_neekas_report_page3:28,69,140,217,256 #&;%)',B+)%:>.%,A+'.*$='%:&('<-$(*$$,-?../@)%(%'&-%*&,K%%(=$%).&%,A%&&&(%$&&'<'(%%&)&\
+item_neekas_report_page4:66,116,145 $$'&&&&@:&B()&%,L%)(.($%'(&&,W&$)%&'(,G-=&?\
+item_note_from_the_master_of_vessels_page1:115,172,209,277,349,407,458 !%*<)''-%<&I&$%%$>&('&*&-&$.*#%,F$%%'%&'$)&/&%(:/$&,C$%)$?*%,K*)%&).%.%/('++&;,A#%-$&%'+$':%%'*%$)$%+&;,E$$.$+$/)<&+&$(,K$&';-C&&'%:,=%&($*&($&(<-%(<#%)%\
+item_old_hatreds_the_colonization_of_kalimdor_page1:56,130,175 $')&<%)-'-$#++&,@%+$$**&%%-%=$@$&*)$(%,E%%-%;+%+%.%,A$'%*&(<%%%/)-%)$%?*%$**($-%\
+item_old_hatreds_the_colonization_of_kalimdor_page2:65 %(&&'%$-#C%%)$&+$$'$%),C(%&*=(*):&')($+';\
+item_old_hatreds_the_colonization_of_kalimdor_page3:107 %($%)(&<%)*'$-/&&$$(>/&/%:(&,L(%%)+%$)*#$/.*%&/')%#''%)#'&\
+item_old_hatreds_the_colonization_of_kalimdor_page4:47,102,156 %$*++&)/+$(,D&&()%-=%)&())$,E)%*$%)*'%+$#'%%(&+$,>&$-$:$/&%+)&$=%-./&&'$\
+item_old_hatreds_the_colonization_of_kalimdor_page5:61,142 %$((&&%+&+%%-$$*-)$,F$)*%$-$(+):*/%&/*)$*%,G'(%(*;)-%*&&)+$&\
+item_old_hatreds_the_colonization_of_kalimdor_page6:44 #/+)$*(%$.$$,C%#+)$$)<**&#+($%.$#%-$-/'&'%&$+$$\
+item_old_hatreds_the_colonization_of_kalimdor_page7:127 $%()*)$&$+?*%$*'&($*%+=%'%&+$)%*)%$+$%(&*,E&(C)'%)%(+)%+\
+item_old_hatreds_the_colonization_of_kalimdor_page8:84 %?).($+))&-&;$'&'&%);,C%&.&'(*+$))+$\
+item_on_the_windlord_page1:0 %$$\
+item_on_the_windlord_page2:23,97,188,256,307 $'%-$,D&*$$-;&%%*%$$%))%B%)$'(,A$%)%$%/<&%+.'()$&(%&.'$.(%-,E&'*&$''%-$$/$$;%%&%'(%($,A''$..%)+(=%,E*&$(+$$./.($(%-?*'\
+item_on_the_windlord_page3:125,182 #)%'%;%:*&&&%)$/$&A$$%&$+&)$$--&(=.$-,E&)%$%&%(*&');('%/,@&&()*%:%(*#*?;;$$)*+'\
+item_on_the_windlord_page4:102 %$/$-$$''%':*$$(+<+&'+%/($&)&%(,E&$(+&(&$<$-+&'(&'+$%(+%(\
+item_on_the_windlord_page5:101,159,221,273 #$;)&%=&D(-)$$(-$*'-$%:$$*$$,G&(%%+%.&);($'$*$.,=&(&$&*(&*$$@%%**%$(,B'*$)&'(%'))%*)%',@)%(&/%$(%$%&)$&;%&(-&**%(\
+item_orman_of_stromgarde_page1:0 &)%=%')+#%+-+%;+$%'%+\
+item_peeling_the_onion_page1:99,144 #)&)%.)%:%@&/('>$%'$'$+&)+&,D%)>$%)&($%*$,H&''(%$)$')&+\
+item_peeling_the_onion_page2:60,98,165,233 %*%.%((:$/*$'&')%,?$%%$($&*%+%.,C$'--)$.;%*>%($$+,C$$)+;&*(:%*%<$%'%',F(#$*%$''*&\
+item_peeling_the_onion_page3:70,126 $)%&%'*'&@*/%#)/%+',B%%('$&=%.-+&(%,G$$$()%.&.&)$.-+$'>$%-\
+item_peeling_the_onion_page4:70,130 $.=%'#&*%):%)(&%#.(,G%&-(%E'($%*(&&+,D'&&$($%.$$\
+item_peeling_the_onion_page5:66,116,136,151,208,243 #)()%&B$((#$.)$/$%&,F$%=+&*&&/.,G%&$%%%,D%$,E%&--&&$(#%--&*-',A+'*$$-.&,B.&$'%('$\
+item_peeling_the_onion_page6:105,180 $)'(%'+.$$&.:%/.)$%)$*&()+%/%:,?('*>&%-'%'*%+&.#&&($-,C%**%&$%%\
+item_peeling_the_onion_page7:14,110 #&),<=($'*/%%-$'=)%/.).'-%(+,A+''*$$<'&&-&'%\
+item_peeling_the_onion_page8:54,89,143 %;&(&%$-%$(&$($%<%(,+*<&$&:%,C($***%&'%$.()%',G%'$($+&%%'/''\
+item_petrified_bark_page1:49,73 %*%B$&(*.+,C%&%)%%,F*$&+$*$%\
+item_petrified_bark_page2:42 #-%B++$+,@)%%.&(%&&&)\
+item_petrified_bark_page3:62,92 $-%<$%'.%.)%<-%,B/;.$,C*'%($%\
+item_petrified_bark_page4:58 $.$C+'-%(&%%$*$,E(+&\
+item_petrified_bark_page5:47,80 %$+='+&&(#&&,G$&'$%$&+)%',C&\
+item_podrigs_order_page1:0 $&($'-A*%%)(>%'$-%)#%F*)-(-%(:++:)/$'>$$%-$(-$$)>$(/&$'%%=$&&&+%+)&\
+item_prismatic_punch_card_page1:0 !$/*$'<**'%$*%*$$'(%/\
+item_proof_of_deed_page1:70,137 #(($*$%.%.(-$;.$$-,K&/-;'?%*$+%&-,M';=\
+item_pteradon_skeleton_page1:53,118 #):/.&-&$--,B)$$.=%%(%&/+&'(',O'/%%&-(&(%/)%-(\
+item_quelthalas_registry_page1:62,134 $)>+;/;*-($,D*-<=$*%'-%(.+&&*&,?$&(&'%/-($*+%$$$(-.$(&&%*%@\
+item_quelthalas_registry_page2:39,79,106,173,230 #%.$).-(,G$&$&)($%)%+&'$$,@-&&(%/%,:#&&*-%$'&-%%'+/%%-%&,G&&)&$=(%<''-$'(&,>&)/D\
+item_quelthalas_registry_page3:63,91,111 #%%'(+@%%**-$*%/,D$'*$%$>,?(',I;..)*$\
+item_rabines_letter_page1:46,89,150,183,203 #+%'.$+)$'),K$%.%.%&%.%$,K)'&'$++('%%)#'(&)%+),<%-)+(%,I(;(',+\
+item_ranger_captain_alleria_windrunner_page1:66,132,154,204,227,246 #**?O/.*&,H).%:=%$..&*&'&-%,?;,K())<')('$.,J%$%.%&,@%%$';$&,'B;..-/&\
+item_raven_hill_tome_page1:86,156,225 $)%+$*#$)*$&+%)<%$&))%%$%)-%$),A&*$$(&($;&(&$?$&(%#(&&$(,@$'&-$&$*>-$+%&:*/%,C%&+%#*;%&)$&$&\
+item_raven_hill_tome_page2:50,117,181,233 %(/)$/)&$*'#$),B$$*$-'%$>%($($(%$-(%*%(,>&$$$(='$%:%)&#'$/(%($$,B%%#'&+%&*$$$&*.$,M&)*%$&$);)$%&'-+'%$\
+item_raven_hill_tome_page3:74,143,182,225,279,339 &*@(&)*)%)%$(*%$'%%+%'$,A$%%%(%%&)%)&&=$&:%&-$'$%,D/(/@$),A*&&$%)%'%'-$$*,B#%'-$%%&$#+$(/%&%%($,E$&.'%&%)/%&'*$:%(%,C$)&'\
+item_raven_hill_tome_page4:85,139,205,268,310 '(*)/&()'<$&$'+$))$-%%*,K'.%%%'>%%$)$(($$&$),>%$)%+$$=+$'%)(%)*(&$),@+%&)$%.&&-$$*-)$&$&&%$,@%$&;$&$:%*),B&&'($'#%)($*-%(%('%$+\
+item_raven_hill_tome_page5:78,132,175,210,259,310 $');)$%(+':%%'%:%%*$-,K$*<%)*(&$-%)($,G%*'$'&$:$$%'&'&,@%$%(($(%%)&',A%++$-%;%%%+)%,A%&%&#+(%%>)%*)%,A%%)*%(%$>$%$#+*%'%(&$$(#%\
+item_raven_hill_tome_page6:64,130,157 $(--)'%)%'$'&@&%%'%$,B%*)*%#+?)&$)%$*-&%%,A$-$&'*%,B$&$*%).%$%'%)%&$&$\
+item_recruitment_letter_page1:77,109,129 $):F'-&:/(%*&)$%'$%,@%%.$)$(#%,H//(&%,%/+\
+item_red_punch_card_page1:0 $--(<+.\
+item_report_on_the_defias_brotherhood_page1:139,169,229 $%%'$(=($$(+:%A%$(-$%'%'&#+%$/$.$$)+$%*=$%:*$,A%;#&(&#%$,B$%&#%&/&)$$'%.-$$)$$;,A'($.%-%-\
+item_report_on_the_defias_brotherhood_page2:69,145,221,260 %>$'($<)*%)%-(-%/,A$%;'+$&+:$$@%*(+:'%,A$=$-'%-($:'A)D(,C(#/.&$:%#%,D($<%$%'(%'(\
+item_report_on_the_defias_brotherhood_page3:29,89,135,207,254 $&.&#%&$&,D.$%$&(%$%($*%);%#%&'%,F($*;=$($*$,G($;-.%'+<+=&+%'$,B*)%?(%(+'$$,E+$:&%&$+$\
+item_report_on_the_defias_brotherhood_page4:119,192 %:%$?$&+$%-/'%?&&%:/$''#%./%'&$+%),D(-$$/$%B.)#'%>'$+$,G%:&%'/$%-$$+$&=$&/%)($&)\
+item_research_from_the_master_of_vessels_page1:33,94,167,253 !%/%'((,K*($*$$:(*+(..$,K$)'%B/'(/.+$*$%(,M$'%$+-%):$%'&$$*>$&%-%%%'+%,K%%*%%&*$'%;&;)\
+item_rexxars_testament_page1:0 %&((/%\
+item_ripped_note_page1:46,94,136,171 #'+&)&')'+-,G%&*()*.:%<,?(*$&&'.$%(%$,I(*&)*&&&%&,?$&'(%'\
+item_rise_of_the_blood_elves_page1:71,116 #$&)&)/&.:;$<&%+,J%&&$&-$-/-,J&(.::%*/%'&$*$$<?-\
+item_rise_of_the_blood_elves_page2:49,124 #-$-).&-$$*,L$))*%$'$&>%-$'.*)%($&*,E.%%($&%+%>&)+$(''%%.&&-\
+item_rise_of_the_blood_elves_page3:155 %-$(#)&%+**%B)&%C%+&+.;%)&.%&<$'%)$'+))''$,M%+*/.%(*&-%(&&%\
+item_rise_of_the_blood_elves_page4:92,169 !&%)'%+*$&()*(-&/$(+$-;%&;,D&$/-%(&<&*%+;%'-&&,N)&=-*%.%#*+)%))$&+&\
+item_rise_of_the_horde_page1:60,120 $'((;-&%)*%/%%),G%/)>%&('&**%*%+$,@'&<#&).*&'$).$&\
+item_rise_of_the_horde_page2:73 '&'<.#%./*)&+)+&(&,B%)($((:$+.'$)/$$-*()%+%&&%.%\
+item_rise_of_the_horde_page3:64,130 #:'&%%+%*>%$'$%*$'*,E%/$%$)-(.%A$()$/%,B+'$)+<$*%&).*/%%'*\
+item_rise_of_the_horde_page4:78 %'%):%$)*(/;%*(')%+$%),B*&-<$-/+&;$';\
+item_rise_of_the_horde_page5:69 %.%%($'&C&((%)'*%&%'*,?*%$(%=+*$).&$+:\
+item_rise_of_the_horde_page6:105,178 #<(%$+-'/'(/&(&+C-&$$(.&)&'&,A<%?$-:%.'?&)$%:,@&->%)'$%)-($-\
+item_rise_of_the_horde_page7:58,105,146 %%%'$#&<%':((:($,G'$*+$:)$)&*),B)&<.($$()$,A;$&%(&)%:%&&**')/$%/+&-\
+item_rise_of_the_horde_page8:32,65 %-($%'&*,D''$*$)+*,A%)*)%)%%)=$.*%$)$%+%-\
+item_roc_talon_page1:45,82 $'.*%($$%)*%,J.)&*%$&$%)(,?%$*)/$+*:>%+$&*:%+*+$'\
+item_rock_of_durotan_page1:75,131,170,210 #&):)).$%/>%+%%(>,E%%%+%%)+-&($&&%*,M:'&(&%*'%,H%'&*%$-%*%%%'&,=@(+$%\
+item_rogmar_report_page1:50,134,162 %C$-)%&*$$**,C&(($'@)-%<%)$%*'(+%$)%*&,A&%*%&).$*,'<>($$\
+item_runeinscribed_note_page1:26,46,69,106,133,161,192,234 %%)*(,E%)'%#',>%&()#',@%&&(-*$&;$,>%-*&*&(,/&('%&)%(,>$%$+#&%&'%%,D'%&$(*%&(>&'&,<':)\
+item_runeinscribed_parchment_page1:10,52,112,153,187,218 #/,)&+)%-%&%%'$%($$,?%*%&/'&-%(&*)%$*$,J%&%.(&&&$+%$,G$%'&#&$*(%&,F*)&$(&$',G+*\
+item_runeinscribed_tablet_page1:21,55,126,188,220,237,298 $.&(,?)+(%%(&'&,D%'(*%)?$&%''-*%%'+&+',=($%*%$():)&++%&)$,I'&&%)$*%(,C(';,-@%(?''*&&-%()%$&,<\
+item_sara_balloos_plea_page1:88 #&(/(G%&*$%+-*$*&*%)B'$,;&)&))%)$('$*%('%'%=%$))$'+$%B;(%&\
+item_sara_balloos_plea_page2:72,155,196 #-%>&/$%&%E$%+%&,T'$'$'**$%@%'*(&)%>%*&'$$,L'&(*(;&$(%,D&%&'%-;&&)%\
+item_sara_balloos_plea_page3:50,89,126,190,247,295 $$%&$)$%+.)''(,M&$(#&-$%)+,K%(%$'&*#$)&/%,:&&$%%((F)$&/$'&+#',F>%%&-%<&)=(,G&$(*(&A$,Z'-C*\
+item_sargeras_and_the_betrayal_page1:117,208 $'/-+'%'&$++&$+?$$.-&*-?&&%%)'$,O$++%+.;)%&*&+/+&%.'+*$&(,=&&?;/'-.>'$'%)%*)$.&$-\
+item_sargeras_and_the_betrayal_page10:70,147 %$&:;+$+$%.%$<%'$/*,@(*+**$(.+;%(%(&%*-(&,?&%)%$.<:(&.%*&-($\
+item_sargeras_and_the_betrayal_page11:78 $>%-&+$)%$+-#&@$*&&<,B%*<:$@&-%)<+)&++&&'+%.\
+item_sargeras_and_the_betrayal_page12:62,166,202 #=*(&%/$:;&&+,J$/)$&.**$C$%'*%:++%&+%-%'&%,M)($<';%,C?(<$%+=%)$';+-&&$)+$&\
+item_sargeras_and_the_betrayal_page13:42 !$*<*-*$(,G*'$-'-$'.;?%C:'%-$*<%&-/&&\
+item_sargeras_and_the_betrayal_page14:95,127 $'-&%''&.$($(&(@%*&-.&%.$%),J%*%%*($$+,B$'*%$(.%()&;%-$*.*/)&\
+item_sargeras_and_the_betrayal_page2:88 !%;$;(&-D&&--&.&.$)$,K%/+$'*&:&%./=%('-\
+item_sargeras_and_the_betrayal_page3:98,163 #&?*-*%&&($*$)B$%+*%%*:%>,A:$-'A%(.(%('#+,L+%+=:'&-$$.'*&($*$%-\
+item_sargeras_and_the_betrayal_page4:98 $'%:%+A;')%*&)(-%/$.?%,H'))$:;)'%C+$'%;+'-'A%*%%%\
+item_sargeras_and_the_betrayal_page5:88 !%<+;*(+)%/&<'):+%,O;.%=A%'/-&\
+item_sargeras_and_the_betrayal_page6:98 #%*%./=?%)&*''%%.&)$$-)%$*,K>%'%*%%.%(-&<$'-%/%')/)$*-\
+item_sargeras_and_the_betrayal_page7:101,164 #%)-'$-&$')%*&*A&%<&(/:%=,H-&&)A<'%%'%%)$%,N'$-%-$%A%-&'&.''''(('\
+item_sargeras_and_the_betrayal_page8:95 !%$(;+&-$)/$&+;%)%%+:%:&/,C/%)&)'(*%@%+$(%<(%%($.-\
+item_sargeras_and_the_betrayal_page9:67 #(?/()<%%-%*';,C()+&*-%>$&+**+)%-%*-%.\
+item_saurial_egg_page1:64 #($$*;$%.?)'&&&/,F%-*/%*:%(>$%)&.%-$*%%;<\
+item_scarlet_crusade_attack_plans_page1:36,83,160,194,231,259,297 !$%*$)$)'*,H&-)&'$+)+%$,O&$)%(%$'-$(B%'*&&$-&+%%,G%:$/$$-,F.%&)&:$,J''%$:'',?%&%$($$)('&*$,C&\
+item_scarlet_crusade_documents_page1:28,95,147,179,222 %*/$&(,A:*+):)<))/%%'$%,C(.(.%-$%--%,H+*&$.$$(,B$$./&$.%%-,G+(:%\
+item_scarlet_crusade_documents_page2:37,88,121,185,227 $&$)&&/$%*%,C):%($$++%%.%%*,B&.&%*%:',<)-&%-'$'%;$%/&%+$$,J$''%&&$-$&-$$),A/'%\
+item_scribbled_note_page1:81,162,200,210 #.?'((*%$=%%&%*%%-(-%,J%+%#''%($*%)($*C'+%.&$'(%,B'($'%($$*$&$&%,D%)$,++:)\
+item_secret_note_1_page1:42,85 %A%)&%'+$&,D$&$;$%&**-&,G./\
+item_secret_note_2_page1:62,88,133 $=(?%)%$'+&&#%++%,A*%)&(,F=&(&$-'&%)%%,D-.\
+item_secret_note_3_page1:49,90 %B%)&/&&%%-,E%%+&&%($..%&,A+.\
+item_senirs_report_page1:117,176,246 %$*#%'$%.-$$**$'<%+/$&=$-/%-;$**#$*,?%%-)%(&-<%'&%*%'$%,B(&%/'%$%&%)%'$$*>%-*,J&)%%*?%/%%\
+item_senirs_report_page2:52,199,241 $%)$%(%''')%&$$$&*&&,C%%%$/.$$+>$'%.$+@$%%+%*%<$$+%$('%@$*$*$%))$%)$%),B*$%'&$($%()+$,F/+\
+item_senirs_report_page3:180,232 %$*$$($$/-#%*)%-*-%)@)*?%%'%$&)-$+$$.-$$+):$%+$&'&**%+-#&,A>%%$(%%%:&'+-%&,>'%-$<**\
+item_senirs_report_page4:91 $+*$>'&)&)$%*'$%E$%+%%(&$*%*,?'(%&-&$*'$%&'\
+item_sevrens_orders_page1:65,88,174 %)-G%''<$'$&')%,H%$$*$(,E'*&'%$=''$-=%*(%*$%/%%'(%',A&&'?:\
+item_shaws_report_page1:81,151 #(H')(@$=*&-$%&*+(,?$='%+$+(%/%&*&((($),I-$&-&+.$'*'-'+%&/$$/%;%:(\
+item_shaws_report_page2:85,153 #+%*$;'%$*.'/$--:(*%',J%)+*%+-%+;$&?$&*,E'+.-%*%+=%=%)>/%%*+\
+item_shaws_report_page3:79,174,233 #(.)(.&+=#%&%%+%%$)%(#-,J%+%&&.;'%/(%#%'$%-)&%)$(+$+<,E%/$*%%.?%%)'+&%,G)@*:/\
+item_signed_recruitment_letter_page1:75,107,137 #):A'(&:/)$*%/$%&$%,D$&-$*$'$%,G.))*/''$,$:*\
+item_simple_letter_page1:36,76,101,135,159,247 $&%<%$'%(*,B(*&'&-$%&%&&),>;(*(,;(%'&&'#%$$(&(,@&&$)$'%,A%)'&;%#&.*$%'$$$&%+%<$%%%'%%)$-%,B'.*\
+item_simple_memorandum_page1:41,96,174,217 %A$&*$)*,J$$-(*<(&%/%(,N'/(*%<$&)$(+$$'*(%''%($,J&)$+:%%)%*%,D&;$&)%$&$\
+item_simple_note_page1:19,74,111,150,175 $%&&),>&&$-$)$&&$>$&&((&$,E/$*')($&&*,>$%&$'$%#*)&$&(,E)((*%,B*>)\
+item_simple_parchment_page1:20,49,64,84,100,115,136,192,245 $=,B$((&%(%*$,A'&,A(&+,A')$,A&),@(((#,D$&('$/%$'%&*<$&$*#&&,<)$%%'%'<%$)&$-'*$,A-+\
+item_simple_rune_page1:46,87,102,167,249,264 #&*.'&%/%'&%%(,A'$';.+($&$%,@%'%,A&#&$'#%%%(#%%'$%=%%&&'%%&:&,?%%%$+&$%'#%:$'$%.$%'$%'+-'%-$%($,B&&%,?(.*\
+item_simple_scroll_page1:70,131,170,192,220 %($%(+$%.$-%$'$&*<%%%)'',>%'%%*%%)=%+%$)+%%(%$,C'&*$%+$$''(,H(%$%'%,B#&&$%'$&*$&,>*:)\
+item_simple_sigil_page1:35,94,180,195,226,258 '$&&)'&-,J$'$%'%(&&$'+%$/%+('',C''%*'&)%&/$$'*';$%%&)+(%.(&,C($&&(,*$&%%'%&($'$%,A(&/@$$',<:*\
+item_simple_tablet_page1:17,46,96,150,207,246 '-,@'&($($&'$,C'(%+%)('-&)%(%%,B%&(*%(%&(&&$''*''&,C&$+%*'/%%%)&.&&)&,C$%&:$'&'$%'%(,B\
+item_skonks_list_page1:70,103,141,165 $->+&)-*&*&'))($,L**(&+&(,B+)%(*&&*(,A%*&+,E('&++\
+item_skonks_list_page2:64,117,141 #+****('/'+''-%,H*('+*)'(%:',K))%*%,@(+(;'(\
+item_snufflenose_owners_manual_page1:23,68,147,197,220,253,306 #,Y&$%+')$$-<,M)#)*%%-(&&&*):&/:=,I#%)@''/$&G,=*&*,F/%-/,L'$%/<--;,N%&%C+/.+\
+item_snufflenose_owners_manual_page2:57,104,185 %*&:%%*%-$&*(%'%&,E&+%'%-((%-'**%%,*$)'$%.***&):-%(&(=.%&$$,?$&;-(*$$()A.&$.*$.>%:+-\
+item_snufflenose_owners_manual_page3:55,77,127,182,226 #-&=%<*/-*,D%%%(,I$%&$'&;&$'($$$'%)&,E$%''$$'&)'(&+>/,D$-'*%$-*$:,E$%'&(&%>%&*&*&-@&%&+&%*\
+item_snufflenose_owners_manual_page4:63,163,239 $%=<F%:+%$.,D''&%.)%.(&%*+G$&)#--+'$%)),I$%&%'&)$(#-&%)'+.*.;*,G:/%(\
+item_snufflenose_owners_manual_page5:81,142,223 $'%%-%)=$))&+(&(#+-(-,L%*&((&$-&$%-&''*%$'',D$%'$((*&$*$*%#='$%(&+%-)%',J&%.%((%+':+%/).$&\
+item_snufflenose_owners_manual_page6:132,270 $$)$%+&&%)'&)/&'**:')%$*#'+;%'%'+-)%-%(%,N&%'.)<@&$$*&+@%%-#-((+>*'($+$&($-$-*,G(\
+item_solomons_plea_to_darkshire_page1:56,104,145,210 #*?$.%/*-&&#%',B&%(+%)$:(%-:,?#&'(*%%;%&,L%+'&E&*((/%'$&%',I'$*%<&$>%%=;\
+item_solomons_plea_to_westfall_page1:57,122,160,222,260 %(=&%-%/*+&&#&,I%$''&'-'+&($/)%.:,C$&&'+%%/%',G%+&&@&)((.$'$&%(,K%%*%/&$;%%,A;\
+item_sorrow_of_the_earthmother_page1:71,116,179 $$%*$&()%*$C&-%)-'()$,A$-'%*$&(%)$,S'$%:)&$-<%-$)%+%,G&)'')?%''.&*'%\
+item_sorrow_of_the_earthmother_page2:63,121,196 !&<())%&--'%(%(&(',D$&+&(%((&''-(&*-,E+%<*&'%(*''*&)*+)%,L%*(*%)%(*#%\
+item_sorrow_of_the_earthmother_page3:45,105 #(-&-&''+&$($',>%(&&%%-%)&&%;)$*$$,L%()&(&%+-%%(.()'\
+item_spys_report_page1:46,88,120,179,201,266 !*/)-(-',N)($+(%(%(*%,F(+'*)$,H%)#))%(&*'/')+$,N)&$,L(;&-'-+)*%-*&,L(/$%:(%\
+item_spys_report_page2:56,95,129,182 #+<+%.+&&)%$/,C&(#''%.%+,N$&.&.-',A;)%-&*$$-&)(%,F&'$(.B'&+$/*/%%\
+item_spys_report_page3:37,68,101,121,168 #*=*-&&,C&=$-%,J$*)%)&+$,C$&*,G$%--*;%%($,O#%+&*%-+'/\
+item_stormpikes_request_page1:78,109 &*.$$/&:%%%&=$%%*$%-$'*&,A$+$'$*%%'#,C$$+?#%+\
+item_stormpikes_request_page2:34,52,63,100,112,138 #-;*&(%,B*'',?,C%('$$<*)(,B,E:%/',@&**<'(%'\
+item_stormpikes_request_page3:30,71,94 %*%$(&%),E%%%$*$%+$;-,C%%&$$$)$$,A;%':)\
+item_stormwind_armor_marker_page1:0 !(&*$&'%($*$*/;$$-.(&.*\
+item_stoutmantles_response_to_solomon_page1:70,108,145,207,254 !'?&$;*$'B%%%+&&&)$,B$*$''&'*$.,E:*&.)$(,E$*$*.$%'%:<%(&*$&,G$'$*%.%'+*%,N'=*\
+item_sully_balloos_letter_page1:86,112 $))$$-&(>%/$(-%%&'$()%%+*$#&,C'#&%%&$'#&,B$&)$'#&)&&(&(&%#&%&\
+item_sully_balloos_letter_page2:72,117 %%+&$%$$&(:%%%?%$&%$$+.%(&,>$$%:&#&'$$.$%;$$,@#&&.+$&%-$$)$&$%>$%*&%)%\
+item_sully_balloos_letter_page3:0 &#'%+%)%/)$%*$$C$&)#&&&%($&*&&$*%*$$'@%%%-**$&)&&($':%&+&-$$'&\
+item_sully_balloos_letter_page4:0 %;%%$&$?$'%)$%)-%(&/&=$%%%*'&%&#))%(%=$&&&*%$\
+item_sully_balloos_letter_page5:0 %$)%%%-)$%(&/&*'.$$('*+$$)$;%$%)%'/%%(&$%%$&&-%'&=%($*+%%''%)%&B$'%)($%-.)\
+item_sully_balloos_letter_page6:115,194 %$($&&)%*+'*?&**%$./$$%*)$%((*%$&)$%)',E$$%(%'*()%&$&/$&$)'-%$%>#&)%,B(%'/$$'*#%)/&='*$'((\
+item_sully_balloos_letter_page7:92,106 %%(%$($%&*&((%&<%)&%$:$%/&(($%'*',@%#,C$&'$&$*-%('+%%(%*%&)':%'&(-&$'%(&\
+item_sully_balloos_letter_page8:203,265 #%%>$$'%%%%+%'*'&&;#''%&&$$):$$$*+'&*-$-;@=%#%%#))&%:#&$%<$$('(%*<#&$%+*,*@%&&&=&%$)%'$;$$&&,C\
+item_sunwell_the_fall_of_quelthalas_page1:69,117 $&$%+%$$)$'($&@)%()%%(%,H%(((%$'$$-%$')#$'(,A%*-)($(;+$$-<('%((+)$\
+item_sunwell_the_fall_of_quelthalas_page2:53,150 &($%++/$(*%%(*,F./%=$?&$$*=%)//$(&-%)($$,E$#)*$%-%'(:-*$#=)'++$$*%.\
+item_sunwell_the_fall_of_quelthalas_page3:58,124 %>)/:+(%'*$$,J($*)%-&*%'./&.%%.,B:$$''+<.*%')$$'(\
+item_sunwell_the_fall_of_quelthalas_page4:68 $%$*)%&($$*)@(%)(*%,J$+.$$).%%'%&&'+;%&\
+item_syndicate_missive_page1:34,64,102,171,204 $=)%+(%,C%'(%'$(&,F&%)$/*(&%:$),)(<&**I($+&&*$$,M'%(&)%&)%,D%''%&#'(%#)%+%)%%\
+item_tabethas_instructions_page1:13,40 #'#,A&)%'(,I&%:%$&(%#;&.&')%$'%\
+item_tabethas_instructions_page2:22,88,146,198 #&$)+,A$($$(*(/++%$.*$%*,N'%+$%*%'@#)%.$(',F)%*$$*($%=%(&+%*,;&%;$)*-&$\
+item_tainted_letter_page1:121,158,203,234,264 !(')'&-$$((*(-()+&(&)<'($%N&('-&)',=)'+&&;&/,=%%%./)*-%(%,A&%)$%&$+&&,B'&%$$+$%''#&,<+':+\
+item_tainted_memorandum_page1:23,42,72,96,147,210,249 #:-,C'&(%,A)&$)&)',D&(%+*,@%(()%';%)*'.,D%&'$%%'%&<&*&'$%(&*$$'(%,?'%>'(%$$'%,G*/-\
+item_tainted_parchment_page1:41,85,102,138,178,208,229,275,304 #$'&*$$'-($&*,D#&-**%%('%+,I$&',D$*-&$+*$',B%)'*$&*%$$)%,G%'''&&$)$',A%*%(&,>((&$%*%$+&'&&&,I$&($&(/,C:.\
+item_tainted_scroll_page1:39,54,96,155,201,225,250,292,322 #&):%(/')%,=*&$),.F%-&&&*,F%*'%'))%#+C&%%'*%,A*%#)+$($.%'%,M%'$&&%,G-&%&$(',=&&');&$(%$:,A%(%'%'),H)%$$-%\
+item_tainted_tablet_page1:89,171,229,267,292 $&*)$&;$*&&+$.'++%:%*'-%&),?'&($%&&')($++%%*@$%%'%%&$%'%,J%&/$&&$*:&(&$*&($),B&&&$$)$%+%%&&%,B$%'$$'-,B?*\
+item_tale_of_ilalai_in_zandali_page1:33,62,103 %#*>$-$,E#(+.&,G%%*%%&=&$+$%,C$%++$(B%.$%&%)$'$\
+item_tale_of_ilalai_in_zandali_page2:62,91,119,148,177 $%+')%'$=%$/%*:$&,F%(&.%*,D$<*+,C$)+(%%(,D'&':&%,E%*+-+.&&'($)\
+item_tale_of_ilalai_in_zandali_page3:49,94,150 #%$+*%($<%-&%(,D)+%%:%))')',C$)%'&()@&$)+%%*,C%*'&);$(&()'%'$\
+item_tale_of_ilalai_in_zandali_page4:53,99 $#(>#)<('+%($$,E&&'(%@#(-+$$,B%*++%@')-%)%\
+item_teronis_journal_page1:43,119,164 %%(&+$$%'($&($&,E%$#*$%$$)&)&&'=%*#&$%%+&$%%&$'&,D%$)%'(.%$&(%)$$(,?&*'(%$*$$)-\
+item_teronis_journal_page10:66,130,172,212 %%(%%&+&$;$%'&$-$&-%%'$,G%('$')-%+&:$%-)(+&,@%&()/;+%&,E$*&$&$''$/%(,D$&)(%(&-':$-&%(\
+item_teronis_journal_page11:37 %%#A$$%%&($&,A%$&&)%$%+<%(($&'%(%(#%(%)\
+item_teronis_journal_page2:113,132,224 %&&$'$;%$)&&%%)%(%;'<)(:('$%&=&*)&%$,C%'.,@%&*%)(%F$%))@'+;$($.$&*$,E$$'$%+%'%:$$&&*<#&$'%(%)\
+item_teronis_journal_page3:51,96,120,133,200 %<$%-&/&($;$,E%$%$)%;$$.))$',B%$+&(%,B%,C'%'$-$(%($&>$+%-$-)%,E%&*$%$('#%+%(>$%+$%-&'$.%')\
+item_teronis_journal_page4:15,83,132,179 '%,B$&'&'&*&+'=$%+&'-&),H%-%'$&=&%(+*&,B%$(.%B.%%),F%($$$%+%)$%'$$/(E$'%&*$'%:$%\
+item_teronis_journal_page5:27,56,118,176 %%%%-$%,I'''%&$*$,C(&.%$$-;'&:%&&)%#&,F$&$+-$%/*''(=(%,D%(%%?$#'$$%$*%#$)$$@$%''%*#'$;$**%\
+item_teronis_journal_page6:70,112,175,213 $'%)=$.($%(&(<%$'&&(%,F$$%<%%#&*&&'(%,C%:$'(#%($*.&'$$*$:,I%((&*$$*#%)%(,?$-'%%%&*&-\
+item_teronis_journal_page7:51,108,187,241 $$$('%('$$=$&$$$-$%#%,@%++''$$-%'%$-&&$'*,E'%.&&*%$-&(;:&')%$-'/$,B&*'%%%-&$*$$*-(($,B%'%&/&$$'%\
+item_teronis_journal_page8:50,88,148,196,235 %:%#:&*%..$),A&.%&%-%+$%$,D$%%&$+%*$*$<$%#'(%&#&&$$(,>%A%*#%(%($%+%,E&%&*)%&.%+%,@&+'*&/%%&*\
+item_teronis_journal_page9:26,101,187,212 %%&)',K%%&%*'%&%+$&(B))&$(%.%'$,C;'%:%=%+&$*)%$'$')$%($:'$&&,A%&&#)',G%('#'(%/$%)%'&&(%)$\
+item_the_alliance_of_lordaeron_page1:100 $'+)$+%/*'&)$:;$&*$*+)%-%$*(%,D*%%'&.&#.$(?$)$$(**+$)%.%%&(*$$-$\
+item_the_alliance_of_lordaeron_page10:99 %$//+&+*:'%$$+(%%+'$>%$+'%*%(,A()(%)'$&%)$$)=+(($$-(%\
+item_the_alliance_of_lordaeron_page11:75 #*%%:%+)=-.$*$'%;%%&,C;%%&%)+/$'')-+\
+item_the_alliance_of_lordaeron_page12:86,136 $)%($+($&+@+&%*%(?%&%-&&%,A%%>*%'+%$**$%',B%&(-%++*((/-\
+item_the_alliance_of_lordaeron_page13:54 $&$*%&.%'&)%*$**$&,A+.&*$.&&;%((%/$\
+item_the_alliance_of_lordaeron_page14:97,155 #(-($%(&-%@)$)$%+%).;(&%*.$,G-%+-)$-('$-+%-,A&'+&$)#%+<&/?(%+*$%);$($((&&+)%\
+item_the_alliance_of_lordaeron_page15:80 $++.%.$*?%++%+'($&-%,D'&&%?&*&C$*-)%'>%(($'$$\
+item_the_alliance_of_lordaeron_page16:51,114 %$*%)&)*&%(**-,A&$'%%'%%+%>&+);'(&,A;&%+$&<+%*'-%&$+$?&%(&%($$)>%*$%%%'*/&\
+item_the_alliance_of_lordaeron_page2:75 %$%'($)(*>$+)%+&'*-'$(,A-$+-$%-A'+*&(%$($$\
+item_the_alliance_of_lordaeron_page3:105 %'%%@($A)*;%</&&$*.:*$$-($,?%)-$)$*$$)+%A$$(($')$\
+item_the_alliance_of_lordaeron_page4:62 %%'&$&(%;A&+;$$(,D.%&<&&-($%$(.$%*?%%'&'$)\
+item_the_alliance_of_lordaeron_page5:94 %$)''%+@(%(%%-$<$/%>+)+&%,B)%%#*-'+$*)%(>$%((%A%)/;%\
+item_the_alliance_of_lordaeron_page6:66,142,203 %$()$$)*(&:*:%+),L-%(%)$+.($$*;&&$%*%(;,G+$*%+:$*)=%&$()%,A%)&-&(%'%$/%'&\
+item_the_alliance_of_lordaeron_page7:56,149,197 #$)*)$.%'::'*,I$&$&)>%'.$)&$/$C)+%((-$$.,C%)(%-$;%*$/%$,D)%($=%:/+%$*.$(&*$\
+item_the_alliance_of_lordaeron_page8:103 %.'$)'$%).$$)*%$+))>$.(+)$&'-'%,D%-)%)+'$+'$--%-%%&)%(*#%*-.$%*+&.$'%%\
+item_the_alliance_of_lordaeron_page9:0 #$+:'(()$%**$.:&'$'($*%)(%*%%\
+item_the_armor_of_mannoroth_page1:50,86,111,159 #')(%(%$-'((%*&,E%$+'%&*%)%%,D/%-$&,@%'(&*&%&''/$%(%($*$,(:</$$\
+item_the_battle_of_grim_batol_page1:76,187 #=$$/+$%<%--$%+)%'),M'):%%./)&)>:%'+)*&.&%)$%..%,I=(-C$+=)<;%'*\
+item_the_battle_of_grim_batol_page2:74,186 $>*$%<%*(&*)*($%*)%),B$/.'%&--@&(%).'$%+)%+%C<%%,M%$;%%A.(%$-'(%-!()*+:/%'\
+item_the_battle_of_grim_batol_page3:95 !*%)&.%$)'.$%B-'%-%*%.%.%,M&*%&'$>$)(%/>'&$*)@-$-%*:&($;&-\
+item_the_battle_of_grim_batol_page4:83,193 $$&/<-)'->%=$*($$/,L<--$A(**$%+*-%$.'B$(*)$*/,D$:*.*&&$%<$&&$'+:\
+item_the_betrayer_ascendant_page1:76 $)$--%@*&*%&*-''+(%,F&$($*&A%'-%(:%.%+%$-.A(%$)$\
+item_the_betrayer_ascendant_page10:87 &'&;&./<%<+'%/*%(&&,N.+&%(&=%**&//$'&%\
+item_the_betrayer_ascendant_page2:51 !&)(..++%./,@%)('$;&*'.($%'%C&)+*$'%*$$)=\
+item_the_betrayer_ascendant_page3:79,133 #-&*%'&($+';.)%%''%*$%))%,A+=::$'%$(&&&,H='((<*%'J%%'+/&\
+item_the_betrayer_ascendant_page4:126 $-&&>$)<&)'-$B?+-%/@%&%'%%*/'%',>%:*&.-;%$(+)$-*$%*\
+item_the_betrayer_ascendant_page5:88,142 #).$/(&$-%*@'++-$&$()+,I+*%$&&$*.%+%+,M($*$&+&.=+-%(%$($=%($)-\
+item_the_betrayer_ascendant_page6:69 !%(%''.:$*%/*%'*.,M'&$*((:$-+-)$-<'<*&)$%\
+item_the_betrayer_ascendant_page7:60,126,209 $%-(&%%;++;)%(,H+%'-+%'*+%-$.$<,H/.<+%%@%.%*(%$=-',I&$/%%&>-+%$*;$\
+item_the_betrayer_ascendant_page8:104,161 #.&$*')C.&&&%)#/))$')/&.%-,N.-*%'(;%+%()$%,F$%*+.;*&>%&)<%$-:+'&\
+item_the_betrayer_ascendant_page9:126 #(&:&%&(&&*%+$+.+)$$*<()?%*.%@'(),E)%)%*</%(%(\
+item_the_birth_of_the_lich_king_page1:79,119 %*$%.'%*:%-(&-%#%+*)%)(,D::$%*/&)%,;/$%(%&+%.%%+A)(%&+).(&\
+item_the_birth_of_the_lich_king_page10:0 #>%&-%($$<-%$C$&/%$);$$'*.-&\
+item_the_birth_of_the_lich_king_page2:76 #:'%***%='(/.)$%*),H&-)%$)$)%+$'&:%**+%$('%%('*&'>$%-'%#)%\
+item_the_birth_of_the_lich_king_page3:88,154,189 #%*)$*$)%$*-).%)$'(&'=*%-$%,C&')&$%(%))$%*):%;%%(%,A$%%$&/&=$%,A&(-&%(&\
+item_the_birth_of_the_lich_king_page4:80,119 %(.+*$B/&&%(*%($*%**,G%:--)%$*,A-*%((!--)$=)*&$(*$%*\
+item_the_birth_of_the_lich_king_page5:59,122 %-'%*?-&%/-',I+%%+-@-)#-(%;,B$&;&&($/%*=$%'(&\
+item_the_birth_of_the_lich_king_page6:62,107 %.)')%-+&(:$%*-,D$(=&'+$.%-,C%*%)&&%..+&(&\
+item_the_birth_of_the_lich_king_page7:48,113 #%$'%)-*$)%%$%+%',@+%%($($)%**;%&(%);,D&'&(%%)*%-$&?%%*&$(%.'&\
+item_the_birth_of_the_lich_king_page8:0 #/*%$+.%*)$--%%;#&%(%%.%*$'((%\
+item_the_birth_of_the_lich_king_page9:71,161 $&+%.$.(%&%:/+.$$+,F($&(.%)'%)/*$'*$%';%$)&%$%&$'#-%$,>$'//(&%))<$;C$)<$)$%.&)\
+item_the_book_of_ur_page1:36,80,119,136,206 $$'%-%*$&&%,F/.+%-&))%,D)%+&'-:$',B%(&%,>%%%)))'-%+&)$=%&)$&&$&,E&%&%($&&\
+item_the_book_of_ur_page2:112,157,172 +&$$)%&-%.(>);*$&+$?%&;%(()&'%&,C+$%(*$+%:'),D$&&,B$)%\
+item_the_book_of_ur_page3:26,122 #%'$&$($$,E(*-&*$(@%'+(%%&+$+:-$(&++%,A%(&($'=%%+($>*%)&*\
+item_the_book_of_ur_page4:59,129 $&+()$<&$&*$>-$,E%%%%&&/&**)')&:%+-%'&,@((%()?%*+.%'-%.&\
+item_the_book_of_ur_page5:40,107,191 #$%%$-%%/%$+$&,C%(#.$')'&%()*'&'*%($$*&,?%$%'%)&%A&()*$--++(*&/,C%)%+($?-%&+\
+item_the_book_of_ur_page6:40,108,170,267 %$+(%#)<$'%,D$%*-/(%%)@&&+%+&',G$&$-$/$-$$>($%*&&.,C$$-%$*$*%)$%=&)&**+;%%&%+$(-$&%,D$%*$%\
+item_the_book_of_ur_page7:64 '$*/&+%*%+.$&)%$.$,D-%;-%<&%A%(*/'&-&+)\
+item_the_book_of_ur_page8:59,117,140 $$$&'%&-*)%$B'$'$',H$&*$&:'*%%;&(&&&&,D%$)'%&,B%%'%($&>&%*%%\
+item_the_collectors_schedule_page1:68,188,250 $*$$.%-$-)/&$*%=%%;$,/?--M/D((:=)+%%**%$*$$-+,@&*%*$(:$;&$(&%.(&,F$(%)\
+item_the_collectors_schedule_page2:66,116 #$-&-;&-$?''$&.%),B%''-%++/%'.,E%/$<%$.$>%/%$%>%()$$-/%)&&(%*%&.$\
+item_the_collectors_schedule_page3:34,80 #+&+%&'*,F'-%*+%%'.''$%),/\
+item_the_dark_portal_and_the_fall_of_stormwind_page1:72 %%.)%)&%+%>)-%'%%)*,I':%)($?(*$$.&'$)$+$$*\
+item_the_dark_portal_and_the_fall_of_stormwind_page10:69,146 %$$*%-$%))($:+-($'%)$(,B&*$($+'$%.%+@;'$+$%*$,F-&))+%$(&$(+$&=$$%(%()%;$%*%$\
+item_the_dark_portal_and_the_fall_of_stormwind_page11:83 #)$'&>*+.=$:%$'$%)&>,H:$+-%-$*=%%+$%$(#%\
+item_the_dark_portal_and_the_fall_of_stormwind_page12:66 #&'*-+$%&/;*$)$:%%,C$$?$*+)$>&((%(+%)&)*&((%\
+item_the_dark_portal_and_the_fall_of_stormwind_page13:54 #()%&>%'+$+$/$,F$%()'A)<$#%-&?(%&%-.%%))$/''($\
+item_the_dark_portal_and_the_fall_of_stormwind_page14:60,129,204 $%&->+&-&(%&'%:,C%)A-.*.%%:)&&)&,E($/$%&%/('%*%%(=+:$)%#,C&*%($'($'%*)%)&&\
+item_the_dark_portal_and_the_fall_of_stormwind_page15:110 %-&/<)&%%&%(&*=$-(%'$-$$-%(.*;,E&%-=$-*-'+$/\
+item_the_dark_portal_and_the_fall_of_stormwind_page16:78 $'(&-<%'$%>$$).$%+'%$;,F:&'%;%%#%(-+<$>\
+item_the_dark_portal_and_the_fall_of_stormwind_page17:75,126,178 %*$%.+&&B*%'%'$*%)&;,E>%*&($'%**%+,F&'(+%)$;%)$-(&&,?(&?*%$.($()%*%+%&\
+item_the_dark_portal_and_the_fall_of_stormwind_page2:79 #((($+&)=$(/#%)?&$)%,Q&*)'%%*%.(+&;&&'%)%&$\
+item_the_dark_portal_and_the_fall_of_stormwind_page3:69 $$#)=-)$+()(:$%(%'$'&,B'@-'$:%$%'$(*#%'%--%%.)%(:**($*'\
+item_the_dark_portal_and_the_fall_of_stormwind_page4:72 #*+$+&&$-$+%:$&&$.+%'&,E(%%(%'&>;($-$\
+item_the_dark_portal_and_the_fall_of_stormwind_page5:73,138,187 $'#(;+%#-$%)>($-*($%*,A'*(%+)+$B%#%(&&)')(,<*:&+&$+$*$(&$&,A%)/)$(.%$($-')$%\
+item_the_dark_portal_and_the_fall_of_stormwind_page6:70,142 %'+&-+&*%?:(%($/',@%(*(%.&-%+$%(/%%&*+&$',C.($))&$*/&(%+;$&./&$))$%&\
+item_the_dark_portal_and_the_fall_of_stormwind_page7:54,138 $'%+/*&%;'$''-,B)'*'$$($/'$(A$)&+)($&'$$*$,F$%'(%*&%-%&>%''++$$(.$\
+item_the_dark_portal_and_the_fall_of_stormwind_page8:73 #&&=*'>$&&%+$.%+%(*,G)$*%(&$**-#&(<$&&)$&'$)%&%$+\
+item_the_dark_portal_and_the_fall_of_stormwind_page9:87 &'$&($-$%)(&)'>%.($%($%+)(.%,?%'*%'.)$<)%\
+item_the_eye_of_divinity_page1:50,97,170,190 #%%)&*+-%#)-'&,F';-)%$*(+$,H%%*'&%)+-+*#.@*&$'%,E&%/,C/%)*%;*'+%%\
+item_the_eye_of_divinity_page2:16,71 %&%*$&,***$.%-%%+$$.%$.,C$+&\
+item_the_fall_of_ametharan_page1:55,143,200,279,297 #%(.$&)*$%-+'-%,G$+$-*%%)$*$E$%)-$$*$%.&(%$*,D&&&*:&$$B$$-$&$,J%.-++%%.$>&$=%+%($),I+),B.\
+item_the_fall_of_ametharan_page2:5,31,68,110,183,247,277 !,-$&'&$+&,D)+<$%*',F*+%***%(),C%>%&%/&+*$$-$''()&&%,P$%('.@+%;)$(&%,N&#+%&*'%&,@')&)%-+$'\
+item_the_fall_of_ametharan_page3:0 !%&&*<%%(%+&$+%&%\
+item_the_feast_of_winter_veil_page1:64,170 $%($(=%(+$:%(%#(%*$(,C&:%$+.&$$*#%(('.$.#%(%>'-#($**%#(%,F&%/$%*%%)$-(%%@$(&'%+.&$-$%(\
+item_the_feast_of_winter_veil_page2:83,133,210 $%($/=%')*$&$)%$:&*$'-%$:,C$#&(%('$%?')%%%*,C#&(%$+$$'%=$+$$'%/*&)%**&%,A('%*&'%;$&%''%-$\
+item_the_feast_of_winter_veil_page3:84,132 #$-&-%$+$&?$-($+$+$$:%/),D&)%$$%>$$$%)%*'%,D'#%(*%&($(%'*>%+%)($'-$%(.%.)\
+item_the_feast_of_winter_veil_page4:95,191 $%/$+%$:.%;'$&(.&-@&%'%$)$),D%)(.$$+*$%(=((*$(:$&&-($(%%($,I')(&)$%&($&)%$*$%')$\
+item_the_feast_of_winter_veil_page5:64,140,208 &;%(%*'&'$*%%%*&+$%),D%.)*/)($&;$$&$&*#*%(%*&,E%;$'&*'$(/&&)=$&**&,?=$)%%-&.)%>&%;$$)\
+item_the_feast_of_winter_veil_page6:104,190 %(&D'*$(%.%($(+%#($(E&%$%&/%$**&,=-(.&)-&$)%:%(?&&%&'('.$%,B&'(%:)$.:%($$-%-+)&%$:\
+item_the_first_tablet_of_ilalai_page1:113 $%.*'++=&(*&/++>)'=&*(-(+,C%**&*+(/'.&>/+&<&()-\
+item_the_first_troll_legend_page1:91 $$)&$**-%)&%:'*-($*$-%-%+,M$+&$)+*($*$;'*$+%)&-\
+item_the_first_troll_legend_page2:63,139 !$'%.+'.)%(%=/()%,>%&%.)&%+;$'*'+<+)%(',A%'%-)$-&%+\
+item_the_founding_of_quelthalas_page1:59,131 #$()&%>&-*'&*$*$$,E&*)$)$$*%('>$%+.$(+'&,D>$%)$)?%&%)%?'&*$:'+(&$(#'*%%\
+item_the_founding_of_quelthalas_page10:89,159 $%:%/&-$$+)(C&$/.+$+%-,A.%($$)(&;$;($*%*$%)(&,A-%%-?$)(*-%%&+$$A%-&&:;$*'-$&\
+item_the_founding_of_quelthalas_page11:57,94,147 %$(')*$)((.'%-*$&,A/%-*%&&),C&*&*$$($$+%(%%($&-%,A;#))(+%&$*>%&)(+%$*+&\
+item_the_founding_of_quelthalas_page2:54,110,145,214 %&)+)$$*$$)-&((,I-;%())$+(%+/,F'$&:'$%(#&,E$%/&*())%-'$%=%$)%'*$$,@$((($&/%'/))+'&'\
+item_the_founding_of_quelthalas_page3:61,147 %$%(()%)-($@%))',F&%%.('%%.+$$&%B(#'''&%)-$)&,E%(<(:%$&%$%%*.$*$&\
+item_the_founding_of_quelthalas_page4:54,112,161 $%)))%:$&))%<*,@)%?$.(+-%%&')$,G%'(*$++&))&(,J:$)(%.%$/%*)+%\
+item_the_founding_of_quelthalas_page5:86,165 %'/.%/*+%(-*@$&*#%#=(,C%*++*($*D$%*()$'--%&,C&'+#)+%$).%'%%)($%\
+item_the_founding_of_quelthalas_page6:60,156,226 '&'(;%()*(#)&%:$,G'($*-$$?&(%)$<%'$)$*<&&*%$&.,E=&((%.%*&&)*+%%+(&$%,B)=%*)%(&).%\
+item_the_founding_of_quelthalas_page7:91,149 #%+.*$&$%&;+%-%%%)&$'$@%'%*-$,A&.>$&%%)%*-&+&(',=(.*$$:(<&%'&$*'+'%+$%*+\
+item_the_founding_of_quelthalas_page8:67,142 %*%+%)&)'$-<%&&'%%'&,I$.#*$/:$++)A&'%-$%(,A$-&'+%((%>@$&%)($<*:$\
+item_the_founding_of_quelthalas_page9:66,161 %%'):-($+.$%')+%+,F%--&+$%(</%%)'$E$%%;%%*/$$,A-%'%*+$&&&'%\
+item_the_fourth_troll_legend_page1:61 !()%.()%+.%/.&,J)'+%&&;*++%&*\
+item_the_frostwolf_artichoke_page1:70,131,252 $%:A*%;-%-F&$,C&($>%/$/'%(&*=,D&&%-&-&$--&$?$&&$=%&'(%(<%)$@'$%)&$)-,<\
+item_the_frostwolf_artichoke_page2:66,119,176,211 #+%($(<%'($$..%-$.,D$)$)$$((&):?+,C$%+(%&$($'(#%<$$/*,D'*$$+$+*,G%'#.%'(&\
+item_the_frostwolf_artichoke_page3:73,142,190,205 ()%)*$)-&$')$>%(($$-%%,E*%.)%'%$()'(%?%-&)%&,@%)%)@&+$$.',F%'%,@''*%/$$-\
+item_the_frostwolf_artichoke_page4:79,96,118,170,244 %('*$'A$$%%(%)$&<&%.&$*-$,@%+,A&-$+,B$&%)$:$$'$/%*$+&,E%&'$$*>%/+&(.'%%*()(,D*%$\
+item_the_frostwolf_artichoke_page5:119,183 %((%'&%+.@&$&(&(+)'%?/'*&+*;%:,F$-+$(%%$.&$:$'($;-,D*'*$($+.:($\
+item_the_frostwolf_artichoke_page6:49,78,111,155 $B)%'$$.%))$,G-%'&%**,>*&(+%&($%,B)%-)'&%$&+%+,D$%);&(&*&'%$+<%\
+item_the_generals_response_page1:48,129,165,189 %--@$(:&&%%,@#'%%$<%$'$&($%B%$%%+.&#%'=%,C&*$&)$+'&),@%'%%($,H())+-)%\
+item_the_guardians_of_tirisfal_page1:78 !%%*$+$$?&($@(&++/&.,D%:(%-+'%:%\
+item_the_guardians_of_tirisfal_page10:83,191 %&$&*&<.(%@%'.*&*)-',G-$=)%('$+$B%$/;.$.$:$%/&'',M%>+%%*&-%&)&')*=($''(')&.'-C(\
+item_the_guardians_of_tirisfal_page11:95,172 %()$:)$-.%C&)*/&/+%$),Q&)/)%)+%/$(+-%&-/$',H&?&)%%'#'-($%:%)-&($(<''$+.$*$+%\
+item_the_guardians_of_tirisfal_page12:78,161 #$+$;')%&)%>)&$+)%$:)%,F&)'$;'%)%(@%$$*?#+&)*$,H&*$+&&'$'&-%%&$)&:%%+*%$\
+item_the_guardians_of_tirisfal_page13:102,198 #$/+%*%/$+)@$&-&+%&%($;**)%,K%%-%$+%/&(&($=$%(%$?%(%%'*&)$,O&))%$;&+$*=%&)&$.$$A%(%)%($+%$\
+item_the_guardians_of_tirisfal_page14:74,120,199 #$/(&).$$-:<&$((%(*%,F''&%+=%-%,O$)/%$*$%?'+&:+%(+%*,M&%%)''&-%$A&)+-*%%'>)(%++*%%*$%\
+item_the_guardians_of_tirisfal_page15:87 %$-(&((('%-$;&)%(.;%$)%,R*$+'(-&-$$*(+@$.($&<%'+C.+$-*&&'\
+item_the_guardians_of_tirisfal_page16:96,148 (%$;//-$*%:%%.)$$*+*%(%-$,L+(%.&%&%***&,M-$/(*(%*%+\
+item_the_guardians_of_tirisfal_page2:125 $$)-&.+$A'=+&&)&+-$%=?.%+%%)$%:,D&'-*$)%?)/'&(;*-(:'&*%+($)%\
+item_the_guardians_of_tirisfal_page3:108 !%+*/%&+$$)$*%';-'+&*$+:$=%(),L(/.+%'**&)?&*-'*&)$F/&)'+%/'$(A&&'-$%)%<%&:%\
+item_the_guardians_of_tirisfal_page4:0 #)).(%+*&--(&&$&@(&\
+item_the_guardians_of_tirisfal_page5:71,178 %$&*+$/''=%&;)+&&$,J-'+@$/.&-%$++$$>%'$+%&;$%:$$,G(%'**$.-&&:&:%%'%\
+item_the_guardians_of_tirisfal_page6:57,154 !%*;:$:&*$$+'%,J(.-)$//%(?$*$C&&('%&')&*,C';%&+%)%$.-$;%+$$+$'\
+item_the_guardians_of_tirisfal_page7:87 #$.$/:$/:$)$$-/&$-$'=,M*&'$&/-);%*$.(/*%+&\
+item_the_guardians_of_tirisfal_page8:114 #%.+$$*-%%':'$($.B%*(&$-&$-=$$/$,I'':)/&&)%@&();;%-(%*$\
+item_the_guardians_of_tirisfal_page9:90 #($&-.(.B%$(;'%&)%''))&%,K$'+.%'$*%-?%%('.::%%)+$$*\
+item_the_hordes_hellscream_page1:20,50 $%'%&,D&/&'($&%,A/&&(%($))&))\
+item_the_hordes_hellscream_page2:19,50,77 $%%&%,D#)(%%:*%,>&%*$*$$'$,@%+''\
+item_the_hordes_hellscream_page3:18,45,78 %-,D*'$&%&%%,C&%<&%'%&'&%,;A\
+item_the_invasion_of_draenor_page1:62,123 %$%)$$)(';$+&+*$*&),A$'%).)($($+/%/$),F*&&$.%$)*$$?$)-$$$'\
+item_the_invasion_of_draenor_page10:97 $.$&).+*'$+$%(+?%)-.(%(--,B%*()&%*$*A$$+(&+.%$;<\
+item_the_invasion_of_draenor_page2:0 $&$+&&)%*$&)&;%)(.)$%(;$B&%+$+#*+%\
+item_the_invasion_of_draenor_page3:68,131 $;$$)($<$)*)*%)$%;,F@%)*$@)$/%+&%),B($%./&&*(&&$(%-%*&%'%*&*.\
+item_the_invasion_of_draenor_page4:48 #$(&&;%(#(%--&,C%+//-$)-%'%+.+(\
+item_the_invasion_of_draenor_page5:111 #%%:'%*;&%(:%-;$$)(=-$**-%/'$,G&-*<&())$&-%%;%''%$*$\
+item_the_invasion_of_draenor_page6:76,164 %'+$:*$&'&+$&-%>*%(*,H&(*.$%=C$&%/'$(-%&$&$&)*&%(,::&.-*&<$/+'--&%*.\
+item_the_invasion_of_draenor_page7:0 %&%%&$$)*+>$*.B$$*++:?%*$*/'(%+%'\
+item_the_invasion_of_draenor_page8:63,108,175 %--'%+%&?$$%%*%+)$&,@%*-*(%&%'*$*,B%+*(-%)'%A$'$)(%(%',C):%+@.%-(*%(&*<($+)%*&%$**$\
+item_the_invasion_of_draenor_page9:72,142,221 %$..$B($%&):&-$(*&&,B&$%'&+%$($%B%&%$$'(&%+-,E'%.%*(&&'$)*$$-'&>%'+/),=&/$%*'%:%%%&(\
+item_the_kaldorei_and_the_well_of_eternity_page1:105,196 #'*'(&&%++$&(>%'%:+(')./%%:-,D((*&%A%'%#'%+*%<&)&-(%*)$$*,A$$(.)%#;(&;\
+item_the_kaldorei_and_the_well_of_eternity_page10:93,176 %'%*&)%/.%)F/%%-(%)&;&),D/$'$$+'&-.&'.%)'*%%*/'%,F%.$%-.+%+&-\
+item_the_kaldorei_and_the_well_of_eternity_page11:53,109,151 $$&*<#.+''.$$,J%*)()).*%*)%)(,A$+**(/&.,F$(#/&$(-$+$*'&%%*-\
+item_the_kaldorei_and_the_well_of_eternity_page12:117 $$(++)+B$%(&#%*+$)A'%-&#+*&-%.%%+,A&$%%-&(%&%;$&%%''(&'%*\
+item_the_kaldorei_and_the_well_of_eternity_page2:63,176 $%)%%($)$($>%%'($$)*%*,@*%+%&+()(%=%'(%#-/*%++&)$+&*)%%&+,D%/$+)%.?.&%'%'($$@/\
+item_the_kaldorei_and_the_well_of_eternity_page3:71,141,193 #%/+;)%$(+:(**'&+,D'*%(**+$+:(&;+%-,C%'*%'?&**$$+$%),@$*&(?$/'-%*($(\
+item_the_kaldorei_and_the_well_of_eternity_page4:106,187 $%;')($$&(%=.$(.>$(%%*'%+++'%*,C%'*&+%/(%)%$;@)%)%-+$,C$%./%((-%(%:%.&-\
+item_the_kaldorei_and_the_well_of_eternity_page5:44,111 $%&*&&%.%%)%-,C&$&/)%(A%&'&-$()&-,C%&&*$$*&+$$%-$%;$%)%%+&('\
+item_the_kaldorei_and_the_well_of_eternity_page6:112,184 %$*%('<&%&'$-$'$-@%$($'&D$*<$%;,H$/-')$$/).$'$'&%(*&&%+,@%*/*$*)%$'*%@%)$$/)%\
+item_the_kaldorei_and_the_well_of_eternity_page7:73,123 %($%.))<%(&@-(>&,D%/*$(/*)$(#%(,D=%('-%*:&%+*)$$()&(%*/(%-\
+item_the_kaldorei_and_the_well_of_eternity_page8:94,161 %%>%%'$=%A*$$'<$)+$%*$%'$&;,B&'-%'*&%#&>%+%-*%$),D)%*;*$&%A:(&-.%'%=$)%'*$$\
+item_the_kaldorei_and_the_well_of_eternity_page9:47,98,172 $%:(-#&-$)%*,G$)%(%+%/%+%*+,D%&*.=%-($$'%&-*%'.$+$%,@%*:&*(*<$%&.$)+%%\
+item_the_last_guardian_page1:62,147 $$+)'+%%+'%%.-%*)&,B++$%$+;&:%+%-$(&$*(-%'((,C;%)$;)-%%.%'%%\
+item_the_last_guardian_page10:0 %/*($.'$A&$%%%*%$)*$$)%(@%%$*(+&&&%%\
+item_the_last_guardian_page2:60 $%-*)$)$/%$%%(#'-%$+,A-;&/#%;+&)$:$'\
+item_the_last_guardian_page3:48,111 %$-*'$''%$*%%%)%(,?$%%-$(&'#:$.$@$%$($.,>)%$(($@)&$*'%(%<$)(-'%*\
+item_the_last_guardian_page4:40,77,150 %(&%(.&+&.,A*+$/$+$(',>.)+%-&&'(%*:$*$*($)%(,A%)$/&(-$$=&$'%.'$(*\
+item_the_last_guardian_page5:47,132,218 $(<%('($&)$$.,E($(*&*)%-$$')?(/$%&&+$)%(,E<%.*$?&$%)+.&*$/-&#%($&,C(&&(&$*(+&).%%+\
+item_the_last_guardian_page6:92,141 %)%%(%*%<))'*$%'%=$&$&%%*&%*+%%,B$&*&$.$*%(%--*,=))$'#*/$%%*$$.)$%:\
+item_the_last_guardian_page7:46,190 &/*%-'#)*:,A%%'*%'%*+$$)'*%-%%*<$('%%.%%'>-%'%;%*=$$$'.$$*,C$():)*'$>$$%&(%$*\
+item_the_last_guardian_page8:88 $%*(%&$>$-(*%.%*%$.)%/&)(%,C*'&#:('*%'\
+item_the_last_guardian_page9:78 $%$+%%<$&%$%(%@%$*)&*%(%+%,C%$''&%.-*$*$)$(>%(*%@*%*%-(%/\
+item_the_lay_of_ametharan_page1:57,152,249 %($%)$$++&$*$%++#&*,A'&$)&-($%*-/%)$$?*'%-$()%&+&%,D'$($%:$%)$%=)%/&&/'$&)&-&=&%+,?&$&')%*$<\
+item_the_lay_of_ametharan_page2:89,228 %&%:<%=&$@'$($?%:+)$&,E%*.($$@%($%')$?%$((%)+@&$&'%#%*'$%($%(%B&(-$$,D%-$*'$%*$%-/%&$%%*\
+item_the_lay_of_ametharan_page3:87 %%@$'&%($F$'(*&>%(%%*%)$%,B%%$.'%($$&$@$'**%@&$)(%+(*%\
+item_the_lich_king_triumphant_page1:72 $'+$%-//;;%)$+),M(&;D:+%(.(=%+-<.)$\
+item_the_lich_king_triumphant_page2:59,129 &)('?.)$&.$*$'),A/&-.+&$*)>)%.'),C.%&*&)%'&'*%D(**$$$'+-%(&&\
+item_the_lich_king_triumphant_page3:83,139 #:.$'%-()-%A$%)$%.$-&,L&-.E.%:$$,M:%&*A('%::#)*$$.\
+item_the_new_horde_page1:81,148,193,238,268 !$(+$$:/+>*%%.(&&D,H'&%.&'(&@&)+%%))+*,=:%(%'(%#+.$(&,A/'&&(;:%,I*'')%!,M&$*%*+(%('&'#\
+item_the_new_horde_page2:95,189,248 #-&)=(-''#/:-%%'%'-&$+(%'%,K$%&%/%''&-'(%%%(C'&>)$&%')&.,@+'$':&&:&*%:%&(,C*&)+'/%=(%)%.'$%\
+item_the_new_horde_page3:86,165 $%/'=+-%+&:B$(%%'($&,O(&.--&/.$((;(%%;+%,D(&'%)-%'%C+(%%'$*:'?(\
+item_the_new_horde_page4:72,167,226 #/*&$><:*'$*:'%,I)'%'&-:A;-%)%-+)%+$&/,K>/&'(#'%)$/)&&,K%=..%;B-$)*%$:$&*\
+item_the_new_horde_page5:61,120 $+$($&&<+*)%'%-;,@*'&/&-%:(&'($$),G&)-$%%%)&($''+I$(.$%/%%&*$$+(*)\
+item_the_new_horde_page6:105,179 $'$.$$/+B-+&/)<@%%&/&:),C&;*)#-=$&&++&.$%.,J-&&+/%*$'&K.(&&($+.%)&)%+\
+item_the_new_horde_page7:88,170 #*&@+('->-A%%&)%#+%',I;&$&$()$*>-$)$):'$''($-,D-''$%*B../%?%;%(&)$):\
+item_the_new_horde_page8:125 #$/&*D+.%/-$E%&$:&%&(-/&**%%:,I(*%&)&?*$/&&/;'%\
+item_the_new_horde_page9:86,202 #.)&;/@%)&*<%(%'.%$,O(%)=;+':-()$%:?%.%:)+$+%),N-'%*)%-);;)&+%&)&($-\
+item_the_old_gods_and_the_ordering_of_azeroth_page1:101 $-%:)&(&-=%--%)&)%=-'*')$%(,?'%*%)&$*:%%:&)-\
+item_the_old_gods_and_the_ordering_of_azeroth_page2:69 %$%+&&')%/?%-$'%..,E':%+$(%=')('$&&?(%($-:%'&)>&$.-\
+item_the_old_gods_and_the_ordering_of_azeroth_page3:72 #$:.$&'**';*)&%/$&(,F&&))%&%$'.+B:%B.%D+$B%/%\
+item_the_old_gods_and_the_ordering_of_azeroth_page4:56,123 $&+*))$'$%/&*$%-,E%%-&-*)B%*+&&($),F$(*&-)/$%*\
+item_the_old_gods_and_the_ordering_of_azeroth_page5:69,172,226 %$-*%%(@%*$*(*''%+$$,D(%&(($&&***%$*=%-&*%$*=%$%-&$)&&,F%$.>)<$%()%$+,B$*&$%'%.$'%\
+item_the_old_gods_and_the_ordering_of_azeroth_page6:39,116,186 $%*-$'$*$&%*$,A$&&(&%.-(&;%**%/)&+),E$%%)%$+$'$(%%&/$*+$-'*(,D%(.$*-%(%/($-&+&+\
+item_the_old_gods_and_the_ordering_of_azeroth_page7:52,107,172 %$$/=%++#(&:,D%*&&'%'%B%$%$(%(%$,E%**&)$)$$<%*'$(($$*(,E'---.%=%&)(%+$$/\
+item_the_old_gods_and_the_ordering_of_azeroth_page8:0 %$+'$$)%$&<%+'%-=)%-\
+item_the_pariahs_instructions_page1:41,116,198 #'('$$($.$%*)$,B$&%&;)$&)')%&-%>&'%%&,N.(($+('.%&&-)%:&;&%*%.,?'$%+%&*$//%%%$&)&&\
+item_the_pariahs_instructions_page2:47,62,94,149 #$+$<%;%$*&%,I$&$$,A%&'*%')%,G$&:$&*$<%''$&*),H$%)%%+%=&%%\
+item_the_pariahs_instructions_page3:27,100,151 !%$(+)&$,B%$'(&(%(''$=&(&)*($%*,O$(($(?%($$'*$&*,D-$*-$-%<&$+%&A%&$'&$&-'+'.&'-\
+item_the_pariahs_instructions_page4:49,137 $)$+$=(%+%&),H%)%+)<%%+D$:?/;&,L'$'+/%$$*\
+item_the_pariahs_instructions_page5:55,103 $&$)$&+%+%'&$:$'$*',?))$+(&+$.$*%&,D'$&'-'>#&$-)%+$<%$'+*%&:+%%\
+item_the_rebellion_in_eldrethalas_part_1_page1:0 #%/'?-\
+item_the_rebellion_in_eldrethalas_part_1_page2:69,151 #%$+:*%.$$'%A%&)-&,J$--&)&$**.%/)/-%*%*,L%'$%:$%/<%$:%-.@%*&<(+%(/&\
+item_the_rebellion_in_eldrethalas_part_1_page3:108,197 $'$-$$*$$)-%A$&/%#).$%/+$'%(+*),O%))%GJ(+%+%*:%<%%&%,C*$)&-%+())\
+item_the_rebellion_in_eldrethalas_part_1_page4:111,185,240 %$(*C.%'$.$/B''&%.$($(($*&%)$),K%'%.%(&%%-(%%')&)/$(%-,K$(%*&)&%*)($-),N)+)&'(#'*'&--')')*&$\
+item_the_rebellion_in_eldrethalas_part_2_page1:0 $%-&?)\
+item_the_rebellion_in_eldrethalas_part_2_page2:74 $%$'%**%*)%*#($-)%(&+&/,E'#$.&(%/(-&*&$&:%')+('<%$*\
+item_the_rebellion_in_eldrethalas_part_2_page3:65,110,180 #(.'?)%*$(&%$%)=$&,D$#<%-%%;&+&,B%$($$)(.$)%)%&'%*;%+$),D&&*+<&-@&*+%/\
+item_the_rebellion_in_eldrethalas_part_3_page1:46,73 #&)%*(-$$&((*$$,A+$$(-$(,@$-%@(\
+item_the_rebellion_in_eldrethalas_part_4_page1:0 #%/&=*\
+item_the_rebellion_in_eldrethalas_part_4_page2:49,156,250 %$''$$*+:%.%&+,@('$'*;&*)>+@%'$++$%+=-%*$,J(%$+$%+>$*.*:%%.)-%-$.),H%%)/+.''$<).%%(/%<;+B&)='%:;$\
+item_the_rebellion_in_eldrethalas_part_4_page3:75,134,196,273 #$')%($%:&-.&$%*D$$*%,I$++(+%&=%%+)%+,F%*-&%(%%+$*@);,F).%$+&)<&-)%*$&(*(&+,G$%.)((/$*&')$&>$%*:%-(\
+item_the_rebellion_in_eldrethalas_part_4_page4:57,132 &$$-.$$/;*%-%,K'%-&+$)'<%&;)$-)%-%,I'*%&+$-+&%)$&/-.)$\
+item_the_rebellion_in_eldrethalas_part_4_page5:132,232,305 !%$.*(-#%)(&A%/%*$$)&*(%>*A$%-($(&.)&,F%%'$;<$:'&*$($*A*&&;$'%)*,M%:.%'&$/%+.)%/%=,K()%+';*'.$&#)>*%*+&%\
+item_the_scourge_of_lordaeron_page1:92,152 &'-&'(<=$%(#%++)%(*&*$($+',G(%%(.:%-+$$($($&%($,A)&<$(+$-%*$($+\
+item_the_scourge_of_lordaeron_page2:77,148,214 %$$'#&*(*?/'+(<($$()%,F*.$)A%')$)))%&*%&+$,B:%-$%-:;*&/*(%),=:)-(%%$%)$(%$\
+item_the_scourge_of_lordaeron_page3:41,92,141 &.)$:($%&*,C%*%**%@-&&%),C:(*-()$%'(/,A)%$%(&<*'%%)<\
+item_the_scourge_of_lordaeron_page4:85,142 %&$)'('<<%((&+%:%&%+$$')(,C%%((-%%*=*&$*'%&,C@*)%&.'?%(:&$&('\
+item_the_second_tablet_of_ilalai_page1:58,96,118,152,182 %)+((-'>(($))',@()'B'*,E')-,C')*.%'*,C*()&+',A'(:'./&%&*%)\
+item_the_second_troll_legend_page1:54,73,99,149,185,234 $)$+$;$-$$+&*%,L$''&,C.+(#,G$'(-$&*<$%%)($,E%-&)$%+$%)),=%)%+&)+&('+*&,A%.*%%*$$&(\
+item_the_second_troll_legend_page2:27,53,80,153,169 !$%%.$%,L$(&*'&,C$&%*%*$%,B&+%')((''&$D$%(+$&%)%&,E.%,?)$/\
+item_the_sentinels_and_the_long_vigil_page1:68 #$$-$$*;%('(%-'%$:$%-,E%.+$&($/&);*%*%&&(&%+\
+item_the_sentinels_and_the_long_vigil_page2:79 $:$%)$(+$.'&>B%$&%'+),A%=**&&%+?&$-;%)$$&&%*&'$%'($&\
+item_the_sentinels_and_the_long_vigil_page3:86,149 %&(%):%%+#%&>+-#.*+'(%*&,B%+)))(%(+$.@('$%,C&$*$*$+)%-$':%%(+'&$%(%*%\
+item_the_sentinels_and_the_long_vigil_page4:45,125 %$-/)+$$/%',D%+&%%)$$:()($$(:$.'$.-($$,B'<(*%?)$&'%-\
+item_the_sentinels_and_the_long_vigil_page5:76,136 #%)%-.)-=%(;$&>&'(,D$$(--&$*;&($$)+.,B$&&(&-+$%)*&(%%.)%'($$>)%+'%'($%'%\
+item_the_seven_kingdoms_page1:95 $*.''%%*'&B&&'@*'=*(%.$,F=.&'+&$(/&C%)'&&&&.%-?&&)%&-.%\
+item_the_seven_kingdoms_page2:79 $'$/($&($@.)$()%+%/*%,H$;').*$*<#;+&%*&:%/(=.$-;&%.$%\
+item_the_seven_kingdoms_page3:97,183 #;(:*)/%?%-.)&.%.**%),F$%(')&-*(&*)$/$+$'-=)%,O%+$.)'+%A%B$-#)+&-%\
+item_the_seven_kingdoms_page4:85,176 !$:%(:*(#+(($A-#.-*$+$,B'-(-(%$*)%*+')*$'*%($-*%)%,I+($&-%+?&:+)$\
+item_the_seven_kingdoms_page5:87 $%.%(%.($('.$%(:%C%(%(*%$,E%)&(/%)/%')C)&*'&%/%)-$:$%*A$&;'%\
+item_the_seven_kingdoms_page6:81,152,192 #$)$.*$(/%<$&/;*%'()),F($%'$>%(%:(#(?''/,J%+.&(&(&',I;*$*&-?%&)%*')%\
+item_the_seven_kingdoms_page7:96,177 !$:$%:()%-+%*@.$*-)%).%+,C'*.*'')A$&*#%*($%.%%*,L%#.)'*$*%C&*+#>-$'&\
+item_the_seven_kingdoms_page8:67,131,202,273 !$'-))%-+%+%)&*+$',K*&&(%)#&=&$-&$&-(&,K&&$$;*/%&&:%+%-%/,L%(-+&&.$>&);<'%,I(/+$%.:&+$\
+item_the_shalnans_abdication_page1:0 %%+%$-+$$:/%$*$%'?;\
+item_the_shalnans_abdication_page2:63,94,170 #$%)$%'(&#$:%+$$'&%)%;%%,A$&%/&'%'$,A$%(&))&%+=@&(%%$)$''$.%,@%+'$&)<$%$%)'$&&$&(&%'&&%%-\
+item_the_shalnans_abdication_page3:90,176 $.#%-&+$'/$*&-$%;/%#+++$.,D'$.*%;$%$%/&'(%<$'*%+$*&(%),=%$:$+%&-)'&))-%&.-'>&(&&.\
+item_the_shalnans_abdication_page4:92,147 %$%+$(%)&%B$$%+&$%)&-$;$%'+%&&&&,B$-*%*%>$%'%&'%(&%,B#%*%'%:;$&-%-C$'%%%'..&:'\
+item_the_shalnans_abdication_page5:65,104 $'$&'&C('=%'&'%&%$$$',B'&+%/+$%/,A%&)$&+&:$(&)\
+item_the_skull_of_tyrannistrasz_page1:58 #$*#%:&*&'$$.+'%'%(,B<%)$$%%(-$$B\
+item_the_skytouched_mystery_page1:0 #%=\
+item_the_skytouched_mystery_page2:75,132,192,245,284 $&$%)%+$%/($&+%$-*')*#%($,H'+&'$%*&))*&&++%,C'&&$(%:&'>)')&'(,E'$<$.*+'$)%&-%,A%$(<%(%':,C-&:$.'+*%=\
+item_the_skytouched_mystery_page3:87,192,264 %$&;(%(%.%$)%*(+*?%%)%%(%',F$?%(-)$$/?*-*$%(&)/>)(&'/,?($'.$%'A%)$*(&$;''-,E'//'''\
+item_the_skytouched_mystery_page4:65,183,220,291 #/)$(-)#%/+%$+/$%,I%):%:%$*:&>%'*-$%).$%--').('&'',I%($&;&'%(,I%%%))$)%)'%-;($$*$'+&$&,E/$$(%>$&(%$)-$&''/)$&&$(&'''&(&\
+item_the_state_of_lakeshire_page1:25,54,147 #(*)%),?*.&%,N$;$$-$>%%&*$*$++.&%))$&::,E+)'-%%($*$$)$@+)$.\
+item_the_state_of_lakeshire_page2:32,105,173 #$($:'%',G&*.%+%&%+($.(&:%$-'%,I%;*(&-B;+&'(+$,C($&-(../(%)%;'-)&$\
+item_the_state_of_lakeshire_page3:60,159,210 #)+-)$'):+'&+,M%-:&**$$B%&'&)$($+($:+%)&-,L*'')%*+%$+-&($,A%%&.')*-%I%.D%%';$'\
+item_the_state_of_lakeshire_page4:67,118,151,224,254 #'%-%.(('.%$-$&/',Q$$)/%.+*$..%,B'*''&)'),?&'.+&(-&<%%+--'(&,I%(-&*,K&*/&($*$%\
+item_the_state_of_lakeshire_page5:56,134,169,230 #&&&$&+%*$')$>$''%,F%&$($'-%)%/$'%'-%)%+)*%$,N)&*/''$,F+&-($(%*-*(%/&,M&('%)&#$*%\
+item_the_state_of_lakeshire_page6:71,160 %%(#-&/)+%$-$?%%-&,L%%<%%*$;*?'%'$**.%$+&+%&,G=;-.%+*$\
+item_the_story_of_morgan_ladimore_page1:70,158,203,266 #*/%#(%)*&($*$%<%-%$,M%'*%);*&-*$A)+$%-%*.&,I$%($$')'*$%($%+,F%%'$'%''%%-+(<$*%',M)&:&')&\
+item_the_story_of_morgan_ladimore_page2:11,78,129,250 #,B*%(%$)$%./)%:%(((($&,C)%)$-$%)$&=+(%,B$++%#(-&%)&-(--+$<$%:$%*B%)&*%%)$%,K&''&(&&%(%A%%*&%\
+item_the_story_of_morgan_ladimore_page3:33,96,151,231,296 $.%:%%($,E*&.+$&C%'$*''%/,C&(.*&/&*&&+%&),C--%*&$)>$%-(+-';&$',J$+%.+.'%&%&>&%'%$,M((&%.%?\
+item_the_story_of_morgan_ladimore_page4:51,98,175,262,317 $))%)%)=%&(&(%,D-+'&-%&&)(,N#-%A$$&'=&%%(*%.%*)&#,L++%)%&*%>%.%+')$*%>&%&,K-('<%+@*&+'*%,)%%\
+item_the_story_of_morgan_ladimore_page5:53,88,138,196,227,280 #)%/)%(.%(&$*(,H-(+*)$,H%;()%)%%)$))%',E&%'*$./*)%(%)),K#)$)*'&$%,C-*&$)$$'+:$*$)%,C*+'$?/-\
+item_the_story_of_morgan_ladimore_page6:100,169,220,284 $&+.)..)%(+A*%/%&%:$%'$&-,H&.&*$*&>*$*)&=%*,F*).-%&?$$)&+,>$(&*%$&/$*&*+$$=.%,D+$'<&-'&*=*%\
+item_the_story_of_morgan_ladimore_page7:32,124,219,283 &$$+$$.,M$&)$.&&(%-'--=%)&%+@(((,G-&$(&->*&-=$%'&++*'$-%%#&,N)$$*'%A$+&()&+%'&,H*/;%$(*$%-&\
+item_the_story_of_morgan_ladimore_page8:9,70,234,289 %$(,($&).+.$$.)*$&;$$,F(-***?)%(.)&-%%@$($%*%%*%)*%'&?+&(*$+=&*'&$$%.,A''+')&@$&*&&$,N$)&&+\
+item_the_story_of_morgan_ladimore_page9:68 %-=/&'+&%($&(&-$'',G=%%&(?-.&-.%?%%''$)-\
+item_the_third_tablet_of_ilalai_page1:67,127,193 #((+:'+$A&-'.-,C-:+';(;)'-+,@%)(-&*-.''+<'(+,@*/(-'=)-'+-+(('\
+item_the_third_troll_legend_page1:60,125,184 $)%&/$)%=.&%'+%),C'(%'*%+$+)'&>$<'&,C$+*'(&&-&(%'$;)(',=$%*(\
+item_the_third_troll_legend_page2:49,82,137,204 %$++$&**%%(=&,A-++)(%,D%''$.*%($'=$%(%),C)''$-)-$?%#((&%*$)*,C&%((&$\
+item_the_third_troll_legend_page3:66,112,184 %..%%))$)$%*<%$*$#%-,A%(:%*+()%+$,E-'$)$$)(+%#+)=**%*+$$,@-*%;)%*&(%'\
+item_the_third_troll_legend_page4:31,65,113,136,161,206 $%%+&=*,?%-%$(&)(%%,@&+$&&&;$%%-(%(%,A&*&(&,A%'&$%'(,D$'*)%.+&%+&,D%&%\
+item_the_third_troll_legend_page5:33,80,133,178,209 %%'$'$;%$-,=&%)%$)'&;$$()&,F$&$'$+%+?$'-&'&,C#)&($')(%%)%(*$,@%%)-%(#)$%,>&(%+($):\
+item_the_third_troll_legend_page6:41,84,138,164,201,247 $%);>%)%$%,C++#%+$%;*$,F%($$-$<$%.'&(*',D)'.%*,?%.$(%:&**,?$*'&&*(:$%)'(,?%$%'\
+item_the_third_troll_legend_page7:43,84,138,175,225 $%&%*'&%:+)&%,?-$-*&$$-*$*,=(;('%)*+%%%;$',A%-%%*'%;&,BA%-()%:$%&#'%,@%>$'*)-%<+%\
+item_the_third_troll_legend_page8:78,112 $$$(?)($*%F&%$$:&'$*'$%,B%$/%%(%-%,E%'*+%+\
+item_the_twin_empires_page1:114 $(@(-'(%)).)'$)$$)A.+&'%@'#*,J%%)-/$%;+$%:--$%--$$'\
+item_the_twin_empires_page2:55 !$%)+%((%$:$$+&'%,L'++#(+'$B%'+$+%;$%*\
+item_the_twin_empires_page3:66,129,183,234 #$;%-/'(('%-&+)*(,B$%)&+*)%%)-*$?&,L&*&<=')$+$$),I'*;&+E%;,A&(&-'?&<-&$*$\
+item_the_twin_empires_page4:64 !$*(%%'-$-&'/%($(-&%,D:'%$*B&++)%+$&.)%-?$$(*%)+%$\
+item_the_twin_empires_page5:73 $).<.%?$%)='=$%),?'$*:$&''+.(D&:%(\
+item_the_twin_empires_page6:62,129 #&$=)(<%**.)%+&,@-&'<)?:'*&'-,L-*-)$$)*%-&)&&$-<%*'&+$%'$$(\
+item_the_twin_empires_page7:74 #)'*;+%.'%=':%')%-,@'-*%):-&$))<'')'''\
+item_the_walks_of_shaman_page1:33,54,121,204,296,332,392 #-%)%$)%+,C$(&,I$&($(%()%-&(%;%%*$)%,N&)%:*&'%>'$/(%$;&'%)',N(..'*#-$(%%)-?&$/-.&*%%,H%&*(-)%*(,>&(.$$--)&%/*(-,F&($%-D$&((($*-%)&'$%\
+item_the_walks_of_shaman_page2:27,78,111,157,197,238,316,338,395,442 !$:-#,H&'&;&)&-$**&,I$*(()(%/,>'%&;%#*%)&'&+,C;%.'&-%&,G'.(&')&(&-,A**+($+&*'>@-).%(,D&&($&,F%&-.%-=*%*&*$',A$%%'%%+/:'$'%,F%.%'+$&\
+item_the_walks_of_shaman_page3:33,90,143,207,246,339,402,445,468,529,582 $%./%:,B.&$*.$.%(A&$$+,A(.'/%+$***/),<$.<''&((+&)$&/,Q).%$++&:,A+%$)$)(&/&/%C%$.)%(''(**%,H&)'//$='-'$%(%',H$'''&=%&''$%#,H%%%:*,=')*%$'#)%'/)&+*%'*,B).%.%#-'=&&&,G%%%-$&\
+item_the_walks_of_shaman_page4:40,83,164,228,252,316,379,406,452,491,551 !%/-%<*$$,G%)$*%(?%#(%,F(/*%($)$%/?$+)*-%.%%',C#)%'%+&+%)$%D$+%%,N+$(*,C&')%'?&=$(;/,M$*)&.%+%%&'.$+(,S%%+'&,M*$$&(%(%&;.%(,@&);&*%/,G%%%(%)$(:%'+/+-%,E%)%)&+*&+A%-(&(-%)&&*\
+item_the_walks_of_shaman_page5:28,62,131,194,215,275,328,367,435,468,496,549,577 !%)'%$)$,H)$&)%/%,L$-+$.%(+&.'+*-%-,F&&-+(;%%+'(%-%$)%,E$&)&&%+,+')$'?%)(*+%%+&$&,G&*($$.*-%$%')*,H%'&&(';$&,M)%(-%%&:*%%*''$+*&,L'('-$(*,D+&'*&,H*$%*''&%<%.&.%,A&&&:(%,D&':&'%/&$*(\
+item_the_war_of_the_ancients_page1:80,122 $%.-&%+()%..%&%)$=%&$)),D%+(%*%'&-),E:!%'(&&:%.$+('$*<$&*$%*'%\
+item_the_war_of_the_ancients_page10:96 &:%)'%*.$%*'@)%'%)'&)%(<&+',?$.&%$('<C(%'&)-$*%/$&.\
+item_the_war_of_the_ancients_page11:88,152 $;)$$*$$-=(%(%*<$&%(%+%#)*,D$%&')-'+-$$&$B)-,F)%)$%+:;$%++%$+%&$+%+)\
+item_the_war_of_the_ancients_page12:86,145,223 %$$.*)).+>$/**%>%<,H$'$%)%-%*'$($?%'%+,C$&.)**&*%$)<.*$'.$%.,F&%(%)+&%*=&$%%$)$*(&%/&\
+item_the_war_of_the_ancients_page13:59,154,197 %$$)*($)*$C#+($),D$+$$(%&($?&%$'&<%*)#&+'(($*.($),@$($))%*%)+&$(,A++=$)*'$&+%($(;&$($\
+item_the_war_of_the_ancients_page14:55,117 #.'-%&:&$(;(*,D)&</$$'(<&'%+&*,D/$%:&-?)+%.\
+item_the_war_of_the_ancients_page15:78,142 #<+%$&%.%%+/)%$*.-%$&$,I%;'%$)&%($&<%.'-$&(,A%.&%*$;<%%+/$%-&).:%&$%%'$''&\
+item_the_war_of_the_ancients_page2:91 %+$/(%-%*$.+$$($G/%-%%;,A$()($$+;-$+%+/&(%/$'\
+item_the_war_of_the_ancients_page3:60,142 %-)&+)<$&%&(%;'%,B%(%.$$*-?&(&$()$&>%$+)&,E->:$/&-$@+&++$\
+item_the_war_of_the_ancients_page4:96,170 #(/;$%+*$%<'*%=::%($'&*%%,F&&--'-%%*.@%(%);$&,C%&&-%%:%.'&)%($.+-'%*$$($\
+item_the_war_of_the_ancients_page5:58,146 &'$%/$&</(&;-$,C$=$$*<-&$*'$(%A%)*%%***,C&&-%=%**&$($A(*'&+$&\
+item_the_war_of_the_ancients_page6:81,159,207 $$)/(**;&)&+.'$--$:,H#($.:*($%>**:;.($&,@)%.-:+$=,H&$(.+($(&(<%%)$&/''))$*$$+\
+item_the_war_of_the_ancients_page7:44,121 %$&%:/%''%%.,B;&&-<*%+>&.%$(-'%&,B-*%+&-?:'%%';$)$.\
+item_the_war_of_the_ancients_page8:54,132 $%*'.@)%+$*$$'$,A&;%<($(%&:B--*$/,D)-%()+%@%&%%+&)*$$($%*\
+item_the_war_of_the_ancients_page9:88 $+%%&.$)-=)$'+$%*:-%'$(-%,B.%/*=$%&$*=$&%)($-?\
+item_the_war_of_the_shifting_sands_page1:41,120 %$$&(#+)&$)$$*,E$%(&)$%($$-=%$'.%')**-,M$$'%$)+<$&++$./$%(\
+item_the_war_of_the_shifting_sands_page10:70,114,163,220 %$*%'$$;((B-$)&%+&,J%%;)$%F*$,C%%)(&%>'&=*$,@<($@)%:&*%',I/'$/(%=&+$'\
+item_the_war_of_the_shifting_sands_page11:57,101,148 $$++%$))%-':)%%,J$*'%+'%)$(&'%&,B&*$':)%-$%+*,B&&+;(&*&?'%&-&$\
+item_the_war_of_the_shifting_sands_page12:36,118,176,215,247 %+%%'%*%*,G%.*$%)+%B/$(--)%%*(%$,F(#&/'&&%.)&%)%'%($&,C')$++&)*&,EA)-%,E*;&%\
+item_the_war_of_the_shifting_sands_page13:56 #$*'%%$%)<($*)*(,G')B$%+%$'($)%$$($)*$%%&\
+item_the_war_of_the_shifting_sands_page14:54,131 $#(*%%;*$&($&%(&%$,H$+*&%)%.%&/'$+%A$-*,I<%+(#\
+item_the_war_of_the_shifting_sands_page2:74 #%)-;)($&/)%:&'$:%%($,C$%$/==%%($('%%%-&&$\
+item_the_war_of_the_shifting_sands_page3:60,142 $*%)(.$-%+($&:*%,E$%*%C$/))%:-$*%)$%-/,E%&$.%(\
+item_the_war_of_the_shifting_sands_page4:80 %$#*%-&;%(;<&'$*%('.$-,B?.%'$(&)$+)&($%((\
+item_the_war_of_the_shifting_sands_page5:50,109,134,165,195 &/%%(/$.+-&),=*$-&)%)(&$(&;&'.$,A%)+%',E%$-&/%%,E-$&&&(&%,D%$/(%-+=&+%$)+-')&\
+item_the_war_of_the_shifting_sands_page6:22,96 $&+),C.)$%(&$&?($*$$&$$.%&&%)%',E$&$+/&-%)?+$D%(%%+$$*\
+item_the_war_of_the_shifting_sands_page7:54 %:/+%)$+'$$*$$),C$$&&%.*($*%+%/%)$(+%$(\
+item_the_war_of_the_shifting_sands_page8:71,135 %:%(-&&$)**%&)$)$$+-,I%()#%*%%:%%>%(%%($'&,F%$*&(.$$'$()(+$%)#-&@.+%%($&+&%&\
+item_the_war_of_the_shifting_sands_page9:33 $$&(%&+;,C+$%'&(%+$%<:;%//&$'\
+item_the_white_stag_and_the_moon_page1:54,94,154 #&%**%&*A%.*%'$$,=$$+$%)*&-%,J&'&&/++$$.$$*+$%,M%:+()*%&%-%)&%%.\
+item_the_white_stag_and_the_moon_page2:25,83,152 %%(+-%,=<($-$%)*%$))%(),H&-*%'$$<%%+/-%%'-%$,G$;)+%$-$$**$%+&&*$*\
+item_the_white_stag_and_the_moon_page3:45,107,160,212 #*$=%).+'$,H*$'*)-&-++$%-&'&,D'%)%>.&&(+&$,K$%)&*('$&)&+*+%,D+(%)<$&.%'$&&%\
+item_the_white_stag_and_the_moon_page4:88,128,181 !#))&$+%$)*-%&&&(&%)$%.$%%'.%%&,L))-&/$*(,E$+$:'&)&($%*+%$,G%%$)>%)$)*($+)%$)%$\
+item_the_world_tree_and_the_emerald_dream_page1:61 #%'-&(((<%.%&)$'),E*%*+%)$&C&/&&-*$-+%++%/>;<$/%&.%':()&&+\
+item_the_world_tree_and_the_emerald_dream_page2:106 #=%+>$+&>%--($-.;%-$*$%((,I>%&'%;$->+%(A%(&&$.$$')%\
+item_the_world_tree_and_the_emerald_dream_page3:106 #$(-&+%&$*=$>&$'$$(:%*)%&.%)$-',K=%$'.'#)$&$)+%*%&*#%**&''&'''$\
+item_the_world_tree_and_the_emerald_dream_page4:75,141 #G%=)$/;*($($$($,O&-.%%/+=*%)%#:,J$**+)&$)@%%..'%+$($%\
+item_the_world_tree_and_the_emerald_dream_page5:103 !%*(%%$<*$%()*&=%$:-&-&$)%($$*',L%((''+)$&)E&*)$$-$'*\
+item_the_world_tree_and_the_emerald_dream_page6:0 #@$<)$;&%))%*(%'$%/)=%))'+(%))%-%\
+item_the_world_tree_and_the_emerald_dream_page7:99,165 &+$/*(%:'$)*&+$%(&?%./($&+,G&*-$.:++.+$-$$-,A)%+-;'&&($>$&:*$%)\
+item_the_world_tree_and_the_emerald_dream_page8:62,161 #%('.+;-&($%*'$*,I$)#%.;$+*$)%:%$;&%'+')&+-$/,G&$-&+$$.%+&'($&)&F&;)&*'+&\
+item_thunderhorns_report_page1:39,105,180,200,261 %(.+%%#'*$$',B$<:&.+%'*$%-/($&,C&<%:+&*&&)(-(>$$-&,C&+%,E$%$-$*%)#*/$&;$*)%%+,/&'.(\
+item_thundris_letter_page1:61,110,142,172,229,270,302,384 %(*$A#&:&$$()+%'$,E'&)*-''$$.%(,K%$%-&&&&%&,D)%'%($&(&$,A%%&'?%&'()%$'*&)%,D&*:%(-$)'%,B$&%%'&&*%%&,B$/$&$%&'/%)%?(%%&*%'(%'$%(&$*&&(,#<+;*&\
+item_thungrims_instructions_page1:96,127,169 #?(%%(($)'=-&+%$-=$$++$%;,D*+%$-*%,@'(&?$'%/$$%#,B($=%$+&;$/\
+item_thurmans_letter_page1:40,75,122 %++#&+&(%%-,@$&%%'$&($*/,?&$(''))%&$%+$&($,D%'-$'(*$%+%+(&&&&%'\
+item_thurmans_letter_page2:50,173 #$'&)&$*'&%.$-%+%,?$+$%-+(:B%(&$':$(>&%*$&(<&(%-$+$-'.,+$%)'->''&/%$\
+item_thurmans_letter_page3:72,126,158,167 $.?%($+&&&C%$''$'#)%%,D$%&&'(&+%%%/%&&$&(%,D$%&'-)((,C&%$,+$&)(&+'%%=$(#)(%/'$:)&%'''%%\
+item_thurmans_letter_page4:20,52,85,134,228,271 !(*',A&($($&(%%'%,B)&(&('$($,E%%&$'%))%.)+$$+,B&*$(-*)%-)%<.$'->%)))$&),D%'%*%%'((%%*$$,G'-'%$\
+item_thurmans_letter_page5:46,104,147,182 !+)$%$%(%($.'$%,I%(%'%&((:?'*&/$,@)$&*''%:$)$&,E$%)(&/.,E'%%$-%%$-'\
+item_thurmans_letter_page6:15,31,59,94,133,151 !$%%,C%$,G%+*'(,G)$()$(#&($,H$$&;%$%'**%',@&&)(&%$,))&&*?%$&);\
+item_tinkees_letter_page1:11,40,66,199 %&,<&(#$(($*,D%$'+#'%%&,>&%#%$A$:<$@.((%&:%(#&'%='#&?$%%%&&()%$$&(#&,@\
+item_toothgnashers_skeleton_page1:35,97 %&$$*.%;,D$-)%$*%)?$$+$'*$-,E%&:/%%)%)%$))+$*\
+item_torn_note_page1:25,90,155 #$'&-$&,C#&+)%)$&(.$%.&*+$$($',B$&&%)*&('-&$')%(&+$&,L%'+&$'\
+item_translated_letter_from_the_embalmer_page1:41,66,73,96,181,259,279 #/(A(%,N%($&(%&,C),)&*$$$,J%($)$'(()%$&-)).+#)$*%*%+,L$&((&++&)?+&*$*&&)%&*%,F$'&(,B&\
+item_translated_letter_page1:44,65,79,103,182,261,280 !:+@*%,Q%*$&(%&,/),A&'$%$,M%)$($'(((&$&-').*$*$*&*&+,A%&':&*+%+++&)%)%&'%')%,L%'(',?&\
+item_translated_tale_of_ilalai_page1:59,95\
+item_translated_tale_of_ilalai_page2:89,140,174\
+item_translated_tale_of_ilalai_page3:24,49,80,121,150\
+item_translated_tale_of_ilalai_page4:24,51,71,93,118\
+item_trevans_weapon_notes_page1:91,176,262 $E';$%-*$%<'%.&+#-(&&)$%,G%&-'#*%%'$%'<&&$%'%)*&+')*,M%(&'#.'$;$+$*$-C-$/(*,I&''*%&)(?&%(%&%&%'%&\
+item_trevans_weapon_notes_page2:54,129,199,265,318 &;=.(%%&/&%,J>%$:'A'';--%%()$%,B$(%*'*%(&$A&%()$()$,Q<%&&*-$$/$%(+;-&,E&%$)%'&$)%(/$;($%,B&#>&%%(&&&%'&$'\
+item_trevans_weapon_notes_page3:119,220 $''<%.%$#)$:'%:'&'$.$$@&&%-:%.;&%*,B+&+$(>%&)%*:&&)%%-%-%(;%$-'%,H&&&()%%%%*&$$(+%%(%)&%*\
+item_uldaman_relics_page1:45 &())%-%+%%+,G&$&)#%%%.*$D%%*#)($$@%%%&/$%)+\
+item_uldaman_reliefs_page1:59,113 #*(**&)%':)(%)+&,A&**-$+)$;*$$-,B(++@%+%%.:%%*-''$&\
+item_urgent_message_page1:84,123 %*-$:@#*.)&(;%+$%%*,O&*#$-%*$&&&,H'&$+?*%%C&%'&&%\
+item_urs_treatise_on_shadow_magic_page1:0 $$+*%.%&%*$&;%:)\
+item_uther_the_lightbringer_page1:86,137,187,238 $'*(%/)*.)$%'$$)(*(%/%*%*$,E&$&+%%'-<$)%%**,=$+$(((&$%*)&($*,E&)$$'$&.+%&'$$'%=#&(,(.\
+item_valea_twinblades_page1:0 #-:+$%-.-%C**($%*\
+item_velindes_journal_page1:22,90,165,208,262,309 $(&+&,@$)$%+.&&%$=%#&-&<(%)$,?$%'+<$?;&(&-%%&''&$,L%(*%+%(%$*-$,D%%'-;&$%:&%$%-.,@'*%%$'%.%(&*$,K.'\
+item_velindes_journal_page2:34,77,166,199,237,272,288,309 #%%<$+$*&,CB%A*$=,=%-*C%''./$)(&D%-#'+,I%%%%%+&(+$%,?&.$($)&%.%$,B$&'/%&%.*,@#&*,?$&&-,C&+<&&/\
+item_velindes_journal_page3:13,87,124,201,219,246 $%+,:&*+)%%>%.*:%$%&%'*&%,F$;&($%&%($&),?')%'=%%&.-$&?&)'%-%,L(&)%,=%;&%,L)*-&(/)%(%\
+item_velindes_journal_page4:18,54,122,147,182,248 &(),@$%*-(%*%($&,=&&&$)/%$(/+%/&+%*%#,J$&:*$%,?$($%'-%+*$,A%)&(*$%)&:%%-(%-%%.,D)*.%(:(&(%\
+item_velindes_journal_page5:23,100,136,209,227,272 &%(&,J$%%)&)&%;%>)$-G)&&&,C$($)&%(%$&+-,<&%(-=%(+'$;$&)-'-$&,D&$+,C+$'(+.*$%(,J(*-&'&)%)$\
+item_velindes_journal_page6:61,118,136,214,277,316 $'$&**/?(-:%,K%%$(&+&).';%%-,K((,F$%-')%%*%$'?'(&$-$'-%,U?$&($/$?%-%$)&+$,D)')$/''*%%,A$%'\
+item_velindes_journal_page7:38,82,138,181,237 $<$$($%*)+,@%&$&:$&-%$(*),A$&.&'E$$'<&%%,J%.$D%$'%(%,G$$;$%($$&$$/%'.$&',I(*.%(:)%(%\
+item_venture_co_documents_page1:76,154,242 %:C('*#'$$+%$@.&+,I$&%%$.$&-%&$%)+*=%(%<*,I%)$*/#%*&)<%?%$')*+(%:%,G$-&/$-%\
+item_venture_co_documents_page2:85,131,165 %#)(/')$$*>$%&(%%(#(:%&+)'$',?$%(%&&)%*#%*(*%,D($'$'&)&-,D$)%;%'%.(%&&(#%%%=.$%'%+&(%%)*/%&>%+\
+item_venture_co_documents_page3:0 &\
+item_verdant_note_page1:31,79,161,237,251,265 $%-'%$$&)',A&(&#(:$%$&%&-&&,F$&'%''%%('G)<%/&?%'&(,A&$&'%+%'>%#&&&&%%&)%+%&%'%%+,C&*),)$'%,?*;+\
+item_verdant_sigil_page1:45,95,135,188,218,239 $&'(%%$&/$'%*,L%$;-((<$(%),G%*''#%(+%%.,E$)%$&>-%(&)%%),G'%&$'%.%$%,@$%$&($%#%$%,.:*<)\
+item_vernas_westfall_stew_recipe_page1:94 %/*'(*+*+:A).'(('<$'%#,B&)%%(%*)\
+item_verners_note_page1:45,88,111,174 $>$$.%$$%%%)*&&,?#')&%%=$%*%)&,?$&$''&,F$%%''#)B%$)('$*'$%%&*&,?%%$/\
+item_wanted_notice_page1:40,84,91,124,216,260,316 #$('%#)-)%($%,E#(*#)(A*,M,/M&,M.%;)<-/#*.%$)D**.%,G-&'.;-&&,G(;('%$/(;&$)%,H%\
+item_war_of_the_spider_page1:77,143 !'*&:%-$C..%($&)(%,O#)-&.'&-<%)%%)-$$,H)$%)(-&.&$B&--()%\
+item_war_of_the_spider_page2:137 !&+?+'H&%&*&$(%-.@''(A%+:&&$)*('%,H(%%D;'%'':&+'&%$<%%';<$\
+item_war_of_the_spider_page3:80,163,213 #$:>-*.%&$..&)((%*$,L(=:$$))E-%*$(&)+',O:;))$<&)&,I&&'$$.<%>*B$));F%*%>.+('$+)\
+item_war_of_the_spider_page4:102 #&%;')%&/<*<.*%%)%C/$(%$%,J%#.%'/%F<+%::;+%&':&\
+item_war_of_the_spider_page5:62 #(%)%+;%((*-&&(*$$,B+&'$**&%*F$()*%'&)(%%\
+item_war_of_the_three_hammers_page1:48,104 !%-&/-($*$((,H;&.(')($.$'-,I&%*(+.B+(&.&.%A(--%*)$+\
+item_war_of_the_three_hammers_page10:89,150,235 %$-)%:%&-(*>-%-:%%*+'%',A&%&')&:+-%#)%<,O*%)#<*%'*&@-*'&*+-)%,G%&?&/&+$*&+%'-)'.%%%\
+item_war_of_the_three_hammers_page11:69,124 #/$;+)%%*>%&+%$-%%'%,?.)&;;..&*',A<;/(/*$+=%.$+/$%*$$\
+item_war_of_the_three_hammers_page12:76,170 %$;(%/+'+&%**%%*$%)*%$,H'.&*%%+%(?&/+&.;&:%&,U&)(%*$;$'\
+item_war_of_the_three_hammers_page13:0 !.$+<$$++($)C&:%'>*)*&.)(+&A+$(&*)$\
+item_war_of_the_three_hammers_page14:51,87 !$=+';%+'-,I$@(+'%',D+$($$+&)&*.$$*@$$<('\
+item_war_of_the_three_hammers_page15:36,115,154 !%%)$'+&$'$&+,?';'$;#'%')$*&D%$;<,F/&%*()$)$,G+)$)+$$?$>-$)'(<&$;'+%=&'*&%*-$'\
+item_war_of_the_three_hammers_page16:125,164 $*$-;%(&&@$+%;:'+>%-?%($-*(-%,H+&+*$'+,M($+$.%B&++/'(;%($&\
+item_war_of_the_three_hammers_page17:91 !%&.&))%%*&%C&%*;$$($B:,J&-%(#+(%%&*$-A(%$.$&*%+*($'\
+item_war_of_the_three_hammers_page18:81,154 #%&.*(*%'B%%:&(+%$*&-$(,?%(%()-$$+%(=(%+$*+($,I&<.)$(-++:'%'*$\
+item_war_of_the_three_hammers_page2:104 #$;/(&(.?()*$%':$)$%--&/,U$//(&)>A.$.%*($($$<$'$(&+)$\
+item_war_of_the_three_hammers_page3:56 !$):%*&;&(&$?,I$+)')$)+&$.%**&&>&%/\
+item_war_of_the_three_hammers_page4:81,128,169 !%#)$(-(#+=&/-&('/)'&(,H$()+&%)&*&-,K$*)--&&(%(,B/%=%&$-.)-$*)%;'&$\
+item_war_of_the_three_hammers_page5:91,137,175,230 #:$%/-+)&$**$(B%%)&&*)%*(%(,/A%;.%*'+%,=<%&+)&&)$,B=%.&&:&(++,K*%*(%%:;*$/&%)'A)$--\
+item_war_of_the_three_hammers_page6:61,137 !<$$+$+&)'&%+(-(&,F:&&/)A*$:+*)/%',F$+*&.%*&$(.%(\
+item_war_of_the_three_hammers_page7:59,125 #$+')-)&*;$'(&(,H*-<.'%)$$.*'::,@:$&-('%$)$';.$%*<$'@':'&(&():$&:\
+item_war_of_the_three_hammers_page8:71,165,218 %$&/%)?;'&+%-*&',M.)%%B%)*+%&%*$&:&*%<$'&,Q:/('$-$)+$%+,H%;(E:/+)%*<&+$/\
+item_war_of_the_three_hammers_page9:52,125 '%')+$-)))$*#$,J%**('(D&%&&(&?%%'%'(,?*)(/%-+(+'*\
+item_warchiefs_orders_page1:21,41,83,117,141 #;*&,=&+,G(<%.('&,O)(%>&(,G-($(,D=/$$\
+item_waroshs_scroll_page1:16,95,131,141,173,231,276 %$%%,B&#*((%$;+%.)B$&)'*%*,F)$&)$*$;$'*,/(,<**%)'&,I$%&'.'))$$:%&%%)'#(,D(+%%%($&(/-/,;*-$$'\
+item_waroshs_scroll_page2:58,111,193 $.-*$D%$(')*,K*+*&#*%&*)((&.,?%(&&*(?%(%+#&+%#?%#($*(+,C'$&$''$*\
+item_waroshs_scroll_page3:39,96,130,160 %)#:*'$:,G&()&%&'+&&*%$=),I%%%%.(%'%.,>(&$(&'$%,I'%&%'%&'\
+item_waroshs_scroll_page4:59,100,137,199,240,270 #'$%($*($:<(%:,N$'*%)$*%+-$,E%$)'%()$)'+,>%%&%$-*%'%A&)%%'&+*,=+.%%*(-&$,H+*%+',G%&+/$'*\
+item_waroshs_scroll_page5:10,124,202 #)%,*%'$$'%''$&***A$..((&;%$%*&;&)(-'%),@)')&*/+%)&*')&/)')(*,B-\
+item_wileys_note_page1:59,98,106,140,186,225 $<$'+)$)-%-%/,K&&(')%&%&%%),G&&%,'%+.%)%%,I'*&:&+-%'&,J/%+%'-%&&),>&&/-).%($$.=%*$$?$$*\
+item_wileys_note_page2:33,54,84,130,158,202,248,262,271 #&%%.:-,A'%%),F&)('%/,D%&%#)-$%$%)$%&%$'%,E%$)%$(%(,F(&$(&(<(%&$(,F%&'&%(-*%?'&,?$*&,;&'&,'\
+item_williams_shipment_page1:67,140 %(>)$+$>&/%$'%'$&&%,E$)$*(&&$%%#+%)(:$+%%%-&$'$%,A'%&(%-$'\
+item_words_of_the_high_chief_page1:22,40,53,57,75,89 #.'&,D%'$$+,;;',+,*'+,C'*,:'*;'%\
+item_words_of_the_high_chief_page2:16,28,37,50 %:,='+,-&&,.&,C%&\
+item_words_of_the_high_chief_page3:8,14,25,51,69,88,101 !,<(,*',<:(/,C-&,C.&',@.%,.'(\
+item_words_of_the_high_chief_page4:11,18 #,A'&,(@'\
+item_wrath_of_soulflayer_page1:60,99,164 #$):+$(-$$)%.'%$),J*&*&:($*,E%::*&/<*'(-.,C'($$)=)$++$$)/%-@$=''%)$%:\
+item_wrath_of_soulflayer_page2:70,182 #*&?$*<<($*-$-'&,C/'&-%)%$D%(&.&@))%>*$-*$%),O&$'&(:+)(%(%&\
+item_wrath_of_soulflayer_page3:42,102,164 !$<(-*%:%%,C$)%**%$*+&&&.%(%%*,E$*$;.&&%)%&*')%(*,D$--(%)/$&)+&&\
+item_wrath_of_soulflayer_page4:74,131 #%+(&-)*.$$($%:;$.%($,E$)+%*%$*+)%(($&),I(%$))'<%+:%.*:%.'&$\
+item_wrath_of_soulflayer_page5:89 &'&-+%/)%%-$C$)%-$&.:$%,H)'-+&'#)*%&*(/<%&%&+%%'-\
+item_wrath_of_soulflayer_page6:75,161 &%'$%/+)&++($()'&''+%,M$A=%;+'&$('&<*$*-$,Q'$:*&*&$*?()%$-&-'%'&.'$).%$''$%&+&\
+item_yana_bloodspear_page1:0 $):%)(+$$+.<$-*$%:\
+item_yellow_punch_card_page1:16,23\
+item_yurivs_tombstone_page1:72,90,149 #$(<%-:&$.).%::),E..,;&&+'+%$'&&:%$(',T%%)(*%&%&-&/\
+item_zamahs_note_page1:55,101,115,171 $.>$%&((%.%%+%&,D$'&*$(:%$*%*&,D#&%,B#**$$:?&&&$*(*$,C$.)*%*%-+$'?-%*\
+item_zamahs_note_page2:69,118,148,178,230 %$&($.'*-&+&&)%)-%--,=%$**$)+$$<.#*,@-$.$'&&,D:%%$()$,F$%+&%$)&$(#/&$-%,J-+'\
+item_zizplinks_grocery_list_page1:24,83,109,139,149,197,231,260,270,309,347,359,405,421 %:>,<%)%+B$&%%&$&*$)'&$($,>.(*,G&&%%%+'$,J,?$*$)?'&%'**$$,C%)(*+'&,G''$%'('',E,A#-%-/)'$),A$&$&$''&%.),I,D#*%/=':%'&,C%%,F%**$*&%$'-)\
+npc10378_gossip22:0 #''%)(.\
+npc11025_gossip1:29 L$&%),/$:%&%'(%'\
+npc1103_gossip3:31 #&%&'%'$(,J$&&)&%(\
+npc11052_gossip1:37 (%('&'$$''$%,F('%&%%%\
+npc11867_gossip2:101,192 #=%*'*$$.(%?+)/>&%:-&%$/,D+?%'))#%.)&=;DA(-,?/?&-()>/$$--$;&&.+B*?;'-\
+npc12807_gossip2:58 K('A'&)-(,D\
+npc1299_gossip2:51 #()+%%-&.):',C;&&$)&\
+npc1310_gossip2:72 %*%)%:$%;%G+$'($'(&(,;&+>&'%('-%%(%+)%*')'.\
+npc1346_gossip10:9 !,>$&&%(''&&\
+npc14450_gossip1:49,152,235,315 #'&/(.A-),D)>%&//<%%)'@%&HF'-.,;(+$&&%&%(/*()%;'&'&(%)%,S&+%$%*(%>%B*>%(+'%',D*A&@C\
+npc1976_gossip8:50 #%:$)%%*&'%*:%,E)%'(*(&&%('\
+npc1976_gossip9:98,142,198 %%&$)%+%.?/(%&(%--&'+$)'.,Q('(%%(&%(&)(*,BC?'&).%'%&/,?(*%'-&(:\
+npc2329_gossip3:0 $$%(&%+'\
+npc2367_gossip3:0 &$&(<-\
+npc247229_gossip2:21,47,101,131 #=,F%&-)$$,D$&$(%)&.%'/%(%($*,C$'*@*,?$&*-*%)-$+*$&*$&-;%&\
+npc2489_gossip2:69 %&$+&%%%$+(&&+$-%/&'%&*,B%&(($&%\
+npc254100_gossip7:48,89,133,222 #'+&*&&&)-%%+,E&(/&B$%&#,G%(($&&)'%&):'',<%$<%$%D).%'(()+B+$&/,E$&%/&*&\
+npc258785_gossip1:0 &)&).\
+npc260080_gossip1:0 $.%%B(%(\
+npc267674_gossip1:51,83,139,168,217,243 %')$%&-&'+*(%$',G%+$-$$($+%$,;-%+%&+$&('?%$&$&(,?)$%+&%$+,@$'%$%&<%%'&&('&$$',B%*%'$$($*,:$'&%-&$%$(%)%%%.)$\
+npc2788_gossip2:22,53 #((*,C%('$%((&.,=&%&%&$(:&&$'%)'\
+npc2888_gossip1:0 %\
+npc2998_gossip5:34,80,113 #&&$(%#)&),I.&)%/$&@%%,F/$&)&)',F'*'&&/%I&;&'\
+npc4165_gossip2:87 %&$A-'%%%.*&(;$.&:&)%'),C$'(-$&$\
+npc4314_gossip4:0 #)'/).\
+npc43411_gossip1:0 #D\
+npc4568_gossip4:0 $E()%&\
+npc4568_gossip5:81 #$&A%+%?$&$''*&*&*$&=&%,D&)&&'%*&-%&+$%%A%.%&;$\
+npc4568_gossip6:46,85,142 #%()=)%$')(*,B$&$&%+'(&&,P%%(*.$&)(*$%)'$(,M-(%.&%B$&-&-\
+npc4568_gossip7:14 #,H%%-)<&($\
+npc4974_gossip1:40 #/&%=+:,D''%&&&\
+npc5143_gossip3:0 '+%+D\
+npc5145_gossip3:68 #$&:$+%;%'#)&)&)%)$&*&%,?&))''&*'.$(.%$&=&-$&;$\
+npc5153_gossip4:51 $C)(#(E*&&,?.@+/\
+npc5193_gossip1:40 $:%%;*;,E&'%'%'\
+npc5482_gossip3:35 %(&=&:,F')'&(-\
+npc5509_gossip1:131 #*'%:%$;*&J'&:+-A+-&&()&>)(,R%((&*&.B()''(++-'\
+npc5567_gossip2:23 %%)+%,B':%'\
+npc5567_gossip3:24 %&$*&(%,?+=$*$-.($.&%&*'\
+npc5594_gossip1:32 %&)$*+:%,=$%%'(-'\
+npc5595_gossip81:10,46,106,122,157 (,<&(%/&&';,A$&))/&$(+$=')$((',=($,G'&'%'&+&&(,B)%%&<(&%*=$&*\
+npc5595_gossip81_f:11,45,103,118,144 &,?%&%*&%&.,J$'&//%$((#?%'#((&,A&%,C%%&%'%*%&',.(%$'>)%%)?$$-\
+npc5595_gossip82:10,42,85,139 &,=')/%$.,E&($*'&%'+*(,G$(&&($&-;(/(&$*$',-+*&$%+A'$%>($%)\
+npc5595_gossip82_f:8,40,76,119 $,;&(<%$/,C%(#+((&&*((,:#&%&'%$=&&*(&$(#',+''%$$))+$$./$%)\
+npc5882_gossip3:19 #<,C%&'%'$%+\
+npc7010_gossip1:41 &+&=E,F)<+&D&%+($(<&\
+npc733_gossip1:31 !')&'*+(,>'(&&$'$'>%'(&$''$)&%$%($%\
+npc7406_gossip3:22,98 %-%%(,A)'%&&<$)*%.(%%'%&(-$&.'%,>%'%&%%\
+npc7876_gossip1:40 #(*+&)-&'$&,A/'&('&'-%($*&\
+npc7882_gossip1:20 !'&$'$,C%(&(.&''$&$\
+npc8139_gossip1:0 L&(%(/\
+npc8379_gossip1:61 $%%%)%($&+%)'@&&-%',AB&%(*(.')&*\
+npc9620_gossip1:19 !B,?$'%'&;&?'%$&:#&($%\
+sealed_research_report_ive_finally_unearthed_some_information_on_page1:42,127,190,218,288 $&+*&:$$))%,D%)&+$=%'-+'%&+B&&(#(.$,G%%-?)$)(-*$@/,@$(&&($($%,A%&%'+%+$&))'%;';;)&,?$&$$\
+sealed_research_report_salutations_ive_at_last_found_the_page1:17,55,106,169,226 %,K%$('$'%%&&(%)$%,?&$'&=$*$%*#(-$%,H-;%*-&:'#*/)%$(,A$*%'%&$%?%$$&)*($&)$,@*$&)%)&'$&&&\
+sealed_research_report_the_keeper_passed_on_the_letter_page1:64,140,166,204 #$+*$%'&?@%$'$&/%,F%*.*($$+-%')%$*$@+$:,C%(%%&%*,B%&(%%(&)/%$,E%&%-$&&(\
+translated_tale_of_ilalai_a_god_awoken_an_empire_in_page1:26,54,90 $#'/%-%,<$+-+&,D%%*&&$.%%.%%,;$&-+%(C%=$&(&)$'$\
+translated_tale_of_ilalai_a_god_awoken_an_empire_in_page2:66,97,127,158,192 !$:&+%(%;%%/%*<%(,F$)%?%+,B$<--,D%++*%$),A(&'>&&,H&**.+:%&'*%)\
+translated_tale_of_ilalai_a_god_awoken_an_empire_in_page3:51,96,152 #%$+*$)$B%.'&(,>*+&$/')*'((,?%-%'%**B'$*-&%*,.&**&*A%)&***%($\
+translated_tale_of_ilalai_a_god_awoken_an_empire_in_page4:51,98 #$(/$);'(-%($$,E'&(*$/#)+.$$,E%-+*'<&-:%+%\
+translated_tale_of_ilalai_in_the_following_pages_you_can_page1:67,102,128,152,160,175,218,307,356,385,425 %$$*)$%&<+.@($-&(,B$'%>$%+%,H$(.%('$(&,)<+%,@,>),D(%'))*+%(&'$,A%'(+%>&$('%*$*(&&%/%%%A%%'%$,E$-$-$*&&$*$$))$,F$%%%)%$$+,F$)($)$'$$*.'%,@$$%&+$)$$':&/\
+translated_tale_of_ilalai_in_the_following_pages_you_can_page2:16,50,106,164,203,242,286,351,367,404,452,471,509,519,554,589 %,J&+($$-/#,C$)&%+%)&'%*%=%%+,C%&<$')$&>$')(&(#&,D$&$$E*/,F%-+%)'+)%&,>%C<%$;,I($%@%$'$)('(%/%*%$-*,>%,H.)**(&,L=$&&*%*$%+%$+,E%)$(,?%(*$;%'%.&,?&,=/%'=%$%&,C%).>&''%,=;\
+translated_tale_of_ilalai_in_the_following_pages_you_can_page3:46,128,161,192,215,235,259,309,393 $%$@(<$(*(&%,>$)#%(%=/%?%%'*&'%<%)'(%,C*%+$)*&&,A$%&+&&-,H$(%+%$,A$%)$(,B&*%$&#*,?&%-$D$<(%%%$,E%$)+)%;$%)A/$(:#%-%'%)%,D&(\
+translated_tale_of_ilalai_in_the_following_pages_you_can_page4:47,135,170,273,301 %%'%<$$**+%,M&$$(&A'%*(%?%$&)$&%$-$$*?&%,C%'$)%&.&$',D%*%@$$A%$&%$#./$;%$('$?$%.'$%(),C$$+&$(&,H%*<$$/\
+"
+local T = setmetatable({}, { __index = function(_, clip)
+    if type(clip) ~= "string" then return nil end
+    local _, at = D:find("\n" .. clip .. ":", 1, true)
+    return at and D:match("^[^\n]*", at + 1) or nil
+end })
 if SpeakStone_RegisterSentenceTimings then
     SpeakStone_RegisterSentenceTimings(addonName, T, 10)
 else

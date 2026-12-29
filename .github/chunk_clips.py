@@ -88,7 +88,10 @@ def read_marks(pack):
         text = fh.read()
     m = re.search(r"SpeakStone_RegisterSentenceTimings\(addonName,\s*T,\s*(\d+)\)", text)
     unit = float(m.group(1)) if m else 10.0
-    return {k: [int(x) / unit for x in v.split(",") if x] for k, v in re.findall(r'\["([^"]+)"\]="([0-9,]*)"', text)}
+    # A line a clip since 2026-12-29 (clip:marks words\), an entry a clip before; "n" = its directions are read aloud.
+    rows = (re.findall(r"(?m)^([\w'-]+):n?([0-9,]*)[^\n]*\\$", text) if 'local D = "' in text
+            else re.findall(r'\["([^"]+)"\]="n?([0-9,]*)', text))
+    return {k: [int(x) / unit for x in v.split(",") if x and int(x)] for k, v in rows}      # "0" = one sentence
 
 
 def split_clip(src, duration, marks, target=TARGET):
