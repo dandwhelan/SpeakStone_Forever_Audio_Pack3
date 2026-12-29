@@ -5724,6 +5724,7 @@ SpeakStoneSoundLengths_Pack_SpeakStone_Forever_Audio_Pack3 = {
     ["item_trevans_weapon_notes_page1.ogg"] = 31.72,
     ["item_trevans_weapon_notes_page2.ogg"] = 36.05,
     ["item_trevans_weapon_notes_page3.ogg"] = 27.51,
+    ["item_trevans_weapon_notes_page4.ogg"] = 28.35,
     ["item_uldaman_relics_page1.ogg"] = 13.37,
     ["item_uldaman_reliefs_page1.ogg"] = 18.00,
     ["item_urgent_message_page1.ogg"] = 17.54,
