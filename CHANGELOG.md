@@ -1,3 +1,12 @@
+## 7.0.1 (December 2026)
+
+- 34 new lines: 26 quest lines and 8 book pages.
+- 5 lines re-recorded.
+
+Please update SpeakStone Forever and all its voice packs together.
+
+Unofficial; not affiliated with Blizzard Entertainment. The voices are similar to the in-game characters.
+
 ## 7.0.0 (December 2026)
 
 - 170 new lines.
