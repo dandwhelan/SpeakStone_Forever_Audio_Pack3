@@ -1,3 +1,12 @@
+## 7.0.3 (December 2026)
+
+- This pack has its own emerald icon in the add-on list.
+- 1 new quest line.
+
+Please update SpeakStone Forever and all its voice packs together.
+
+Unofficial; not affiliated with Blizzard Entertainment. The voices are similar to the in-game characters.
+
 ## 7.0.1 (December 2026)
 
 - 34 new lines: 26 quest lines and 8 book pages.
