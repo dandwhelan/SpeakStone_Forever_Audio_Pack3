@@ -4562,6 +4562,7 @@ SpeakStoneSoundLengths_Pack_SpeakStone_Forever_Audio_Pack3 = {
     ["99435_description.ogg"] = 34.28,
     ["99435_progress.ogg"] = 5.37,
     ["995_progress.ogg"] = 2.07,
+    ["99600_progress.ogg"] = 3.20,
     ["99670_description.ogg"] = 11.07,
     ["996_progress.ogg"] = 13.40,
     ["crystallized_note_to_whom_it_may_concern_if_page1.ogg"] = 18.32,
