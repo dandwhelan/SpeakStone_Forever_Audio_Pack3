@@ -1,3 +1,11 @@
+## 7.0.7 (January 2027)
+
+- 69 new quest lines.
+
+Please update SpeakStone Forever together with this pack.
+
+Unofficial; not affiliated with Blizzard Entertainment. The voices are similar to the in-game characters.
+
 ## 7.0.6 (January 2027)
 
 - 1 line re-recorded with the words the game shows now (Dragonmaw Rumors).
